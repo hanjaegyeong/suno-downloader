@@ -572,27 +572,18 @@ if (isProd) {
     'ja/guide/suno-pro-cookie-setup',
     'blog',
     'ko/blog',
-    'tools',
     'tools/audio-analyzer',
-    'tools/audio-compare',
-    'ko/tools',
     'ko/tools/audio-analyzer',
-    'ko/tools/audio-compare',
-    'ja/tools',
     'ja/tools/audio-analyzer',
-    'ja/tools/audio-compare',
     'tools/metadata-editor',
-    'tools/playlist-exporter',
     'guide',
     'guide/audio-metadata-guide',
     'guide/audio-file-troubleshooting',
     'ko/tools/metadata-editor',
-    'ko/tools/playlist-exporter',
     'ko/guide',
     'ko/guide/audio-metadata-guide',
     'ko/guide/audio-file-troubleshooting',
     'ja/tools/metadata-editor',
-    'ja/tools/playlist-exporter',
     'ja/guide',
     'ja/guide/audio-metadata-guide',
     'ja/guide/audio-file-troubleshooting',
@@ -646,6 +637,20 @@ if (isProd) {
   // 레거시 경로 → 정식 경로 301 리다이렉트 (중복 콘텐츠 방지)
   app.get(['/privacy-policy', '/privacy-policy/'], (_req, res) => {
     res.redirect(301, '/privacy');
+  });
+
+  // 삭제된 도구 페이지 → 대체 경로 301 리다이렉트
+  // (/tools 허브 → 홈 툴킷 섹션, 비교 도구 → 같은 언어 분석기, 내보내기 도구 → 홈)
+  ['', '/ko', '/ja'].forEach((lang) => {
+    app.get([`${lang}/tools`, `${lang}/tools/`], (_req, res) => {
+      res.redirect(301, '/#tools');
+    });
+    app.get([`${lang}/tools/audio-compare`, `${lang}/tools/audio-compare/`], (_req, res) => {
+      res.redirect(301, `${lang}/tools/audio-analyzer`);
+    });
+    app.get([`${lang}/tools/playlist-exporter`, `${lang}/tools/playlist-exporter/`], (_req, res) => {
+      res.redirect(301, '/');
+    });
   });
 
   // 홈페이지: index.html을 200으로 명시 서빙 (catch-all에 의존하지 않음)

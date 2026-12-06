@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
 {
@@ -139,12 +140,6 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Tools",
-      "item": "https://suno-down.com/tools"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
       "name": "Audio Analyzer",
       "item": "https://suno-down.com/tools/audio-analyzer"
     }
@@ -173,36 +168,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo {
-        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
-        color: var(--acc1); text-decoration: none;
-      }
-      .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3); color: #fff; padding: 2px 8px;
-        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
-        vertical-align: 2px; margin-left: 4px;
-      }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a {
-        color: var(--text-mute); text-decoration: none;
-        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
-      }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -329,24 +294,18 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools" aria-current="true">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
-            <nav class="lang-switch" aria-label="Language">
-              <a href="/tools/audio-analyzer" class="current" hreflang="en">EN</a>
-              <a href="/ko/tools/audio-analyzer" hreflang="ko">한국어</a>
-              <a href="/ja/tools/audio-analyzer" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/tools/audio-analyzer" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/tools/audio-analyzer" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/tools/audio-analyzer" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>Compare</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Exporter</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <div class="tk-hero-text"><h1>Audio Analyzer</h1><p class="tk-sub">Bitrate, sample rate, tags, loudness and spectrum of any audio file.</p></div>
@@ -381,7 +340,7 @@
     <details class="tk-acc"><summary>Can it tell if a WAV was made from an MP3?</summary><div><p>It gives a clue. A sharp cutoff in the high frequencies suggests a lossy encoder was involved at some point. Some recordings simply have little high-frequency content, so it cannot prove anything.</p></div></details>
     <details class="tk-acc"><summary>Why do some values say &quot;Not available&quot;?</summary><div><p>Only values stored in the file or measurable from the decoded audio are shown. Nothing is guessed.</p></div></details>
     <details class="tk-acc"><summary>Why is the MP3 duration marked as estimated?</summary><div><p>Without a Xing, Info or VBRI header the frame count is unknown, so the length is computed from file size and the first frame bitrate. That is exact for CBR and approximate for VBR.</p></div></details>
-    <div class="tk-related"><a href="/tools/audio-compare">Audio Compare<span>Two files side by side</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/tools">All tools<span>Audio Toolkit overview</span></a></div>
+    <div class="tk-related"><a href="/tools/metadata-editor">Metadata Editor<span>Edit tags, cover art and file names</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/guide/audio-file-troubleshooting">Troubleshooting<span>Wrong duration, garbled tags and more</span></a></div>
         <p class="tk-updated">Updated: 2026-12-07</p>
       </section>
     </div></main>
@@ -393,7 +352,7 @@
           <a href="/about">About</a> ·
           <a href="/contact">Contact</a> ·
           <a href="/faq">FAQ</a> ·
-          <a href="/tools">Tools</a> ·
+          <a href="/#tools">Tools</a> ·
           <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
           <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
           <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·

@@ -73,7 +73,7 @@ Part 2의 취지는 일반적으로 다음과 같이 알려져 있다. 사람의
 
 **예시 (설명용 가상 시나리오)**: Pro 플랜으로 곡을 만들고 가사는 직접 쓴 채널 운영자 A. A는 곡마다 생성일, 요금제, 가사 작성 방식, 후처리 내용을 스프레드시트에 남기고, 수익화된 영상에만 Pro로 받은 곡을 쓴다. 이 기록은 법적 보호를 보장하진 않지만, 플랫폼이나 제3자가 출처를 물을 때 설명하기 쉽다.
 
-음원 파일 상태나 품질을 비교하려면 [오디오 분석 도구](/ko/tools/audio-analyzer)로 확인할 수 있고, 형식 차이는 [MP3 vs WAV 가이드](/ko/guide/suno-mp3-vs-wav)에 정리돼 있다. 플랜 가치 비교는 [Suno Pro 구독은 본전을 뽑을까](/ko/blog/suno-pro-value-analysis)를 참고하자.
+음원 파일 상태나 품질을 점검하려면 [오디오 분석 도구](/ko/tools/audio-analyzer)로 확인할 수 있고, 형식 차이는 [MP3 vs WAV 가이드](/ko/guide/suno-mp3-vs-wav)에 정리돼 있다. 플랜 가치 비교는 [Suno Pro 구독은 본전을 뽑을까](/ko/blog/suno-pro-value-analysis)를 참고하자.
 
 ## YouTube·배급 플랫폼의 AI 표기
 

@@ -1,4 +1,4 @@
-/* SunoDown Toolkit shell — shared by /tools pages (all languages).
+/* SunoDown Toolkit shell — shared by the Audio Analyzer and Metadata Editor pages (all languages).
    Tool first, explanation second. Load AFTER the page's inline <style>. */
 
 :root {
@@ -55,9 +55,6 @@
   background: var(--tk-panel); border: 1px solid var(--tk-line); border-radius: var(--tk-radius);
   padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
 }
-.tk-panel + .tk-panel { margin-top: 16px; }
-.tk-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
-.tk-toolbar h2, .tk-toolbar h3 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
 .tk-muted { color: var(--text-mute); font-size: 13px; }
 
 /* Dropzone */
@@ -94,13 +91,11 @@
 .tk-btn-ghost:hover { filter: none; box-shadow: inset 0 0 0 1px var(--acc3); }
 .tk-btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
 .tk-btn svg { width: 16px; height: 16px; }
-.tk-inputrow { display: flex; gap: 8px; }
-.tk-input, .tk-panel input[type=text], .tk-panel input[type=url], .tk-panel select {
+.tk-panel input[type=text], .tk-panel select {
   min-width: 0; padding: 11px 14px; border-radius: 10px; font: 500 14px 'Outfit', sans-serif;
   color: var(--text); background: var(--tk-panel-2); border: 1px solid var(--tk-line-2); outline: none;
 }
-.tk-input { flex: 1; }
-.tk-input:focus, .tk-panel input:focus, .tk-panel select:focus { border-color: var(--acc3); box-shadow: 0 0 0 3px rgba(139, 92, 246, .2); }
+.tk-panel input:focus, .tk-panel select:focus { border-color: var(--acc3); box-shadow: 0 0 0 3px rgba(139, 92, 246, .2); }
 
 /* Stat tiles */
 .tk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -155,22 +150,6 @@
 .tk-related a span { display: block; margin-top: 2px; font-weight: 400; font-size: 12.5px; color: var(--text-mute); }
 .tk-updated { margin-top: 24px; font-size: 12px; color: var(--text-mute); }
 
-/* ── Hub cards ──────────────────────────────────────────────────── */
-.tk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-.tk-card {
-  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--tk-radius);
-  background: var(--tk-panel); border: 1px solid var(--tk-line); text-decoration: none; color: var(--text);
-  transition: border-color .15s, transform .15s;
-}
-.tk-card:hover { border-color: var(--acc3); transform: translateY(-2px); }
-.tk-card-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--tk-grad); }
-.tk-card-icon svg { width: 22px; height: 22px; }
-.tk-card h2, .tk-card h3 { margin: 0; font-size: 17px; font-weight: 800; color: #fff; }
-.tk-card p { margin: 0; font-size: 14px; color: var(--text-soft); line-height: 1.5; }
-.tk-card .tk-card-go { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--acc2); }
-.tk-card.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-.tk-card.is-wide .tk-card-go { margin: 0 0 0 auto; }
-
 @media (max-width: 640px) {
   .tk { padding-top: 16px; }
   .tk-wrap { padding: 0 14px; }
@@ -178,8 +157,5 @@
   .tk-switcher a { flex: 0 0 auto; padding: 8px 11px; font-size: 13px; }
   .tk-panel { padding: 14px; border-radius: 14px; }
   .tk-drop { min-height: 180px; }
-  .tk-inputrow { flex-direction: column; }
   .tk-stat-value { font-size: 17px; }
-  .tk-card.is-wide { flex-direction: column; align-items: flex-start; }
-  .tk-card.is-wide .tk-card-go { margin: 0; }
 }

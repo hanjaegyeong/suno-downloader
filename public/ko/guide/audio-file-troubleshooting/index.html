@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
     {
@@ -138,7 +139,7 @@
           "name": "ZIP에서 왜 일부 곡이 빠지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "곡마다 따로 받아 오기 때문에, 실패한 곡은 건너뛰고 집계한 뒤 나머지로 ZIP을 만듭니다. 그래서 번호가 비어 보일 수 있습니다. 빠진 곡은 개별로 받고, 모든 곡이 적힌 CSV 내보내기와 비교하세요."
+            "text": "곡마다 따로 받아 오기 때문에, 실패한 곡은 건너뛰고 집계한 뒤 나머지로 ZIP을 만듭니다. 그래서 번호가 비어 보일 수 있습니다. 빠진 곡은 개별로 받으세요. 홈 화면의 트랙 목록에 모든 곡이 번호와 함께 표시되므로 어느 곡이 빠졌는지 확인할 수 있습니다."
           }
         },
         {
@@ -211,22 +212,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
-      .logo-dot { color: var(--acc2); }
-      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -301,18 +286,12 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools">도구</a><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
-            <nav class="lang-switch" aria-label="언어 선택">
-              <a href="/guide/audio-file-troubleshooting" hreflang="en">EN</a>
-              <a href="/ko/guide/audio-file-troubleshooting" class="current" hreflang="ko">한국어</a>
-              <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="언어 선택"><a href="/ko/guide/audio-file-troubleshooting" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/guide/audio-file-troubleshooting" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-file-troubleshooting" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -332,7 +311,7 @@
               <li><strong>다운로드:</strong> <a href="#zip-partial">ZIP에서 곡이 빠짐</a> &middot; <a href="#wav-slow">WAV가 느리거나 시간 초과</a> &middot; <a href="#session">Pro 세션 만료</a> &middot; <a href="#zip-open">ZIP이 안 열림·너무 큼·폰에서 꺼짐</a> &middot; <a href="#short-file">곡보다 짧은 파일</a></li>
               <li><strong>파일:</strong> <a href="#wrong-duration">재생 시간 오류</a> &middot; <a href="#garbled">태그 깨짐</a> &middot; <a href="#wav-cover">WAV 커버 없음</a> &middot; <a href="#clipping">클리핑·음량</a> &middot; <a href="#wav-same">WAV가 MP3와 비슷하게 들림</a></li>
             </ul>
-            <p>아래에서 쓰는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>와 <a href="/ko/tools/audio-compare">오디오 비교</a>는 브라우저 안에서 동작하며 파일을 업로드하지 않습니다.</p>
+            <p>아래에서 쓰는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>와 <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>는 브라우저 안에서 동작하며 파일을 업로드하지 않습니다.</p>
           </div>
 
           <h2>1부 &mdash; 플레이리스트가 불러와지지 않을 때</h2>
@@ -373,7 +352,7 @@
           <h3 id="zip-partial">ZIP에서 일부 곡이 빠졌습니다</h3>
           <p><strong>있을 법한 원인:</strong> ZIP 작업에서는 곡마다 따로 받아 옵니다(MP3는 동시에 최대 5곡, WAV는 최대 8곡). 실패한 곡은 집계되고 건너뛰며, 나머지로 ZIP을 만듭니다. 마지막 메시지는 &ldquo;N개 성공, M개 실패&rdquo; 형태입니다. 번호는 플레이리스트 내 위치를 따르므로 실패한 곡은 번호가 비게 됩니다(<code>07 - …</code> 없음). 한 곡이 실패하는 가능한 이유는 Suno 파일 서버가 그 곡에 오류를 돌려준 경우(예: 아직 오디오가 준비되지 않음), 네트워크 끊김, 요청 제한입니다. 모든 곡이 실패하면 &ldquo;다운로드된 트랙이 없어 ZIP을 생성할 수 없습니다.&rdquo;가 표시됩니다.</p>
           <ol>
-            <li>빠진 번호를 확인하세요(모든 곡이 적힌 CSV 내보내기와 비교하면 편합니다).</li>
+            <li>빠진 번호를 확인하세요. 홈 화면의 트랙 목록에 모든 곡이 번호와 함께 표시되고, 실패한 곡은 따로 표시됩니다.</li>
             <li>각 행의 개별 다운로드 버튼으로 빠진 곡을 받으세요. 곡별 오류 메시지도 표시됩니다.</li>
             <li>많은 곡이 한꺼번에 실패했다면 몇 분 뒤 다시 실행하세요. 동시 요청이 많은 큰 작업일수록 제한에 걸리기 쉽습니다.</li>
             <li>특정 곡만 계속 실패한다면 Suno에서 그 곡이 재생되는지 확인하세요.</li>
@@ -409,7 +388,7 @@
           <h3 id="short-file">받은 파일이 곡보다 짧거나 중간에 끊깁니다</h3>
           <p><strong>가능성:</strong> 오디오는 파일당 10분 제한으로 SunoDown 서버를 거쳐 스트리밍됩니다. 전송이 시작된 뒤 연결이 끊기면 응답이 이미 시작된 상태라 오류 없이 더 짧은 파일을 받을 수 있습니다. 이는 가능성일 뿐 우리가 측정한 사실은 아닙니다.</p>
           <ol>
-            <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 본 파일의 재생 시간을 CSV 내보내기의 <code>Duration</code> 열(또는 Suno에서 표시되는 길이)과 비교하세요.</li>
+            <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 본 파일의 재생 시간을 홈 화면 트랙 목록에 표시된 그 곡의 길이(또는 Suno에서 표시되는 길이)와 비교하세요.</li>
             <li>눈에 띄게 다르면 그 곡만 다시 받으세요.</li>
           </ol>
 
@@ -419,7 +398,7 @@
           <p><strong>있을 법한 원인:</strong> MP3에는 재생 시간 필드가 없습니다. 플레이어는 프레임 수가 담긴 Xing/Info(또는 VBRI) 헤더를 읽거나, 파일 크기와 첫 프레임의 비트레이트로 추정합니다. 고정 비트레이트(CBR)는 추정이 맞지만, 헤더가 없는 가변 비트레이트(VBR) 파일은 크게 틀릴 수 있고, 큰 내장 커버 같은 추가 데이터도 값을 어긋나게 합니다. 헤더가 없거나 손상된 경우가 흔한 설명일 뿐, Suno MP3에 헤더가 없다는 주장은 아닙니다.</p>
           <ol>
             <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 파일을 열어 Xing/Info/VBRI 헤더가 있는지, 재생 시간이 추정값으로 표시되는지, 경고가 있는지 보세요.</li>
-            <li>그 곡의 CSV <code>Duration</code> 값과 비교하세요.</li>
+            <li>홈 화면 트랙 목록에 표시된 그 곡의 길이(또는 Suno에서 표시되는 길이)와 비교하세요.</li>
             <li>재인코딩 없이 헤더를 다시 만들려면 <code>ffmpeg -i in.mp3 -c copy out.mp3</code> 같은 리먹스가 보통 새 헤더를 씁니다(결과는 분석기로 다시 확인). 원본은 보관하세요.</li>
             <li>파일 자체가 불완전하다면 다시 받으세요.</li>
           </ol>
@@ -453,7 +432,7 @@
           <p><strong>가능한 원인:</strong> (1) WAV는 입력된 것만 담을 수 있습니다. 오디오가 이전 어느 시점에 손실 코덱을 거쳤다면 WAV는 그 손실을 더 큰 컨테이너에 담고 있는 것입니다. 특정 Suno 파일에 해당하는지는 가정하지 말고 확인할 일입니다. SunoDown은 변환하지 않으므로 받는 것은 Suno가 제공한 그대로입니다. (2) 내 재생 환경이 차이를 드러내지 못할 수 있습니다. (3) 레벨 차이나 플레이어 차이가 차이를 가리거나 만들어 낼 수 있습니다.</p>
           <ol>
             <li>WAV를 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>에 넣으세요. 스펙트럼에서 샘플레이트의 절반보다 한참 아래에 뚜렷하고 평평한 상한선이 있다면 파일 이력 어딘가에서 손실 압축이 있었다는 신호입니다. 표시되는 상한선은 휴리스틱 추정값입니다.</li>
-            <li>같은 곡을 MP3와 WAV로 받아 <a href="/ko/tools/audio-compare">오디오 비교</a>에 둘 다 넣고, 재생 시간이 같은지, 크기가 어떻게 다른지, WAV에 MP3의 상한선 위 성분이 있는지 보세요.</li>
+            <li>같은 곡을 MP3로도 받아 두 파일을 하나씩 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>에 열어 보세요. 재생 시간이 같은지, 크기가 어떻게 다른지, WAV의 스펙트럼에 MP3의 상한선 위 성분이 있는지 확인합니다.</li>
             <li>레벨을 맞추고, 좋은 헤드폰이나 모니터로, 같은 플레이어에서 번갈아 들어 보세요.</li>
             <li>스펙트럼이 같다면 WAV는 귀에 들리는 추가 음질보다는 편집 여유 면에서 쓸모가 있습니다. <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV 가이드</a>를 참고하세요.</li>
           </ol>
@@ -473,7 +452,7 @@
             <dd>바로는 안 됩니다. SunoDown은 링크로 접근 가능한 공개 플레이리스트를 불러오며, Pro 쿠키는 WAV 변환에만 쓰입니다. 곡 하나는 플레이리스트에 추가해 그 링크를 쓰고, 비공개 플레이리스트는 Suno에서 공개 범위를 먼저 바꾸세요.</dd>
 
             <dt>ZIP에서 왜 일부 곡이 빠지나요?</dt>
-            <dd>곡마다 따로 받아 오기 때문에, 실패한 곡은 건너뛰고 집계한 뒤 나머지로 ZIP을 만듭니다. 그래서 번호가 비어 보일 수 있습니다. 빠진 곡은 개별로 받고, 모든 곡이 적힌 CSV 내보내기와 비교하세요.</dd>
+            <dd>곡마다 따로 받아 오기 때문에, 실패한 곡은 건너뛰고 집계한 뒤 나머지로 ZIP을 만듭니다. 그래서 번호가 비어 보일 수 있습니다. 빠진 곡은 개별로 받으세요. 홈 화면의 트랙 목록에 모든 곡이 번호와 함께 표시되므로 어느 곡이 빠졌는지 확인할 수 있습니다.</dd>
 
             <dt>WAV는 왜 이렇게 오래 걸리나요?</dt>
             <dd>WAV는 Suno 쪽 변환 작업으로 만들어지고, SunoDown은 준비될 때까지 확인하며 Suno가 요청을 제한하면 최대 30초까지 간격을 늘립니다. MP3는 바로 가져오기 때문에 더 빠릅니다.</dd>
@@ -492,7 +471,7 @@
             <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — 어느 형식으로 받을까</a></li>
             <li><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정 — 무손실 WAV 다운로드 켜기</a></li>
             <li><a href="/ko/tools/audio-analyzer">오디오 분석기 — 브라우저에서 형식·재생 시간·태그·피크·스펙트럼 확인</a></li>
-            <li><a href="/ko/tools/audio-compare">오디오 비교 — 두 파일을 나란히 비교</a></li>
+            <li><a href="/ko/tools/metadata-editor">메타데이터 편집기 — 브라우저에서 태그·커버 아트·파일 이름 정리</a></li>
             <li><a href="/ko/faq">FAQ</a></li>
             <li><a href="/">SunoDown</a></li>
             <li><a href="/guide/audio-file-troubleshooting" hreflang="en">English version</a> · <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語版</a></li>

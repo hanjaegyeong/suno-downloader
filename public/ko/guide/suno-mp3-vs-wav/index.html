@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
     {
@@ -152,22 +153,6 @@
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
 
-      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
-      .logo-dot { color: var(--acc2); }
-      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
-
       main { padding: 48px 0 80px; }
 
       h1 {
@@ -241,18 +226,12 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools">도구</a><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
-            <nav class="lang-switch" aria-label="언어 선택">
-              <a href="/guide/suno-mp3-vs-wav" hreflang="en">EN</a>
-              <a href="/ko/guide/suno-mp3-vs-wav" class="current" hreflang="ko">한국어</a>
-              <a href="/ja/guide/suno-mp3-vs-wav" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="언어 선택"><a href="/ko/guide/suno-mp3-vs-wav" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/guide/suno-mp3-vs-wav" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/suno-mp3-vs-wav" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -357,12 +336,12 @@
           <p>일상 사용 범위에서는 "사실상 구분 불가"가 현실적인 답입니다. 마스터링·편집 단계로 가면 "차이가 나며, 처리할수록 누적된다"가 됩니다.</p>
 
           <h2>내 파일 직접 확인하기</h2>
-          <p>표기를 그대로 믿는 대신 브라우저에서 오디오 파일을 직접 점검할 수 있습니다. 아래 두 도구는 모두 로컬에서 동작하며, 파일은 기기 안에서만 분석되고 업로드되지 않습니다.</p>
+          <p>표기를 그대로 믿는 대신 브라우저에서 오디오 파일을 직접 점검할 수 있습니다. 아래 도구는 로컬에서 동작하며, 파일은 기기 안에서만 분석되고 업로드되지 않습니다.</p>
           <ol>
             <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>를 열고 다운로드한 MP3 또는 WAV를 끌어다 놓습니다.</li>
             <li>기본 정보를 읽습니다: 형식/컨테이너, 샘플레이트, 채널 수, 비트 깊이(WAV), 비트레이트(MP3), 재생 시간. 위 용량표와 비교해 보세요. 44.1 kHz / 16-bit / 스테레오 WAV라면 분당 약 10.58 MB여야 합니다.</li>
             <li>고주파 대역을 살펴봅니다. MP3 인코더는 보통 어느 지점부터 높은 주파수를 잘라냅니다. 샘플레이트의 절반보다 한참 낮은 곳에서 평평하고 뚜렷한 상한선이 보이면, 파일 이력 어딘가에 손실 압축이 있었다는 신호입니다.</li>
-            <li>비교하려면 같은 곡을 MP3와 WAV로 각각 받아 <a href="/ko/tools/audio-compare">오디오 비교 도구</a>에 불러옵니다. 재생 시간이 일치하는지, 파일 크기 비율이 어떤지, WAV에 MP3의 상한선 위 대역 신호가 있는지 확인합니다.</li>
+            <li>두 형식을 함께 확인하려면 같은 곡을 MP3와 WAV로 각각 받아 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>에 한 파일씩 불러옵니다. 재생 시간이 일치하는지, 파일 크기 비율이 어떤지, WAV의 스펙트럼에 MP3의 상한선 위 대역 신호가 있는지 확인합니다.</li>
           </ol>
           <div class="note"><p><strong>MP3를 WAV로 변환해도 음질이 복원되지 않는 이유:</strong> MP3는 줄어든 버전의 오디오를 저장합니다. 이를 WAV로 변환하면 그 줄어든 신호를 디코딩해 비압축 PCM으로 기록할 뿐입니다. 파일은 위 공식대로 훨씬 커지지만, 인코더가 버린 정보는 돌아오지 않습니다. MP3로 만든 WAV에는 보통 같은 고주파 상한선이 그대로 남습니다. 따라서 큰 WAV 파일이 무손실 원본의 증거는 아니며, 스펙트럼을 확인하는 편이 더 정확합니다.</p></div>
 
@@ -406,7 +385,7 @@
           <ul>
             <li><a href="/ko/guide/how-to-download-suno-playlist">Suno 플레이리스트 다운로드 방법(5단계 가이드)</a></li>
             <li><a href="/ko/tools/audio-analyzer">오디오 분석기 — 브라우저에서 형식·비트레이트·샘플레이트 확인</a></li>
-            <li><a href="/ko/tools/audio-compare">오디오 비교 — MP3와 WAV를 나란히 비교</a></li>
+            <li><a href="/ko/guide/audio-file-troubleshooting#wav-same">오디오 파일 문제 해결 — WAV가 MP3보다 나아 보이지 않을 때</a></li>
             <li><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정 — 무손실 WAV 다운로드 켜기</a></li>
             <li><a href="/ko/blog/suno-pro-value-analysis">블로그 — Suno Pro 가치 분석, 결제할 만한가</a></li>
             <li><a href="/ko/blog/daw-post-processing">블로그 — Suno WAV를 위한 DAW 후처리 워크플로</a></li>

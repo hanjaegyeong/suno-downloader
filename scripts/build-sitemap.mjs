@@ -90,11 +90,12 @@ async function discoverGuideEntries() {
 }
 
 // ---------------------------------------------------------------------------
-// Audio Toolkit pages (hub + 2 tools, each in en/ko/ja)
+// Audio Toolkit pages (2 tools, each in en/ko/ja — there is no /tools hub;
+// /tools 301-redirects to the home toolkit section /#tools)
 // ---------------------------------------------------------------------------
 
 const TOOLS_LASTMOD = '2026-12-07';
-const TOOL_PATHS = ['', '/audio-analyzer', '/audio-compare', '/metadata-editor', '/playlist-exporter'];
+const TOOL_PATHS = ['/audio-analyzer', '/metadata-editor'];
 
 function toolEntries() {
   const result = [];
@@ -110,7 +111,7 @@ function toolEntries() {
         loc: `${BASE}${prefix}/tools${sub}`,
         lastmod: TOOLS_LASTMOD,
         changefreq: 'monthly',
-        priority: sub === '' ? '0.8' : '0.9',
+        priority: '0.9',
         alternates: alts,
       });
     }

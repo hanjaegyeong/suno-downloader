@@ -171,7 +171,7 @@ Logic Pro의 ChromaVerb, Ableton의 Hybrid Reverb, FL Studio의 Fruity Reeverb 2
 4. 처리본이 나빠졌다면 가장 마지막에 추가한 처리부터 하나씩 끈다
 5. 결과가 좋으면 체인을 프리셋으로 저장해 다음 곡에 재사용한다
 
-원본 파일의 사양과 처리 후 파일의 차이는 [오디오 분석 도구](/tools/audio-analyzer)로, 두 파일의 나란히 비교는 [오디오 비교 도구](/tools/audio-compare)로 확인할 수 있다.
+원본 파일과 처리 후 파일의 사양은 [오디오 분석 도구](/tools/audio-analyzer)에 하나씩 열어 확인할 수 있다.
 
 예시(가상): 보컬 stem이 후렴에서 튀는 곡이라면 컴프 threshold를 조금씩 낮추며 gain reduction이 3 dB 안팎이 되는 지점을 찾고, 그 상태에서 원본과 번갈아 들어 어색함이 없는지 확인한다. 이 시나리오는 작업 순서를 보여주기 위한 예시이며 실제 측정 결과가 아니다.
 

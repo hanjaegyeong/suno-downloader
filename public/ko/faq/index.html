@@ -32,7 +32,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SunoDown FAQ — 무료 Suno 플레이리스트 다운로더의 모든 질문" />
-    <meta property="og:description" content="요금·모바일·Suno Pro/Premier·쿠키·약관·저작권·자주 발생하는 오류까지 18개 질문." />
+    <meta property="og:description" content="요금·모바일·Suno Pro/Premier·쿠키·약관·저작권·자주 발생하는 오류까지 17개 질문." />
     <meta property="og:url" content="https://suno-down.com/ko/faq" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/ko-faq.png" />
@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -75,7 +76,7 @@
         {
           "@type": "Question",
           "name": "다른 Suno 다운로더와 무엇이 다른가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네 가지입니다. (1) 플레이리스트 전체 ZIP 일괄 다운로드 — ZIP은 브라우저에서 만들어집니다. (2) 본인 Suno Pro/Premier 세션을 이용한 WAV 무손실 다운로드 — 많은 무료 도구가 지원하지 않습니다. (3) 한국어·영어·일본어 UI. (4) 이미 가진 오디오 파일을 분석·비교하는 브라우저 전용 오디오 툴킷. 설치가 필요 없고 MP3는 가입도 필요 없습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "네 가지입니다. (1) 플레이리스트 전체 ZIP 일괄 다운로드 — ZIP은 브라우저에서 만들어집니다. (2) 본인 Suno Pro/Premier 세션을 이용한 WAV 무손실 다운로드 — 많은 무료 도구가 지원하지 않습니다. (3) 한국어·영어·일본어 UI. (4) 이미 가진 오디오 파일을 분석하고 태그를 편집하는 브라우저 전용 오디오 툴킷. 설치가 필요 없고 MP3는 가입도 필요 없습니다." }
         },
         {
           "@type": "Question",
@@ -100,12 +101,7 @@
         {
           "@type": "Question",
           "name": "오디오 툴킷은 무엇이며 파일이 업로드되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "오디오 툴킷에는 오디오 분석기(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 두 파일을 나란히 비교하는 오디오 비교 도구가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "플레이리스트 정보를 CSV로 내보낼 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. 플레이리스트를 불러온 뒤 홈 화면의 \"CSV 내보내기\" 버튼으로 제목, 트랙 ID, 링크, 생성일, 길이, 스타일 태그, 모델 정보를 저장할 수 있습니다. 이미 불러온 데이터로 브라우저에서 만들기 때문에 서버로 추가 전송되는 것은 없습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "오디오 툴킷에는 오디오 분석기(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 메타데이터 편집기(MP3 ID3v2.3·WAV INFO 태그, 커버 이미지, 파일명 일괄 변경)가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다." }
         },
         {
           "@type": "Question",
@@ -125,7 +121,7 @@
         {
           "@type": "Question",
           "name": "내 데이터는 어떻게 보관되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown은 데이터베이스가 없고 오디오 파일도 저장하지 않습니다. WAV를 쓰면 __client 쿠키가 브라우저 localStorage에 저장되고 서버로 전송되며, 서버는 Suno 세션 갱신을 위해 이를 메모리에만 보관합니다(우리 코드가 디스크에 쓰지 않습니다). 연결 해제, 세션 만료, 서버 재시작 시 삭제됩니다. 호스팅 서버 로그(Fly.io)에는 요청된 플레이리스트·Suno URL이 남을 수 있습니다. 오디오 툴킷은 파일을 전부 브라우저에서 처리하고, CSV 내보내기도 이미 불러온 데이터로 브라우저에서 만듭니다. 자세한 내용은 개인정보 처리 방침에 있습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown은 데이터베이스가 없고 오디오 파일도 저장하지 않습니다. WAV를 쓰면 __client 쿠키가 브라우저 localStorage에 저장되고 서버로 전송되며, 서버는 Suno 세션 갱신을 위해 이를 메모리에만 보관합니다(우리 코드가 디스크에 쓰지 않습니다). 연결 해제, 세션 만료, 서버 재시작 시 삭제됩니다. 호스팅 서버 로그(Fly.io)에는 요청된 플레이리스트·Suno URL이 남을 수 있습니다. 오디오 툴킷은 파일을 전부 브라우저에서 처리합니다. 자세한 내용은 개인정보 처리 방침에 있습니다." }
         },
         {
           "@type": "Question",
@@ -193,22 +189,6 @@
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
 
-      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
-      .logo-dot { color: var(--acc2); }
-      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current="page"] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
-
       main { padding: 48px 0 80px; }
 
       h1 {
@@ -242,18 +222,12 @@
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">무료</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="사이트"><a href="/ko/tools">도구</a><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq" aria-current="page">FAQ</a><a href="/about">소개</a></nav>
-            <nav class="lang-switch" aria-label="언어">
-              <a href="/faq" hreflang="en">EN</a>
-              <a href="/ko/faq" class="current" hreflang="ko">한국어</a>
-              <a href="/ja/faq" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트"><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq" aria-current="page">FAQ</a><a href="/about">소개</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="언어"><a href="/ko/faq" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/faq" hreflang="en" lang="en" title="English">EN</a><a href="/ja/faq" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -263,7 +237,7 @@
         <article>
           <h1>SunoDown 자주 묻는 질문 (FAQ)</h1>
           <p class="lede">요금, 브라우저, 모바일, Suno Pro/Premier, 쿠키 처리, 오디오 툴킷, Suno 약관, 저작권, 가장 자주 발생하는 오류까지 — 인앱 모달에서 다루지 않는 모든 질문을 한 페이지에 정리했습니다.</p>
-          <p class="meta">업데이트: 2026-12-07 · 읽는 시간 ~5분 · 5개 섹션 18개 질문</p>
+          <p class="meta">업데이트: 2026-12-07 · 읽는 시간 ~5분 · 5개 섹션 17개 질문</p>
 
           <p style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--acc2);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--text-soft);margin:18px 0 8px">
             단계별 절차(URL 복사·쿠키 위치·MP3 vs WAV)는 하단의 가이드 3종에서 다룹니다. 이 페이지는 서비스·계정·법적·오류 관련 폭넓은 질문을 다룹니다.
@@ -276,7 +250,7 @@
             <dd>SunoDown은 <strong>공개된</strong> Suno 플레이리스트의 트랙을 MP3 또는 WAV로 내려받게 해 주는 독립 웹 도구입니다. MP3는 계정이 필요 없습니다. 오디오는 Suno CDN에서 우리 서버를 거쳐 브라우저로 스트리밍되며(서버에 파일을 저장하지 않습니다), ZIP은 브라우저에서 만들어집니다. WAV는 본인의 Suno Pro/Premier 세션이 필요합니다. 호스팅은 데이터베이스 없는 작은 서버 한 대이며 유료 플랜은 없습니다.</dd>
 
             <dt>다른 Suno 다운로더와 무엇이 다른가요?</dt>
-            <dd>네 가지입니다. (1) <strong>플레이리스트 전체 ZIP 일괄 다운로드</strong> — ZIP은 브라우저에서 만들어집니다. (2) 본인 Suno Pro/Premier 세션을 이용한 <strong>WAV 무손실 다운로드</strong> — 많은 무료 도구가 지원하지 않습니다. (3) <strong>한국어·영어·일본어</strong> UI. (4) 이미 가진 오디오 파일을 분석·비교하는 브라우저 전용 <a href="/ko/tools">오디오 툴킷</a>. 설치가 필요 없고 MP3는 가입도 필요 없습니다.</dd>
+            <dd>네 가지입니다. (1) <strong>플레이리스트 전체 ZIP 일괄 다운로드</strong> — ZIP은 브라우저에서 만들어집니다. (2) 본인 Suno Pro/Premier 세션을 이용한 <strong>WAV 무손실 다운로드</strong> — 많은 무료 도구가 지원하지 않습니다. (3) <strong>한국어·영어·일본어</strong> UI. (4) 이미 가진 오디오 파일을 분석하고 태그를 편집하는 브라우저 전용 <a href="/#tools">오디오 툴킷</a>. 설치가 필요 없고 MP3는 가입도 필요 없습니다.</dd>
 
             <dt>광고나 유료 티어, 숨겨진 비용이 있나요?</dt>
             <dd>운영비 충당을 위해 Google AdSense 광고가 표시될 수 있습니다. 광고는 다운로드 기능의 이용 조건이 아니며, 결제나 회원가입을 요구하지 않습니다. 유료 플랜·프리미엄 등급·사용량 상한·신용카드 요구도 없습니다. 광고 쿠키의 작동 방식과 맞춤 광고 해제 방법은 <a href="/privacy">개인정보 처리 방침</a>에 정리되어 있습니다.</dd>
@@ -294,9 +268,7 @@
             <dt>어떤 브라우저를 지원하나요?</dt>
             <dd>최신 Chromium 계열 브라우저(Chrome, Edge, Brave, Arc, Opera), Firefox, Safari 모두 지원합니다. 브라우저별로 다른 단계는 WAV용 <code>__client</code> 쿠키 위치 한 가지 뿐이며 — <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키 설정 가이드</a>가 네 가지 브라우저 케이스를 전부 다룹니다.</dd>
             <dt>오디오 툴킷은 무엇이며 파일이 업로드되나요?</dt>
-            <dd><a href="/ko/tools">오디오 툴킷</a>에는 오디오 분석기(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 두 파일을 나란히 비교하는 오디오 비교 도구가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다.</dd>
-            <dt>플레이리스트 정보를 CSV로 내보낼 수 있나요?</dt>
-            <dd>네. 플레이리스트를 불러온 뒤 홈 화면의 "CSV 내보내기" 버튼으로 제목, 트랙 ID, 링크, 생성일, 길이, 스타일 태그, 모델 정보를 저장할 수 있습니다. 이미 불러온 데이터로 브라우저에서 만들기 때문에 서버로 추가 전송되는 것은 없습니다.</dd>
+            <dd><a href="/#tools">오디오 툴킷</a>에는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>(MP3 ID3v2.3·WAV INFO 태그, 커버 이미지, 파일명 일괄 변경)가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다.</dd>
           </dl>
 
           <h2>계정 &amp; 인증</h2>
@@ -316,7 +288,7 @@
           <p class="h2-sub">무엇을 저장하는지, Suno 약관과의 관계, 저작권.</p>
           <dl class="faq">
             <dt>내 데이터는 어떻게 보관되나요?</dt>
-            <dd>SunoDown은 데이터베이스가 없고 오디오 파일도 저장하지 않습니다. WAV를 쓰면 <code>__client</code> 쿠키가 브라우저 localStorage에 저장되고 서버로 전송되며, 서버는 Suno 세션 갱신을 위해 이를 메모리에만 보관합니다(우리 코드가 디스크에 쓰지 않습니다). 연결 해제, 세션 만료, 서버 재시작 시 삭제됩니다. 호스팅 서버 로그(Fly.io)에는 요청된 플레이리스트·Suno URL이 남을 수 있습니다. 오디오 툴킷은 파일을 전부 브라우저에서 처리하고, CSV 내보내기도 이미 불러온 데이터로 브라우저에서 만듭니다. 자세한 내용은 <a href="/privacy">개인정보 처리 방침</a>에 있습니다.</dd>
+            <dd>SunoDown은 데이터베이스가 없고 오디오 파일도 저장하지 않습니다. WAV를 쓰면 <code>__client</code> 쿠키가 브라우저 localStorage에 저장되고 서버로 전송되며, 서버는 Suno 세션 갱신을 위해 이를 메모리에만 보관합니다(우리 코드가 디스크에 쓰지 않습니다). 연결 해제, 세션 만료, 서버 재시작 시 삭제됩니다. 호스팅 서버 로그(Fly.io)에는 요청된 플레이리스트·Suno URL이 남을 수 있습니다. 오디오 툴킷은 파일을 전부 브라우저에서 처리합니다. 자세한 내용은 <a href="/privacy">개인정보 처리 방침</a>에 있습니다.</dd>
 
             <dt>SunoDown 사용이 Suno 약관 위반인가요?</dt>
             <dd>법적 판단은 드릴 수 없지만, SunoDown 사용이 Suno 약관에 맞는다고 말씀드리지도 않습니다. SunoDown은 Suno가 제공한 다운로드 채널이 아닌 비공식 도구입니다. Suno의 현재 약관은 Suno가 제공하는 다운로드 채널 외의 방법으로 곡 사본을 얻는 행위를 금지하므로 SunoDown 사용이 약관과 충돌할 수 있으며, 사용에 따른 책임은 이용자에게 있습니다. MP3의 경우 공개 플레이리스트와 Suno의 공개 CDN을 사용하고, WAV의 경우 본인 Pro 세션으로 Suno에 변환을 요청합니다. 약관은 바뀔 수 있으니 <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">suno.com/terms</a>에서 확인하고 본인 판단으로 사용하세요. SunoDown은 Suno AI와 무관한 독립 서비스입니다.</dd>

@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
     {
@@ -147,14 +148,6 @@
         },
         {
           "@type": "Question",
-          "name": "스타일과 생성일이 포함된 트랙 목록을 받을 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네. 홈 화면에서 플레이리스트를 불러온 뒤 CSV 내보내기를 쓰세요. 번호, 제목, 곡 ID와 URL, 제작자, 생성일, 재생 시간, 스타일 태그, 모델, 재생 수, 좋아요 수, 선택적으로 가사가 UTF-8(BOM)로 들어갑니다. 파일은 브라우저 안에서 만들어집니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "배급사가 파일 안의 태그를 읽나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -207,22 +200,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
-      .logo-dot { color: var(--acc2); }
-      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -297,18 +274,12 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools">도구</a><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
-            <nav class="lang-switch" aria-label="언어 선택">
-              <a href="/guide/audio-metadata-guide" hreflang="en">EN</a>
-              <a href="/ko/guide/audio-metadata-guide" class="current" hreflang="ko">한국어</a>
-              <a href="/ja/guide/audio-metadata-guide" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="언어 선택"><a href="/ko/guide/audio-metadata-guide" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/guide/audio-metadata-guide" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-metadata-guide" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -425,22 +396,19 @@
                 <tr><td>개별 곡 버튼</td><td><code>제목.mp3</code> 또는 <code>제목.wav</code> (번호 없음)</td></tr>
                 <tr><td>바뀌는 문자</td><td><code>/ \ ? % * : | " &lt; &gt;</code>는 각각 밑줄(<code>_</code>)로 바뀝니다. 그 외에는 지우지 않으므로 한글 제목은 그대로 유지됩니다.</td></tr>
                 <tr><td>ZIP에서 실패한 곡</td><td>건너뜁니다. 나머지 번호는 바뀌지 않아 번호가 비어 보일 수 있습니다(예: <code>07 - …</code> 없음)</td></tr>
-                <tr><td>CSV 내보내기</td><td><code>suno-playlist-&lt;플레이리스트 ID&gt;.csv</code>, UTF-8(BOM)</td></tr>
               </tbody>
             </table>
           </div>
           <p>99를 넘으면 번호가 세 자리가 되므로, 아주 큰 플레이리스트에서는 단순 문자열 정렬 시 <code>100 - …</code>이 <code>10 - …</code>과 <code>11 - …</code> 사이에 놓일 수 있습니다. 자연 정렬을 지원하는 파일 관리자는 문제없고, 그렇지 않다면 세 자리로 이름을 바꾸세요.</p>
 
-          <h3>트랙 목록을 CSV로 내보내기</h3>
-          <p><a href="/">홈 화면</a>에서 플레이리스트를 불러오면 트랙 목록 위에 내보내기 줄이 나타납니다. CSV 버튼은 브라우저 안에서 스프레드시트 파일을 만들며(서버에 업로드되지 않음) 열은 다음과 같습니다. <code>No</code>, <code>Title</code>, <code>Song ID</code>, <code>Song URL</code>, <code>Creator</code>, <code>Created At</code>, <code>Duration (sec)</code>, <code>Duration (m:ss)</code>, <code>Style/Tags</code>, <code>Model</code>, <code>Plays</code>, <code>Likes</code>, 선택 사항인 <code>Lyrics</code>(체크박스), <code>Audio URL</code>. 옆에 JSON 내보내기도 있습니다. 파일은 UTF-8(BOM)이라 엑셀에서도 한글이 깨지지 않고, <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>로 시작하는 셀에는 앞에 작은따옴표를 붙여 스프레드시트가 수식으로 해석하지 않게 합니다.</p>
-          <p>이 CSV를 기준 자료로 음악 파일과 함께 보관하세요. 이름을 바꾸고 태그를 넣을 때 <code>No</code>와 <code>Title</code> 열로 번호와 철자를 대조할 수 있습니다.</p>
+          <p>ZIP 파일 이름의 <code>NN</code>은 <a href="/">홈 화면</a> 트랙 목록에서 각 곡 옆에 표시되는 번호와 같습니다. 그래서 플레이리스트 순서대로 놓인 이 목록을 이름을 바꾸고 태그를 넣을 때 번호와 철자를 대조하는 기준으로 쓰면 편합니다.</p>
 
           <h2>메타데이터 편집기로 일괄 태그·이름 변경</h2>
           <p><a href="/ko/tools/metadata-editor">메타데이터 편집기</a>는 이 단계를 위한 도구입니다. 여러 파일을 불러와 아티스트·앨범·연도 같은 공통 필드를 한 번에 채우고, 곡별 제목과 번호를 지정하고, 위의 규칙대로 파일 이름을 바꿉니다. 어떤 형식과 필드를 쓸 수 있는지는 도구 페이지에 정리되어 있으니 특정 필드(예: WAV 커버 아트)에 의존하기 전에 확인하세요. 권장 흐름은 다음과 같습니다.</p>
           <ol>
-            <li>플레이리스트를 받고(ZIP 또는 개별) 홈 화면에서 CSV를 내보냅니다.</li>
+            <li>홈 화면에서 플레이리스트를 받습니다(ZIP 또는 개별).</li>
             <li>플레이리스트마다 폴더 하나에 압축을 풉니다.</li>
-            <li><a href="/ko/tools/metadata-editor">메타데이터 편집기</a>에서 파일을 열고 아티스트·앨범·연도를 일괄 입력한 뒤, 곡별 제목과 트랙 번호를 CSV와 대조합니다.</li>
+            <li><a href="/ko/tools/metadata-editor">메타데이터 편집기</a>에서 파일을 열고 아티스트·앨범·연도를 일괄 입력한 뒤, 곡별 제목과 트랙 번호를 플레이리스트의 트랙 목록과 대조합니다.</li>
             <li>MP3는 특별한 이유가 없다면 ID3v2.3 + UTF-16을 선택하고, 정사각 커버가 있다면 추가합니다.</li>
             <li><code>NN - 제목</code> 규칙을 적용해 새 사본으로 저장합니다. 결과를 확인할 때까지 원본은 지우지 마세요.</li>
             <li>저장한 파일 하나를 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>에 다시 넣어 태그가 맞는지, 재생 시간이 달라지지 않았는지 확인합니다.</li>
@@ -486,9 +454,6 @@
 
             <dt>SunoDown은 ZIP 안의 파일 이름을 어떻게 짓나요?</dt>
             <dd>각 파일은 NN - 제목.확장자 형식입니다. NN은 두 자리로 0을 채운 곡 순서이고, 제목의 / \ ? % * : | " < > 문자는 밑줄로 바뀝니다. 압축 파일 이름은 suno-playlist.zip입니다. 실패한 곡이 있으면 번호가 비어 보입니다.</dd>
-
-            <dt>스타일과 생성일이 포함된 트랙 목록을 받을 수 있나요?</dt>
-            <dd>네. 홈 화면에서 플레이리스트를 불러온 뒤 CSV 내보내기를 쓰세요. 번호, 제목, 곡 ID와 URL, 제작자, 생성일, 재생 시간, 스타일 태그, 모델, 재생 수, 좋아요 수, 선택적으로 가사가 UTF-8(BOM)로 들어갑니다. 파일은 브라우저 안에서 만들어집니다.</dd>
 
             <dt>배급사가 파일 안의 태그를 읽나요?</dt>
             <dd>보통은 제목·아티스트·발매 정보를 자체 업로드 양식으로 받기 때문에, 내장 태그는 주로 플레이어와 내 라이브러리를 위한 것입니다. 서비스마다 요구 사항이 다르니 배급사의 최신 업로드 가이드라인을 확인하세요.</dd>

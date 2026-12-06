@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
     {
@@ -138,7 +139,7 @@
           "name": "Why are some tracks missing from my ZIP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each track is fetched on its own. A track that fails is skipped and counted, and the ZIP is built from the rest, so numbering can have gaps. Download the missing ones individually; the CSV export lists every track so you can compare."
+            "text": "Each track is fetched on its own. A track that fails is skipped and counted, and the ZIP is built from the rest, so numbering can have gaps. Download the missing ones individually; the track list on the home page shows every track with its number, so you can see which ones are missing."
           }
         },
         {
@@ -211,36 +212,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo {
-        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
-        color: var(--acc1); text-decoration: none;
-      }
-      .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3); color: #fff; padding: 2px 8px;
-        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
-        vertical-align: 2px; margin-left: 4px;
-      }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a {
-        color: var(--text-mute); text-decoration: none;
-        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
-      }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -356,18 +327,12 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
-            <nav class="lang-switch" aria-label="Language">
-              <a href="/guide/audio-file-troubleshooting" class="current" hreflang="en">EN</a>
-              <a href="/ko/guide/audio-file-troubleshooting" hreflang="ko">한국어</a>
-              <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/guide/audio-file-troubleshooting" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/audio-file-troubleshooting" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/guide/audio-file-troubleshooting" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -387,7 +352,7 @@
               <li><strong>Downloading:</strong> <a href="#zip-partial">some tracks missing from ZIP</a> &middot; <a href="#wav-slow">WAV slow or timed out</a> &middot; <a href="#session">Pro session expired</a> &middot; <a href="#zip-open">ZIP will not open, too big, phone crashes</a> &middot; <a href="#short-file">file shorter than the song</a></li>
               <li><strong>Files:</strong> <a href="#wrong-duration">wrong duration</a> &middot; <a href="#garbled">garbled tags</a> &middot; <a href="#wav-cover">no cover in WAV</a> &middot; <a href="#clipping">clipping and loudness</a> &middot; <a href="#wav-same">WAV sounds like the MP3</a></li>
             </ul>
-            <p>Tools used below run locally in your browser: the <a href="/tools/audio-analyzer">Audio Analyzer</a> and the <a href="/tools/audio-compare">Audio Compare</a> tool. Your files are not uploaded.</p>
+            <p>Tools used below run locally in your browser: the <a href="/tools/audio-analyzer">Audio Analyzer</a> and the <a href="/tools/metadata-editor">Metadata Editor</a>. Your files are not uploaded.</p>
           </div>
 
           <h2>Part 1 &mdash; The playlist will not load</h2>
@@ -428,7 +393,7 @@
           <h3 id="zip-partial">Some tracks are missing from the ZIP</h3>
           <p><strong>Likely cause:</strong> in a ZIP run each track is fetched separately (up to 5 at a time for MP3, 8 at a time for WAV). A track that fails is counted and skipped, and the ZIP is still built from the rest. The final message reads like &ldquo;N succeeded, M failed&rdquo;. Because numbering follows the track&rsquo;s position in the playlist, a failed track leaves a gap (no <code>07 - &hellip;</code>). Possible reasons for a single failure: Suno&rsquo;s file server returned an error for that clip (for example the audio is not available yet), a network interruption, or a throttled request. If every track fails you get &ldquo;No tracks downloaded &mdash; cannot create ZIP.&rdquo;</p>
           <ol>
-            <li>Note which numbers are missing (compare with the CSV export, which lists every track).</li>
+            <li>Note which numbers are missing. The track list on the home page shows every track with its number and marks the ones that failed.</li>
             <li>Download the missing tracks with the single-track button on each row; this also shows a per-track error message.</li>
             <li>If many fail at once, wait a few minutes and re-run; large concurrent runs are more likely to hit limits than a short one.</li>
             <li>If one specific song always fails, open it on Suno and check that it plays there.</li>
@@ -464,7 +429,7 @@
           <h3 id="short-file">A downloaded file is shorter than the song or cuts off</h3>
           <p><strong>Possibility:</strong> audio is streamed through SunoDown&rsquo;s server with a 10-minute limit per file. If the connection drops after the transfer has started, the browser can receive a shorter file without an error, because the response had already begun. This is a possibility, not something we have measured.</p>
           <ol>
-            <li>Compare the file&rsquo;s duration in the <a href="/tools/audio-analyzer">Audio Analyzer</a> with the <code>Duration</code> column in the CSV export (or the length on Suno).</li>
+            <li>Compare the file&rsquo;s duration in the <a href="/tools/audio-analyzer">Audio Analyzer</a> with the duration shown for that track in the home page&rsquo;s track list (or the length on Suno).</li>
             <li>If they differ clearly, download that track again on its own.</li>
           </ol>
 
@@ -474,7 +439,7 @@
           <p><strong>Likely cause:</strong> an MP3 has no duration field. Players either read a Xing/Info (or VBRI) header, which stores the frame count, or guess from the file size and the bitrate of the first frame. The guess is right for constant bitrate (CBR) but can be far off for variable bitrate (VBR) files that lack the header; extra data such as a large embedded cover also shifts it. A header missing or damaged is the usual explanation; it is not a claim that Suno MP3s lack it.</p>
           <ol>
             <li>Open the file in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. Check whether it reports a Xing/Info/VBRI header, whether the duration is marked as estimated, and any warning.</li>
-            <li>Compare with the CSV <code>Duration</code> value for that track.</li>
+            <li>Compare it with the duration shown for that track in the home page&rsquo;s track list (or the length on Suno).</li>
             <li>To rebuild the header without re-encoding, a remux such as <code>ffmpeg -i in.mp3 -c copy out.mp3</code> usually writes a fresh header (verify the result in the analyzer afterwards). Keep the original.</li>
             <li>If the file itself is incomplete, download it again.</li>
           </ol>
@@ -508,7 +473,7 @@
           <p><strong>Possible causes:</strong> (1) A WAV can only hold what was fed into it. If the audio had been through a lossy codec earlier in its history, the WAV carries that loss in a bigger container; whether that applies to a given Suno file is something to check, not assume. SunoDown does not transcode, so what you get is what Suno served. (2) Your playback chain may not reveal the difference. (3) Level differences or a different player can mask or fake a difference.</p>
           <ol>
             <li>Load the WAV in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. A sharp, flat ceiling in the spectrum well below half the sample rate suggests lossy compression somewhere in the file&rsquo;s history. The cutoff shown is a heuristic estimate.</li>
-            <li>Download the same track as MP3 and WAV, load both into <a href="/tools/audio-compare">Audio Compare</a>, and check the durations match, how the sizes relate, and whether the WAV shows content above the MP3&rsquo;s cutoff.</li>
+            <li>Download the same track as MP3 as well and open each file in the <a href="/tools/audio-analyzer">Audio Analyzer</a>, one at a time. Check that the durations match, how the sizes relate, and whether the WAV&rsquo;s spectrum shows content above the MP3&rsquo;s cutoff.</li>
             <li>Listen with the levels matched, on good headphones or monitors, switching between them in the same player.</li>
             <li>If the spectra are the same, the WAV is mainly useful for editing headroom, not for extra audible quality. See the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV guide</a>.</li>
           </ol>
@@ -528,7 +493,7 @@
             <dd>Not directly. SunoDown loads public, link-accessible playlists, and the Pro cookie is used only for WAV conversion. For one song, add it to a playlist and use that playlist&rsquo;s link; for a private playlist, change its visibility in Suno first.</dd>
 
             <dt>Why are some tracks missing from my ZIP?</dt>
-            <dd>Each track is fetched on its own. A track that fails is skipped and counted, and the ZIP is built from the rest, so numbering can have gaps. Download the missing ones individually; the CSV export lists every track so you can compare.</dd>
+            <dd>Each track is fetched on its own. A track that fails is skipped and counted, and the ZIP is built from the rest, so numbering can have gaps. Download the missing ones individually; the track list on the home page shows every track with its number, so you can see which ones are missing.</dd>
 
             <dt>Why does WAV take so long?</dt>
             <dd>WAV is produced by a conversion job on Suno&rsquo;s side, and SunoDown polls until it is ready, backing off up to 30 seconds when Suno rate-limits. MP3 is fetched directly, which is why it is faster.</dd>
@@ -547,7 +512,7 @@
             <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV &mdash; which format to download</a></li>
             <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup &mdash; unlock lossless WAV downloads</a></li>
             <li><a href="/tools/audio-analyzer">Audio Analyzer &mdash; format, duration, tags, peaks and spectrum in your browser</a></li>
-            <li><a href="/tools/audio-compare">Audio Compare &mdash; compare two files side by side</a></li>
+            <li><a href="/tools/metadata-editor">Metadata Editor &mdash; fix tags, cover art and file names in your browser</a></li>
             <li><a href="/faq">FAQ</a></li>
             <li><a href="/">SunoDown</a></li>
             <li><a href="/ko/guide/audio-file-troubleshooting" hreflang="ko">한국어 버전 보기</a> · <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語版を見る</a></li>

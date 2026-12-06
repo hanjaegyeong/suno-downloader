@@ -32,7 +32,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SunoDown FAQ — Everything about the free Suno playlist downloader" />
-    <meta property="og:description" content="Pricing, mobile support, Suno Pro / Premier, cookie handling, Suno terms, copyright, common errors — 18 answers in one page." />
+    <meta property="og:description" content="Pricing, mobile support, Suno Pro / Premier, cookie handling, Suno terms, copyright, common errors — 17 answers in one page." />
     <meta property="og:url" content="https://suno-down.com/faq" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/faq.png" />
@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -75,7 +76,7 @@
         {
           "@type": "Question",
           "name": "How is SunoDown different from other Suno downloaders?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Four things: (1) ZIP bulk download for a whole playlist in one click (the ZIP is assembled in your browser); (2) WAV lossless support through your own Suno Pro/Premier session, which many free tools do not offer; (3) a full Korean, English and Japanese interface; (4) a browser-only Audio Toolkit for inspecting and comparing audio files you already have. No install, and no sign-up for MP3." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Four things: (1) ZIP bulk download for a whole playlist in one click (the ZIP is assembled in your browser); (2) WAV lossless support through your own Suno Pro/Premier session, which many free tools do not offer; (3) a full Korean, English and Japanese interface; (4) a browser-only Audio Toolkit for inspecting audio files you already have and editing their tags. No install, and no sign-up for MP3." }
         },
         {
           "@type": "Question",
@@ -100,12 +101,7 @@
         {
           "@type": "Question",
           "name": "What is the Audio Toolkit, and are my files uploaded?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Audio Toolkit has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and an Audio Compare tool for two files side by side. Everything runs in your browser: your files are never uploaded to our server." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I export the playlist info as CSV?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After a playlist loads, the home page has an \"Export CSV\" button that saves title, track ID, links, creation date, duration, style tags and model. It is built in your browser from data already fetched, so nothing extra is sent to our server." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The Audio Toolkit has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and a Metadata Editor (MP3 ID3v2.3 and WAV INFO tags, cover art, batch rename). Everything runs in your browser: your files are never uploaded to our server." }
         },
         {
           "@type": "Question",
@@ -125,7 +121,7 @@
         {
           "@type": "Question",
           "name": "How does SunoDown handle my data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown has no database and does not store audio files. For WAV, your __client cookie is saved in your browser's localStorage and sent to our server, which keeps it in memory only (never written to disk by our code) to refresh a Suno session; it is removed when you disconnect, when the session expires, or when the server restarts. Our hosting logs (Fly.io) can record the playlist and Suno URLs that requests are made to. The Audio Toolkit processes files entirely in your browser, and the CSV export is built in your browser from data already loaded. Full detail is in the privacy policy." }
+          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown has no database and does not store audio files. For WAV, your __client cookie is saved in your browser's localStorage and sent to our server, which keeps it in memory only (never written to disk by our code) to refresh a Suno session; it is removed when you disconnect, when the session expires, or when the server restarts. Our hosting logs (Fly.io) can record the playlist and Suno URLs that requests are made to. The Audio Toolkit processes files entirely in your browser. Full detail is in the privacy policy." }
         },
         {
           "@type": "Question",
@@ -193,22 +189,6 @@
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
 
-      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
-      .logo-dot { color: var(--acc2); }
-      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current="page"] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
-
       main { padding: 48px 0 80px; }
 
       h1 {
@@ -242,18 +222,12 @@
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq" aria-current="page">FAQ</a><a href="/about">About</a></nav>
-            <nav class="lang-switch" aria-label="Language">
-              <a href="/faq" class="current" hreflang="en">EN</a>
-              <a href="/ko/faq" hreflang="ko">한국어</a>
-              <a href="/ja/faq" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq" aria-current="page">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/faq" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/faq" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/faq" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -262,8 +236,8 @@
       <div class="wrap">
         <article>
           <h1>SunoDown FAQ — Everything answered in one page</h1>
-          <p class="lede">Pricing, browsers, mobile, Suno Pro/Premier, cookie handling, the Audio Toolkit, Suno terms, copyright, and the most common errors — eighteen questions covering everything the in-app modals do not.</p>
-          <p class="meta">Updated: 2026-12-07 · Reading time ~5 min · 18 questions across 5 sections</p>
+          <p class="lede">Pricing, browsers, mobile, Suno Pro/Premier, cookie handling, the Audio Toolkit, Suno terms, copyright, and the most common errors — seventeen questions covering everything the in-app modals do not.</p>
+          <p class="meta">Updated: 2026-12-07 · Reading time ~5 min · 17 questions across 5 sections</p>
 
           <p style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--acc2);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--text-soft);margin:18px 0 8px">
             Step-by-step questions (how to copy the URL, where the cookie is, MP3 vs WAV) are answered in the three guides — links at the bottom. This page covers the broader service, account, legal and error questions.
@@ -276,7 +250,7 @@
             <dd>SunoDown is an independent web tool that downloads the tracks of a <strong>public</strong> Suno playlist as MP3 or WAV. MP3 needs no account: the audio is streamed from Suno's CDN through our server to your browser (we do not store the files), and the ZIP is built in your browser. WAV needs your own Suno Pro/Premier session. Hosting is a single small server with no database, and there is no paid tier.</dd>
 
             <dt>How is SunoDown different from other Suno downloaders?</dt>
-            <dd>Four things: (1) <strong>ZIP bulk download</strong> for a whole playlist in one click (the ZIP is assembled in your browser); (2) <strong>WAV lossless</strong> support through your own Suno Pro/Premier session, which many free tools do not offer; (3) a full <strong>Korean, English and Japanese</strong> interface; (4) a browser-only <a href="/tools">Audio Toolkit</a> for inspecting and comparing audio files you already have. No install, and no sign-up for MP3.</dd>
+            <dd>Four things: (1) <strong>ZIP bulk download</strong> for a whole playlist in one click (the ZIP is assembled in your browser); (2) <strong>WAV lossless</strong> support through your own Suno Pro/Premier session, which many free tools do not offer; (3) a full <strong>Korean, English and Japanese</strong> interface; (4) a browser-only <a href="/#tools">Audio Toolkit</a> for inspecting audio files you already have and editing their tags. No install, and no sign-up for MP3.</dd>
 
             <dt>Are there ads, paid tiers, or hidden fees?</dt>
             <dd>Google AdSense ads may be shown to help cover running costs. Ads are not a condition for using the download features, and they never require payment or sign-up. There is no paid tier, no premium plan, no usage cap, and no credit card is ever requested. How ad cookies work and how to opt out of personalized ads is explained in the <a href="/privacy">privacy policy</a>.</dd>
@@ -294,9 +268,7 @@
             <dt>Which browsers are supported?</dt>
             <dd>All modern Chromium browsers (Chrome, Edge, Brave, Arc, Opera), Firefox, and Safari. The only browser-specific step is finding the <code>__client</code> cookie for WAV — the <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a> covers all four cases.</dd>
             <dt>What is the Audio Toolkit, and are my files uploaded?</dt>
-            <dd>The <a href="/tools">Audio Toolkit</a> has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and an Audio Compare tool for two files side by side. Everything runs in your browser: your files are never uploaded to our server.</dd>
-            <dt>Can I export the playlist info as CSV?</dt>
-            <dd>Yes. After a playlist loads, the home page has an "Export CSV" button that saves title, track ID, links, creation date, duration, style tags and model. It is built in your browser from data already fetched, so nothing extra is sent to our server.</dd>
+            <dd>The <a href="/#tools">Audio Toolkit</a> has an <a href="/tools/audio-analyzer">Audio Analyzer</a> (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and a <a href="/tools/metadata-editor">Metadata Editor</a> (MP3 ID3v2.3 and WAV INFO tags, cover art, batch rename). Everything runs in your browser: your files are never uploaded to our server.</dd>
           </dl>
 
           <h2>Account &amp; Authentication</h2>
@@ -316,7 +288,7 @@
           <p class="h2-sub">What we store, how Suno's terms apply, and who owns the music.</p>
           <dl class="faq">
             <dt>How does SunoDown handle my data?</dt>
-            <dd>SunoDown has no database and does not store audio files. For WAV, your <code>__client</code> cookie is saved in your browser's localStorage and sent to our server, which keeps it in memory only (never written to disk by our code) to refresh a Suno session; it is removed when you disconnect, when the session expires, or when the server restarts. Our hosting logs (Fly.io) can record the playlist and Suno URLs that requests are made to. The Audio Toolkit processes files entirely in your browser, and the CSV export is built in your browser from data already loaded. Full detail is in the <a href="/privacy">privacy policy</a>.</dd>
+            <dd>SunoDown has no database and does not store audio files. For WAV, your <code>__client</code> cookie is saved in your browser's localStorage and sent to our server, which keeps it in memory only (never written to disk by our code) to refresh a Suno session; it is removed when you disconnect, when the session expires, or when the server restarts. Our hosting logs (Fly.io) can record the playlist and Suno URLs that requests are made to. The Audio Toolkit processes files entirely in your browser. Full detail is in the <a href="/privacy">privacy policy</a>.</dd>
 
             <dt>Does using SunoDown violate Suno's terms of service?</dt>
             <dd>We cannot give you a legal ruling, but we also do not want to suggest that using SunoDown complies with Suno's Terms. SunoDown is an unofficial tool and is not a download channel provided by Suno. Suno's current Terms prohibit obtaining a copy of a track by any means other than a download channel Suno makes available, so using SunoDown may conflict with them, and you use it at your own risk. For MP3, SunoDown reads public playlists and Suno's public CDN; for WAV, it uses your own Pro session to ask Suno to convert tracks. The Terms can change, so read them at <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">suno.com/terms</a> and decide for yourself. SunoDown is not affiliated with Suno AI.</dd>

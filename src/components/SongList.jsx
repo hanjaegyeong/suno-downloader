@@ -54,47 +54,11 @@ function sleep(ms, signal) {
   });
 }
 
-const CSV_COLUMNS = ['No', 'Title', 'Song ID', 'Song URL', 'Creator', 'Created At', 'Duration (sec)', 'Duration (m:ss)', 'Style/Tags', 'Model', 'Plays', 'Likes'];
-
-function csvCell(v) {
-  let str = v === null || v === undefined ? '' : String(v);
-  if (/^[=+\-@\t\r]/.test(str)) str = `'${str}`;
-  return /[",\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-}
-
 function formatDuration(sec) {
   const n = Number(sec);
   if (sec === '' || sec === null || sec === undefined || !isFinite(n) || n < 0) return '';
   const total = Math.round(n);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
-}
-
-function buildCsv(songs, includeLyrics) {
-  const head = [...CSV_COLUMNS, ...(includeLyrics ? ['Lyrics'] : []), 'Audio URL'];
-  const rows = songs.map((s, i) => {
-    const dur = s.duration === '' || s.duration == null || !isFinite(Number(s.duration)) ? '' : Math.round(Number(s.duration) * 10) / 10;
-    return [
-      i + 1, s.title, s.id, `https://suno.com/song/${s.id}`, s.creator, s.createdAt,
-      dur, formatDuration(s.duration), s.tags, s.model, s.plays, s.likes,
-      ...(includeLyrics ? [s.lyrics] : []),
-      s.audioUrl || '',
-    ];
-  });
-  return '﻿' + [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
-}
-
-function buildJson(songs, includeLyrics) {
-  return JSON.stringify(songs.map((s, i) => {
-    const o = {
-      no: i + 1, title: s.title, id: s.id, songUrl: `https://suno.com/song/${s.id}`,
-      creator: s.creator, createdAt: s.createdAt, durationSec: s.duration,
-      tags: s.tags, model: s.model, plays: s.plays, likes: s.likes,
-    };
-    if (includeLyrics) o.lyrics = s.lyrics;
-    o.audioUrl = s.audioUrl || '';
-    o.videoUrl = s.videoUrl || '';
-    return o;
-  }), null, 2);
 }
 
 class CookieExpiredError extends Error {
@@ -215,8 +179,7 @@ async function pooledMap(items, fn, concurrency = 3, signal) {
   return results;
 }
 
-export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired, playlistId }) {
-  const [incLyrics, setIncLyrics] = useState(false);
+export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired }) {
   const [btnStates, setBtnStates] = useState({});
   const [trackStates, setTrackStates] = useState({});
   const [dlProgress, setDlProgress] = useState(null);
@@ -394,17 +357,6 @@ export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired, 
 
   const failedCount = songs.filter((s) => trackStates[s.id]?.s === 'failed').length;
 
-  const exportData = (format) => {
-    const base = `suno-playlist-${playlistId || new Date().toISOString().slice(0, 10)}`;
-    const blob = format === 'csv'
-      ? new Blob([buildCsv(songs, incLyrics)], { type: 'text/csv;charset=utf-8' })
-      : new Blob([buildJson(songs, incLyrics)], { type: 'application/json;charset=utf-8' });
-    triggerBlobDownload(blob, `${base}.${format}`);
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('event', 'playlist_export', { format, tracks: songs.length });
-    }
-  };
-
   const btnLabel = (state, defaultLabel) => {
     if (state === 'loading') return <span className="spin" />;
     if (state === 'done')    return <Ico d="M20 6 9 17l-5-5" />;
@@ -452,25 +404,10 @@ export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired, 
           <span className="chip-ok" aria-hidden="true">✓ {summary.s}</span>
           {summary.f > 0 && <span className="chip-err" aria-hidden="true">✕ {summary.f}</span>}
           {failedCount > 0 && (
-            <button className="btn-export" onClick={retryFailed}>{t('retryFailed')} ({failedCount})</button>
+            <button className="btn-retry" onClick={retryFailed}>{t('retryFailed')} ({failedCount})</button>
           )}
         </div>
       )}
-
-      <div className="export-bar" title={t('exportNote')}>
-        <div className="btn-group" role="group" aria-label={t('exportCsv')}>
-          <button onClick={() => exportData('csv')} aria-label={t('exportCsv')}>
-            <Ico d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8" /> {t('btnCsv')}
-          </button>
-          <button onClick={() => exportData('json')} aria-label={t('exportJson')}>
-            <Ico d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /> {t('btnJson')}
-          </button>
-        </div>
-        <label className="export-opt">
-          <input type="checkbox" checked={incLyrics} onChange={(e) => setIncLyrics(e.target.checked)} />
-          {t('btnLyrics')}
-        </label>
-      </div>
 
       <div className="song-list">
         {songs.map((song, i) => {

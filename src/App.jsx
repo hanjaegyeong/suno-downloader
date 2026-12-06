@@ -17,7 +17,6 @@ function authHeaders() {
 export default function App() {
   const [songs, setSongs] = useState([]);
   const [status, setStatus] = useState({ msg: '', type: '' });
-  const [playlistId, setPlaylistId] = useState('');
   const [fmt, setFmt] = useState('mp3');
   const [showCookie, setShowCookie] = useState(false);
   const [cookieInput, setCookieInput] = useState(() => localStorage.getItem('suno_clerk_cookie') || '');
@@ -108,40 +107,40 @@ export default function App() {
 
   return (
     <>
-      <header>
-        <div className="wrap">
-          <div className="header-inner">
-            <a href="/" className="logo">
-              SunoDown<span className="logo-dot">.</span>{' '}
-              <span className="pill">FREE</span>
-            </a>
-            <nav className="site-nav" aria-label={t('navLabel')}>
-              <a href={t('navToolsUrl')}>{t('navTools')}</a>
-              <a href={t('navGuideUrl')}>{t('navGuide')}</a>
-              <a href={t('navBlogUrl')}>{t('navBlog')}</a>
-              <a href={t('navFaqUrl')}>{t('navFaq')}</a>
-              <a href="/about">{t('navAbout')}</a>
-            </nav>
-            <div className="header-right">
-              <div className="lang-wrapper">
-                <span className="lang-label">Language</span>
-                <select
-                  className="lang-select"
-                  value={lang}
-                  onChange={(e) => changeLang(e.target.value)}
+      {/* Shared site header — styled by /site-header.css; markup mirrors the static pages. */}
+      <header className="site-header">
+        <div className="sh-inner">
+          <a href="/" className="sh-logo">SunoDown<span className="sh-dot">.</span><span className="sh-pill">FREE</span></a>
+          <nav className="sh-nav" aria-label={t('navLabel')}>
+            <a href={t('navGuideUrl')}>{t('navGuide')}</a>
+            <a href={t('navBlogUrl')}>{t('navBlog')}</a>
+            <a href={t('navFaqUrl')}>{t('navFaq')}</a>
+            <a href="/about">{t('navAbout')}</a>
+          </nav>
+          <div className="sh-right">
+            <div className="sh-lang" role="group" aria-label="Language">
+              {LANGS.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  lang={l.code}
+                  title={l.label}
+                  aria-pressed={lang === l.code ? 'true' : 'false'}
+                  onClick={() => changeLang(l.code)}
                 >
-                  {LANGS.map((l) => (
-                    <option key={l.code} value={l.code}>{l.label}</option>
-                  ))}
-                </select>
-              </div>
-              <button
-                className={`token-badge ${proActive ? 'ok' : 'neutral'}`}
-                onClick={() => setShowCookie(!showCookie)}
-              >
-                {proActive ? t('proBadgeOn') : t('proBadgeOff')}
-              </button>
+                  {l.code.toUpperCase()}
+                </button>
+              ))}
             </div>
+            <button
+              type="button"
+              className={`token-badge ${proActive ? 'ok' : 'neutral'}`}
+              aria-label={proActive ? t('proBadgeOn') : t('proBadgeOff')}
+              onClick={() => setShowCookie(!showCookie)}
+            >
+              <span className="tb-full">{proActive ? t('proBadgeOn') : t('proBadgeOff')}</span>
+              <span className="tb-short" aria-hidden="true">● Pro</span>
+            </button>
           </div>
         </div>
       </header>
@@ -223,7 +222,6 @@ export default function App() {
 
           <Downloader
             onSongs={setSongs}
-            onPlaylistId={setPlaylistId}
             onStatus={setStatus}
             fmt={fmt}
             onFmt={handleFmtChange}
@@ -251,7 +249,6 @@ export default function App() {
               fmt={fmt}
               onStatus={setStatus}
               lang={lang}
-              playlistId={playlistId}
               onCookieExpired={handleCookieExpired}
             />
           )}

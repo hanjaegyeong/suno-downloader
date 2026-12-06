@@ -16,7 +16,7 @@ const COPY = {
       { h: 'WAV 고음질', body: '본인의 Suno Pro·Premier 계정을 연동하면 무손실 WAV로 받을 수 있습니다. 변환 가능한 트랙은 Suno가 정합니다.' },
       { h: 'ZIP으로 백업', body: '플레이리스트의 곡을 브라우저에서 ZIP 하나로 묶어 보관합니다.' },
       { h: '회원가입 불필요', body: '가입이나 설치 없이 브라우저에서 바로 사용합니다.' },
-      { h: '다국어 지원', body: '한국어·English·日本語를 지원하며 브라우저 언어에 따라 자동 선택됩니다. 오디오 툴킷과 CSV 내보내기도 브라우저 안에서 동작합니다.' },
+      { h: '다국어 지원', body: '한국어·English·日本語를 지원하며 브라우저 언어에 따라 자동 선택됩니다. 오디오 툴킷도 브라우저 안에서 동작합니다.' },
     ],
 
     faqTitle: '자주 묻는 질문',
@@ -75,7 +75,7 @@ const COPY = {
       { h: 'Lossless WAV', body: 'Link your own Suno Pro or Premier account to download lossless WAV. Suno decides which tracks it will convert.' },
       { h: 'ZIP backup', body: 'Bundle a playlist into a single ZIP, built in your browser.' },
       { h: 'No sign-up', body: 'Works in your browser with no registration or install.' },
-      { h: 'Multi-language', body: 'Korean, English and Japanese, picked from your browser language. The audio toolkit and CSV export also run in your browser.' },
+      { h: 'Multi-language', body: 'Korean, English and Japanese, picked from your browser language. The audio toolkit also runs in your browser.' },
     ],
 
     faqTitle: 'FAQ',
@@ -134,7 +134,7 @@ const COPY = {
       { h: 'WAV高音質', body: 'ご自身のSuno ProまたはPremierアカウントを連携すると無損失WAVで保存できます。変換できるトラックはSunoが決めます。' },
       { h: 'ZIPでバックアップ', body: 'プレイリストの曲をブラウザ内でひとつのZIPにまとめて保存します。' },
       { h: '登録不要', body: '登録もインストールも不要で、ブラウザからすぐ使えます。' },
-      { h: '多言語対応', body: '日本語・韓国語・英語に対応し、ブラウザの言語設定で自動切り替えされます。オーディオツールキットとCSVエクスポートもブラウザ内で動作します。' },
+      { h: '多言語対応', body: '日本語・韓国語・英語に対応し、ブラウザの言語設定で自動切り替えされます。オーディオツールキットもブラウザ内で動作します。' },
     ],
 
     faqTitle: 'よくある質問',

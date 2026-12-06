@@ -153,7 +153,7 @@ Post-processing can make a track worse. This procedure filters out the "louder s
 4. If the processed version is worse, bypass the most recently added processor first and work backward
 5. If it works, save the chain as a preset for the next track
 
-You can inspect file specs before and after with the [audio analyzer](/tools/audio-analyzer), and compare two files with the [audio compare tool](/tools/audio-compare).
+To check the specs of the original and the processed file, open each one in the [audio analyzer](/tools/audio-analyzer).
 
 Illustrative example (made up): if a vocal stem jumps in the chorus, lower the compressor threshold gradually until gain reduction sits around 3 dB, then A/B against the original to check it doesn't sound unnatural. This scenario shows the order of work, not a measured result.
 

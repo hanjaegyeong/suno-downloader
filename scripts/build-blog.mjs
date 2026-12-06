@@ -251,25 +251,41 @@ ${items}
           </div>`;
 }
 
+// Shared site header (styled by /site-header.css) — markup must stay identical to the
+// static pages and App.jsx. Language group is always KO · EN · JA; the blog has no
+// Japanese edition, so JA keeps its slot as a disabled item (group width never changes).
 function buildLangSwitchHtml(lang, enUrl, koUrl) {
-  const enClass = lang === 'en' ? ' class="current"' : '';
-  const koClass = lang === 'ko' ? ' class="current"' : '';
+  const cur = code => (lang === code ? ' aria-current="true"' : '');
   return [
-    `<a href="${enUrl}"${enClass} hreflang="en">EN</a>`,
-    `<a href="${koUrl}"${koClass} hreflang="ko">한국어</a>`,
-  ].join('\n              ');
+    `<a href="${koUrl}" hreflang="ko" lang="ko" title="한국어"${cur('ko')}>KO</a>`,
+    `<a href="${enUrl}" hreflang="en" lang="en" title="English"${cur('en')}>EN</a>`,
+    '<span aria-disabled="true" lang="ja" title="日本語">JA</span>',
+  ].join('');
 }
 
 // blogCurrent: "page" on the blog index itself, "true" on articles inside the blog.
 function buildSiteNavHtml(lang, blogCurrent) {
   const items = lang === 'ko'
-    ? [['/ko/tools', '도구'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개']]
-    : [['/tools', 'Tools'], ['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About']];
-  const BLOG_INDEX = 2;
+    ? [['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개']]
+    : [['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About']];
+  const BLOG_INDEX = 1;
   const links = items
     .map(([href, label], i) => `<a href="${href}"${i === BLOG_INDEX ? ` aria-current="${blogCurrent}"` : ''}>${label}</a>`)
     .join('');
-  return `<nav class="site-nav" aria-label="${lang === 'ko' ? '사이트' : 'Site'}">${links}</nav>`;
+  return `<nav class="sh-nav" aria-label="${lang === 'ko' ? '사이트' : 'Site'}">${links}</nav>`;
+}
+
+function buildSiteHeaderHtml(lang, blogCurrent, enUrl, koUrl) {
+  const langLabel = lang === 'ko' ? '언어 선택' : 'Language';
+  return `<header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        ${buildSiteNavHtml(lang, blogCurrent)}
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="${langLabel}">${buildLangSwitchHtml(lang, enUrl, koUrl)}</nav>
+        </div>
+      </div>
+    </header>`;
 }
 
 function buildMetaLineHtml(fm, lang, wordCount) {
@@ -332,9 +348,7 @@ async function generateArticle(template, fm, bodyHtml, lang, enUrl, koUrl, wordC
       canonicalUrl,
     }),
 
-    SITE_NAV_HTML: buildSiteNavHtml(lang, 'true'),
-    LANG_SWITCH_LABEL: isKo ? '언어 선택' : 'Language',
-    LANG_SWITCH_HTML: buildLangSwitchHtml(lang, enUrl, koUrl),
+    SITE_HEADER_HTML: buildSiteHeaderHtml(lang, 'true', enUrl, koUrl),
 
     BREADCRUMB_LABEL: isKo ? '이동 경로' : 'Breadcrumb',
     BREADCRUMB_HOME: isKo ? '홈' : 'Home',
@@ -402,10 +416,6 @@ function buildIndexPage(articles, lang) {
           </a>`;
       }).join('\n')
     : `<p class="empty">${isKo ? '곧 첫 번째 글이 게시됩니다.' : 'First articles coming soon.'}</p>`;
-
-  const langSwitchHtml = isKo
-    ? `<a href="/blog" hreflang="en">EN</a>\n              <a href="/ko/blog" class="current" hreflang="ko">한국어</a>`
-    : `<a href="/blog" class="current" hreflang="en">EN</a>\n              <a href="/ko/blog" hreflang="ko">한국어</a>`;
 
   const heading = isKo ? '블로그' : 'Blog';
   const subheading = isKo
@@ -492,6 +502,7 @@ function buildIndexPage(articles, lang) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -520,59 +531,6 @@ function buildIndexPage(articles, lang) {
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .logo {
-        font-weight: 900;
-        font-size: 1.4rem;
-        letter-spacing: -0.03em;
-        color: var(--acc1);
-        text-decoration: none;
-      }
-      .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3);
-        color: #fff;
-        padding: 2px 8px;
-        border-radius: 99px;
-        font-size: 0.65rem;
-        font-weight: 700;
-        vertical-align: 2px;
-        margin-left: 4px;
-      }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch {
-        display: flex;
-        gap: 8px;
-        font-size: 13px;
-      }
-      .lang-switch a {
-        color: var(--text-mute);
-        text-decoration: none;
-        padding: 4px 8px;
-        border-radius: 6px;
-        border: 1px solid transparent;
-      }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) {
-        .header-inner { flex-wrap: wrap; row-gap: 8px; }
-        .header-right { flex-wrap: wrap; gap: 8px; }
-      }
 
       main { padding: 48px 0 80px; }
 
@@ -650,19 +608,7 @@ function buildIndexPage(articles, lang) {
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            ${buildSiteNavHtml(lang, 'page')}
-            <nav class="lang-switch" aria-label="${isKo ? '언어 선택' : 'Language'}">
-              ${langSwitchHtml}
-            </nav>
-          </div>
-        </div>
-      </div>
-    </header>
+    ${buildSiteHeaderHtml(lang, 'page', '/blog', '/ko/blog')}
 
     <main>
       <div class="wrap">

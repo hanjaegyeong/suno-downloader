@@ -1,13 +1,14 @@
 # SunoDown — Suno 다운로더 + 오디오 툴킷
 
-공개 Suno 플레이리스트를 MP3/WAV로 다운로드하는 웹앱 + 브라우저 로컬 오디오 툴킷(분석·비교·태그 편집·플레이리스트 내보내기) + 가이드/블로그 지식 베이스.
+공개 Suno 플레이리스트를 MP3/WAV로 다운로드하는 웹앱 + 브라우저 로컬 오디오 툴킷(오디오 분석기·태그 편집기) + 가이드/블로그 지식 베이스.
 
 ## 핵심 목표
 
 Suno 플레이리스트 URL만 입력하면 **전곡 일괄 다운로드**(ZIP) 또는 개별 다운로드를 지원.
 - MP3: 무료, 인증 불필요. **공개 플레이리스트만** 지원 (플레이리스트 조회에 사용자 인증을 보내지 않음 → 비공개 불가)
 - WAV: Suno Pro 계정 쿠키 필요 (Clerk 세션 관리)
-- 툴킷(`/tools`): 순수 정적 HTML + 바닐라 JS, 파일은 브라우저 밖으로 나가지 않음 (Playlist Exporter만 `/api/playlist` 사용)
+- 툴킷: 도구 2종(`/tools/audio-analyzer`, `/tools/metadata-editor`, ko/ja 동일)만 존재. 순수 정적 HTML + 바닐라 JS, 서버 API 미사용 — 파일은 브라우저 밖으로 나가지 않음. 허브 페이지 없음: 홈의 `#tools` 섹션(ToolkitPromo)이 진입점
+- 플레이리스트 메타데이터 내보내기(CSV/JSON 등)·MP3 vs WAV 비교 도구·Playlist Exporter·`/tools` 허브는 제거됨 — 다시 추가하지 않음. 옛 URL은 server.js에서 301 (`/tools`→`/#tools`, `*/audio-compare`→같은 언어 분석기, `*/playlist-exporter`→`/`)
 - Suno 약관(2026-09-03 시행)은 Suno 제공 채널 외 다운로드와 그 사본의 상업적 이용을 금지 → 사이트 문구는 이를 숨기지 않고 고지 (`docs/suno-terms-review.md`)
 
 ## 기술 스택
@@ -35,14 +36,12 @@ Suno 플레이리스트 URL만 입력하면 **전곡 일괄 다운로드**(ZIP) 
 │       ├── TokenSetup.jsx     — Suno Pro 인증 토큰 설정
 │       ├── HomeGuide.jsx      — 홈 사용법·주요 기능·FAQ 섹션 (ko/en/ja)
 │       ├── BackupInfo.jsx     — 홈 백업 필요성·저작권 안내 섹션 (ko/en/ja)
-│       └── ToolkitPromo.jsx   — 홈 오디오 툴킷 카드 (도구 페이지 링크)
+│       └── ToolkitPromo.jsx   — 홈 오디오 툴킷 섹션 `#tools` (분석기·태그 편집기 카드 2개)
 │   ├── dlUtils.js             — 플레이리스트 입력 파서·HTTP 상태/오류 분류 (순수 함수)
 │   └── analytics.js           — GA4 이벤트 헬퍼 (gtag 있을 때만)
-├── public/tools/              — 툴킷 정적 페이지 (ko/ja는 public/ko|ja/tools/)
-│   ├── index.html             — 툴킷 허브
-│   ├── audio-analyzer/, audio-compare/  — audio-tools.js(+css) 공유 (파서·DSP·UI)
-│   ├── metadata-editor/       — metadata-editor.js (ID3v2.3/WAV INFO 쓰기, 일괄 이름 변경), vendor/jszip.min.js
-│   └── playlist-exporter/     — playlist-exporter.js (CSV/TSV/JSON/MD, SongList CSV와 바이트 동일)
+├── public/tools/              — 툴킷 정적 페이지 (ko/ja는 public/ko|ja/tools/), 공통 스타일 toolkit.css. 허브 index.html 없음
+│   ├── audio-analyzer/        — audio-tools.js(+css) (파서·DSP·UI)
+│   └── metadata-editor/       — metadata-editor.js (ID3v2.3/WAV INFO 쓰기, 일괄 이름 변경), vendor/jszip.min.js
 ├── public/guide/index.html    — 가이드 허브(지식 베이스), 가이드 5종 × ko/en/ja
 ├── docs/suno-terms-review.md  — Suno 약관 원문 인용·리스크 검토
 ├── vite.config.js             — Vite 빌드 설정 (dev proxy /api → :3000)
@@ -74,9 +73,9 @@ Suno 플레이리스트 URL만 입력하면 **전곡 일괄 다운로드**(ZIP) 
 - **404 처리**: 미등록 경로는 404 + `X-Robots-Tag: noindex`로 404.html 응답 (soft-404 금지)
 - **광고**: AdSense 자동 광고. 로더는 홈·블로그·가이드·도구·FAQ·about에만 (개인정보·약관·문의·404 제외). 도구 영역에 수동 광고 슬롯 금지
 - **새 정적 페이지 추가 시**: `server.js` CONTENT_PAGES, `scripts/build-sitemap.mjs`(가이드는 GUIDE_LASTMOD, 도구는 TOOL_PATHS), `scripts/og/pages.mjs` 세 곳 모두 등록
-- **내비 순서**: 도구 · 가이드(허브 `/guide`) · 블로그 · FAQ · 소개 — 정적 페이지·`build-blog.mjs`·App.jsx·index.html fallback 동일 유지
+- **내비 순서**: 가이드(허브 `/guide`) · 블로그 · FAQ · 소개 — 정적 페이지·`build-blog.mjs`·App.jsx·index.html fallback 동일 유지 (도구 메뉴 없음, 도구는 홈 `#tools`와 도구 페이지 상단 `.tk-switcher`로 연결)
 - **세션 만료**: Clerk 세션은 마지막 사용(`lastUsedAt`) 기준 2시간 무사용 시 정리. 재연결 시 이전 세션 ID를 보내 교체(누적 금지)
-- **GA4 이벤트**: playlist_load, download_start/complete/fail, playlist_export, tool_analyze, tool_compare, tool_metadata_save — 제목·ID·파일명 전송 금지
+- **GA4 이벤트**: playlist_load, download_start/complete/fail, tool_analyze, tool_metadata_save — 제목·ID·파일명 전송 금지
 - **분석**: GA4(`G-DJ7782TP38`)는 광고와 달리 전 페이지 `<head>`에 인라인. EEA·영국·스위스는 동의 모드 기본 denied (Google CMP 동의 후 수집)
 - **날짜 표기**: 페이지 "업데이트" 날짜·sitemap lastmod는 실제 내용 변경 시에만 갱신 (Docker 빌드에 .git 없음 → 날짜는 명시값)
 

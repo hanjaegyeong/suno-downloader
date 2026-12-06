@@ -1,4 +1,4 @@
-/* Audio Toolkit: analyzer + compare specifics. Shell/layout comes from /tools/toolkit.css (tk-*), load this after it. */
+/* Audio Analyzer specifics. Shell/layout comes from /tools/toolkit.css (tk-*), load this after it. */
 .at-ghost[hidden] { display: none; }
 
 /* ── Dropzone extras ───────────────────────────────────────────── */
@@ -6,9 +6,6 @@
 .tk-drop.is-compact { justify-content: flex-start; padding: 12px 16px; }
 .tk-drop.is-compact .tk-drop-title { font-size: 15px; }
 .tk-drop.is-compact .tk-btn { margin: 0 0 0 auto; }
-.at-fileinfo { display: none; min-width: 0; flex: 1; text-align: left; flex-direction: column; gap: 2px; }
-.at-fileinfo strong { color: #fff; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.at-fileinfo span { color: var(--text-mute); font-size: 12.5px; }
 
 /* ── Analyzer results ──────────────────────────────────────────── */
 .at-ghost { margin-top: 16px; display: grid; gap: 12px; opacity: .85; }
@@ -42,12 +39,6 @@
 .at-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .at-fig { margin: 0; min-width: 0; }
 .at-fig figcaption { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-mute); }
-.at-fig .tk-chart + .tk-chart { margin-top: 8px; }
-.at-key { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; color: var(--text-soft); }
-.at-key i { width: 12px; height: 4px; border-radius: 2px; display: inline-block; margin-left: 8px; }
-.at-key i:first-child { margin-left: 0; }
-.at-dot-a { background: #22d3ee; }
-.at-dot-b { background: #c084fc; }
 .at-ghostchart {
   position: relative; min-height: 150px; display: grid; place-items: center; border-radius: 10px;
   border: 1px dashed var(--tk-line-2); background:
@@ -72,70 +63,12 @@
 .at-kv td { font-family: 'DM Mono', monospace; font-size: 12.5px; color: var(--text-soft); overflow-wrap: anywhere; }
 .at-kv tr:last-child th, .at-kv tr:last-child td { border-bottom: 0; }
 
-/* ── Compare ───────────────────────────────────────────────────── */
-.at-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.at-slotdrop { min-height: 190px; }
-.at-slotdrop::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--slot-c); }
-.at-slot-a { --slot-c: #22d3ee; }
-.at-slot-b { --slot-c: #c084fc; }
-.at-slot-a:hover, .at-slot-a:focus-visible { border-color: #22d3ee; }
-.at-slot-b:hover, .at-slot-b:focus-visible { border-color: #c084fc; }
-.at-chip {
-  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px;
-  font: 800 13px/1 'Outfit', sans-serif; color: #0b0b12;
-}
-.at-chip-a { background: #22d3ee; }
-.at-chip-b { background: #c084fc; }
-.at-slotdrop > .at-chip { position: absolute; top: 12px; left: 14px; }
-.at-slotdrop.is-filled { min-height: 0; padding: 14px 16px 14px 16px; flex-direction: row; gap: 12px; justify-content: flex-start; text-align: left; }
-.at-slotdrop.is-filled > .at-chip { position: static; }
-.at-slotdrop.is-filled .tk-drop-icon, .at-slotdrop.is-filled .tk-drop-title, .at-slotdrop.is-filled .tk-drop-sub { display: none; }
-.at-slotdrop.is-filled .at-fileinfo { display: flex; }
-.at-slotdrop.is-filled .tk-btn { margin: 0; flex: none; }
-.at-slotdrop.is-busy .at-fileinfo span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--tk-line-2); border-top-color: var(--acc1); animation: at-spin .8s linear infinite; vertical-align: -1px; }
-
-.at-compare-out { margin-top: 16px; display: grid; gap: 14px; }
-.at-need { justify-content: center; text-align: center; }
-.at-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 14px; align-items: start; }
-.at-tablewrap { background: var(--bg); }
-.at-cmp { min-width: 460px; }
-.at-cmp thead th { background: var(--tk-panel-2); white-space: nowrap; vertical-align: middle; }
-.at-cmp thead th:first-child { width: 20%; }
-.at-colhead { display: table-cell; }
-.at-colhead .at-chip { margin-right: 8px; width: 22px; height: 22px; vertical-align: middle; }
-.at-colname { display: inline-block; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; font-weight: 600; color: var(--text-soft); }
-.at-cmp tbody th { font-weight: 600; white-space: nowrap; }
-.at-cmp td { font-variant-numeric: tabular-nums; color: var(--text); overflow-wrap: anywhere; }
-.at-cmp tr:last-child th, .at-cmp tr:last-child td { border-bottom: 0; }
-.at-cmp tr.is-same td, .at-cmp tr.is-same th { color: var(--text-mute); }
-.at-cmp tr.is-diff { background: rgba(251, 191, 36, .06); box-shadow: inset 3px 0 0 #fbbf24; }
-.at-cmp tr.is-diff th { color: #fff; }
-.at-delta { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 12.5px; color: #fbbf24; background: rgba(251, 191, 36, .14); white-space: nowrap; }
-.at-eq { color: var(--text-mute); }
-.tk-scroll.is-ghost { opacity: .55; }
-.tk-scroll.is-ghost td { color: var(--tk-line-2); }
-
-.at-differs { padding: 14px 16px; border-radius: 12px; background: var(--tk-panel-2); border: 1px solid var(--tk-line); border-left: 3px solid #fbbf24; }
-.at-differs h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #fff; }
-.at-differs ul { margin: 0 0 10px; padding-left: 18px; }
-.at-differs li { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--text-soft); }
-.at-differs p { margin: 0; }
-.at-charts-cmp { align-items: start; }
-
-@media (max-width: 860px) {
-  .at-top { grid-template-columns: 1fr; }
-}
 @media (max-width: 760px) {
   .at-charts { grid-template-columns: 1fr; }
   .at-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .at-actions .tk-btn-sm { padding: 7px 10px; }
 }
 @media (max-width: 640px) {
-  .at-cmp { min-width: 0; }
-  .at-cmp th, .at-cmp td { padding: 8px 6px; font-size: 12.5px; }
-  .at-colname { display: none; }
-  .at-slots { grid-template-columns: 1fr; gap: 10px; }
-  .at-slotdrop { min-height: 150px; }
   .at-card { padding: 12px; }
   .at-tags { flex-direction: column; }
   .tk-drop.is-compact { padding: 10px 12px; }

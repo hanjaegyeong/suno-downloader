@@ -23,7 +23,7 @@ function Icon({ d }) {
   );
 }
 
-export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, lang, onPlaylistId }) {
+export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, lang }) {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -38,7 +38,6 @@ export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, la
 
     setLoading(true);
     onSongs([]);
-    if (onPlaylistId) onPlaylistId(pid);
     onStatus({ msg: t('loadingPlaylist'), type: 'loading' });
 
     try {
@@ -60,15 +59,7 @@ export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, la
             title: cl.title || cl.display_name || `Track ${allSongs.length + 1}`,
             img: cl.image_url || null,
             audioUrl: cl.audio_url || null,
-            creator: cl.display_name || cl.handle || '',
-            createdAt: cl.created_at || '',
             duration: cl.metadata?.duration ?? cl.duration ?? '',
-            tags: cl.metadata?.tags || '',
-            model: cl.major_model_version || cl.model_name || '',
-            lyrics: cl.metadata?.prompt || '',
-            plays: cl.play_count ?? '',
-            likes: cl.upvote_count ?? '',
-            videoUrl: cl.video_url || '',
           });
         });
         if (clips.length < 20) break;

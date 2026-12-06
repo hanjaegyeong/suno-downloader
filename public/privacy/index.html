@@ -56,6 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <style>
       :root {
@@ -78,52 +79,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .logo {
-        font-weight: 900;
-        font-size: 1.4rem;
-        letter-spacing: -0.03em;
-        color: var(--acc1);
-        text-decoration: none;
-      }
-      .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3);
-        color: #fff;
-        padding: 2px 8px;
-        border-radius: 99px;
-        font-size: 0.65rem;
-        font-weight: 700;
-        vertical-align: 2px;
-        margin-left: 4px;
-      }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-select {
-        background: var(--bg);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 5px 10px;
-        font-size: 13px;
-        font-family: inherit;
-        cursor: pointer;
-      }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current="page"] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -194,18 +149,12 @@
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
-            <select class="lang-select" id="langSelect" aria-label="Language">
-              <option value="ko">한국어</option>
-              <option value="en">English</option>
-              <option value="ja">日本語</option>
-            </select>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <div class="sh-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button><button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button><button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button></div>
         </div>
       </div>
     </header>
@@ -227,8 +176,7 @@
             <li><strong>플레이리스트 ID와 요청 대상 URL</strong>: 사용자가 입력한 플레이리스트 ID로 서버가 Suno에 요청하며, 서버는 이를 데이터베이스에 저장하지 않지만 서버 로그에는 요청 대상 URL(플레이리스트·오디오·WAV 변환 주소)이 출력될 수 있습니다.</li>
             <li><strong>접속·서버 로그</strong>: 호스팅 인프라(Fly.io) 기본 로그 — IP 주소, User-Agent, 요청 경로·시각 — 와 애플리케이션 로그(위의 요청 대상 URL 등). 쿠키 값은 로그에 기록하지 않도록 작성되어 있으며, 보안·디버깅 목적으로 호스팅 정책에 따라 보관됩니다.</li>
             <li><strong>브라우저 로컬 스토리지</strong>: 언어 설정, 그리고 WAV 연결 시 Suno 쿠키와 세션 ID(다음 방문 시 자동 재접속용). 사용자 브라우저에만 저장됩니다.</li>
-            <li><strong>오디오 툴킷의 로컬 파일</strong>: 오디오 분석기·비교 도구에서 선택한 MP3/WAV 파일은 전부 사용자의 브라우저에서 처리되며 서버로 업로드되지 않습니다.</li>
-            <li><strong>CSV 내보내기</strong>: 이미 불러온 플레이리스트 정보로 브라우저에서 생성되며 서버로 전송되지 않습니다.</li>
+            <li><strong>오디오 툴킷의 로컬 파일</strong>: 오디오 분석기·메타데이터 편집기에서 선택한 MP3/WAV 파일은 전부 사용자의 브라우저에서 처리되며 서버로 업로드되지 않습니다. 메타데이터 편집기로 수정한 파일도 브라우저에서 만들어져 사용자 기기에 저장됩니다.</li>
             <li><strong>광고 관련 정보 (Google 수집)</strong>: Google AdSense가 광고 게재를 위해 쿠키·기기 식별자·IP 주소·방문 페이지 URL 등을 수집할 수 있습니다. 이 정보는 Google이 직접 처리하며, 운영자는 개별 사용자를 식별할 수 있는 정보를 Google로부터 제공받지 않습니다. 자세한 내용은 6항을 참고하세요.</li>
             <li><strong>이용 통계 (Google Analytics)</strong>: 방문 페이지, 유입 경로(검색어·참조 사이트), 기기·브라우저 종류, 대략적인 지역(국가·도시), 방문 횟수와 체류 시간. 쿠키로 브라우저를 구분하지만 이름·이메일 등 개인을 식별하는 정보는 수집하지 않습니다.</li>
           </ul>
@@ -298,7 +246,7 @@
 
           <h2>9. 정책 변경</h2>
           <p>본 방침이 변경될 경우 본 페이지 상단의 시행일을 갱신하여 공지합니다. 중요한 변경은 메인 페이지 또는 적절한 위치에 공지할 수 있습니다.</p>
-          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 광고(Google AdSense)·광고 쿠키 고지 갱신 · 2026-10-25 이용 통계(Google Analytics) 고지 추가 · 2026-12-07 실제 데이터 흐름에 맞춰 쿠키 저장 위치·서버 로그·오디오 툴킷(로컬 처리)·CSV 내보내기 고지 수정</p>
+          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 광고(Google AdSense)·광고 쿠키 고지 갱신 · 2026-10-25 이용 통계(Google Analytics) 고지 추가 · 2026-12-07 실제 데이터 흐름에 맞춰 쿠키 저장 위치·서버 로그·오디오 툴킷(로컬 처리) 고지 수정</p>
 
           <h2>10. 문의</h2>
           <p>본 방침이나 개인정보 처리에 관한 문의는 다음으로 연락해 주세요: <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a></p>
@@ -321,8 +269,7 @@
             <li><strong>Playlist ID and request target URLs</strong>: The playlist ID you enter is used by our server to query Suno. We do not store it in a database, but server logs may print the target URLs (playlist, audio, and WAV-conversion addresses).</li>
             <li><strong>Access &amp; server logs</strong>: Default hosting-infrastructure (Fly.io) logs — IP address, User-Agent, request path and timestamp — plus application logs (such as the target URLs above). The code is written not to log cookie values. Logs are kept for security and debugging according to the hosting provider&rsquo;s policy.</li>
             <li><strong>Browser localStorage</strong>: Language preference and, when you connect WAV, your Suno cookie and session ID (used to reconnect on your next visit). Stored only in your browser.</li>
-            <li><strong>Local files in the Audio Toolkit</strong>: MP3/WAV files you select in the Audio Analyzer or Audio Compare tool are processed entirely in your browser and are never uploaded to our server.</li>
-            <li><strong>CSV export</strong>: Generated in your browser from playlist data already loaded; not sent to our server.</li>
+            <li><strong>Local files in the Audio Toolkit</strong>: MP3/WAV files you select in the Audio Analyzer or Metadata Editor are processed entirely in your browser and are never uploaded to our server. Files you edit in the Metadata Editor are also built in your browser and saved to your device.</li>
             <li><strong>Advertising data (collected by Google)</strong>: Google AdSense may collect cookies, device identifiers, IP address, and the URL of the page you visit in order to serve ads. Google processes this information directly; the operator does not receive information from Google that identifies individual users. See Section 6 for details.</li>
             <li><strong>Usage statistics (Google Analytics)</strong>: Pages visited, how you arrived (search terms, referring sites), device and browser type, approximate location (country/city), number of visits, and time on site. A cookie distinguishes browsers, but no name, email, or other directly identifying information is collected.</li>
           </ul>
@@ -392,7 +339,7 @@
 
           <h2>9. Changes</h2>
           <p>When this policy changes, the effective date at the top of this page will be updated. Material changes may be announced on the home page or another suitable location.</p>
-          <p>Revision history: 2026-05-18 initial version · 2026-10-08 advertising (Google AdSense) and ad-cookie disclosure updated · 2026-10-25 usage statistics (Google Analytics) disclosure added · 2026-12-07 aligned with the actual data flow: where the cookie is stored, server logs, local-only Audio Toolkit processing, and CSV export</p>
+          <p>Revision history: 2026-05-18 initial version · 2026-10-08 advertising (Google AdSense) and ad-cookie disclosure updated · 2026-10-25 usage statistics (Google Analytics) disclosure added · 2026-12-07 aligned with the actual data flow: where the cookie is stored, server logs, and local-only Audio Toolkit processing</p>
 
           <h2>10. Contact</h2>
           <p>Questions about this policy or how data is handled? Reach us at <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a>.</p>
@@ -415,8 +362,7 @@
             <li><strong>プレイリストIDとリクエスト先URL</strong>: 利用者が入力したプレイリストIDを使ってサーバーがSunoに問い合わせます。データベースには保存しませんが、サーバーログにはリクエスト先URL（プレイリスト・音源・WAV変換のアドレス）が出力されることがあります。</li>
             <li><strong>アクセス・サーバーログ</strong>: ホスティング基盤（Fly.io）の標準ログ — IPアドレス、User-Agent、リクエストパス・時刻 — と、アプリケーションログ（上記のリクエスト先URLなど）。クッキーの値はログに出力しない実装ですが、ログはセキュリティ・デバッグ目的でホスティング事業者のポリシーに従って保持されます。</li>
             <li><strong>ブラウザのlocalStorage</strong>: 言語設定、およびWAV接続時のSunoクッキーとセッションID（次回訪問時の自動再接続用）。利用者のブラウザにのみ保存されます。</li>
-            <li><strong>オーディオツールキットのローカルファイル</strong>: オーディオアナライザーや比較ツールで選択したMP3/WAVファイルは、すべて利用者のブラウザ内で処理され、サーバーにアップロードされることはありません。</li>
-            <li><strong>CSVエクスポート</strong>: 読み込み済みのプレイリスト情報からブラウザ内で生成され、サーバーには送信されません。</li>
+            <li><strong>オーディオツールキットのローカルファイル</strong>: オーディオアナライザーやメタデータエディターで選択したMP3/WAVファイルは、すべて利用者のブラウザ内で処理され、サーバーにアップロードされることはありません。メタデータエディターで編集したファイルも、ブラウザ内で作成されて利用者の端末に保存されます。</li>
             <li><strong>広告関連情報（Googleが収集）</strong>: Google AdSenseが広告配信のため、クッキー・端末識別子・IPアドレス・閲覧ページのURLなどを収集する場合があります。これらの情報はGoogleが直接処理し、運営者が個々の利用者を特定できる情報をGoogleから受け取ることはありません。詳細は第6項をご覧ください。</li>
             <li><strong>利用統計（Google Analytics）</strong>: 閲覧ページ、流入経路（検索語・参照元サイト）、端末・ブラウザの種類、おおよその地域（国・都市）、訪問回数と滞在時間。クッキーでブラウザを区別しますが、氏名・メールアドレスなど個人を特定する情報は収集しません。</li>
           </ul>
@@ -486,7 +432,7 @@
 
           <h2>9. ポリシーの変更</h2>
           <p>本ポリシーが変更される場合、本ページ上部の施行日を更新して告知します。重要な変更はメインページなど適切な場所に告知することがあります。</p>
-          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 広告（Google AdSense）・広告クッキーに関する記載を更新 · 2026-10-25 利用統計（Google Analytics）に関する記載を追加 · 2026-12-07 実際のデータの流れに合わせて、クッキーの保存場所・サーバーログ・オーディオツールキット（ローカル処理）・CSVエクスポートの記載を修正</p>
+          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 広告（Google AdSense）・広告クッキーに関する記載を更新 · 2026-10-25 利用統計（Google Analytics）に関する記載を追加 · 2026-12-07 実際のデータの流れに合わせて、クッキーの保存場所・サーバーログ・オーディオツールキット（ローカル処理）の記載を修正</p>
 
           <h2>10. お問い合わせ</h2>
           <p>本ポリシーや個人情報の取り扱いに関するお問い合わせは <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a> までご連絡ください。</p>
@@ -551,17 +497,18 @@
             navLinks[j].href = item[0];
             navLinks[j].textContent = item[1];
           }
-          var sel = document.getElementById('langSelect');
-          if (sel) sel.value = code;
+          for (var k = 0; k < langBtns.length; k++) {
+            langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
+          }
         }
 
+        var langBtns = document.querySelectorAll('.sh-lang button[data-lang]');
         var initial = detect();
         apply(initial);
 
-        var sel = document.getElementById('langSelect');
-        if (sel) {
-          sel.addEventListener('change', function (e) {
-            var code = e.target.value;
+        for (var b = 0; b < langBtns.length; b++) {
+          langBtns[b].addEventListener('click', function () {
+            var code = this.dataset.lang;
             try { localStorage.setItem(STORAGE_KEY, code); } catch (err) {}
             apply(code);
           });

@@ -45,7 +45,7 @@ Instead, here is a **method for comparing on your own material**. This is my sug
 4. Decide whether editing features such as length control or section regeneration matter to your workflow.
 5. Finally, confirm **whether you can get the file** and **what your commercial-use basis is**. If either is blocked, the listening results matter less.
 
-To check the files you do receive, the [audio compare tool](/tools/audio-compare) lets you inspect two files side by side. Listening judgments vary by person, so if you plan to write Korean lyrics, test in Korean.
+To check the files you do receive, open each one in the [audio analyzer](/tools/audio-analyzer) and note its format, bitrate, sample rate, and duration. Listening judgments vary by person, so if you plan to write Korean lyrics, test in Korean.
 
 ## Judging by Purpose
 

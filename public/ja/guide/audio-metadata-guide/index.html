@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
     {
@@ -147,14 +148,6 @@
         },
         {
           "@type": "Question",
-          "name": "スタイルや作成日を含む曲一覧は取得できますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "はい。ホーム画面でプレイリストを読み込んだあと、CSVエクスポートを使ってください。番号、タイトル、曲IDとURL、作成者、作成日、再生時間、スタイルタグ、モデル、再生数、いいね数、任意で歌詞が、UTF-8（BOM付き）で含まれます。ファイルはブラウザ内で生成されます。"
-          }
-        },
-        {
-          "@type": "Question",
           "name": "配信サービスはファイル内のタグを読みますか？",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -207,22 +200,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
-      .logo-dot { color: var(--acc2); }
-      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -297,18 +274,12 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="サイトメニュー"><a href="/ja/tools">ツール</a><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
-            <nav class="lang-switch" aria-label="言語選択">
-              <a href="/guide/audio-metadata-guide" hreflang="en">EN</a>
-              <a href="/ko/guide/audio-metadata-guide" hreflang="ko">한국어</a>
-              <a href="/ja/guide/audio-metadata-guide" class="current" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="言語選択"><a href="/ko/guide/audio-metadata-guide" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/audio-metadata-guide" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-metadata-guide" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
         </div>
       </div>
     </header>
@@ -425,22 +396,19 @@
                 <tr><td>1曲ずつのボタン</td><td><code>タイトル.mp3</code>または<code>タイトル.wav</code>（番号なし）</td></tr>
                 <tr><td>置き換えられる文字</td><td><code>/ \ ? % * : | " &lt; &gt;</code>はそれぞれアンダースコア（<code>_</code>）に置き換わります。それ以外は削除されないので、日本語のタイトルはそのまま残ります。</td></tr>
                 <tr><td>ZIPで失敗した曲</td><td>スキップされます。ほかの番号は変わらないため、欠番が生じることがあります（例: <code>07 - …</code>がない）</td></tr>
-                <tr><td>CSVエクスポート</td><td><code>suno-playlist-&lt;プレイリストID&gt;.csv</code>、UTF-8（BOM付き）</td></tr>
               </tbody>
             </table>
           </div>
           <p>99を超えると番号が3桁になるため、とても大きなプレイリストでは単純な文字列ソートで<code>100 - …</code>が<code>10 - …</code>と<code>11 - …</code>の間に入ることがあります。自然順ソートに対応したファイルマネージャーなら問題なく、そうでなければ3桁にリネームしてください。</p>
 
-          <h3>曲一覧をCSVで書き出す</h3>
-          <p><a href="/">ホーム画面</a>でプレイリストを読み込むと、曲一覧にエクスポートの行が表示されます。CSVボタンはブラウザ内でスプレッドシートを作成し（サーバーにはアップロードされません）、列は次のとおりです。<code>No</code>、<code>Title</code>、<code>Song ID</code>、<code>Song URL</code>、<code>Creator</code>、<code>Created At</code>、<code>Duration (sec)</code>、<code>Duration (m:ss)</code>、<code>Style/Tags</code>、<code>Model</code>、<code>Plays</code>、<code>Likes</code>、任意の<code>Lyrics</code>（チェックボックス）、<code>Audio URL</code>。隣にはJSONエクスポートもあります。ファイルはUTF-8（BOM付き）なのでExcelでも日本語が文字化けせず、<code>=</code>、<code>+</code>、<code>-</code>、<code>@</code>で始まるセルには先頭にアポストロフィが付き、スプレッドシートが数式として解釈しないようになっています。</p>
-          <p>このCSVを基準資料として音楽ファイルと一緒に保管しましょう。リネームやタグ付けの際、<code>No</code>列と<code>Title</code>列で番号と表記を照合できます。</p>
+          <p>ZIPのファイル名の<code>NN</code>は、<a href="/">ホーム画面</a>の曲一覧で各曲の横に表示される番号と同じです。プレイリスト順に並んだこの一覧は、リネームやタグ付けの際に番号と表記を照合する基準として便利です。</p>
 
           <h2>メタデータ編集で一括タグ付け・リネーム</h2>
           <p><a href="/ja/tools/metadata-editor">メタデータ編集</a>は、この工程のためのツールです。複数のファイルを読み込み、アーティスト・アルバム・年などの共通項目を一度に入力し、曲ごとのタイトルと番号を設定して、上記のルールでファイル名を変更します。対応する形式やフィールドはツールのページに記載されているので、特定の項目（たとえばWAVのカバーアート）に頼る前に確認してください。おすすめの流れは次のとおりです。</p>
           <ol>
-            <li>プレイリストをダウンロード（ZIPまたは個別）し、ホーム画面でCSVを書き出します。</li>
+            <li>ホーム画面でプレイリストをダウンロードします（ZIPまたは個別）。</li>
             <li>プレイリストごとに1フォルダへ展開します。</li>
-            <li><a href="/ja/tools/metadata-editor">メタデータ編集</a>でファイルを開き、アーティスト・アルバム・年を一括入力してから、曲ごとのタイトルとトラック番号をCSVと照合します。</li>
+            <li><a href="/ja/tools/metadata-editor">メタデータ編集</a>でファイルを開き、アーティスト・アルバム・年を一括入力してから、曲ごとのタイトルとトラック番号をプレイリストの曲一覧と照合します。</li>
             <li>MP3は特別な理由がなければID3v2.3＋UTF-16を選び、正方形のジャケットがあれば追加します。</li>
             <li><code>NN - タイトル</code>の命名を適用し、新しいコピーとして保存します。結果を確認するまで元のファイルは残しておきましょう。</li>
             <li>保存したファイルを1つ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れ直し、タグが正しいこと、再生時間が変わっていないことを確認します。</li>
@@ -486,9 +454,6 @@
 
             <dt>SunoDownはZIP内のファイル名をどう付けますか？</dt>
             <dd>各ファイルは「NN - タイトル.拡張子」の形式です。NNは2桁にゼロ埋めした曲順で、タイトル中の / \ ? % * : | " < > はアンダースコアに置き換わります。アーカイブ名はsuno-playlist.zipです。失敗した曲があると番号が欠けます。</dd>
-
-            <dt>スタイルや作成日を含む曲一覧は取得できますか？</dt>
-            <dd>はい。ホーム画面でプレイリストを読み込んだあと、CSVエクスポートを使ってください。番号、タイトル、曲IDとURL、作成者、作成日、再生時間、スタイルタグ、モデル、再生数、いいね数、任意で歌詞が、UTF-8（BOM付き）で含まれます。ファイルはブラウザ内で生成されます。</dd>
 
             <dt>配信サービスはファイル内のタグを読みますか？</dt>
             <dd>通常、タイトル・アーティスト・リリース情報は独自のアップロードフォームで受け付けるため、埋め込みタグは主にプレーヤーと自分のライブラリのためのものです。要件はサービスごとに異なるので、配信サービスの最新のアップロードガイドラインで確認してください。</dd>

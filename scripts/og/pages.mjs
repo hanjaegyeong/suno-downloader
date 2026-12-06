@@ -243,33 +243,15 @@ export const pages = [
 
   // Audio Toolkit — same image for all languages
   {
-    slug: 'tools',
-    title: 'SunoDown Audio Toolkit',
-    subtitle: 'Analyze  ·  Compare  ·  100% In-Browser',
-    badge: 'TOOLS',
-  },
-  {
     slug: 'tools-audio-analyzer',
     title: 'Audio Analyzer',
     subtitle: 'Format  ·  Bitrate  ·  Spectrum  ·  Metadata',
     badge: 'TOOLS',
   },
   {
-    slug: 'tools-audio-compare',
-    title: 'Audio Compare',
-    subtitle: 'MP3 vs WAV  ·  Waveform  ·  Spectrum',
-    badge: 'TOOLS',
-  },
-  {
     slug: 'tools-metadata-editor',
     title: 'Metadata Editor',
     subtitle: 'ID3 & WAV Tags  ·  Cover Art  ·  Batch Rename',
-    badge: 'TOOLS',
-  },
-  {
-    slug: 'tools-playlist-exporter',
-    title: 'Playlist Exporter',
-    subtitle: 'Suno Playlist to CSV  ·  TSV  ·  JSON',
     badge: 'TOOLS',
   },
   {

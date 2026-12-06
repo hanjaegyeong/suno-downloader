@@ -56,6 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <style>
       :root {
@@ -78,52 +79,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .logo {
-        font-weight: 900;
-        font-size: 1.4rem;
-        letter-spacing: -0.03em;
-        color: var(--acc1);
-        text-decoration: none;
-      }
-      .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3);
-        color: #fff;
-        padding: 2px 8px;
-        border-radius: 99px;
-        font-size: 0.65rem;
-        font-weight: 700;
-        vertical-align: 2px;
-        margin-left: 4px;
-      }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-select {
-        background: var(--bg);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 5px 10px;
-        font-size: 13px;
-        font-family: inherit;
-        cursor: pointer;
-      }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current="page"] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -194,18 +149,12 @@
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
-            <select class="lang-select" id="langSelect" aria-label="Language">
-              <option value="ko">한국어</option>
-              <option value="en">English</option>
-              <option value="ja">日本語</option>
-            </select>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <div class="sh-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button><button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button><button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button></div>
         </div>
       </div>
     </header>
@@ -221,7 +170,7 @@
           <p>본 약관은 SunoDown(이하 "본 서비스")의 이용 조건과 본 서비스 운영자(이하 "운영자")와 이용자 간의 권리·의무를 정합니다. 본 서비스에 접속하거나 본 서비스를 사용함으로써 이용자는 본 약관에 동의한 것으로 간주됩니다. 동의하지 않을 경우 본 서비스를 이용하지 마십시오.</p>
 
           <h2>1. 서비스 설명</h2>
-          <p>SunoDown은 이용자가 입력한 <strong>공개</strong> Suno AI 플레이리스트 URL(또는 ID)에서 메타데이터를 가져와 MP3·WAV 파일을 다운로드할 수 있도록 돕는 무료 웹 도구입니다. 비공개 플레이리스트는 지원하지 않습니다. MP3는 로그인 없이 이용할 수 있고, WAV는 이용자 본인의 Suno 계정 세션으로 Suno에 변환을 요청하는 방식이며 어떤 트랙을 변환할지는 Suno가 정합니다. 본 서비스는 이용자의 요청을 Suno로 전달하는 기술적 도구일 뿐, 음원·플레이리스트·이미지 등 콘텐츠 자체를 호스팅하거나 제공하지 않습니다. 또한 본 서비스에는 파일을 서버로 업로드하지 않고 이용자의 브라우저 안에서만 분석·비교하는 오디오 툴킷이 포함되어 있습니다.</p>
+          <p>SunoDown은 이용자가 입력한 <strong>공개</strong> Suno AI 플레이리스트 URL(또는 ID)에서 메타데이터를 가져와 MP3·WAV 파일을 다운로드할 수 있도록 돕는 무료 웹 도구입니다. 비공개 플레이리스트는 지원하지 않습니다. MP3는 로그인 없이 이용할 수 있고, WAV는 이용자 본인의 Suno 계정 세션으로 Suno에 변환을 요청하는 방식이며 어떤 트랙을 변환할지는 Suno가 정합니다. 본 서비스는 이용자의 요청을 Suno로 전달하는 기술적 도구일 뿐, 음원·플레이리스트·이미지 등 콘텐츠 자체를 호스팅하거나 제공하지 않습니다. 또한 본 서비스에는 파일을 서버로 업로드하지 않고 이용자의 브라우저 안에서만 오디오 파일을 분석하고 태그를 편집하는 오디오 툴킷이 포함되어 있습니다.</p>
 
           <h2>2. Suno AI와의 무관성</h2>
           <p>본 서비스는 Suno, Inc. 및 Suno AI와 어떠한 제휴·후원·승인 관계도 없는 독립 서비스입니다. "Suno", "Suno AI"는 각 권리자의 상표이며, 본 서비스는 단지 식별 목적으로만 해당 명칭을 사용합니다. 본 서비스는 비공식 도구이며, Suno가 제공하는 다운로드 채널이 아닙니다.</p>
@@ -303,7 +252,7 @@
           <p>These Terms govern your use of SunoDown ("the Service") and define the rights and obligations between the operator of the Service ("we", "us") and you. By accessing or using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
 
           <h2>1. The Service</h2>
-          <p>SunoDown is a free web tool that helps users fetch metadata for a <strong>public</strong> Suno AI playlist URL (or ID) they provide and download the associated MP3 or WAV files. Private playlists are not supported. MP3 needs no login; WAV works by asking Suno to convert tracks using the user&rsquo;s own Suno account session, and Suno decides which tracks it will convert. The Service acts only as a technical conduit for requests to Suno; it does not host or supply music, playlists, or images. The Service also includes an audio toolkit that analyzes and compares files entirely in your browser, without uploading them to our server.</p>
+          <p>SunoDown is a free web tool that helps users fetch metadata for a <strong>public</strong> Suno AI playlist URL (or ID) they provide and download the associated MP3 or WAV files. Private playlists are not supported. MP3 needs no login; WAV works by asking Suno to convert tracks using the user&rsquo;s own Suno account session, and Suno decides which tracks it will convert. The Service acts only as a technical conduit for requests to Suno; it does not host or supply music, playlists, or images. The Service also includes an audio toolkit that analyzes audio files and edits their tags entirely in your browser, without uploading them to our server.</p>
 
           <h2>2. No Affiliation with Suno AI</h2>
           <p>The Service is independent and is not affiliated with, sponsored by, or endorsed by Suno, Inc. or Suno AI in any way. "Suno" and "Suno AI" are trademarks of their respective owners and are used here for identification only. The Service is an unofficial tool and is not a download channel made available by Suno.</p>
@@ -385,7 +334,7 @@
           <p>本規約は、SunoDown（以下「本サービス」）の利用条件と、本サービスの運営者（以下「運営者」）と利用者との間の権利・義務を定めるものです。本サービスにアクセスし、または本サービスを利用することにより、利用者は本規約に同意したものとみなされます。同意できない場合は、本サービスを利用しないでください。</p>
 
           <h2>1. サービス内容</h2>
-          <p>SunoDownは、利用者が入力した<strong>公開</strong>Suno AIプレイリストのURL（またはID）からメタデータを取得し、MP3・WAVファイルのダウンロードを支援する無料Webツールです。非公開プレイリストには対応していません。MP3はログイン不要で、WAVは利用者ご自身のSunoアカウントのセッションでSunoに変換を依頼する方式であり、どのトラックを変換するかはSunoが決定します。本サービスはSunoへのリクエストを技術的に中継するのみであり、音源・プレイリスト・画像などのコンテンツ自体をホスティング・提供することはありません。また、ファイルをサーバーにアップロードせず、ブラウザ内だけで分析・比較するオーディオツールキットを含みます。</p>
+          <p>SunoDownは、利用者が入力した<strong>公開</strong>Suno AIプレイリストのURL（またはID）からメタデータを取得し、MP3・WAVファイルのダウンロードを支援する無料Webツールです。非公開プレイリストには対応していません。MP3はログイン不要で、WAVは利用者ご自身のSunoアカウントのセッションでSunoに変換を依頼する方式であり、どのトラックを変換するかはSunoが決定します。本サービスはSunoへのリクエストを技術的に中継するのみであり、音源・プレイリスト・画像などのコンテンツ自体をホスティング・提供することはありません。また、ファイルをサーバーにアップロードせず、ブラウザ内だけで音声ファイルの分析やタグ編集を行うオーディオツールキットを含みます。</p>
 
           <h2>2. Suno AIとの非関連性</h2>
           <p>本サービスはSuno, Inc.およびSuno AIとは一切の提携・スポンサー・承認関係を持たない独立サービスです。「Suno」「Suno AI」は各権利者の商標であり、本サービスでは識別目的でのみ使用しています。本サービスは非公式ツールであり、Sunoが提供するダウンロード経路ではありません。</p>
@@ -515,17 +464,18 @@
             navLinks[j].href = item[0];
             navLinks[j].textContent = item[1];
           }
-          var sel = document.getElementById('langSelect');
-          if (sel) sel.value = code;
+          for (var k = 0; k < langBtns.length; k++) {
+            langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
+          }
         }
 
+        var langBtns = document.querySelectorAll('.sh-lang button[data-lang]');
         var initial = detect();
         apply(initial);
 
-        var sel = document.getElementById('langSelect');
-        if (sel) {
-          sel.addEventListener('change', function (e) {
-            var code = e.target.value;
+        for (var b = 0; b < langBtns.length; b++) {
+          langBtns[b].addEventListener('click', function () {
+            var code = this.dataset.lang;
             try { localStorage.setItem(STORAGE_KEY, code); } catch (err) {}
             apply(code);
           });

@@ -1,0 +1,167 @@
+/* ═══════════════════════════════════════════════
+   SunoDown — shared site header (single source of truth)
+   Linked from every page (React home + static pages) right after the
+   Google Fonts stylesheet. Selectors are prefixed with .site-header so
+   page-level rules (a, a:hover, button, …) can never change its geometry.
+═══════════════════════════════════════════════ */
+
+/* Keep in-page anchor targets clear of the sticky header. */
+html { scroll-padding-top: 76px; }
+
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin: 0;
+  padding: 0;
+  background: rgba(8, 8, 15, .92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #242430;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.site-header .sh-inner {
+  box-sizing: border-box;
+  max-width: 1120px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ─── Logo ─── */
+.site-header .sh-logo {
+  flex: none;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  /* = .sh-lang height, so row 1 is 30px even on pages without a right group (404) */
+  height: 30px;
+  line-height: 30px;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(120deg, #c084fc, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.site-header .sh-dot { -webkit-text-fill-color: #fff; color: #fff; }
+.site-header .sh-pill {
+  display: inline;
+  margin-left: 6px;
+  background: #8b5cf6;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: .06em;
+  vertical-align: 3px;
+}
+
+/* ─── Site nav ─── */
+.site-header .sh-nav {
+  display: flex;
+  gap: 2px;
+  margin: 0 auto 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.site-header .sh-nav a {
+  display: block;
+  color: #a5a5b8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  transition: color .15s, background-color .15s;
+}
+.site-header .sh-nav a:hover,
+.site-header .sh-nav a:focus-visible { color: #ededf5; background: #18181f; }
+.site-header .sh-nav a[aria-current] { color: #fff; background: rgba(139, 92, 246, .16); }
+
+/* ─── Right group ─── */
+.site-header .sh-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ─── Language switch (links on static pages, buttons on JS-localised pages) ─── */
+.site-header .sh-lang {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 30px;
+  margin: 0;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid #242430;
+  border-radius: 8px;
+  background: #111119;
+}
+.site-header .sh-lang a,
+.site-header .sh-lang button,
+.site-header .sh-lang span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b6b80;
+  font: 500 11px/1 'DM Mono', monospace;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color .15s, background-color .15s;
+}
+.site-header .sh-lang a:hover,
+.site-header .sh-lang a:focus-visible,
+.site-header .sh-lang button:hover,
+.site-header .sh-lang button:focus-visible { color: #ededf5; }
+.site-header .sh-lang [aria-current],
+.site-header .sh-lang [aria-pressed="true"] { color: #ededf5; background: #242430; }
+/* Language with no translation of this page: keeps the slot so the group never changes width. */
+.site-header .sh-lang span[aria-disabled="true"] { opacity: .35; cursor: default; }
+
+/* ─── Mobile: logo + right group on row 1, nav scrolls on row 2 ─── */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 92px; }
+  .site-header .sh-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 16px 0;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .site-header .sh-right { margin-left: auto; }
+  .site-header .sh-nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0 -6px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .site-header .sh-nav::-webkit-scrollbar { display: none; }
+}

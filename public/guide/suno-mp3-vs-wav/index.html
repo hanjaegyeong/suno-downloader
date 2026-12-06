@@ -58,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
 
     <script type="application/ld+json">
     {
@@ -151,36 +152,6 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo {
-        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
-        color: var(--acc1); text-decoration: none;
-      }
-      .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3); color: #fff; padding: 2px 8px;
-        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
-        vertical-align: 2px; margin-left: 4px;
-      }
-      .header-right { display: flex; align-items: center; gap: 14px; }
-      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a {
-        color: var(--text-mute); text-decoration: none;
-        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
-      }
-      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
-      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
-      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
-      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-      .site-nav a:hover { color: var(--acc2); }
-      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
 
       main { padding: 48px 0 80px; }
 
@@ -296,18 +267,12 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="header-inner">
-          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
-            <nav class="lang-switch" aria-label="Language">
-              <a href="/guide/suno-mp3-vs-wav" class="current" hreflang="en">EN</a>
-              <a href="/ko/guide/suno-mp3-vs-wav" hreflang="ko">한국어</a>
-              <a href="/ja/guide/suno-mp3-vs-wav" hreflang="ja">日本語</a>
-            </nav>
-          </div>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/guide/suno-mp3-vs-wav" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/suno-mp3-vs-wav" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/guide/suno-mp3-vs-wav" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
@@ -440,12 +405,12 @@
           <p>For most everyday use the practical answer is "no, you cannot tell." For mastering and editing the answer becomes "yes, and it compounds the more you process the file."</p>
 
           <h2>Check your own files</h2>
-          <p>Instead of trusting a label, you can inspect any audio file in your browser. Both tools below run locally — your files are analyzed on your device and not uploaded.</p>
+          <p>Instead of trusting a label, you can inspect any audio file in your browser. The tool below runs locally — your files are analyzed on your device and not uploaded.</p>
           <ol>
             <li>Open the <a href="/tools/audio-analyzer">Audio Analyzer</a> and drop in a downloaded MP3 or WAV.</li>
             <li>Read the basics: format/container, sample rate, channels, bit depth (for WAV), bitrate (for MP3) and duration. Compare the numbers with the size table above — a WAV that matches 44.1 kHz / 16-bit / stereo should be about 10.58 MB per minute.</li>
             <li>Look at the high-frequency content. MP3 encoders usually cut off the highest frequencies at some point; a sharp, flat ceiling well below half the sample rate suggests lossy compression somewhere in the file&rsquo;s history.</li>
-            <li>To compare, download the same track as MP3 and as WAV and load both into the <a href="/tools/audio-compare">Audio Compare tool</a>. Check that the durations match, how the file sizes relate, and whether the WAV shows content above the MP3&rsquo;s cutoff.</li>
+            <li>To check both formats, download the same track as MP3 and as WAV and open each file in the <a href="/tools/audio-analyzer">Audio Analyzer</a>, one at a time. Check that the durations match, how the file sizes relate, and whether the WAV&rsquo;s spectrum shows content above the MP3&rsquo;s cutoff.</li>
           </ol>
           <div class="note"><p><strong>Why converting MP3 to WAV does not restore quality:</strong> an MP3 stores a reduced version of the audio. Converting it to WAV decodes that reduced signal and writes it out as uncompressed PCM. The file gets much bigger (it follows the formula above), but the information the encoder discarded is not coming back — a WAV made from an MP3 will usually show the same high-frequency cutoff. So a large WAV is not proof of a lossless source; the spectrum is a better check.</p></div>
 
@@ -489,7 +454,7 @@
           <ul>
             <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist (5-step guide)</a></li>
             <li><a href="/tools/audio-analyzer">Audio Analyzer — check format, bitrate and sample rate in your browser</a></li>
-            <li><a href="/tools/audio-compare">Audio Compare — compare an MP3 and a WAV side by side</a></li>
+            <li><a href="/guide/audio-file-troubleshooting#wav-same">Audio file troubleshooting — when the WAV sounds no better than the MP3</a></li>
             <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup — unlock lossless WAV downloads</a></li>
             <li><a href="/blog/suno-pro-value-analysis">From the blog — Is Suno Pro worth it? Value analysis</a></li>
             <li><a href="/blog/daw-post-processing">From the blog — DAW post-processing for Suno WAV stems</a></li>
