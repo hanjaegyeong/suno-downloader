@@ -52,18 +52,22 @@ function sunoHeaders(token) {
 const CLERK_URL      = 'https://clerk.suno.com';
 const CLERK_VERSION  = '5.15.0';
 const JWT_REFRESH_MS = 50_000;
-const SESSION_TTL    = 2 * 60 * 60 * 1000; // 2 hours
+const SESSION_TTL    = 2 * 60 * 60 * 1000; // 2 hours of inactivity (no WAV/status request)
 
 const sessions = new Map();
 
 function createSession() {
   const id = crypto.randomUUID();
-  const sess = { id, cookie: '', sid: '', jwt: '', refreshedAt: 0, timer: null, _refreshLock: null };
+  const sess = { id, cookie: '', sid: '', jwt: '', refreshedAt: 0, lastUsedAt: Date.now(), timer: null, _refreshLock: null };
   sessions.set(id, sess);
   return sess;
 }
 
-function getSession(id) { return id ? sessions.get(id) || null : null; }
+function getSession(id) {
+  const sess = id ? sessions.get(id) || null : null;
+  if (sess) sess.lastUsedAt = Date.now();
+  return sess;
+}
 
 function destroySession(id) {
   const sess = sessions.get(id);
@@ -76,7 +80,8 @@ function destroySession(id) {
 setInterval(() => {
   const now = Date.now();
   for (const [id, sess] of sessions) {
-    if (now - (sess.refreshedAt || sess._createdAt || now) > SESSION_TTL) {
+    // Idle-based expiry: the 50s JWT refresh timer must not keep a session alive forever.
+    if (now - sess.lastUsedAt > SESSION_TTL) {
       console.log(`[clerk] Expired session ${id.slice(0, 8)}…`);
       destroySession(id);
     }
@@ -159,6 +164,10 @@ async function tryAutoRecover(sess) {
 app.post('/api/auth/cookie', async (req, res) => {
   const { cookie } = req.body;
   if (!cookie) return res.status(400).json({ error: 'cookie is required' });
+
+  // Replace (not accumulate) the caller's previous session, e.g. on page reload auto-reconnect.
+  const prevId = req.headers['x-session-id'];
+  if (prevId) destroySession(prevId);
 
   const sess = createSession();
 
