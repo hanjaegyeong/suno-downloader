@@ -300,13 +300,13 @@ function buildSiteHeaderHtml(lang, blogCurrent, enUrl, koUrl) {
 function buildSiteFooterHtml(lang) {
   const isKo = lang === 'ko';
   const items = isKo
-    ? [['/', '홈'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개'], ['/ko/contact', '문의'], ['/privacy', '개인정보'], ['/terms', '이용약관']]
+    ? [['/', '홈'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개'], ['/ko/contact', '문의'], ['/privacy', '개인정보 처리 방침'], ['/terms', '이용약관']]
     : [['/', 'Home'], ['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']];
-  const links = items.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+  const links = items.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ');
   const note = isKo
-    ? 'SunoDown은 Suno와 무관한 독립 서비스입니다.'
+    ? 'SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.'
     : 'SunoDown is an independent service, not affiliated with Suno.';
-  return `<footer class="site-footer"><div class="sf-inner"><nav class="sf-links" aria-label="${isKo ? '바닥글' : 'Footer'}">${links}</nav><p class="sf-note">${note}</p></div></footer>`;
+  return `<footer class="site-footer"><div class="sf-inner"><nav class="sf-links" aria-label="${isKo ? '푸터 메뉴' : 'Footer'}">${links}</nav><p class="sf-note">${note}</p></div></footer>`;
 }
 
 function buildMetaLineHtml(fm, lang, wordCount) {

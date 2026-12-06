@@ -22,8 +22,8 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>About SunoDown — Free Suno Downloader & Suno AI Music Hub | 소개</title>
-    <meta name="description" content="SunoDown(suno-down.com) 소개. 공개 Suno 플레이리스트를 MP3·WAV로 받는 무료 도구와 브라우저 오디오 툴킷. 실제 동작 방식, 책임 있는 사용 원칙, Suno AI와의 관계, 연락처 안내." />
+    <title>About SunoDown — Free Suno Downloader &amp; AI Music Hub</title>
+    <meta name="description" content="About SunoDown: a free tool for downloading public Suno playlists as MP3/WAV, plus a browser-only audio toolkit. How it works, responsible-use principles, relationship to Suno, and contact." />
     <link rel="canonical" href="https://suno-down.com/about" />
 
     <!-- No hreflang: this single URL serves ko/en/ja via a client-side toggle,
@@ -452,17 +452,20 @@
         var STORAGE_KEY = 'sunodown-lang';
         var TITLE = {
           ko: 'SunoDown 소개 – 미션 · 운영 원칙',
-          en: 'About SunoDown — Mission, Principles & Contact',
+          en: 'About SunoDown — Free Suno Downloader & AI Music Hub',
           ja: 'SunoDown について — ミッション・原則・お問い合わせ',
         };
+
+        var DESC = {"en": "About SunoDown: a free tool for downloading public Suno playlists as MP3/WAV, plus a browser-only audio toolkit. How it works, responsible-use principles, relationship to Suno, and contact.", "ko": "SunoDown(suno-down.com) 소개. 공개 Suno 플레이리스트를 MP3·WAV로 받는 무료 도구와 브라우저 오디오 툴킷. 실제 동작 방식, 책임 있는 사용 원칙, Suno AI와의 관계, 연락처 안내.", "ja": "SunoDown について。公開Sunoプレイリストを MP3・WAV で保存できる無料ツールと、ブラウザ内で動くオーディオツールキット。仕組み、利用上の原則、Sunoとの関係、お問い合わせ。"};
+        var descEl = document.querySelector('meta[name="description"]');
 
         function detect() {
           try {
             var saved = localStorage.getItem(STORAGE_KEY);
             if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved;
           } catch (e) {}
-          var b = (navigator.language || 'ko').slice(0, 2);
-          return b === 'en' || b === 'ja' ? b : 'ko';
+          var b = (navigator.language || 'en').slice(0, 2);
+          return b === 'ko' || b === 'ja' ? b : 'en';
         }
 
         function apply(code) {
@@ -472,6 +475,7 @@
           }
           document.documentElement.lang = code;
           document.title = TITLE[code];
+          if (descEl) descEl.setAttribute('content', DESC[code]);
           for (var k = 0; k < langBtns.length; k++) {
             langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
           }

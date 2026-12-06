@@ -22,15 +22,15 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Privacy Policy · 개인정보 처리 방침 | SunoDown</title>
-    <meta name="description" content="SunoDown(suno-down.com) 개인정보 처리 방침. 수집 항목·사용 목적·보관 기간·제3자 제공·쿠키·사용자 권리·문의처. Suno Pro 쿠키는 서버 메모리에만 임시 저장되며 DB에 기록되지 않습니다." />
+    <title>Privacy Policy | SunoDown</title>
+    <meta name="description" content="SunoDown privacy policy: what we collect, why, how long we keep it, third-party services, cookies and your rights. The Suno Pro cookie stays in your browser and in server memory while connected, never in a database." />
     <link rel="canonical" href="https://suno-down.com/privacy" />
 
     <!-- No hreflang: this single URL serves ko/en/ja via a client-side toggle,
          so there are no per-language URLs to declare. Canonical alone is correct. -->
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Privacy Policy · 개인정보 처리 방침 | SunoDown" />
+    <meta property="og:title" content="Privacy Policy | SunoDown" />
     <meta property="og:description" content="SunoDown privacy policy. What we collect, how we use it, retention, third-party services, cookies, and your rights." />
     <meta property="og:url" content="https://suno-down.com/privacy" />
     <meta property="og:site_name" content="SunoDown" />
@@ -460,13 +460,16 @@
           ja: 'プライバシーポリシー | SunoDown',
         };
 
+        var DESC = {"en": "SunoDown privacy policy: what we collect, why, how long we keep it, third-party services, cookies and your rights. The Suno Pro cookie stays in your browser and in server memory while connected, never in a database.", "ko": "SunoDown(suno-down.com) 개인정보 처리 방침. 수집 항목·사용 목적·보관 기간·제3자 제공·쿠키·사용자 권리·문의처. Suno Pro 쿠키는 브라우저와 연결 중 서버 메모리에만 보관되며 DB에 기록되지 않습니다.", "ja": "SunoDown のプライバシーポリシー。収集する情報、利用目的、保存期間、第三者サービス、Cookie、利用者の権利。Suno Pro の Cookie はブラウザと接続中のサーバーメモリにのみ保持され、データベースには保存されません。"};
+        var descEl = document.querySelector('meta[name="description"]');
+
         function detect() {
           try {
             var saved = localStorage.getItem(STORAGE_KEY);
             if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved;
           } catch (e) {}
-          var b = (navigator.language || 'ko').slice(0, 2);
-          return b === 'en' || b === 'ja' ? b : 'ko';
+          var b = (navigator.language || 'en').slice(0, 2);
+          return b === 'ko' || b === 'ja' ? b : 'en';
         }
 
         function apply(code) {
@@ -476,6 +479,7 @@
           }
           document.documentElement.lang = code;
           document.title = TITLE[code];
+          if (descEl) descEl.setAttribute('content', DESC[code]);
           for (var k = 0; k < langBtns.length; k++) {
             langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
           }

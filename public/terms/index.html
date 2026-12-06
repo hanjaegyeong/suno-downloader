@@ -22,15 +22,15 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Terms of Service · 이용약관 | SunoDown</title>
-    <meta name="description" content="SunoDown(suno-down.com) 이용약관 및 면책 조항. 서비스 범위·허용 사용·금지 행위·저작권 책임·보증의 부인·책임의 제한·준거법·문의처. Suno AI와 무관한 독립 서비스입니다." />
+    <title>Terms of Service | SunoDown</title>
+    <meta name="description" content="SunoDown terms of service and disclaimer: scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability, governing law and contact. Independent service, not affiliated with Suno." />
     <link rel="canonical" href="https://suno-down.com/terms" />
 
     <!-- No hreflang: this single URL serves ko/en/ja via a client-side toggle,
          so there are no per-language URLs to declare. Canonical alone is correct. -->
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Terms of Service · 이용약관 | SunoDown" />
+    <meta property="og:title" content="Terms of Service | SunoDown" />
     <meta property="og:description" content="SunoDown terms of service. Scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability." />
     <meta property="og:url" content="https://suno-down.com/terms" />
     <meta property="og:site_name" content="SunoDown" />
@@ -427,13 +427,16 @@
           ja: '利用規約 | SunoDown',
         };
 
+        var DESC = {"en": "SunoDown terms of service and disclaimer: scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability, governing law and contact. Independent service, not affiliated with Suno.", "ko": "SunoDown(suno-down.com) 이용약관 및 면책 조항. 서비스 범위·허용 사용·금지 행위·저작권 책임·보증의 부인·책임의 제한·준거법·문의처. Suno AI와 무관한 독립 서비스입니다.", "ja": "SunoDown の利用規約と免責事項。サービス範囲、許可される利用、禁止事項、著作権の責任、保証の否認、責任の制限、準拠法、お問い合わせ。Sunoとは無関係の独立サービスです。"};
+        var descEl = document.querySelector('meta[name="description"]');
+
         function detect() {
           try {
             var saved = localStorage.getItem(STORAGE_KEY);
             if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved;
           } catch (e) {}
-          var b = (navigator.language || 'ko').slice(0, 2);
-          return b === 'en' || b === 'ja' ? b : 'ko';
+          var b = (navigator.language || 'en').slice(0, 2);
+          return b === 'ko' || b === 'ja' ? b : 'en';
         }
 
         function apply(code) {
@@ -443,6 +446,7 @@
           }
           document.documentElement.lang = code;
           document.title = TITLE[code];
+          if (descEl) descEl.setAttribute('content', DESC[code]);
           for (var k = 0; k < langBtns.length; k++) {
             langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
           }

@@ -250,31 +250,19 @@ export default function App() {
         </div>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <p className="footer-links">
-            <a href={t('footerToolsUrl')}>{t('footerTools')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={t('footerFaqUrl')}>{t('footerFaq')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={t('footerBlogUrl')}>{t('footerBlog')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={t('footerGuideUrl')}>{t('footerGuide')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={t('footerGuide2Url')}>{t('footerGuide2')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={t('footerGuide3Url')}>{t('footerGuide3')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href="/about">{t('footerAbout')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={t('footerContactUrl')}>{t('footerContact')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href="/privacy">{t('footerPrivacy')}</a>
-            <span aria-hidden="true"> · </span>
-            <a href="/terms">{t('footerTerms')}</a>
-          </p>
-          <p>{t('footerCopy')}</p>
-          <p>{t('footerRight')}</p>
+      <footer className="site-footer">
+        <div className="sf-inner">
+          <nav className="sf-links" aria-label={t('footerLabel')}>
+            <a href="/">{t('footerHome')}</a>
+            {' · '}<a href={t('footerGuidesUrl')}>{t('footerGuides')}</a>
+            {' · '}<a href={t('footerBlogUrl')}>{t('footerBlog')}</a>
+            {' · '}<a href={t('footerFaqUrl')}>{t('footerFaq')}</a>
+            {' · '}<a href="/about">{t('footerAbout')}</a>
+            {' · '}<a href={t('footerContactUrl')}>{t('footerContact')}</a>
+            {' · '}<a href="/privacy">{t('footerPrivacy')}</a>
+            {' · '}<a href="/terms">{t('footerTerms')}</a>
+          </nav>
+          <p className="sf-note">{t('footerNote')}</p>
         </div>
       </footer>
     </>

@@ -182,19 +182,6 @@ h1, h2, .hero-sub { text-wrap: balance; }
 .cookie-note a { color: var(--acc2); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .cookie-note a:hover { text-decoration: underline; }
 
-/* ─── FOOTER ─── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 22px 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 11.5px;
-  font-family: 'DM Mono', monospace;
-  line-height: 1.9;
-}
-footer a { color: var(--acc2); text-decoration: none; white-space: nowrap; display: inline-block; padding: 6px 2px; }
-footer a:hover { color: var(--acc3); text-decoration: underline; }
-.footer-links { margin-bottom: 6px; }
 
 /* ─── SPINNER ─── */
 @keyframes spin { to { transform: rotate(360deg); } }
