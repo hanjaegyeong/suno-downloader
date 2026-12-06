@@ -67,7 +67,7 @@
       "description": "A side-by-side comparison of Suno AI's MP3 and WAV download formats — quality, file size, Pro requirement, editing headroom, and platform compatibility.",
       "inLanguage": "en",
       "datePublished": "2026-05-25",
-      "dateModified": "2026-05-25",
+      "dateModified": "2026-12-07",
       "author": { "@type": "Organization", "name": "SunoDown", "url": "https://suno-down.com" },
       "publisher": { "@type": "Organization", "name": "SunoDown", "url": "https://suno-down.com", "logo": { "@type": "ImageObject", "url": "https://suno-down.com/favicon.svg" } },
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://suno-down.com/guide/suno-mp3-vs-wav" },
@@ -88,12 +88,12 @@
         {
           "@type": "Question",
           "name": "Is WAV always better than MP3 for Suno tracks?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not always. WAV is lossless and preserves full quality, but for casual listening, sharing, or uploads to streaming platforms most listeners cannot hear a difference at Suno's MP3 bitrates. WAV becomes meaningfully better only when you plan to edit, master, or re-encode the audio." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Not always. WAV is lossless and preserves full quality, but for casual listening, sharing, or uploads to streaming platforms many listeners cannot hear a difference at high MP3 bitrates (check the bitrate of your own files with the Audio Analyzer). WAV becomes meaningfully better only when you plan to edit, master, or re-encode the audio." }
         },
         {
           "@type": "Question",
           "name": "How much larger is a Suno WAV file than the MP3?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Roughly 6–10× larger. A typical 3-minute Suno MP3 is about 3–6 MB; the same track as 16-bit/44.1 kHz WAV is about 30–32 MB. A 50-track playlist that fits in ~200 MB as MP3 becomes ~1.5 GB as WAV." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Depends on the exact files, but the math is simple: 44.1 kHz / 16-bit / stereo WAV is 1,411.2 kbps ≈ 10.58 MB per minute, so a 3-minute track is about 31.8 MB. A 128–320 kbps MP3 of the same length is about 2.9–7.2 MB, i.e. the WAV is roughly 4.4× to 11× larger. A 20-track playlist of 3-minute songs is about 635 MB as WAV versus about 58–144 MB as MP3 (computed, see the table above)." }
         },
         {
           "@type": "Question",
@@ -301,7 +301,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/blog">Blog</a><a href="/guide/how-to-download-suno-playlist" aria-current="true">Guides</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
             <nav class="lang-switch" aria-label="Language">
               <a href="/guide/suno-mp3-vs-wav" class="current" hreflang="en">EN</a>
               <a href="/ko/guide/suno-mp3-vs-wav" hreflang="ko">한국어</a>
@@ -317,11 +317,11 @@
         <article>
           <h1>Suno MP3 vs WAV: Which Format to Download &amp; How to Get WAV</h1>
           <p class="lede">A practical, side-by-side comparison of Suno AI's two download formats. Skip the audiophile theory — this is what actually matters for your playlist on <a href="/">SunoDown</a>. The comparison assumes the common case — backing up tracks you generated yourself, for personal listening.</p>
-          <p class="meta">Updated: 2026-05-25 · Reading time ~5 min · Format scope: Suno&rsquo;s default MP3 stream and the optional lossless WAV (16-bit / 44.1 kHz)</p>
+          <p class="meta">Updated: 2026-12-07 · Reading time ~7 min · Scope: Suno&rsquo;s MP3 download and the optional WAV download. File-size figures are computed from formulas, not measured.</p>
 
           <div class="verdict">
             <h2>Quick verdict</h2>
-            <p><strong>Most listeners should pick MP3.</strong> It&rsquo;s free, ~6–10× smaller, plays everywhere, and at Suno&rsquo;s bitrates the quality is indistinguishable from WAV for casual listening.</p>
+            <p><strong>Most listeners should pick MP3.</strong> It&rsquo;s free, several times smaller (about 4.4× to 11× smaller than CD-quality WAV, by the math below), and plays everywhere. At high MP3 bitrates the difference is hard to hear in casual listening — but check your own files instead of assuming.</p>
             <p><strong>Choose WAV only if</strong> you plan to edit, remix, master, or archive the audio — or if you&rsquo;ll re-encode it through another platform and want the cleanest possible source. WAV requires a Suno Pro or Premier subscription.</p>
           </div>
 
@@ -341,21 +341,9 @@
                   <td>Lossy (compressed)</td>
                   <td>Lossless PCM (uncompressed)</td>
                 </tr>
-                <tr>
-                  <td>Typical bitrate</td>
-                  <td>~128–256 kbps</td>
-                  <td>~1,411 kbps (16-bit / 44.1 kHz)</td>
-                </tr>
-                <tr>
-                  <td>File size (3-min track)</td>
-                  <td>~3–6 MB</td>
-                  <td>~30–32 MB</td>
-                </tr>
-                <tr>
-                  <td>50-track playlist size</td>
-                  <td>~200–300 MB</td>
-                  <td>~1.5 GB</td>
-                </tr>
+                <tr><td>Typical bitrate</td><td>Varies by file — check yours with the <a href="/tools/audio-analyzer">Audio Analyzer</a></td><td>1,411.2 kbps at 44.1 kHz / 16-bit / stereo (computed); depends on the actual file</td></tr>
+                <tr><td>File size (3-min track, computed)</td><td>≈ 2.9–7.2 MB at 128–320 kbps CBR</td><td>≈ 31.8 MB at 44.1 kHz / 16-bit / stereo</td></tr>
+                <tr><td>20-track playlist (computed)</td><td>≈ 58–144 MB</td><td>≈ 635 MB</td></tr>
                 <tr>
                   <td>Suno Pro required</td>
                   <td>No — free, no account</td>
@@ -416,19 +404,32 @@
             </div>
           </div>
 
-          <h2>How big does a playlist actually get?</h2>
-          <p>File-size differences become real once you bulk-download. Approximate sizes for a typical Suno mix of ~3-minute tracks:</p>
-          <ul>
-            <li><strong>10 tracks</strong> — MP3 ~40–50 MB · WAV ~300 MB</li>
-            <li><strong>50 tracks</strong> — MP3 ~200–300 MB · WAV ~1.5 GB</li>
-            <li><strong>100 tracks</strong> — MP3 ~400–600 MB · WAV ~3.0 GB</li>
-          </ul>
-          <p>The ZIP bundle in SunoDown streams either format, but WAV bundles take noticeably longer to download and unpack. If you only need a handful of tracks at the highest quality, fetch them individually as WAV instead of zipping the whole playlist.</p>
-
-          <h2>Why WAV needs Suno Pro (and what that means for SunoDown)</h2>
-          <p>Suno serves MP3 streams to everyone — they&rsquo;re the same files the in-app player uses. The lossless WAV is generated by a separate conversion job in the Suno API, and that endpoint only accepts authenticated Pro/Premier sessions. SunoDown can&rsquo;t bypass that gate; it can only proxy what your own Suno account already has access to. Linking your <code>__client</code> cookie tells SunoDown to call the WAV conversion endpoint on your behalf.</p>
-          <p>If you want WAV but don&rsquo;t have Pro yet, the cookie setup walkthrough is in <a href="/guide/how-to-download-suno-playlist#step-4">the main download guide</a>. A dedicated Pro setup page is coming next on the SunoDown roadmap.</p>
-
+          <h2>How big does a playlist actually get? (computed, not measured)</h2>
+          <p>These figures come from arithmetic, not from timing or measuring any specific Suno file. Uncompressed PCM WAV size is fixed by its format:</p>
+          <p><code>WAV bytes = sample rate × (bit depth ÷ 8) × channels × seconds</code></p>
+          <p>For 44.1 kHz / 16-bit / stereo that is 44,100 × 2 × 2 = 176,400 bytes per second = 1,411.2 kbps ≈ 10.58 MB per minute (MB = 10<sup>6</sup> bytes) ≈ 10.09 MiB per minute (MiB = 2<sup>20</sup> bytes). A constant-bitrate (CBR) MP3 is simply <code>bitrate × seconds ÷ 8</code>.</p>
+          <div class="compare-wrap">
+            <table class="compare" style="min-width:640px">
+              <thead><tr><th>Format</th><th>Bitrate (kbps)</th><th>Per minute</th><th>Per 3-min song</th><th>Per 20-song playlist</th></tr></thead>
+              <tbody>
+                <tr><td>WAV 44.1 kHz / 16-bit / stereo</td><td>1,411.2</td><td>10.58 MB / 10.09 MiB</td><td>31.75 MB</td><td>635.0 MB</td></tr>
+                <tr><td>WAV 48 kHz / 16-bit / stereo</td><td>1,536</td><td>11.52 MB / 10.99 MiB</td><td>34.56 MB</td><td>691.2 MB</td></tr>
+                <tr><td>WAV 48 kHz / 24-bit / stereo</td><td>2,304</td><td>17.28 MB / 16.48 MiB</td><td>51.84 MB</td><td>1,036.8 MB</td></tr>
+                <tr><td>MP3 128 kbps (CBR)</td><td>128</td><td>0.96 MB / 0.92 MiB</td><td>2.88 MB</td><td>57.6 MB</td></tr>
+                <tr><td>MP3 192 kbps (CBR)</td><td>192</td><td>1.44 MB / 1.37 MiB</td><td>4.32 MB</td><td>86.4 MB</td></tr>
+                <tr><td>MP3 256 kbps (CBR)</td><td>256</td><td>1.92 MB / 1.83 MiB</td><td>5.76 MB</td><td>115.2 MB</td></tr>
+                <tr><td>MP3 320 kbps (CBR)</td><td>320</td><td>2.40 MB / 2.29 MiB</td><td>7.20 MB</td><td>144.0 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Notes: MP3 rows assume constant bitrate; variable-bitrate files differ. Headers, ID3 tags and embedded cover art add a little on top and are ignored here. Compared with a 44.1 kHz / 16-bit WAV, a 128 kbps MP3 is about 11× smaller (1,411.2 ÷ 128 = 11.03) and a 320 kbps MP3 about 4.4× smaller (1,411.2 ÷ 320 = 4.41). Which of these rows matches the files you actually get depends on the file itself — measure it with the <a href="/tools/audio-analyzer">Audio Analyzer</a>.</p>
+          <p>The ZIP bundle in SunoDown handles either format, but WAV bundles are several times larger and take noticeably longer to download and unpack. If you only need a few tracks at the highest quality, fetch them individually as WAV instead of zipping the whole playlist.</p>
+          <h2>What Suno provides vs. what SunoDown does</h2>
+          <h3>What Suno provides</h3>
+          <p>Download options depend on your Suno plan. MP3 is available on every plan, including free. The lossless WAV download is available to Pro and Premier subscribers and is produced by a separate conversion job on Suno&rsquo;s side. Suno decides the exact bitrate, sample rate and bit depth of the files it serves, and that can change over time — so this guide does not state them as fact. Measure the files you actually receive (see below).</p>
+          <h3>What SunoDown does</h3>
+          <p>SunoDown fetches those same files from Suno and hands them to your browser; for a ZIP it bundles them in your browser. It does not transcode, resample, upscale or otherwise process the audio — there is no encoding step in either the server or the page code. What you get is byte-for-byte what Suno served. For WAV it can only use a Pro/Premier session that you link yourself (the <code>__client</code> cookie), so it cannot bypass Suno&rsquo;s plan gate.</p>
+          <p>Setup steps are in the <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a>; the general flow is in <a href="/guide/how-to-download-suno-playlist#step-4">the main download guide</a>.</p>
           <h2>The audible-difference test</h2>
           <p>Whether you can <em>hear</em> the difference between MP3 and WAV depends on three things:</p>
           <ol>
@@ -437,6 +438,16 @@
             <li><strong>Listening context.</strong> Active critical listening at moderate volume in a quiet room. Background listening masks almost all encoding artifacts.</li>
           </ol>
           <p>For most everyday use the practical answer is "no, you cannot tell." For mastering and editing the answer becomes "yes, and it compounds the more you process the file."</p>
+
+          <h2>Check your own files</h2>
+          <p>Instead of trusting a label, you can inspect any audio file in your browser. Both tools below run locally — your files are analyzed on your device and not uploaded.</p>
+          <ol>
+            <li>Open the <a href="/tools/audio-analyzer">Audio Analyzer</a> and drop in a downloaded MP3 or WAV.</li>
+            <li>Read the basics: format/container, sample rate, channels, bit depth (for WAV), bitrate (for MP3) and duration. Compare the numbers with the size table above — a WAV that matches 44.1 kHz / 16-bit / stereo should be about 10.58 MB per minute.</li>
+            <li>Look at the high-frequency content. MP3 encoders usually cut off the highest frequencies at some point; a sharp, flat ceiling well below half the sample rate suggests lossy compression somewhere in the file&rsquo;s history.</li>
+            <li>To compare, download the same track as MP3 and as WAV and load both into the <a href="/tools/audio-compare">Audio Compare tool</a>. Check that the durations match, how the file sizes relate, and whether the WAV shows content above the MP3&rsquo;s cutoff.</li>
+          </ol>
+          <div class="note"><p><strong>Why converting MP3 to WAV does not restore quality:</strong> an MP3 stores a reduced version of the audio. Converting it to WAV decodes that reduced signal and writes it out as uncompressed PCM. The file gets much bigger (it follows the formula above), but the information the encoder discarded is not coming back — a WAV made from an MP3 will usually show the same high-frequency cutoff. So a large WAV is not proof of a lossless source; the spectrum is a better check.</p></div>
 
           <h2>Decision flow</h2>
           <div class="flow">
@@ -456,10 +467,10 @@
           <h2>Frequently asked questions</h2>
           <dl class="faq">
             <dt>Is WAV always better than MP3 for Suno tracks?</dt>
-            <dd>Not always. WAV is lossless and preserves the full signal, but for casual listening, sharing, or uploads to streaming platforms most listeners cannot hear a difference at Suno&rsquo;s MP3 bitrates. WAV becomes meaningfully better only when you plan to edit, master, or re-encode the audio.</dd>
+            <dd>Not always. WAV is lossless and preserves the full signal, but for casual listening, sharing, or uploads to streaming platforms many listeners cannot hear a difference at high MP3 bitrates (check the bitrate of your own files with the Audio Analyzer). WAV becomes meaningfully better only when you plan to edit, master, or re-encode the audio.</dd>
 
             <dt>How much larger is a Suno WAV file than the MP3?</dt>
-            <dd>Roughly 6–10× larger. A 3-minute Suno MP3 is about 3–6 MB; the same track as 16-bit/44.1 kHz WAV is about 30–32 MB. A 50-track playlist that fits in ~200 MB as MP3 becomes ~1.5 GB as WAV.</dd>
+            <dd>Depends on the exact files, but the math is simple: 44.1 kHz / 16-bit / stereo WAV is 1,411.2 kbps ≈ 10.58 MB per minute, so a 3-minute track is about 31.8 MB. A 128–320 kbps MP3 of the same length is about 2.9–7.2 MB, i.e. the WAV is roughly 4.4× to 11× larger. A 20-track playlist of 3-minute songs is about 635 MB as WAV versus about 58–144 MB as MP3 (computed, see the table above).</dd>
 
             <dt>Do I need Suno Pro to download MP3?</dt>
             <dd>No. MP3 downloads on SunoDown are free with no account. Only lossless WAV downloads require an existing Suno Pro or Premier subscription cookie — the gate is enforced by Suno, not by SunoDown.</dd>
@@ -477,6 +488,8 @@
           <h2>Related</h2>
           <ul>
             <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist (5-step guide)</a></li>
+            <li><a href="/tools/audio-analyzer">Audio Analyzer — check format, bitrate and sample rate in your browser</a></li>
+            <li><a href="/tools/audio-compare">Audio Compare — compare an MP3 and a WAV side by side</a></li>
             <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup — unlock lossless WAV downloads</a></li>
             <li><a href="/blog/suno-pro-value-analysis">From the blog — Is Suno Pro worth it? Value analysis</a></li>
             <li><a href="/blog/daw-post-processing">From the blog — DAW post-processing for Suno WAV stems</a></li>

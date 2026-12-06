@@ -67,7 +67,7 @@
       "description": "Suno AIのMP3とWAVダウンロード形式を、音質・ファイルサイズ・Pro要否・編集余裕・プラットフォーム互換性の観点で比較したガイド。",
       "inLanguage": "ja",
       "datePublished": "2026-05-25",
-      "dateModified": "2026-05-25",
+      "dateModified": "2026-12-07",
       "author": { "@type": "Organization", "name": "SunoDown", "url": "https://suno-down.com" },
       "publisher": { "@type": "Organization", "name": "SunoDown", "url": "https://suno-down.com", "logo": { "@type": "ImageObject", "url": "https://suno-down.com/favicon.svg" } },
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://suno-down.com/ja/guide/suno-mp3-vs-wav" },
@@ -88,12 +88,12 @@
         {
           "@type": "Question",
           "name": "Sunoの曲はWAVが常にMP3より良いですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "常にとは限りません。WAVはロスレスで元の信号をすべて保持しますが、日常リスニング・共有・ストリーミング配信用途では、SunoのMP3ビットレートでもほとんどの人は違いを聴き分けられません。WAVが意味を持つのは、編集・マスタリング・再エンコードのようにオーディオを加工する場合です。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "常にとは限りません。WAVはロスレスで元の信号をすべて保持しますが、日常リスニング・共有・ストリーミング配信用途では、高いMP3ビットレートでは多くの人が違いを聴き分けられません（ご自身のファイルのビットレートはオーディオ分析で確認してください）。WAVが意味を持つのは、編集・マスタリング・再エンコードのようにオーディオを加工する場合です。" }
         },
         {
           "@type": "Question",
           "name": "Suno WAVはMP3よりどれくらい大きいですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "約6〜10倍です。3分のSuno MP3は約3〜6 MBですが、同じ曲の16-bit/44.1 kHz WAVは約30〜32 MBです。MP3で約200 MBの50曲プレイリストは、WAVだと約1.5 GBになります。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "正確なファイルによりますが、計算は単純です。44.1 kHz / 16-bit / ステレオのWAVは1,411.2 kbps、つまり毎分約10.58 MBなので、3分の曲は約31.8 MBです。同じ長さの128〜320 kbpsのMP3は約2.9〜7.2 MBで、WAVは約4.4〜11倍大きくなります。3分曲20曲のプレイリストは、WAVで約635 MB、MP3で約58〜144 MBです（上の表の計算値）。" }
         },
         {
           "@type": "Question",
@@ -246,7 +246,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="サイトメニュー"><a href="/blog">ブログ</a><a href="/ja/guide/how-to-download-suno-playlist" aria-current="true">ガイド</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+            <nav class="site-nav" aria-label="サイトメニュー"><a href="/ja/tools">ツール</a><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
             <nav class="lang-switch" aria-label="言語選択">
               <a href="/guide/suno-mp3-vs-wav" hreflang="en">EN</a>
               <a href="/ko/guide/suno-mp3-vs-wav" hreflang="ko">한국어</a>
@@ -262,11 +262,11 @@
         <article>
           <h1>Suno MP3 vs WAV — どちらの形式でダウンロードすべき？</h1>
           <p class="lede">Suno AIが提供する2つのダウンロード形式を実用観点で比較します。オーディオファイル理論は省き、<a href="/">SunoDown</a>でプレイリストを保存するときに本当に効いてくる違いだけを整理しました。比較の前提は最も一般的なケース、つまりご自身が生成した楽曲を個人視聴用にバックアップする状況です。</p>
-          <p class="meta">更新日: 2026-05-25 · 所要時間 約5分 · 比較対象: Suno標準のMP3ストリームとロスレスWAV(16-bit / 44.1 kHz)</p>
+          <p class="meta">更新日: 2026-12-07 · 所要時間 約7分 · 対象: SunoのMP3ダウンロードと任意のWAVダウンロード。ファイルサイズの数値は実測ではなく計算式による算出値です。</p>
 
           <div class="verdict">
             <h2>結論（先に答え）</h2>
-            <p><strong>多くのリスナーはMP3で十分です。</strong>無料、サイズは6〜10分の1、どこでも再生可能。SunoのMP3ビットレートでは日常リスニング時にWAVとほとんど区別がつきません。</p>
+            <p><strong>多くのリスナーはMP3で十分です。</strong>無料で、CD品質のWAVより約4.4〜11分の1のサイズ（下記の計算による）、どこでも再生できます。高いMP3ビットレートでは日常リスニングで違いを聴き分けにくいですが、思い込まずにご自身のファイルを確認してください。</p>
             <p><strong>WAVを選ぶべきは</strong>編集・リミックス・マスタリング・アーカイブ目的、または他プラットフォームで再エンコードされる際に最もクリーンなソースを渡したい場合です。WAVダウンロードにはSuno ProまたはPremierのサブスクリプションが必要です。</p>
           </div>
 
@@ -282,9 +282,9 @@
               </thead>
               <tbody>
                 <tr><td>エンコード</td><td>ロッシー（圧縮）</td><td>ロスレスPCM（非圧縮）</td></tr>
-                <tr><td>一般的なビットレート</td><td>約 128〜256 kbps</td><td>約 1,411 kbps (16-bit / 44.1 kHz)</td></tr>
-                <tr><td>ファイルサイズ（3分曲）</td><td>約 3〜6 MB</td><td>約 30〜32 MB</td></tr>
-                <tr><td>50曲プレイリスト合計</td><td>約 200〜300 MB</td><td>約 1.5 GB</td></tr>
+                <tr><td>一般的なビットレート</td><td>ファイルごとに異なる — <a href="/ja/tools/audio-analyzer">オーディオ分析</a>で確認</td><td>44.1 kHz / 16-bit / ステレオで 1,411.2 kbps（計算値）、実際のファイルにより異なる</td></tr>
+                <tr><td>ファイルサイズ（3分曲・計算値）</td><td>128〜320 kbps CBRで約 2.9〜7.2 MB</td><td>44.1 kHz / 16-bit / ステレオで約 31.8 MB</td></tr>
+                <tr><td>20曲プレイリスト（計算値）</td><td>約 58〜144 MB</td><td>約 635 MB</td></tr>
                 <tr><td>Suno Pro 必要</td><td>不要 — 無料・アカウント不要</td><td>必要 — Pro または Premier</td></tr>
                 <tr><td>適した用途</td><td>リスニング・共有・モバイル・大量保存</td><td>編集・マスタリング・アーカイブ</td></tr>
                 <tr><td>編集余裕</td><td>限定的 — 再エンコードでアーティファクト蓄積</td><td>豊富 — 無制限の編集でも品質維持</td></tr>
@@ -321,19 +321,32 @@
             </div>
           </div>
 
-          <h2>プレイリスト単位ではどれだけサイズが違う？</h2>
-          <p>一括ダウンロード時にはサイズ差が現実的な制約になります。3分前後のSuno曲をベースにした概算:</p>
-          <ul>
-            <li><strong>10曲</strong> — MP3 約 40〜50 MB · WAV 約 300 MB</li>
-            <li><strong>50曲</strong> — MP3 約 200〜300 MB · WAV 約 1.5 GB</li>
-            <li><strong>100曲</strong> — MP3 約 400〜600 MB · WAV 約 3.0 GB</li>
-          </ul>
-          <p>SunoDownのZIP一括ダウンロードは両形式に対応しますが、WAVバンドルはダウンロード・展開の所要時間が明確に長くなります。最高音質が必要な曲が数曲だけなら、プレイリスト全体のZIPより曲ごとのWAV個別ダウンロードのほうが効率的です。</p>
-
-          <h2>WAVがSuno Proを必要とする理由とSunoDownの役割</h2>
-          <p>MP3ストリームはSunoがすべてのユーザーに同じものを配信しています — アプリ内プレイヤーが使うファイルと同一です。ロスレスWAVは別途の変換ジョブを経て生成され、そのAPIエンドポイントは認証されたPro/Premierセッションにのみ応答します。SunoDownはこの制限を回避できず、利用者本人のアカウントが既にアクセスできるものをプロキシするだけです。<code>__client</code>クッキーを連携すると、SunoDownが利用者の代わりにWAV変換エンドポイントを呼び出します。</p>
-          <p>WAVを使いたいがProを持っていない場合は、クッキー設定の手順を<a href="/ja/guide/how-to-download-suno-playlist#step-4">基本ダウンロードガイド</a>のステップ4で参照してください。Pro設定だけを扱う専用ページはSunoDownロードマップの次の項目です。</p>
-
+          <h2>プレイリストのサイズはどれくらい？（実測ではなく計算値）</h2>
+          <p>以下の数値は特定のSunoファイルを測定したものではなく、算術による計算です。非圧縮PCM WAVのサイズは形式だけで決まります。</p>
+          <p><code>WAVのバイト数 = サンプルレート × (ビット深度 ÷ 8) × チャンネル数 × 秒数</code></p>
+          <p>44.1 kHz / 16-bit / ステレオなら 44,100 × 2 × 2 = 毎秒176,400バイト = 1,411.2 kbps ≈ 毎分10.58 MB（MB = 10<sup>6</sup>バイト）≈ 毎分10.09 MiB（MiB = 2<sup>20</sup>バイト）です。固定ビットレート（CBR）のMP3は単純に <code>ビットレート × 秒数 ÷ 8</code> です。</p>
+          <div class="compare-wrap">
+            <table class="compare" style="min-width:640px">
+              <thead><tr><th>形式</th><th>ビットレート (kbps)</th><th>1分あたり</th><th>3分曲1曲</th><th>20曲プレイリスト</th></tr></thead>
+              <tbody>
+                <tr><td>WAV 44.1 kHz / 16-bit / stereo</td><td>1,411.2</td><td>10.58 MB / 10.09 MiB</td><td>31.75 MB</td><td>635.0 MB</td></tr>
+                <tr><td>WAV 48 kHz / 16-bit / stereo</td><td>1,536</td><td>11.52 MB / 10.99 MiB</td><td>34.56 MB</td><td>691.2 MB</td></tr>
+                <tr><td>WAV 48 kHz / 24-bit / stereo</td><td>2,304</td><td>17.28 MB / 16.48 MiB</td><td>51.84 MB</td><td>1,036.8 MB</td></tr>
+                <tr><td>MP3 128 kbps (CBR)</td><td>128</td><td>0.96 MB / 0.92 MiB</td><td>2.88 MB</td><td>57.6 MB</td></tr>
+                <tr><td>MP3 192 kbps (CBR)</td><td>192</td><td>1.44 MB / 1.37 MiB</td><td>4.32 MB</td><td>86.4 MB</td></tr>
+                <tr><td>MP3 256 kbps (CBR)</td><td>256</td><td>1.92 MB / 1.83 MiB</td><td>5.76 MB</td><td>115.2 MB</td></tr>
+                <tr><td>MP3 320 kbps (CBR)</td><td>320</td><td>2.40 MB / 2.29 MiB</td><td>7.20 MB</td><td>144.0 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>補足: MP3の行は固定ビットレートを前提としており、可変ビットレートのファイルでは異なります。ヘッダー・ID3タグ・埋め込みカバー画像でわずかに増えますが、ここでは無視しています。44.1 kHz / 16-bit のWAVと比べると、128 kbpsのMP3は約11分の1（1,411.2 ÷ 128 = 11.03）、320 kbpsのMP3は約4.4分の1（1,411.2 ÷ 320 = 4.41）です。実際に受け取るファイルがどの行に当たるかはファイル次第なので、<a href="/ja/tools/audio-analyzer">オーディオ分析</a>で測定してください。</p>
+          <p>SunoDownのZIP一括ダウンロードはどちらの形式にも対応しますが、WAVのまとめは数倍大きく、ダウンロードや展開にも時間がかかります。最高音質が必要な曲が数曲だけなら、プレイリスト全体をZIPにするより曲ごとにWAVを個別ダウンロードする方が効率的です。</p>
+          <h2>Sunoが提供するものとSunoDownの役割</h2>
+          <h3>Sunoが提供するもの</h3>
+          <p>ダウンロードの選択肢はSunoのプランによって異なります。MP3は無料プランを含むすべてのプランで利用できます。ロスレスWAVのダウンロードはPro・Premier契約者向けで、Suno側の別の変換ジョブで生成されます。Sunoが配信するファイルの正確なビットレート・サンプルレート・ビット深度はSunoが決めるもので時間とともに変わり得るため、このガイドでは事実として断定しません。実際に受け取ったファイルを測定してください（下記参照）。</p>
+          <h3>SunoDownの役割</h3>
+          <p>SunoDownはSunoが提供するそのファイルを取得してブラウザに渡し、ZIPはブラウザ内でまとめます。トランスコード・リサンプリング・アップスケールなど、音声の加工は行いません。サーバー側にもページ側にもエンコード処理はなく、受け取るのはSunoが配信したバイトそのままです。WAVはご自身で連携したPro/Premierセッション（<code>__client</code> クッキー）でのみ取得でき、Sunoのプラン制限を回避することはできません。</p>
+          <p>設定手順は<a href="/ja/guide/suno-pro-cookie-setup">Proクッキー設定ガイド</a>、全体の流れは<a href="/ja/guide/how-to-download-suno-playlist#step-4">基本のダウンロードガイド</a>をご覧ください。</p>
           <h2>実際に音の違いは聴き分けられるか</h2>
           <p>MP3とWAVの違いを<em>耳で</em>区別できるかどうかは3つの要素で決まります:</p>
           <ol>
@@ -342,6 +355,16 @@
             <li><strong>リスニングコンテキスト。</strong>静かな部屋で適度な音量で集中して聴く批評的リスニング。BGMとして流す状況では、ほぼすべてのエンコードアーティファクトがマスクされます。</li>
           </ol>
           <p>日常用途の範囲では「実質区別不能」が現実的な答えです。マスタリング・編集段階に入ると「違いがあり、処理を重ねるほど蓄積する」になります。</p>
+
+          <h2>ご自身のファイルを確認する</h2>
+          <p>表記を鵜呑みにせず、ブラウザ上で音声ファイルを自分で調べられます。以下の2つのツールはどちらもローカルで動作し、ファイルは端末内でのみ解析され、アップロードされません。</p>
+          <ol>
+            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>を開き、ダウンロードしたMP3またはWAVをドロップします。</li>
+            <li>基本情報を読み取ります: 形式/コンテナ、サンプルレート、チャンネル数、ビット深度（WAV）、ビットレート（MP3）、再生時間。上のサイズ表と見比べてください。44.1 kHz / 16-bit / ステレオのWAVなら毎分約10.58 MBになるはずです。</li>
+            <li>高域の内容を確認します。MP3エンコーダーは通常、ある周波数から上を切り落とします。サンプルレートの半分よりかなり低い位置に平らでくっきりした上限が見える場合、そのファイルの履歴のどこかで非可逆圧縮が行われた兆候です。</li>
+            <li>比較するには、同じ曲をMP3とWAVで受け取り、<a href="/ja/tools/audio-compare">オーディオ比較ツール</a>に読み込みます。再生時間が一致するか、ファイルサイズの比率はどうか、WAVにMP3の上限より上の帯域の信号があるかを確認します。</li>
+          </ol>
+          <div class="note"><p><strong>MP3をWAVに変換しても音質が戻らない理由:</strong> MP3は削減されたバージョンのオーディオを保存しています。これをWAVに変換しても、その削減された信号をデコードして非圧縮PCMとして書き出すだけです。ファイルは上の式のとおり大きくなりますが、エンコーダーが捨てた情報は戻りません。MP3から作ったWAVには通常、同じ高域の上限が残ります。したがって、大きなWAVファイルがロスレス音源の証拠にはならず、スペクトルを確認する方が確実です。</p></div>
 
           <h2>判断フロー</h2>
           <div class="flow">
@@ -361,10 +384,10 @@
           <h2>よくある質問</h2>
           <dl class="faq">
             <dt>Sunoの曲はWAVが常にMP3より良いですか？</dt>
-            <dd>常にとは限りません。WAVはロスレスで元の信号をすべて保持しますが、日常リスニング・共有・ストリーミング配信用途では、SunoのMP3ビットレートでもほとんどの人は違いを聴き分けられません。WAVが意味を持つのは、編集・マスタリング・再エンコードのようにオーディオを加工する場合です。</dd>
+            <dd>常にとは限りません。WAVはロスレスで元の信号をすべて保持しますが、日常リスニング・共有・ストリーミング配信用途では、高いMP3ビットレートでは多くの人が違いを聴き分けられません（ご自身のファイルのビットレートはオーディオ分析で確認してください）。WAVが意味を持つのは、編集・マスタリング・再エンコードのようにオーディオを加工する場合です。</dd>
 
             <dt>Suno WAVはMP3よりどれくらい大きいですか？</dt>
-            <dd>約6〜10倍です。3分のSuno MP3は約3〜6 MBですが、同じ曲の16-bit/44.1 kHz WAVは約30〜32 MBです。MP3で約200 MBの50曲プレイリストは、WAVだと約1.5 GBになります。</dd>
+            <dd>正確なファイルによりますが、計算は単純です。44.1 kHz / 16-bit / ステレオのWAVは1,411.2 kbps、つまり毎分約10.58 MBなので、3分の曲は約31.8 MBです。同じ長さの128〜320 kbpsのMP3は約2.9〜7.2 MBで、WAVは約4.4〜11倍大きくなります。3分曲20曲のプレイリストは、WAVで約635 MB、MP3で約58〜144 MBです（上の表の計算値）。</dd>
 
             <dt>MP3ダウンロードにもSuno Proが必要ですか？</dt>
             <dd>いいえ。SunoDownのMP3ダウンロードはアカウント不要で完全無料です。ロスレスWAVダウンロードのみ既存のSuno Pro/Premierサブスクリプションのクッキーが必要で、この制限はSuno側が課しているものでSunoDown側ではありません。</dd>
@@ -382,6 +405,8 @@
           <h2>関連リンク</h2>
           <ul>
             <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoプレイリストのダウンロード方法（5ステップガイド）</a></li>
+            <li><a href="/ja/tools/audio-analyzer">オーディオ分析 — ブラウザで形式・ビットレート・サンプルレートを確認</a></li>
+            <li><a href="/ja/tools/audio-compare">オーディオ比較 — MP3とWAVを並べて比較</a></li>
             <li><a href="/ja/guide/suno-pro-cookie-setup">Suno Pro クッキー設定 — ロスレスWAVダウンロードを有効化</a></li>
             <li><a href="/">SunoDown — ダウンローダーを開く</a></li>
             <li><a href="/guide/suno-mp3-vs-wav" hreflang="en">English version</a> · <a href="/ko/guide/suno-mp3-vs-wav" hreflang="ko">한국어 버전</a></li>

@@ -22,7 +22,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
     <title>About SunoDown — Free Suno Downloader & Suno AI Music Hub | 소개</title>
-    <meta name="description" content="SunoDown(suno-down.com) 소개. Suno Pro 구독자의 로컬 백업·개인 청취 권리를 위한 무료 도구. 운영 미션, 책임 있는 사용 원칙, Suno AI와의 관계, 연락처 안내." />
+    <meta name="description" content="SunoDown(suno-down.com) 소개. 공개 Suno 플레이리스트를 MP3·WAV로 받는 무료 도구와 브라우저 오디오 툴킷. 실제 동작 방식, 책임 있는 사용 원칙, Suno AI와의 관계, 연락처 안내." />
     <link rel="canonical" href="https://suno-down.com/about" />
 
     <!-- No hreflang: this single URL serves ko/en/ja via a client-side toggle,
@@ -30,7 +30,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="About SunoDown — Mission, Principles & Contact" />
-    <meta property="og:description" content="A free tool for Suno Pro subscribers to back up their own music locally. Mission, responsible-use principles, and contact." />
+    <meta property="og:description" content="A free tool to download public Suno playlists as MP3/WAV, plus a browser-only audio toolkit. How it works, responsible-use principles, and contact." />
     <meta property="og:url" content="https://suno-down.com/about" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/about.png" />
@@ -44,7 +44,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="About SunoDown — Free Suno Downloader" />
-    <meta name="twitter:description" content="A free tool for Suno Pro subscribers to back up their own music locally. Mission, principles, contact." />
+    <meta name="twitter:description" content="A free tool to download public Suno playlists as MP3/WAV, plus a browser-only audio toolkit. How it works, principles, contact." />
     <meta name="twitter:image" content="https://suno-down.com/og/about.png" />
     <meta name="twitter:image:alt" content="About SunoDown — Mission, principles, and contact" />
 
@@ -66,9 +66,9 @@
       "url": "https://suno-down.com/about",
       "name": "About SunoDown",
       "inLanguage": ["ko", "en", "ja"],
-      "description": "Mission, responsible-use principles, and contact for SunoDown — a free Suno AI playlist backup tool.",
+      "description": "What SunoDown does, responsible-use principles, and contact — a free downloader for public Suno AI playlists with a browser-only audio toolkit.",
       "datePublished": "2026-05-29",
-      "dateModified": "2026-10-08",
+      "dateModified": "2026-12-07",
       "isPartOf": {
         "@type": "WebSite",
         "name": "SunoDown",
@@ -225,12 +225,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site">
-              <a href="/ko/blog" data-nav="blog">블로그</a>
-              <a href="/ko/guide/how-to-download-suno-playlist" data-nav="guide">가이드</a>
-              <a href="/ko/faq" data-nav="faq">FAQ</a>
-              <a href="/about" data-nav="about" aria-current="page">소개</a>
-            </nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about" aria-current="page">About</a></nav>
             <select class="lang-select" id="langSelect" aria-label="Language">
               <option value="ko">한국어</option>
               <option value="en">English</option>
@@ -247,32 +242,42 @@
         <!-- ───────── 한국어 ───────── -->
         <article class="lang-block" data-lang="ko" lang="ko">
           <h1>SunoDown 소개</h1>
-          <p class="effective">갱신일: 2026년 10월 8일 · suno-down.com</p>
+          <p class="effective">갱신일: 2026년 12월 7일 · suno-down.com</p>
 
-          <p>SunoDown은 Suno AI 플레이리스트를 자기 장치에 MP3·WAV로 내려받기 위한 무료 웹 도구입니다. Suno Pro 구독자가 자신이 생성한 음악에 대한 정당한 로컬 백업·개인 청취·후처리 권리를 행사할 수 있도록 돕는 것이 목적입니다.</p>
+          <p>SunoDown은 공개된 Suno AI 플레이리스트의 트랙을 MP3·WAV로 내려받게 해 주는 무료 웹 도구입니다. 플레이리스트 링크(suno.com/playlist/&lt;id&gt;)나 플레이리스트 ID만 있으면 되고, MP3는 로그인이 필요 없습니다. WAV는 본인의 Suno Pro/Premier 세션이 필요합니다. 도구의 용도는 본인이 만든 곡이나 사용 허락을 받은 곡의 백업·개인 청취·후처리입니다.</p>
+
+          <h2>서비스가 실제로 하는 일</h2>
+          <ul>
+            <li><strong>공개 플레이리스트만 지원</strong>: 플레이리스트 정보는 Suno의 공개 API에서 가져오며 로그인 없이 누구나 열 수 있는 플레이리스트가 대상입니다. 비공개 플레이리스트는 Pro 쿠키 연결 여부와 관계없이 지원하지 않습니다.</li>
+            <li><strong>MP3는 로그인 불필요</strong>: 오디오는 Suno CDN에서 우리 서버를 거쳐 브라우저로 스트리밍되며 서버에 저장되지 않습니다. ZIP은 사용자의 브라우저에서 만들어집니다.</li>
+            <li><strong>WAV는 본인 Pro 세션 사용</strong>: 사용자가 직접 붙여넣은 Suno 쿠키로 Suno에 WAV 변환을 요청합니다. 어떤 트랙을 변환해 줄지는 Suno가 정하며, 실제로는 해당 계정의 트랙입니다.</li>
+          </ul>
 
           <h2>운영 미션</h2>
-          <p>구독형 AI 음악 서비스는 사용자가 생성한 결과물에 대한 영구 접근을 보장하지 않습니다. 구독 변동·플랫폼 정책 변경·서비스 종료 시 사용자가 만든 결과물에 접근하지 못할 위험이 있습니다. SunoDown은 이러한 위험을 줄이고, Suno Pro/Premier 구독자가 자신이 만든 트랙을 자기 디스크에 안전하게 보관할 수 있는 가장 단순한 경로를 제공합니다.</p>
+          <p>구독형 AI 음악 서비스는 사용자가 생성한 결과물에 대한 영구 접근을 보장하지 않습니다. 구독 변동·플랫폼 정책 변경·서비스 종료 시 만든 곡에 접근하지 못할 위험이 있습니다. SunoDown은 이러한 위험을 줄이고, 자기 곡을 자기 디스크에 보관하려는 사용자에게 가장 단순한 경로를 제공하는 것을 목표로 합니다.</p>
 
           <h2>왜 만들었는가</h2>
           <ul>
             <li>Suno 공식 UI는 트랙을 한 곡씩 내려받는 흐름만 제공하며, 플레이리스트 일괄 다운로드 기능이 없습니다.</li>
-            <li>인터넷이 불안정한 환경에서도 자신이 만든 음악을 듣고 싶다는 요구가 있습니다.</li>
+            <li>인터넷이 불안정한 환경에서도 음악을 오프라인으로 듣고 싶다는 요구가 있습니다.</li>
             <li>DAW(예: Logic, Ableton, FL Studio)에서 마스터링·믹싱 후처리를 하려면 무손실 WAV 원본이 필요합니다.</li>
-            <li>장기 아카이브·외부 백업 매체에 자기 결과물을 보관할 권리는 구독자에게 있습니다.</li>
+            <li>다운로드한 파일이 어떤 상태인지 확인하고 싶을 때를 위해 브라우저 안에서 동작하는 오디오 툴킷을 함께 제공합니다.</li>
           </ul>
 
           <h2>책임 있는 사용 원칙</h2>
           <ul>
-            <li><strong>본인 창작물 우선</strong>: 본인이 생성한 트랙, 본인 계정으로 접근 가능한 플레이리스트만 다운로드해 주세요.</li>
-            <li><strong>개인 용도 한정</strong>: 다운로드한 파일은 개인 청취·백업·본인 콘텐츠 후처리 목적으로만 사용하세요.</li>
-            <li><strong>WAV는 Pro 가입자만</strong>: WAV 변환은 Suno Pro/Premier 구독자에게만 허용됩니다. 본 도구는 이 권한을 우회하지 않습니다.</li>
-            <li><strong>재배포·상업 활용 금지</strong>: 타인의 창작물을 본인 것으로 재배포하거나, 무단으로 상업 활용하는 것은 본 도구의 의도가 아닙니다.</li>
-            <li><strong>저작권 준수</strong>: 음악 저작권은 각 제작자에게 있으며, 사용자는 자신의 국가·플랫폼 약관·저작권법을 준수할 책임이 있습니다.</li>
+            <li><strong>본인 곡 또는 허락받은 곡</strong>: 본인이 만든 곡이나 사용 허락을 받은 곡에 사용해 주세요. SunoDown은 트랙의 소유자를 기술적으로 확인할 수 없으므로, 사용에 대한 책임은 이용자에게 있고 Suno의 이용약관이 적용됩니다.</li>
+            <li><strong>개인 용도 한정</strong>: 다운로드한 파일은 개인 청취·백업·본인 콘텐츠 후처리 목적으로 사용하세요.</li>
+            <li><strong>WAV는 Pro/Premier 계정 필요</strong>: WAV 변환은 Suno Pro/Premier 계정으로만 가능하며, 본 도구는 이 권한을 우회하지 않습니다.</li>
+            <li><strong>재배포·상업 활용 금지</strong>: 타인의 창작물을 본인 것으로 재배포하거나 무단으로 상업 활용하는 것은 본 도구의 의도가 아닙니다.</li>
+            <li><strong>저작권 준수</strong>: 음악의 권리는 Suno의 약관과 각 제작자에게 달려 있으며, 사용자는 자국 법률·Suno 약관·저작권법을 준수할 책임이 있습니다. SunoDown은 비공식 도구이며 Suno의 다운로드 채널이 아니므로, 상업적 이용이나 발매용 파일은 Suno에서 직접 다운로드하세요(<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno 약관</a>).</li>
           </ul>
 
+          <h2>오디오 툴킷</h2>
+          <p><a href="/ko/tools">오디오 툴킷</a>은 이미 가지고 있는 MP3·WAV 파일을 분석(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)하고 두 파일을 나란히 비교하는 도구입니다. 파일은 전부 브라우저에서 처리되며 서버로 업로드되지 않습니다. 홈 화면에서는 불러온 플레이리스트의 곡 정보를 CSV로 내보낼 수도 있습니다(브라우저에서 생성).</p>
+
           <h2>운영 방식</h2>
-          <p>SunoDown은 익명의 개인이 자비로 운영하는 무료 도구입니다. 가입·결제·계정 시스템이 없으며, 사용자의 Suno 활동·다운로드 내역을 수집하거나 저장하지 않습니다. 호스팅 비용은 Google AdSense 광고 수익과 운영자 자비로 충당합니다.</p>
+          <p>SunoDown은 익명의 개인이 자비로 운영하는 무료 도구입니다. 가입·결제·계정 시스템이 없고, 데이터베이스도 없으며 오디오 파일을 저장하지 않습니다. 다만 호스팅 서버(Fly.io) 로그에는 요청된 플레이리스트·Suno 주소가 남을 수 있습니다. 호스팅 비용은 Google AdSense 광고 수익과 운영자 자비로 충당합니다. 서비스의 가용성은 보장하지 않으며, Suno 쪽 변경으로 기능이 일시적으로 동작하지 않을 수 있습니다.</p>
 
           <h2>사이트 운영·관리 방식</h2>
           <ul>
@@ -283,18 +288,19 @@
           </ul>
 
           <h2>Suno AI와의 관계</h2>
-          <p>SunoDown은 Suno AI(suno.com)와 무관한 독립 서비스입니다. Suno의 상표·로고·서비스명은 식별 목적으로만 사용하며, Suno AI가 본 도구를 후원·승인·검토한 사실은 없습니다. 본 도구는 사용자가 직접 입력한 자신의 Suno 계정 쿠키로 사용자 명의의 요청을 suno.com에 프록시할 뿐이며, Suno 시스템의 보안·인증 정책을 우회하지 않습니다.</p>
+          <p>SunoDown은 Suno AI(suno.com)와 무관한 독립 서비스입니다. Suno의 상표·로고·서비스명은 식별 목적으로만 사용하며, Suno AI가 본 도구를 후원·승인·검토한 사실은 없습니다. 본 도구는 공개 플레이리스트와 공개 CDN의 오디오를 가져오고, WAV의 경우에만 사용자가 직접 입력한 본인의 Suno 계정 쿠키로 사용자 명의의 요청을 Suno에 보낼 뿐이며, Suno 시스템의 보안·인증 정책을 우회하지 않습니다.</p>
 
           <h2>기술 개요</h2>
           <ul>
             <li>오픈 웹 기술 기반: React + Express + Node.js</li>
             <li>Fly.io 도쿄 리전에 배포되어 한국·일본 사용자에게 낮은 지연으로 응답</li>
-            <li>Suno Pro 쿠키는 서버 메모리에만 임시 저장 — 자세한 처리 정책은 <a href="/privacy">개인정보 처리 방침</a> 참고</li>
+            <li>Suno Pro 쿠키는 브라우저 localStorage와 서버 메모리에만 저장(서버 디스크에는 기록하지 않음) — 자세한 처리 정책은 <a href="/privacy">개인정보 처리 방침</a> 참고</li>
             <li>다국어 UI: 한국어 / English / 日本語</li>
           </ul>
 
           <h2>업데이트 내역</h2>
           <ul>
+            <li><strong>2026-12-07</strong> — 소개·FAQ·이용약관·개인정보 처리 방침·가이드의 설명을 실제 동작(공개 플레이리스트만 지원, MP3 로그인 불필요, WAV는 본인 Pro 세션, 서버 로그 고지)에 맞게 정정하고 오디오 툴킷 안내 추가</li>
             <li><strong>2026-10-08</strong> — 문의 페이지(한·영·일) 신설, 존재하지 않는 주소에 정식 404 페이지 응답, 홈과 이용약관에 저작권·이용 책임 안내 및 권리자 신고 절차 추가, 개인정보 처리 방침의 광고 쿠키 고지 갱신</li>
             <li><strong>2026-06-07</strong> — 홈 화면 로딩 중 레이아웃이 밀리는 현상 제거, 블로그 글에 직접 사용해 본 경험과 실제 화면 스크린샷 추가</li>
             <li><strong>2026-06-06</strong> — 블로그 글의 Suno 요금·약관 관련 내용을 실제 요금 페이지·이용약관과 대조해 정정, 글마다 설명 다이어그램 추가</li>
@@ -319,32 +325,42 @@
         <!-- ───────── English ───────── -->
         <article class="lang-block" data-lang="en" lang="en">
           <h1>About SunoDown</h1>
-          <p class="effective">Updated: October 8, 2026 · suno-down.com</p>
+          <p class="effective">Updated: December 7, 2026 · suno-down.com</p>
 
-          <p>SunoDown is a free web tool that lets you download Suno AI playlists as MP3 or WAV files to your own device. Its purpose is to help Suno Pro subscribers exercise their legitimate right to back up, listen to, and post-process the music they created &mdash; locally and on their own terms.</p>
+          <p>SunoDown is a free web tool that downloads the tracks of a public Suno AI playlist as MP3 or WAV. All you need is a playlist link (suno.com/playlist/&lt;id&gt;) or the playlist ID; MP3 needs no login, and WAV uses your own Suno Pro/Premier session. It is meant for backing up, listening to, and post-processing songs you made or have permission to use.</p>
+
+          <h2>What the service actually does</h2>
+          <ul>
+            <li><strong>Public playlists only</strong>: playlist data comes from Suno&rsquo;s public API, so it works for playlists anyone can open without logging in. Private playlists are not supported, with or without a Pro cookie.</li>
+            <li><strong>MP3 needs no login</strong>: audio is streamed from Suno&rsquo;s CDN through our server to your browser and is not stored on the server. The ZIP is built in your browser.</li>
+            <li><strong>WAV uses your own Pro session</strong>: the Suno cookie you paste is used to ask Suno to convert tracks to WAV. Suno decides which tracks it will convert.</li>
+          </ul>
 
           <h2>Mission</h2>
-          <p>Subscription-based AI music services do not guarantee permanent access to the work you create on them. Subscription changes, policy shifts, or service shutdowns can put your own output out of reach. SunoDown exists to reduce that risk by giving Suno Pro/Premier subscribers the simplest possible path to keeping their tracks safely on their own disk.</p>
+          <p>Subscription-based AI music services do not guarantee permanent access to the work you create on them. Subscription changes, policy shifts, or service shutdowns can put your songs out of reach. SunoDown aims to reduce that risk by giving people who want to keep their songs on their own disk the simplest possible path.</p>
 
           <h2>Why this exists</h2>
           <ul>
             <li>The official Suno UI only supports downloading one track at a time &mdash; there is no built-in bulk download for a playlist.</li>
-            <li>People want to listen to their own music in places where the internet is unreliable.</li>
+            <li>People want to listen offline in places where the internet is unreliable.</li>
             <li>Mastering, mixing, and post-production in a DAW (Logic, Ableton, FL Studio, etc.) require the lossless WAV master.</li>
-            <li>The right to keep your own creative output on long-term archive media belongs to you, the creator.</li>
+            <li>When you want to check what a downloaded file actually contains, a browser-based audio toolkit is provided alongside.</li>
           </ul>
 
           <h2>Responsible-use principles</h2>
           <ul>
-            <li><strong>Your own work first</strong>: Download tracks you created and playlists your own account can access.</li>
-            <li><strong>Personal use only</strong>: Use the downloaded files for personal listening, backup, or post-processing your own content.</li>
-            <li><strong>WAV is for Pro subscribers</strong>: WAV conversion is available only to Suno Pro/Premier subscribers. This tool does not bypass that entitlement.</li>
-            <li><strong>No redistribution or commercial misuse</strong>: Re-uploading someone else&rsquo;s work as your own, or using it commercially without permission, is not what this tool is for.</li>
-            <li><strong>Respect copyright</strong>: Music copyrights belong to their creators. You are responsible for complying with your country&rsquo;s laws, Suno&rsquo;s terms, and applicable copyright rules.</li>
+            <li><strong>Your own songs, or songs you have permission to use</strong>: SunoDown cannot technically verify who owns a track, so responsibility for how you use it rests with you, and Suno&rsquo;s Terms apply.</li>
+            <li><strong>Personal use</strong>: use the downloaded files for personal listening, backup, or post-processing your own content.</li>
+            <li><strong>WAV needs a Pro/Premier account</strong>: WAV conversion is only possible with a Suno Pro/Premier account. This tool does not bypass that entitlement.</li>
+            <li><strong>No redistribution or commercial misuse</strong>: re-uploading someone else&rsquo;s work as your own, or using it commercially without permission, is not what this tool is for.</li>
+            <li><strong>Respect copyright</strong>: rights depend on Suno&rsquo;s terms and on each creator. You are responsible for complying with your country&rsquo;s laws, Suno&rsquo;s terms, and applicable copyright rules. SunoDown is unofficial and is not a download channel provided by Suno, so for commercial use or releases, download directly from Suno (see <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno&rsquo;s Terms</a>).</li>
           </ul>
 
+          <h2>Audio Toolkit</h2>
+          <p>The <a href="/tools">Audio Toolkit</a> analyzes MP3/WAV files you already have (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and compares two files side by side. Files are processed entirely in your browser and are never uploaded. On the home page you can also export the loaded playlist&rsquo;s track info as CSV, which is likewise generated in your browser.</p>
+
           <h2>How it&rsquo;s operated</h2>
-          <p>SunoDown is run anonymously, at personal expense, by an individual. There is no sign-up, no payment, no account system. We do not collect or store your Suno activity or your download history. Hosting is funded by Google AdSense ad revenue and by the operator.</p>
+          <p>SunoDown is run anonymously, at personal expense, by an individual. There is no sign-up, payment, or account system, no database, and audio files are not stored. Our hosting logs (Fly.io) may record the playlist and Suno URLs that requests are made to. Hosting is funded by Google AdSense ad revenue and by the operator. Availability is not guaranteed, and changes on Suno&rsquo;s side may temporarily break features.</p>
 
           <h2>How this site is maintained</h2>
           <ul>
@@ -355,18 +371,19 @@
           </ul>
 
           <h2>Relationship to Suno AI</h2>
-          <p>SunoDown is an independent service and has no affiliation with Suno AI (suno.com). The Suno name, logo, and service marks are used only for identification. Suno AI does not sponsor, endorse, or review this tool. SunoDown only proxies requests to suno.com on your behalf using your own Suno cookie that you provide. It does not circumvent Suno&rsquo;s security, authentication, or entitlement systems.</p>
+          <p>SunoDown is an independent service and has no affiliation with Suno AI (suno.com). The Suno name, logo, and service marks are used only for identification. Suno AI does not sponsor, endorse, or review this tool. SunoDown fetches public playlist data and audio from Suno&rsquo;s public CDN and, for WAV only, sends requests to Suno on your behalf using the Suno cookie that you provide. It does not circumvent Suno&rsquo;s security, authentication, or entitlement systems.</p>
 
           <h2>Technical overview</h2>
           <ul>
             <li>Built on open web technologies: React + Express + Node.js</li>
             <li>Hosted on Fly.io (Tokyo region) for low latency in Korea and Japan</li>
-            <li>Suno Pro cookies are held only in server memory &mdash; full handling is described in the <a href="/privacy">Privacy Policy</a></li>
+            <li>The Suno Pro cookie is kept in your browser&rsquo;s localStorage and in server memory only (not written to server disk) &mdash; full handling is described in the <a href="/privacy">Privacy Policy</a></li>
             <li>Multilingual UI: 한국어 / English / 日本語</li>
           </ul>
 
           <h2>Update history</h2>
           <ul>
+            <li><strong>2026-12-07</strong> — Corrected the About page, FAQ, Terms, Privacy Policy, and guides to match what the service actually does (public playlists only, MP3 needs no login, WAV uses your own Pro session, server-log disclosure) and added the Audio Toolkit</li>
             <li><strong>2026-10-08</strong> — Added a Contact page (EN/KO/JA); unknown URLs now return a proper 404 page; added a copyright and responsible-use notice to the home page and a rights-holder reporting procedure to the Terms; updated the Privacy Policy&rsquo;s advertising-cookie disclosure</li>
             <li><strong>2026-06-07</strong> — Removed the layout shift on the home page while it loads; added first-hand usage notes and real screenshots to blog posts</li>
             <li><strong>2026-06-06</strong> — Corrected Suno pricing and terms details in blog posts after checking them against Suno&rsquo;s actual pricing page and Terms of Service; added explanatory diagrams to each post</li>
@@ -391,32 +408,42 @@
         <!-- ───────── 日本語 ───────── -->
         <article class="lang-block" data-lang="ja" lang="ja">
           <h1>SunoDown について</h1>
-          <p class="effective">更新日: 2026年10月8日 · suno-down.com</p>
+          <p class="effective">更新日: 2026年12月7日 · suno-down.com</p>
 
-          <p>SunoDownは、Suno AIのプレイリストを自分の端末にMP3・WAVで保存するための無料Webツールです。Suno Pro加入者が、自分が生成した音楽をローカルにバックアップし、個人で聴き、後処理する正当な権利を行使できるようにすることを目的としています。</p>
+          <p>SunoDownは、公開されているSuno AIプレイリストのトラックをMP3・WAVで保存できる無料Webツールです。プレイリストのリンク（suno.com/playlist/&lt;id&gt;）またはプレイリストIDがあれば利用でき、MP3はログイン不要、WAVはご自身のSuno Pro/Premierセッションを使用します。ご自身が作った曲、または利用許諾を得た曲のバックアップ・個人視聴・後処理を想定しています。</p>
+
+          <h2>サービスが実際に行うこと</h2>
+          <ul>
+            <li><strong>公開プレイリストのみ対応</strong>：プレイリスト情報はSunoの公開APIから取得するため、ログインなしで誰でも開けるプレイリストが対象です。非公開プレイリストは、Proクッキーの有無にかかわらず対応していません。</li>
+            <li><strong>MP3はログイン不要</strong>：音声はSunoのCDNから当サーバー経由でブラウザへストリーミングされ、サーバーには保存されません。ZIPはお使いのブラウザ内で作成されます。</li>
+            <li><strong>WAVはご自身のProセッションを使用</strong>：ご自身が貼り付けたSunoクッキーで、SunoにWAV変換を依頼します。どのトラックを変換するかはSunoが決めます。</li>
+          </ul>
 
           <h2>運営ミッション</h2>
-          <p>サブスクリプション型のAI音楽サービスは、利用者が生成した成果物への永続的なアクセスを保証しません。料金プランの変更・ポリシー変更・サービス終了などにより、自分自身が作った作品にアクセスできなくなるリスクがあります。SunoDownは、このリスクを下げ、Suno Pro/Premier加入者が自分のトラックを自分のディスクに安全に保管できる最もシンプルな経路を提供します。</p>
+          <p>サブスクリプション型のAI音楽サービスは、利用者が生成した成果物への永続的なアクセスを保証しません。料金プランの変更・ポリシー変更・サービス終了などにより、作った曲にアクセスできなくなるリスクがあります。SunoDownは、このリスクを下げ、自分の曲を自分のディスクに保管したい人に最もシンプルな経路を提供することを目指しています。</p>
 
           <h2>なぜ作ったのか</h2>
           <ul>
             <li>Suno公式UIはトラックごとの個別ダウンロードのみで、プレイリスト一括ダウンロード機能がありません。</li>
-            <li>インターネット接続が不安定な環境でも、自分が作った音楽を聴きたいという需要があります。</li>
+            <li>インターネット接続が不安定な環境でも、オフラインで音楽を聴きたいという需要があります。</li>
             <li>DAW（Logic、Ableton、FL Studioなど）でマスタリング・ミキシング・後処理を行うには、ロスレスのWAVマスターが必要です。</li>
-            <li>自分の創作成果物を長期アーカイブや外部バックアップ媒体に保管する権利は、制作者にあります。</li>
+            <li>ダウンロードしたファイルの中身を確認したいときのために、ブラウザ内で動作するオーディオツールキットを併せて提供しています。</li>
           </ul>
 
           <h2>責任ある利用の原則</h2>
           <ul>
-            <li><strong>自分の作品を最優先</strong>: 自分が生成したトラック、自分のアカウントでアクセスできるプレイリストのみをダウンロードしてください。</li>
-            <li><strong>個人利用に限定</strong>: ダウンロードしたファイルは、個人での聴取・バックアップ・自分のコンテンツの後処理にのみご利用ください。</li>
-            <li><strong>WAVはPro加入者のみ</strong>: WAV変換はSuno Pro/Premier加入者のみが利用できます。本ツールはこの権限を回避しません。</li>
-            <li><strong>再配布・商用の濫用は不可</strong>: 他者の作品を自分のものとして再アップロードしたり、無断で商用利用したりすることは本ツールの目的ではありません。</li>
-            <li><strong>著作権の尊重</strong>: 音楽の著作権は各制作者に帰属します。利用者は自国の法律、Sunoの利用規約、適用される著作権ルールを遵守する責任があります。</li>
+            <li><strong>ご自身の曲、または利用許諾を得た曲</strong>：SunoDownはトラックの所有者を技術的に確認できないため、利用に関する責任は利用者にあり、Sunoの利用規約が適用されます。</li>
+            <li><strong>個人利用に限定</strong>：ダウンロードしたファイルは、個人での視聴・バックアップ・ご自身のコンテンツの後処理にご利用ください。</li>
+            <li><strong>WAVにはPro/Premierアカウントが必要</strong>：WAV変換はSuno Pro/Premierアカウントでのみ可能で、本ツールはこの権限を回避しません。</li>
+            <li><strong>再配布・商用の濫用は不可</strong>：他者の作品を自分のものとして再アップロードしたり、無断で商用利用したりすることは本ツールの目的ではありません。</li>
+            <li><strong>著作権の尊重</strong>：権利はSunoの規約と各制作者に左右されます。利用者は自国の法律、Sunoの利用規約、適用される著作権ルールを遵守する責任があります。SunoDownは非公式ツールでSunoのダウンロード経路ではないため、商用利用やリリース用のファイルはSunoから直接ダウンロードしてください（<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Sunoの規約</a>）。</li>
           </ul>
 
+          <h2>オーディオツールキット</h2>
+          <p><a href="/ja/tools">オーディオツールキット</a>は、お手元のMP3・WAVファイルを分析（形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラム）し、2つのファイルを並べて比較できるツールです。ファイルはすべてブラウザ内で処理され、アップロードされることはありません。ホーム画面では、読み込んだプレイリストの曲情報をCSVでエクスポートすることもでき、こちらもブラウザ内で生成されます。</p>
+
           <h2>運営方法</h2>
-          <p>SunoDownは、匿名の個人が自費で運営する無料ツールです。会員登録・決済・アカウントシステムはありません。利用者のSunoでの活動やダウンロード履歴は収集・保存しません。ホスティング費用は、Google AdSense広告の収益と運営者の自己負担で賄っています。</p>
+          <p>SunoDownは、匿名の個人が自費で運営する無料ツールです。会員登録・決済・アカウントシステムはなく、データベースもなく、音声ファイルも保存しません。ただし、ホスティング（Fly.io）のログには、リクエストされたプレイリストやSunoのURLが記録されることがあります。ホスティング費用は、Google AdSense広告の収益と運営者の自己負担で賄っています。可用性は保証しておらず、Suno側の変更により機能が一時的に動作しなくなることがあります。</p>
 
           <h2>サイトの運営・管理方針</h2>
           <ul>
@@ -427,18 +454,19 @@
           </ul>
 
           <h2>Suno AIとの関係</h2>
-          <p>SunoDownはSuno AI（suno.com）とは無関係の独立サービスです。Sunoの名称・ロゴ・サービスマークは識別目的のみで使用しており、Suno AIによる本ツールの後援・承認・審査は受けていません。本ツールは、利用者が自ら提供したSunoクッキーを用いて、利用者の代わりにsuno.comへリクエストをプロキシするのみで、Sunoのセキュリティ・認証・権限システムを回避するものではありません。</p>
+          <p>SunoDownはSuno AI（suno.com）とは無関係の独立サービスです。Sunoの名称・ロゴ・サービスマークは識別目的のみで使用しており、Suno AIによる本ツールの後援・承認・審査は受けていません。本ツールは、公開プレイリストとSunoの公開CDNの音声を取得し、WAVの場合にのみ、利用者が自ら提供したSunoクッキーを用いて利用者の代わりにSunoへリクエストを送るのみで、Sunoのセキュリティ・認証・権限システムを回避するものではありません。</p>
 
           <h2>技術的な概要</h2>
           <ul>
             <li>オープンなWeb技術で構築: React + Express + Node.js</li>
             <li>Fly.io 東京リージョンで運用 — 日本・韓国の利用者に低遅延で応答</li>
-            <li>Suno Proクッキーはサーバーメモリにのみ一時保持 — 詳細は <a href="/privacy">プライバシーポリシー</a> をご参照ください</li>
+            <li>Suno ProクッキーはブラウザのlocalStorageとサーバーメモリにのみ保持（サーバーのディスクには書き込みません） — 詳細は <a href="/privacy">プライバシーポリシー</a> をご参照ください</li>
             <li>多言語UI: 한국어 / English / 日本語</li>
           </ul>
 
           <h2>更新履歴</h2>
           <ul>
+            <li><strong>2026-12-07</strong> — 概要・FAQ・利用規約・プライバシーポリシー・ガイドの説明を実際の動作（公開プレイリストのみ対応、MP3はログイン不要、WAVはご自身のProセッション、サーバーログの明記）に合わせて訂正し、オーディオツールキットの案内を追加</li>
             <li><strong>2026-10-08</strong> — お問い合わせページ（日・英・韓）を新設、存在しないURLに正式な404ページを返すよう修正、ホームと利用規約に著作権・利用責任の案内と権利者による報告手続を追加、プライバシーポリシーの広告クッキーに関する記載を更新</li>
             <li><strong>2026-06-07</strong> — ホーム画面の読み込み中に起きていたレイアウトのずれを解消、ブログ記事に実際に使ってみた経験と実際の画面のスクリーンショットを追加</li>
             <li><strong>2026-06-06</strong> — ブログ記事のSunoの料金・利用規約に関する記述を、実際の料金ページ・利用規約と照合して訂正、各記事に解説図を追加</li>

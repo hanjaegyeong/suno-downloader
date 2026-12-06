@@ -72,14 +72,14 @@
         { "@type": "HowToTool", "name": "SunoDown (suno-down.com)" }
       ],
       "supply": [
-        { "@type": "HowToSupply", "name": "A Suno AI playlist URL" }
+        { "@type": "HowToSupply", "name": "A public Suno AI playlist URL" }
       ],
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "Copy the Suno playlist URL",
-          "text": "Open suno.com in your browser, navigate to the playlist you want to save, and copy the URL from the address bar. The format is https://suno.com/playlist/<id>.",
+          "text": "Open suno.com in your browser, navigate to the public playlist you want to save, and copy the URL from the address bar. The format is https://suno.com/playlist/<id>. Private playlists are not supported.",
           "url": "https://suno-down.com/guide/how-to-download-suno-playlist#step-1"
         },
         {
@@ -100,7 +100,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Choose MP3 (free) or WAV (Pro)",
-          "text": "Pick MP3 for instant free downloads, or WAV for lossless audio. WAV downloads require a Suno Pro or Premier account cookie — see the Pro cookie setup guide if you want lossless files.",
+          "text": "Pick MP3 for instant free downloads, or WAV for lossless audio. WAV downloads require your own Suno Pro or Premier account cookie — see the Pro cookie setup guide if you want lossless files.",
           "url": "https://suno-down.com/guide/how-to-download-suno-playlist#step-4"
         },
         {
@@ -327,7 +327,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/blog">Blog</a><a href="/guide/how-to-download-suno-playlist" aria-current="page">Guides</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
             <nav class="lang-switch" aria-label="Language">
               <a href="/guide/how-to-download-suno-playlist" class="current" hreflang="en">EN</a>
               <a href="/ko/guide/how-to-download-suno-playlist" hreflang="ko">한국어</a>
@@ -342,30 +342,30 @@
       <div class="wrap">
         <article>
           <h1>How to Download a Suno AI Playlist (Free MP3 &amp; WAV)</h1>
-          <p class="lede">A five-step walkthrough to save every track from any Suno AI playlist using <a href="/">SunoDown</a> — free, no sign-up, with optional lossless WAV via Suno Pro. It assumes the tracks are your own Suno creations, saved for personal use.</p>
-          <p class="meta">Updated: 2026-10-08 · Reading time ~3 min · Tools: web browser, SunoDown</p>
+          <p class="lede">A five-step walkthrough to save every track from any Suno AI playlist using <a href="/">SunoDown</a> — free for MP3 with no sign-up, and optional lossless WAV through your own Suno Pro account. It works with public playlist links and is meant for songs you made or have permission to use, saved for personal use.</p>
+          <p class="meta">Updated: 2026-12-07 · Reading time ~3 min · Tools: web browser, SunoDown</p>
 
           <h2>Before you start</h2>
-          <p>You need exactly two things: a Suno AI playlist URL (e.g. <code>https://suno.com/playlist/&lt;id&gt;</code>) and a modern browser. MP3 downloads are completely free and require no account. WAV downloads require a Suno Pro or Premier subscription cookie, covered in step 4.</p>
+          <p>You need exactly two things: the link to a <strong>public</strong> Suno AI playlist (e.g. <code>https://suno.com/playlist/&lt;id&gt;</code>) and a modern browser. Private playlists are not supported. MP3 downloads are free and require no account. WAV downloads require a Suno Pro or Premier subscription cookie, covered in step 4.</p>
 
           <h2>The five steps</h2>
 
           <section class="step" id="step-1">
             <span class="step-num">Step 1</span>
             <h3>Copy the Suno playlist URL</h3>
-            <p>Open <a href="https://suno.com" target="_blank" rel="noopener noreferrer">suno.com</a> in your browser, navigate to the playlist you want to save, and copy the address bar URL. It will look like <code>https://suno.com/playlist/fe85c062-…</code>. Public, unlisted, and your own playlists all work — as long as you can open the URL in a browser, SunoDown can read it.</p>
+            <p>Open <a href="https://suno.com" target="_blank" rel="noopener noreferrer">suno.com</a> in your browser, navigate to the playlist you want to save, and copy the address bar URL. It will look like <code>https://suno.com/playlist/fe85c062-…</code>. SunoDown reads public playlists, even ones that are not yours. It does not use your Suno login to read playlists, so a private playlist will not load, with or without a Pro cookie. If you can only open the playlist while logged in, make it public on Suno first or download from Suno directly. Paste the playlist link, not a single-song link.</p>
           </section>
 
           <section class="step" id="step-2">
             <span class="step-num">Step 2</span>
             <h3>Paste the URL into SunoDown</h3>
-            <p>Open <a href="/">suno-down.com</a> and paste the copied URL into the input field on the homepage. SunoDown also accepts the bare playlist ID (the UUID after <code>/playlist/</code>) if you prefer to paste only that.</p>
+            <p>Open <a href="/">suno-down.com</a> and paste the copied URL into the input field on the homepage. SunoDown also accepts the bare playlist ID (the UUID after <code>/playlist/</code>). In fact it simply looks for that UUID in whatever you paste, so a single-song link will be misread as a playlist ID and fail to load.</p>
           </section>
 
           <section class="step" id="step-3">
             <span class="step-num">Step 3</span>
             <h3>Click &quot;Load&quot; to fetch the tracks</h3>
-            <p>Press the <strong>Load</strong> button. SunoDown queries the Suno API on your behalf and renders every track with its title, artist, cover image, and duration. Large playlists are paginated automatically.</p>
+            <p>Press the <strong>Load</strong> button. SunoDown queries Suno&rsquo;s public playlist API and renders every track with its title, artist, cover image, and duration. Large playlists are paginated automatically.</p>
           </section>
 
           <section class="step" id="step-4">
@@ -373,8 +373,8 @@
             <h3>Choose MP3 (free) or WAV (Suno Pro)</h3>
             <p>Use the format toggle above the track list:</p>
             <ul>
-              <li><strong>MP3</strong> — compressed AAC/MP3 audio, free for every track, no account required.</li>
-              <li><strong>WAV</strong> — lossless 16-bit/44.1 kHz audio. Requires linking your Suno Pro or Premier <code>__client</code> cookie. The cookie is held in server memory only and never written to disk.</li>
+              <li><strong>MP3</strong> — compressed audio, no account required. The audio comes from Suno&rsquo;s CDN, streamed through our server without being stored.</li>
+              <li><strong>WAV</strong> — lossless audio. Requires linking your own Suno Pro or Premier <code>__client</code> cookie. The cookie is saved in your browser and held in server memory only (not written to disk by our code). Suno decides which tracks it will convert for your account, in practice your own tracks, so WAV may fail for tracks that are not yours.</li>
             </ul>
             <p>If you choose WAV without linking Pro, SunoDown shows a banner with a one-click setup modal.</p>
           </section>
@@ -382,7 +382,17 @@
           <section class="step" id="step-5">
             <span class="step-num">Step 5</span>
             <h3>Download one by one — or grab the whole ZIP</h3>
-            <p>Each track has its own download button. To save several of your tracks in one file, click <strong>Download All as ZIP</strong>: SunoDown fetches the files, packs them into a single archive in the browser, and triggers a download. Larger archives naturally take longer to build.</p>
+            <p>Each track has its own download button. To save several tracks in one file, click <strong>Download All as ZIP</strong>: SunoDown fetches the files, packs them into a single archive in the browser, and triggers a download. Larger archives naturally take longer to build.</p>
+          </section>
+          <section class="step" id="troubleshooting">
+            <span class="step-num">If it fails</span>
+            <h3>The playlist will not load, or some tracks fail</h3>
+            <ul>
+              <li><strong>Invalid link or &ldquo;no tracks&rdquo;</strong>: check that you pasted a playlist link (or ID), not a song link, and that the playlist is public and not empty.</li>
+              <li><strong>Server error</strong>: Suno may be rate-limiting or temporarily unavailable. Wait a minute and press Load again.</li>
+              <li><strong>Some tracks failed</strong>: the status message shows the success and failure counts. Retry the failed tracks with their own download buttons.</li>
+              <li><strong>WAV fails or the Pro cookie expired</strong>: reconnect your cookie (see the <a href="/guide/suno-pro-cookie-setup">cookie setup guide</a>) and try again; WAV is only available for tracks Suno will convert for your account.</li>
+            </ul>
           </section>
 
           <div class="cta">
@@ -396,16 +406,16 @@
             <dd>Yes. MP3 downloads — including the ZIP option — are free with no account. Only lossless WAV downloads require an existing Suno Pro or Premier subscription (the cost is on Suno&rsquo;s side, not ours).</dd>
 
             <dt>Does SunoDown store my Suno cookie?</dt>
-            <dd>The <code>__client</code> cookie you paste is held in server memory only and discarded on logout, session expiry, or server restart. It is never written to a database or log. See the <a href="/privacy">privacy policy</a> for details.</dd>
+            <dd>If you use WAV, the <code>__client</code> cookie you paste is saved in your browser (localStorage) and sent to our server, which holds it in memory only and discards it on disconnect, session expiry, or server restart. Our code does not write it to a database or log. Server logs may record the Suno URLs requested. See the <a href="/privacy">privacy policy</a> for details.</dd>
 
             <dt>What happens if some tracks fail to download?</dt>
             <dd>The ZIP is still built from the tracks that succeeded, and the status message shows how many succeeded and how many failed. If no track succeeds, no ZIP is created. You can retry a failed track with its own download button.</dd>
 
             <dt>Why does WAV need a Pro account?</dt>
-            <dd>Suno serves lossless WAV only to authenticated Pro/Premier sessions. SunoDown can only proxy what your account already has access to — it cannot bypass that gate.</dd>
+            <dd>Suno offers WAV conversion only to Pro/Premier accounts, and SunoDown uses your own session to request it. It cannot bypass that gate.</dd>
 
             <dt>What about copyright?</dt>
-            <dd>Music generated on Suno is governed by Suno&rsquo;s terms. Use SunoDown for personal copies of your own playlists or content you have the right to download. See the <a href="/terms">terms of service</a>.</dd>
+            <dd>Music generated on Suno is governed by Suno&rsquo;s terms. Use SunoDown for personal copies of songs you made or have permission to use; SunoDown cannot verify ownership, so that responsibility is yours. See the <a href="/terms">terms of service</a>. SunoDown is an unofficial tool and is not a download channel provided by Suno. Suno&rsquo;s current Terms tie commercial use to downloads made through Suno&rsquo;s own channels and prohibit obtaining copies by other means, so for releases or monetization, download directly from Suno (see <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno&rsquo;s Terms</a>) and treat SunoDown copies as personal reference or backup.</dd>
           </dl>
 
           <h2>Related</h2>

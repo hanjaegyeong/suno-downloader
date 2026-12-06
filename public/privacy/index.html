@@ -199,12 +199,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site">
-              <a href="/ko/blog" data-nav="blog">블로그</a>
-              <a href="/ko/guide/how-to-download-suno-playlist" data-nav="guide">가이드</a>
-              <a href="/ko/faq" data-nav="faq">FAQ</a>
-              <a href="/about" data-nav="about">소개</a>
-            </nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
             <select class="lang-select" id="langSelect" aria-label="Language">
               <option value="ko">한국어</option>
               <option value="en">English</option>
@@ -221,25 +216,27 @@
         <!-- ───────── 한국어 ───────── -->
         <article class="lang-block" data-lang="ko" lang="ko">
           <h1>개인정보 처리 방침</h1>
-          <p class="effective">시행일: 2026년 10월 25일 · suno-down.com</p>
+          <p class="effective">시행일: 2026년 12월 7일 · suno-down.com</p>
 
-          <p>SunoDown(이하 "본 서비스")은 Suno AI 플레이리스트를 MP3·WAV 파일로 다운로드할 수 있는 무료 웹 도구입니다. 본 방침은 본 서비스가 어떤 정보를 처리하는지, 그 정보를 어떻게 보호하는지를 설명합니다.</p>
+          <p>SunoDown(이하 "본 서비스")은 공개된 Suno AI 플레이리스트를 MP3·WAV 파일로 다운로드할 수 있는 무료 웹 도구이며, 브라우저에서 동작하는 오디오 툴킷을 함께 제공합니다. 본 방침은 본 서비스가 어떤 정보를 처리하는지, 그 정보를 어떻게 보호하는지를 설명합니다.</p>
 
           <h2>1. 수집하는 정보</h2>
           <ul>
-            <li><strong>Suno Pro 쿠키 (선택)</strong>: WAV 다운로드를 사용할 때 사용자가 직접 입력한 <code>__client</code> 쿠키 값. 서버 메모리에만 임시 저장되며 데이터베이스나 파일에 기록되지 않습니다.</li>
-            <li><strong>세션 식별자</strong>: 서버가 발급한 일회성 세션 ID. 서버 재시작·세션 만료·명시적 로그아웃 시 폐기됩니다.</li>
-            <li><strong>플레이리스트 URL</strong>: 사용자가 직접 입력한 Suno 플레이리스트 URL. 요청 처리 중에만 사용되며 저장되지 않습니다.</li>
-            <li><strong>접속 로그</strong>: 호스팅 인프라(Fly.io) 기본 로그 — IP 주소, User-Agent, 요청 경로·시각. 보안·디버깅 목적으로 단기 보관됩니다.</li>
-            <li><strong>브라우저 로컬 스토리지</strong>: 언어 설정, 사용자 동의 시 Suno 쿠키 자동 재접속용 키. 사용자 브라우저에만 저장됩니다.</li>
+            <li><strong>Suno Pro 쿠키 (선택, WAV 전용)</strong>: WAV 다운로드를 사용할 때 사용자가 직접 입력한 <code>__client</code> 쿠키 값. 사용자의 브라우저 로컬 스토리지에 저장되고 서버로 전송되며, 서버에서는 Suno 세션 갱신을 위해 메모리에만 보관합니다(서버 코드가 디스크나 데이터베이스에 기록하지 않음). MP3 다운로드에는 쿠키가 필요 없습니다.</li>
+            <li><strong>세션 식별자</strong>: WAV 사용 시 서버가 발급한 세션 ID(브라우저 로컬 스토리지에도 저장). 서버 재시작·세션 만료·명시적 연결 해제 시 서버에서 폐기됩니다.</li>
+            <li><strong>플레이리스트 ID와 요청 대상 URL</strong>: 사용자가 입력한 플레이리스트 ID로 서버가 Suno에 요청하며, 서버는 이를 데이터베이스에 저장하지 않지만 서버 로그에는 요청 대상 URL(플레이리스트·오디오·WAV 변환 주소)이 출력될 수 있습니다.</li>
+            <li><strong>접속·서버 로그</strong>: 호스팅 인프라(Fly.io) 기본 로그 — IP 주소, User-Agent, 요청 경로·시각 — 와 애플리케이션 로그(위의 요청 대상 URL 등). 쿠키 값은 로그에 기록하지 않도록 작성되어 있으며, 보안·디버깅 목적으로 호스팅 정책에 따라 보관됩니다.</li>
+            <li><strong>브라우저 로컬 스토리지</strong>: 언어 설정, 그리고 WAV 연결 시 Suno 쿠키와 세션 ID(다음 방문 시 자동 재접속용). 사용자 브라우저에만 저장됩니다.</li>
+            <li><strong>오디오 툴킷의 로컬 파일</strong>: 오디오 분석기·비교 도구에서 선택한 MP3/WAV 파일은 전부 사용자의 브라우저에서 처리되며 서버로 업로드되지 않습니다.</li>
+            <li><strong>CSV 내보내기</strong>: 이미 불러온 플레이리스트 정보로 브라우저에서 생성되며 서버로 전송되지 않습니다.</li>
             <li><strong>광고 관련 정보 (Google 수집)</strong>: Google AdSense가 광고 게재를 위해 쿠키·기기 식별자·IP 주소·방문 페이지 URL 등을 수집할 수 있습니다. 이 정보는 Google이 직접 처리하며, 운영자는 개별 사용자를 식별할 수 있는 정보를 Google로부터 제공받지 않습니다. 자세한 내용은 6항을 참고하세요.</li>
             <li><strong>이용 통계 (Google Analytics)</strong>: 방문 페이지, 유입 경로(검색어·참조 사이트), 기기·브라우저 종류, 대략적인 지역(국가·도시), 방문 횟수와 체류 시간. 쿠키로 브라우저를 구분하지만 이름·이메일 등 개인을 식별하는 정보는 수집하지 않습니다.</li>
           </ul>
 
           <h2>2. 정보 사용 목적</h2>
           <ul>
-            <li>Suno 플레이리스트 메타데이터·오디오 파일 다운로드 요청을 사용자 명의로 suno.com에 프록시</li>
-            <li>WAV 변환 요청 및 변환 완료 폴링 (Suno Pro 사용자)</li>
+            <li>공개 Suno 플레이리스트 메타데이터·오디오 다운로드 요청을 Suno로 중계 (오디오 파일은 서버에 저장하지 않음)</li>
+            <li>WAV 변환 요청 및 변환 완료 폴링 (사용자 본인의 Suno Pro/Premier 세션 사용)</li>
             <li>오디오·이미지 스트리밍 다운로드 (CDN 호스트 화이트리스트 검증 포함)</li>
             <li>다국어 UI 설정 유지</li>
             <li>운영비 충당을 위한 광고 게재 (Google AdSense)</li>
@@ -248,8 +245,8 @@
 
           <h2>3. 정보 보관 및 삭제</h2>
           <ul>
-            <li><strong>Suno 쿠키</strong>: 서버 메모리에만 보관. 세션 종료·서버 재시작·"연결 해제" 클릭 시 즉시 삭제. 데이터베이스 미저장.</li>
-            <li><strong>접속 로그</strong>: Fly.io 호스팅 인프라 정책에 따라 단기 보관 후 자동 삭제.</li>
+            <li><strong>Suno 쿠키</strong>: 서버에서는 메모리에만 보관하며 "연결 해제" 클릭·서버 재시작 시 삭제되고, 세션이 갱신되지 않은 채 약 2시간이 지나면 정리됩니다. 데이터베이스·디스크에는 저장하지 않습니다. 브라우저에 저장된 사본은 "연결 해제" 또는 브라우저 설정에서 삭제할 수 있습니다.</li>
+            <li><strong>접속·서버 로그</strong>: Fly.io 호스팅 인프라의 정책에 따라 보관됩니다.</li>
             <li><strong>로컬 스토리지</strong>: 사용자 브라우저에 저장되며, 사용자가 브라우저 설정에서 언제든 삭제할 수 있습니다.</li>
             <li><strong>광고 쿠키</strong>: Google 등 광고 사업자의 정책에 따라 보관되며, 사용자가 브라우저 설정에서 언제든 삭제하거나 차단할 수 있습니다.</li>
             <li><strong>이용 통계</strong>: Google Analytics에 최대 14개월 보관된 뒤 자동 삭제됩니다. 분석 쿠키(<code>_ga</code>)는 최대 2년간 브라우저에 남으며 언제든 삭제할 수 있습니다.</li>
@@ -257,7 +254,7 @@
 
           <h2>4. 제3자 제공·이용</h2>
           <ul>
-            <li><strong>Suno AI (suno.com)</strong>: 사용자가 입력한 쿠키를 사용하여 사용자 명의로 suno.com에 메타데이터·오디오 요청을 프록시합니다. 이는 사용자가 직접 suno.com과 통신하는 것과 동등합니다. 본 서비스는 사용자의 Suno 활동을 저장하지 않습니다.</li>
+            <li><strong>Suno AI (suno.com)</strong>: 공개 플레이리스트 메타데이터와 오디오는 로그인 없이 Suno에서 가져옵니다. WAV를 사용할 때만 사용자가 입력한 쿠키로 사용자 명의의 요청을 Suno에 보냅니다. 본 서비스는 사용자의 Suno 활동 내역을 별도로 저장하지 않지만, 위에서 설명한 서버 로그는 남을 수 있습니다.</li>
             <li><strong>Cloudflare</strong>: 도메인 등록·일부 트래픽 라우팅을 담당합니다.</li>
             <li><strong>Google AdSense</strong>: 본 서비스는 운영비 충당을 위해 Google AdSense 광고를 게재합니다. Google은 광고 게재와 성과 측정을 위해 쿠키·기기 식별자·페이지 URL 등을 처리합니다. 광고 쿠키와 맞춤 광고 해제 방법은 6항에서 설명합니다.</li>
             <li><strong>Google Analytics</strong>: 방문 통계를 집계하기 위해 사용합니다. Google은 분석 쿠키로 방문 정보를 처리하며, 운영자는 개인을 식별할 수 없는 집계 통계만 확인합니다.</li>
@@ -268,7 +265,7 @@
 
           <h2>5. 쿠키 및 로컬 스토리지</h2>
           <ul>
-            <li><code>__client</code> (Suno 쿠키): 사용자가 명시적으로 입력해 WAV 다운로드에 사용. 서버 메모리에만 보관.</li>
+            <li><code>__client</code> (Suno 쿠키): 사용자가 명시적으로 입력해 WAV 다운로드에 사용. 서버에서는 메모리에만 보관.</li>
             <li><code>suno_clerk_cookie</code>, <code>suno_session_id</code> (로컬 스토리지): 다음 방문 시 자동 재접속을 위해 사용자 브라우저에만 저장.</li>
             <li><code>sunodown-lang</code> (로컬 스토리지): 선택한 UI 언어를 기억하기 위해 사용.</li>
             <li>Google 광고 쿠키 (제3자 쿠키): Google과 파트너가 광고 게재·노출 빈도 제한·성과 측정·맞춤 광고를 위해 설정합니다. 6항을 참고하세요.</li>
@@ -301,7 +298,7 @@
 
           <h2>9. 정책 변경</h2>
           <p>본 방침이 변경될 경우 본 페이지 상단의 시행일을 갱신하여 공지합니다. 중요한 변경은 메인 페이지 또는 적절한 위치에 공지할 수 있습니다.</p>
-          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 광고(Google AdSense)·광고 쿠키 고지 갱신 · 2026-10-25 이용 통계(Google Analytics) 고지 추가</p>
+          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 광고(Google AdSense)·광고 쿠키 고지 갱신 · 2026-10-25 이용 통계(Google Analytics) 고지 추가 · 2026-12-07 실제 데이터 흐름에 맞춰 쿠키 저장 위치·서버 로그·오디오 툴킷(로컬 처리)·CSV 내보내기 고지 수정</p>
 
           <h2>10. 문의</h2>
           <p>본 방침이나 개인정보 처리에 관한 문의는 다음으로 연락해 주세요: <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a></p>
@@ -313,25 +310,27 @@
         <!-- ───────── English ───────── -->
         <article class="lang-block" data-lang="en" lang="en">
           <h1>Privacy Policy</h1>
-          <p class="effective">Effective: October 25, 2026 · suno-down.com</p>
+          <p class="effective">Effective: December 7, 2026 · suno-down.com</p>
 
-          <p>SunoDown ("the Service") is a free web tool that lets you download Suno AI playlists as MP3 or WAV files. This policy explains what information the Service handles and how it is protected.</p>
+          <p>SunoDown ("the Service") is a free web tool that lets you download public Suno AI playlists as MP3 or WAV files, and also offers an audio toolkit that runs in your browser. This policy explains what information the Service handles and how it is protected.</p>
 
           <h2>1. Information We Handle</h2>
           <ul>
-            <li><strong>Suno Pro cookie (optional)</strong>: The <code>__client</code> cookie value you paste in to enable WAV downloads. Stored only in server memory; never written to a database or file.</li>
-            <li><strong>Session identifier</strong>: A one-time session ID issued by the server. Discarded on server restart, session expiry, or explicit disconnect.</li>
-            <li><strong>Playlist URL</strong>: The Suno playlist URL you paste. Used only for the request in progress and not persisted.</li>
-            <li><strong>Access logs</strong>: Default hosting-infrastructure (Fly.io) logs — IP address, User-Agent, request path and timestamp. Retained briefly for security and debugging.</li>
-            <li><strong>Browser localStorage</strong>: Language preference and, if you opt in, keys used to re-establish your Suno cookie on next visit. Stored only in your browser.</li>
+            <li><strong>Suno Pro cookie (optional, WAV only)</strong>: The <code>__client</code> cookie value you paste in to enable WAV downloads. It is saved in your browser&rsquo;s localStorage and sent to our server, which keeps it in memory only to refresh a Suno session (our code does not write it to disk or a database). MP3 downloads need no cookie.</li>
+            <li><strong>Session identifier</strong>: A session ID issued by the server when you use WAV (also kept in your browser&rsquo;s localStorage). Discarded on the server on restart, session expiry, or explicit disconnect.</li>
+            <li><strong>Playlist ID and request target URLs</strong>: The playlist ID you enter is used by our server to query Suno. We do not store it in a database, but server logs may print the target URLs (playlist, audio, and WAV-conversion addresses).</li>
+            <li><strong>Access &amp; server logs</strong>: Default hosting-infrastructure (Fly.io) logs — IP address, User-Agent, request path and timestamp — plus application logs (such as the target URLs above). The code is written not to log cookie values. Logs are kept for security and debugging according to the hosting provider&rsquo;s policy.</li>
+            <li><strong>Browser localStorage</strong>: Language preference and, when you connect WAV, your Suno cookie and session ID (used to reconnect on your next visit). Stored only in your browser.</li>
+            <li><strong>Local files in the Audio Toolkit</strong>: MP3/WAV files you select in the Audio Analyzer or Audio Compare tool are processed entirely in your browser and are never uploaded to our server.</li>
+            <li><strong>CSV export</strong>: Generated in your browser from playlist data already loaded; not sent to our server.</li>
             <li><strong>Advertising data (collected by Google)</strong>: Google AdSense may collect cookies, device identifiers, IP address, and the URL of the page you visit in order to serve ads. Google processes this information directly; the operator does not receive information from Google that identifies individual users. See Section 6 for details.</li>
             <li><strong>Usage statistics (Google Analytics)</strong>: Pages visited, how you arrived (search terms, referring sites), device and browser type, approximate location (country/city), number of visits, and time on site. A cookie distinguishes browsers, but no name, email, or other directly identifying information is collected.</li>
           </ul>
 
           <h2>2. How We Use Information</h2>
           <ul>
-            <li>To proxy playlist metadata and audio download requests to suno.com on your behalf</li>
-            <li>To trigger WAV conversion and poll for completion (Suno Pro users)</li>
+            <li>To relay public playlist metadata and audio download requests to Suno (audio files are not stored on our server)</li>
+            <li>To trigger WAV conversion and poll for completion (using your own Suno Pro/Premier session)</li>
             <li>To stream audio and image files through a host whitelist that blocks SSRF</li>
             <li>To remember your selected UI language</li>
             <li>To display ads that help cover running costs (Google AdSense)</li>
@@ -340,8 +339,8 @@
 
           <h2>3. Retention &amp; Deletion</h2>
           <ul>
-            <li><strong>Suno cookie</strong>: In server memory only. Deleted immediately on session end, server restart, or when you click "Disconnect". Never persisted.</li>
-            <li><strong>Access logs</strong>: Retained briefly per Fly.io hosting policy, then auto-deleted.</li>
+            <li><strong>Suno cookie</strong>: On the server, in memory only. Deleted when you click "Disconnect" or when the server restarts, and cleaned up after about 2 hours without a refresh. Not stored in a database or on disk. The copy in your browser can be removed with "Disconnect" or via browser settings.</li>
+            <li><strong>Access &amp; server logs</strong>: Kept according to the Fly.io hosting policy.</li>
             <li><strong>localStorage</strong>: Stays in your browser until you clear it via browser settings.</li>
             <li><strong>Advertising cookies</strong>: Retained according to the policies of Google and other ad vendors. You can delete or block them at any time in your browser settings.</li>
             <li><strong>Usage statistics</strong>: Kept in Google Analytics for up to 14 months, then deleted automatically. The analytics cookie (<code>_ga</code>) stays in your browser for up to 2 years and can be deleted at any time.</li>
@@ -349,7 +348,7 @@
 
           <h2>4. Third-Party Services</h2>
           <ul>
-            <li><strong>Suno AI (suno.com)</strong>: When you provide your Suno cookie, we proxy metadata and audio requests to suno.com on your behalf. This is functionally equivalent to you communicating with suno.com directly. We do not track your Suno activity.</li>
+            <li><strong>Suno AI (suno.com)</strong>: Public playlist metadata and audio are fetched from Suno without logging in. Only when you use WAV do we send requests to Suno on your behalf with the cookie you provided. We do not separately store a history of your Suno activity, but the server logs described above may exist.</li>
             <li><strong>Cloudflare</strong>: Used for domain registration and some traffic routing.</li>
             <li><strong>Google AdSense</strong>: The Service displays Google AdSense ads to help cover its running costs. Google processes cookies, device identifiers, and page URLs to serve and measure ads. Section 6 explains advertising cookies and how to opt out of personalized ads.</li>
             <li><strong>Google Analytics</strong>: Used to compile visit statistics. Google processes visit information through analytics cookies; the operator sees only aggregated statistics that do not identify individuals.</li>
@@ -360,7 +359,7 @@
 
           <h2>5. Cookies &amp; Local Storage</h2>
           <ul>
-            <li><code>__client</code> (Suno cookie): Provided explicitly by you for WAV downloads. Stored only in server memory.</li>
+            <li><code>__client</code> (Suno cookie): Provided explicitly by you for WAV downloads. Kept only in memory on the server.</li>
             <li><code>suno_clerk_cookie</code>, <code>suno_session_id</code> (localStorage): Stored in your browser only, used to auto-reconnect on your next visit.</li>
             <li><code>sunodown-lang</code> (localStorage): Remembers your UI language.</li>
             <li>Google advertising cookies (third-party cookies): Set by Google and its partners for ad delivery, frequency capping, measurement, and personalized advertising. See Section 6.</li>
@@ -393,7 +392,7 @@
 
           <h2>9. Changes</h2>
           <p>When this policy changes, the effective date at the top of this page will be updated. Material changes may be announced on the home page or another suitable location.</p>
-          <p>Revision history: 2026-05-18 initial version · 2026-10-08 advertising (Google AdSense) and ad-cookie disclosure updated · 2026-10-25 usage statistics (Google Analytics) disclosure added</p>
+          <p>Revision history: 2026-05-18 initial version · 2026-10-08 advertising (Google AdSense) and ad-cookie disclosure updated · 2026-10-25 usage statistics (Google Analytics) disclosure added · 2026-12-07 aligned with the actual data flow: where the cookie is stored, server logs, local-only Audio Toolkit processing, and CSV export</p>
 
           <h2>10. Contact</h2>
           <p>Questions about this policy or how data is handled? Reach us at <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a>.</p>
@@ -405,25 +404,27 @@
         <!-- ───────── 日本語 ───────── -->
         <article class="lang-block" data-lang="ja" lang="ja">
           <h1>プライバシーポリシー</h1>
-          <p class="effective">施行日: 2026年10月25日 · suno-down.com</p>
+          <p class="effective">施行日: 2026年12月7日 · suno-down.com</p>
 
-          <p>SunoDown（以下「本サービス」）は、Suno AIプレイリストをMP3・WAVで無料ダウンロードできるWebツールです。本ポリシーは、本サービスがどのような情報を扱い、どのように保護しているかを説明します。</p>
+          <p>SunoDown（以下「本サービス」）は、公開されているSuno AIプレイリストをMP3・WAVで無料ダウンロードできるWebツールであり、ブラウザ内で動作するオーディオツールキットも提供しています。本ポリシーは、本サービスがどのような情報を扱い、どのように保護しているかを説明します。</p>
 
           <h2>1. 取り扱う情報</h2>
           <ul>
-            <li><strong>Suno Pro クッキー（任意）</strong>: WAVダウンロードのために利用者が貼り付けた <code>__client</code> クッキーの値。サーバーメモリにのみ一時保存され、データベースやファイルには記録されません。</li>
-            <li><strong>セッション識別子</strong>: サーバーが発行する一時的なセッションID。サーバー再起動・セッション期限切れ・明示的なログアウト時に破棄されます。</li>
-            <li><strong>プレイリストURL</strong>: 利用者が入力したSunoプレイリストURL。処理中のみ使用され、保存されません。</li>
-            <li><strong>アクセスログ</strong>: ホスティング基盤（Fly.io）の標準ログ — IPアドレス、User-Agent、リクエストパス・時刻。セキュリティ・デバッグ目的で短期間のみ保持されます。</li>
-            <li><strong>ブラウザのlocalStorage</strong>: 言語設定および、同意した場合の自動再接続用キー。利用者のブラウザにのみ保存されます。</li>
+            <li><strong>Suno Pro クッキー（任意・WAV専用）</strong>: WAVダウンロードのために利用者が貼り付けた <code>__client</code> クッキーの値。利用者のブラウザのlocalStorageに保存されてサーバーへ送信され、サーバーではSunoセッションの更新のためメモリ上にのみ保持します（当方のコードがディスクやデータベースに書き込むことはありません）。MP3のダウンロードにクッキーは不要です。</li>
+            <li><strong>セッション識別子</strong>: WAV利用時にサーバーが発行するセッションID（ブラウザのlocalStorageにも保存）。サーバー再起動・セッション期限切れ・明示的な接続解除時にサーバー側で破棄されます。</li>
+            <li><strong>プレイリストIDとリクエスト先URL</strong>: 利用者が入力したプレイリストIDを使ってサーバーがSunoに問い合わせます。データベースには保存しませんが、サーバーログにはリクエスト先URL（プレイリスト・音源・WAV変換のアドレス）が出力されることがあります。</li>
+            <li><strong>アクセス・サーバーログ</strong>: ホスティング基盤（Fly.io）の標準ログ — IPアドレス、User-Agent、リクエストパス・時刻 — と、アプリケーションログ（上記のリクエスト先URLなど）。クッキーの値はログに出力しない実装ですが、ログはセキュリティ・デバッグ目的でホスティング事業者のポリシーに従って保持されます。</li>
+            <li><strong>ブラウザのlocalStorage</strong>: 言語設定、およびWAV接続時のSunoクッキーとセッションID（次回訪問時の自動再接続用）。利用者のブラウザにのみ保存されます。</li>
+            <li><strong>オーディオツールキットのローカルファイル</strong>: オーディオアナライザーや比較ツールで選択したMP3/WAVファイルは、すべて利用者のブラウザ内で処理され、サーバーにアップロードされることはありません。</li>
+            <li><strong>CSVエクスポート</strong>: 読み込み済みのプレイリスト情報からブラウザ内で生成され、サーバーには送信されません。</li>
             <li><strong>広告関連情報（Googleが収集）</strong>: Google AdSenseが広告配信のため、クッキー・端末識別子・IPアドレス・閲覧ページのURLなどを収集する場合があります。これらの情報はGoogleが直接処理し、運営者が個々の利用者を特定できる情報をGoogleから受け取ることはありません。詳細は第6項をご覧ください。</li>
             <li><strong>利用統計（Google Analytics）</strong>: 閲覧ページ、流入経路（検索語・参照元サイト）、端末・ブラウザの種類、おおよその地域（国・都市）、訪問回数と滞在時間。クッキーでブラウザを区別しますが、氏名・メールアドレスなど個人を特定する情報は収集しません。</li>
           </ul>
 
           <h2>2. 利用目的</h2>
           <ul>
-            <li>利用者の代わりにsuno.comへプレイリストメタデータ・音源リクエストをプロキシ</li>
-            <li>WAV変換リクエスト・完了ポーリング（Suno Pro利用者向け）</li>
+            <li>公開Sunoプレイリストのメタデータ・音源ダウンロードリクエストをSunoへ中継（音源ファイルはサーバーに保存しません）</li>
+            <li>WAV変換リクエスト・完了ポーリング（利用者ご自身のSuno Pro/Premierセッションを使用）</li>
             <li>ホスト許可リストによるSSRF防止付きの音源・画像ストリーミング</li>
             <li>選択した表示言語の保持</li>
             <li>運営費をまかなうための広告掲載（Google AdSense）</li>
@@ -432,8 +433,8 @@
 
           <h2>3. 保持・削除</h2>
           <ul>
-            <li><strong>Sunoクッキー</strong>: サーバーメモリにのみ保管。セッション終了・サーバー再起動・「接続解除」クリック時に即削除。データベースには保存されません。</li>
-            <li><strong>アクセスログ</strong>: Fly.ioのホスティングポリシーに従い短期間保持され、自動削除されます。</li>
+            <li><strong>Sunoクッキー</strong>: サーバーではメモリにのみ保管し、「接続解除」クリックまたはサーバー再起動で削除され、更新されないまま約2時間が経過すると破棄されます。データベースやディスクには保存しません。ブラウザに保存されたコピーは「接続解除」またはブラウザ設定から削除できます。</li>
+            <li><strong>アクセス・サーバーログ</strong>: Fly.ioのホスティングポリシーに従って保持されます。</li>
             <li><strong>localStorage</strong>: 利用者のブラウザに保存され、ブラウザ設定からいつでも削除できます。</li>
             <li><strong>広告クッキー</strong>: Googleなど広告事業者のポリシーに従って保持されます。利用者はブラウザ設定からいつでも削除・ブロックできます。</li>
             <li><strong>利用統計</strong>: Google Analyticsで最大14か月保持された後、自動削除されます。分析クッキー（<code>_ga</code>）は最大2年間ブラウザに残り、いつでも削除できます。</li>
@@ -441,7 +442,7 @@
 
           <h2>4. 第三者サービス</h2>
           <ul>
-            <li><strong>Suno AI (suno.com)</strong>: 利用者が提供したクッキーで、利用者の代わりにsuno.comへメタデータ・音源リクエストをプロキシします。これは利用者がsuno.comと直接通信することと機能的に同等です。本サービスはSuno上の活動を保存しません。</li>
+            <li><strong>Suno AI (suno.com)</strong>: 公開プレイリストのメタデータと音源は、ログインなしでSunoから取得します。WAVを利用する場合にのみ、利用者が提供したクッキーで利用者の代わりにSunoへリクエストを送ります。Suno上の活動履歴を別途保存することはありませんが、上記のサーバーログが残ることがあります。</li>
             <li><strong>Cloudflare</strong>: ドメイン登録および一部トラフィックのルーティングを行います。</li>
             <li><strong>Google AdSense</strong>: 本サービスは運営費をまかなうためGoogle AdSense広告を掲載しています。Googleは広告の配信と効果測定のため、クッキー・端末識別子・ページURLなどを処理します。広告クッキーとパーソナライズ広告の無効化方法は第6項で説明します。</li>
             <li><strong>Google Analytics</strong>: 訪問統計の集計に使用します。Googleは分析クッキーを通じて訪問情報を処理し、運営者は個人を特定できない集計統計のみを確認します。</li>
@@ -452,7 +453,7 @@
 
           <h2>5. クッキーおよびローカルストレージ</h2>
           <ul>
-            <li><code>__client</code>（Sunoクッキー）: WAVダウンロードのため利用者が明示的に入力。サーバーメモリにのみ保管。</li>
+            <li><code>__client</code>（Sunoクッキー）: WAVダウンロードのため利用者が明示的に入力。サーバーではメモリにのみ保管。</li>
             <li><code>suno_clerk_cookie</code>, <code>suno_session_id</code>（localStorage）: 次回訪問時の自動再接続のため、利用者のブラウザにのみ保存。</li>
             <li><code>sunodown-lang</code>（localStorage）: 表示言語の記憶用。</li>
             <li>Google広告クッキー（第三者クッキー）: Googleおよびパートナーが、広告配信・表示頻度の制御・効果測定・パーソナライズ広告のために設定します。第6項をご覧ください。</li>
@@ -485,7 +486,7 @@
 
           <h2>9. ポリシーの変更</h2>
           <p>本ポリシーが変更される場合、本ページ上部の施行日を更新して告知します。重要な変更はメインページなど適切な場所に告知することがあります。</p>
-          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 広告（Google AdSense）・広告クッキーに関する記載を更新 · 2026-10-25 利用統計（Google Analytics）に関する記載を追加</p>
+          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 広告（Google AdSense）・広告クッキーに関する記載を更新 · 2026-10-25 利用統計（Google Analytics）に関する記載を追加 · 2026-12-07 実際のデータの流れに合わせて、クッキーの保存場所・サーバーログ・オーディオツールキット（ローカル処理）・CSVエクスポートの記載を修正</p>
 
           <h2>10. お問い合わせ</h2>
           <p>本ポリシーや個人情報の取り扱いに関するお問い合わせは <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a> までご連絡ください。</p>

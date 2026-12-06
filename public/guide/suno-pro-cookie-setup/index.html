@@ -122,7 +122,7 @@
         {
           "@type": "Question",
           "name": "Is it safe to paste my Suno cookie into SunoDown?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The cookie is kept in server memory only and is never written to a database or log file. It is discarded immediately when you click Disconnect, when the session expires, or when the server restarts. The cookie does not contain your Suno password — it is a session token that Suno itself issued to your browser." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The cookie is saved in your browser’s localStorage and held in server memory only (our code never writes it to a database, log, or disk). It is removed from the server when you click Disconnect, when the session expires, or when the server restarts, and you can clear the browser copy via Disconnect or your browser settings. The cookie does not contain your Suno password — it is a session token that Suno itself issued to your browser. Still, treat it like a password: anyone holding it can act as your session, so disconnect when you are done and only use this on a service you trust." }
         },
         {
           "@type": "Question",
@@ -147,7 +147,7 @@
         {
           "@type": "Question",
           "name": "Will SunoDown be charged to my Suno account?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. SunoDown can only access what your existing Pro subscription already entitles you to — it cannot purchase credits, upgrade your plan, or make any change to your billing. It only calls the WAV conversion endpoint on tracks you can already play." }
+          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown does not purchase credits, upgrade your plan, or change your billing; it only asks Suno to convert tracks to WAV. Suno decides which tracks it will convert for your account, and it applies its own limits to your plan, so check Suno’s current terms and quotas." }
         }
       ]
     }
@@ -261,7 +261,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/blog">Blog</a><a href="/guide/how-to-download-suno-playlist" aria-current="true">Guides</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
             <nav class="lang-switch" aria-label="Language">
               <a href="/guide/suno-pro-cookie-setup" class="current" hreflang="en">EN</a>
               <a href="/ko/guide/suno-pro-cookie-setup" hreflang="ko">한국어</a>
@@ -276,11 +276,11 @@
       <div class="wrap">
         <article>
           <h1>Suno Pro Cookie Setup — Unlock Lossless WAV Downloads</h1>
-          <p class="lede">A practical setup walkthrough for linking your Suno Pro session to <a href="/">SunoDown</a>. No password is involved — just one session cookie. This page goes deeper than the in-app modal so you can decide whether to trust the flow. WAV export is part of the Pro plan you already pay for, so this guide is about exercising that entitlement on tracks you generated yourself — keeping a personal, lossless backup of your own library.</p>
-          <p class="meta">Updated: 2026-05-26 · Reading time ~3 min · Required: an active Suno Pro or Premier subscription on the same browser</p>
+          <p class="lede">A practical setup walkthrough for linking your Suno Pro session to <a href="/">SunoDown</a>. No password is involved — just one session cookie. This page goes deeper than the in-app modal so you can decide whether to trust the flow. WAV conversion is part of the Pro plan you already pay for. SunoDown uses your own session to ask Suno for it, and Suno decides which tracks it will convert for your account, in practice your own tracks. Use it for songs you made or have permission to use.</p>
+          <p class="meta">Updated: 2026-12-07 · Reading time ~3 min · Required: an active Suno Pro or Premier subscription on the same browser</p>
 
           <h2>Before you start</h2>
-          <p><strong>You only need this guide if you want WAV.</strong> MP3 downloads, including bulk ZIP, are free and require no cookie at all — see the <a href="/guide/how-to-download-suno-playlist">how-to guide</a> for that path. If you are not sure which format you want, the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV comparison</a> answers it in one page.</p>
+          <p><strong>You only need this guide if you want WAV.</strong> MP3 downloads, including bulk ZIP, are free and require no cookie at all, and only public playlists can be loaded either way (a Pro cookie does not unlock private playlists) — see the <a href="/guide/how-to-download-suno-playlist">how-to guide</a> for that path. If you are not sure which format you want, the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV comparison</a> answers it in one page.</p>
 
           <h2>The five steps</h2>
 
@@ -317,7 +317,7 @@
           <section class="step" id="step-5">
             <span class="step-num">Step 5</span>
             <h3>Switch the format toggle to WAV</h3>
-            <p>Load any playlist, switch the format toggle from MP3 to <strong>WAV</strong>, and download. Each WAV is triggered as a Suno conversion job and then streamed back to your browser — a few seconds per track. The ZIP bulk download works exactly the same way for the whole playlist.</p>
+            <p>Load any playlist, switch the format toggle from MP3 to <strong>WAV</strong>, and download. Each WAV is triggered as a Suno conversion job and then streamed back to your browser — a few seconds per track. The ZIP bulk download works exactly the same way for the whole playlist. If a track fails, Suno may have declined to convert it for your account; the status message shows how many failed.</p>
           </section>
 
           <div class="cta">
@@ -330,9 +330,9 @@
             <h3>The security model, in plain terms</h3>
             <ul>
               <li><strong>No password is involved.</strong> The <code>__client</code> cookie is the session token Suno&rsquo;s own login flow placed in your browser. SunoDown never sees your email or password.</li>
-              <li><strong>Stored in server memory only.</strong> The cookie is held in an in-process <code>Map</code> on the SunoDown server. It is never written to a database, never logged, never persisted to disk. A server restart deletes every connected session.</li>
+              <li><strong>Saved in your browser, held in server memory only.</strong> The cookie is saved in your browser&rsquo;s localStorage so it can reconnect on your next visit, and sent to the SunoDown server, where it is held in an in-process <code>Map</code>. Our code does not write it to a database, log it, or save it to disk. A server restart deletes every connected session, and a session that stops refreshing is cleaned up after about 2 hours.</li>
               <li><strong>Discarded the moment you disconnect.</strong> Clicking "Disconnect" in the Pro modal evicts the entry immediately. So does Suno-side session expiry or any explicit logout.</li>
-              <li><strong>Used for one thing.</strong> SunoDown calls Suno&rsquo;s WAV conversion endpoint on your behalf and refreshes a short-lived JWT every ~50 seconds. It does not browse, post, or modify your Suno account.</li>
+              <li><strong>Used for one thing.</strong> SunoDown calls Suno&rsquo;s WAV conversion endpoint on your behalf and refreshes a short-lived JWT every ~50 seconds. It does not browse, post, or modify your Suno account. (Hosting logs may record the Suno URLs requested, but not the cookie value.)</li>
               <li><strong>Receives the same access you already have.</strong> The cookie cannot grant SunoDown anything beyond what your subscription already allows. It cannot purchase credits or change your plan.</li>
             </ul>
             <p style="margin:14px 0 0;font-size:13.5px;color:var(--text-mute)">The full data-handling policy is in the <a href="/privacy">privacy policy</a>.</p>
@@ -355,7 +355,7 @@
             <dt>Connect succeeds but WAV downloads return 401</dt>
             <dd>The cookie is valid but the JWT lost sync mid-session. Click Disconnect, then Connect again — that triggers a clean refresh. If it repeats, log back into suno.com and copy a fresh cookie value.</dd>
 
-            <dt>"WAV download requires Suno Pro or Premier plan" after a successful Connect</dt>
+            <dt>"WAV download requires Suno Pro or Premier plan" when connecting</dt>
             <dd>Your billing tier is not detected as Pro. Verify at <a href="https://suno.com" target="_blank" rel="noopener noreferrer">suno.com</a> that the subscription is active and that you are signed in to the right account before copying the cookie again.</dd>
 
             <dt>Connection drops after a few minutes</dt>
@@ -368,7 +368,7 @@
           <h2>Frequently asked questions</h2>
           <dl class="faq">
             <dt>Is it safe to paste my Suno cookie into SunoDown?</dt>
-            <dd>The cookie is kept in server memory only and is never written to a database or log file. It is discarded immediately when you click Disconnect, when the session expires, or when the server restarts. The cookie does not contain your Suno password — it is a session token that Suno itself issued to your browser.</dd>
+            <dd>The cookie is saved in your browser&rsquo;s localStorage and held in server memory only (our code never writes it to a database, log, or disk). It is removed from the server when you click Disconnect, when the session expires, or when the server restarts, and you can clear the browser copy via Disconnect or your browser settings. The cookie does not contain your Suno password — it is a session token that Suno itself issued to your browser. Still, treat it like a password: anyone holding it can act as your session, so disconnect when you are done and only use this on a service you trust.</dd>
 
             <dt>Why can I not just enter my Suno email and password?</dt>
             <dd>Suno uses Clerk for authentication, which protects login with CAPTCHA and bot detection that a third party cannot bypass. SunoDown asks for the cookie instead because it is the only way to act on behalf of your already-authenticated session without ever seeing your password.</dd>
@@ -383,7 +383,7 @@
             <dd>401 usually means the cookie is no longer valid. Open suno.com in the same browser, confirm you are still logged in, then repeat steps 2–4 with a fresh <code>__client</code> value. If it persists, verify your Pro billing status on suno.com first.</dd>
 
             <dt>Will SunoDown be charged to my Suno account?</dt>
-            <dd>No. SunoDown can only access what your existing Pro subscription already entitles you to — it cannot purchase credits, upgrade your plan, or make any change to your billing. It only calls the WAV conversion endpoint on tracks you can already play.</dd>
+            <dd>SunoDown does not purchase credits, upgrade your plan, or change your billing; it only asks Suno to convert tracks to WAV. Suno decides which tracks it will convert for your account, and it applies its own limits to your plan, so check Suno&rsquo;s current terms and quotas.</dd>
           </dl>
 
           <h2>Related</h2>

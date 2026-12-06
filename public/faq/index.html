@@ -32,7 +32,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SunoDown FAQ — Everything about the free Suno playlist downloader" />
-    <meta property="og:description" content="Pricing, mobile support, Suno Pro / Premier, cookie handling, Suno terms, copyright, common errors — 15 answers in one page." />
+    <meta property="og:description" content="Pricing, mobile support, Suno Pro / Premier, cookie handling, Suno terms, copyright, common errors — 18 answers in one page." />
     <meta property="og:url" content="https://suno-down.com/faq" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/faq.png" />
@@ -70,12 +70,12 @@
         {
           "@type": "Question",
           "name": "What exactly is SunoDown, and how can it be free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown is an independent web tool that downloads tracks from a Suno AI playlist URL as MP3 or WAV. It is free for MP3 (no account needed) because Suno itself serves MP3 audio without authentication; SunoDown just streams those files to your browser and bundles them as a ZIP. Hosting is minimal — single Fly.io instance, no database — so there is no paid tier to monetize." }
+          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown is an independent web tool that downloads the tracks of a public Suno playlist as MP3 or WAV. MP3 needs no account: the audio is streamed from Suno's CDN through our server to your browser (we do not store the files), and the ZIP is built in your browser. WAV needs your own Suno Pro/Premier session. Hosting is a single small server with no database, and there is no paid tier." }
         },
         {
           "@type": "Question",
           "name": "How is SunoDown different from other Suno downloaders?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Three points: (1) ZIP bulk download for the entire playlist in one click, with no song-count cap; (2) WAV lossless support via your own Suno Pro cookie (most free tools cannot do this); (3) full Korean, English and Japanese UI. The whole tool runs in the browser — no install, no sign-up for MP3." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Four things: (1) ZIP bulk download for a whole playlist in one click (the ZIP is assembled in your browser); (2) WAV lossless support through your own Suno Pro/Premier session, which many free tools do not offer; (3) a full Korean, English and Japanese interface; (4) a browser-only Audio Toolkit for inspecting and comparing audio files you already have. No install, and no sign-up for MP3." }
         },
         {
           "@type": "Question",
@@ -85,17 +85,27 @@
         {
           "@type": "Question",
           "name": "Is there a limit on playlist size or number of tracks?",
-          "acceptedAnswer": { "@type": "Answer", "text": "There is no hard cap. SunoDown has been tested on playlists of several hundred tracks. The browser tab and your network speed are the real limits — very large ZIPs take longer to bundle and download. If you hit a stall on a huge playlist, the step-by-step recovery is in the how-to guide." }
+          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown does not set its own track limit, but there are practical ones: the ZIP is assembled in your browser's memory, so very large playlists can be slow or fail on low-memory devices, and Suno may rate-limit requests. If a big playlist stalls, download it in smaller parts or use the per-track buttons. See the step-by-step guide." }
         },
         {
           "@type": "Question",
           "name": "Does SunoDown work on mobile (iPhone / Android)?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes — the interface is responsive and MP3 downloads work in any modern mobile browser. WAV setup is harder on mobile because copying the __client cookie requires browser DevTools, which mobile browsers do not expose. For WAV, set up the cookie on a desktop browser first; once connected, the session lasts across devices on the same SunoDown server session." }
+          "acceptedAnswer": { "@type": "Answer", "text": "MP3 downloads work in modern mobile browsers, although saving a large ZIP can be limited by the phone's memory and browser. WAV setup is harder on mobile because copying the __client cookie needs browser DevTools, which mobile browsers do not normally expose. The cookie is saved only in the browser where you pasted it, so a different device or browser needs its own setup." }
         },
         {
           "@type": "Question",
           "name": "Which browsers are supported?",
           "acceptedAnswer": { "@type": "Answer", "text": "All modern Chromium browsers (Chrome, Edge, Brave, Arc, Opera), Firefox, and Safari are supported. The only browser-specific step is finding the __client cookie for WAV, which lives in a slightly different DevTools tab per browser — the Pro cookie setup guide covers all four cases." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Audio Toolkit, and are my files uploaded?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The Audio Toolkit has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and an Audio Compare tool for two files side by side. Everything runs in your browser: your files are never uploaded to our server." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export the playlist info as CSV?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After a playlist loads, the home page has an \"Export CSV\" button that saves title, track ID, links, creation date, duration, style tags and model. It is built in your browser from data already fetched, so nothing extra is sent to our server." }
         },
         {
           "@type": "Question",
@@ -105,42 +115,47 @@
         {
           "@type": "Question",
           "name": "Can I download WAV with a free Suno account?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Suno gates the WAV endpoint to paying subscribers (Pro or Premier). A free Suno account can still use SunoDown for unlimited MP3 downloads, just not the lossless WAV format. The format toggle simply will not expose WAV without an active paid plan." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. WAV conversion is only available through a Suno Pro or Premier plan. If you connect a free account, SunoDown's check rejects it. The WAV option in the format selector is labelled \"(Pro)\" until a cookie is connected. Free accounts can still use MP3 downloads. See the MP3 vs WAV comparison for the difference." }
         },
         {
           "@type": "Question",
           "name": "Can I connect more than one Suno account?",
-          "acceptedAnswer": { "@type": "Answer", "text": "One Pro session per SunoDown browser session. To switch accounts, click Disconnect in the Pro modal and paste a different __client cookie. Sessions are independent per visitor — your cookie is never visible to anyone else." }
+          "acceptedAnswer": { "@type": "Answer", "text": "One account at a time per browser. To switch, click Disconnect in the Pro modal and paste a different __client cookie. Each browser has its own separate session on our server." }
         },
         {
           "@type": "Question",
           "name": "How does SunoDown handle my data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown has no database. Pro cookies are stored in server memory only, evicted immediately on Disconnect, session expiry, or server restart. No personal identifiers, no audio files, and no playlist URLs are persisted. Full detail is in the privacy policy." }
+          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown has no database and does not store audio files. For WAV, your __client cookie is saved in your browser's localStorage and sent to our server, which keeps it in memory only (never written to disk by our code) to refresh a Suno session; it is removed when you disconnect, when the session expires, or when the server restarts. Our hosting logs (Fly.io) can record the playlist and Suno URLs that requests are made to. The Audio Toolkit processes files entirely in your browser, and the CSV export is built in your browser from data already loaded. Full detail is in the privacy policy." }
         },
         {
           "@type": "Question",
           "name": "Does using SunoDown violate Suno's terms of service?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown only accesses content that your own Suno session is already authorized to access — public playlist audio for MP3, your Pro entitlement for WAV. We do not bypass any paywall or limit. That said, Suno's terms can change; review the current Suno terms at suno.com and decide for yourself. SunoDown is not affiliated with Suno AI." }
+          "acceptedAnswer": { "@type": "Answer", "text": "We cannot give you a legal ruling, but we also do not want to suggest that using SunoDown complies with Suno's Terms. SunoDown is an unofficial tool and is not a download channel provided by Suno. Suno's current Terms prohibit obtaining a copy of a track by any means other than a download channel Suno makes available, so using SunoDown may conflict with them, and you use it at your own risk. For MP3, SunoDown reads public playlists and Suno's public CDN; for WAV, it uses your own Pro session to ask Suno to convert tracks. The Terms can change, so read them at suno.com/terms and decide for yourself. SunoDown is not affiliated with Suno AI." }
         },
         {
           "@type": "Question",
           "name": "Who owns the copyright to the downloaded music?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The original creator of the Suno song owns the copyright — typically the user who generated it on Suno, subject to Suno's own policy. Use downloads for personal listening, archival, or DAW work on your own tracks. Do not redistribute or commercially exploit tracks that are not yours without explicit permission." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Ownership of a Suno track depends on Suno's own terms and your plan at the time it was generated, so check Suno's current terms. SunoDown cannot verify who owns a track. Use downloads for personal listening, archival, or DAW work on your own tracks or tracks you have permission to use, and do not redistribute or commercially exploit tracks you do not have rights to. You are responsible for how you use what you download." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use files downloaded with SunoDown commercially or for releases?",
+          "acceptedAnswer": { "@type": "Answer", "text": "There is no guarantee that you can. Suno's current Terms tie commercial use of a track to downloads made through Suno's own download channels, and they prohibit obtaining a copy of a track by any other means (stream ripping, for example). SunoDown is an unofficial tool, not a download channel provided by Suno, and is not affiliated with Suno. If you plan to release or monetize a track, download it directly from Suno with your own plan; Suno limits downloads per plan, so check Suno's pricing and help pages for current figures. Treat copies from SunoDown as personal reference or backup, used at your own risk. See Suno's Terms." }
         },
         {
           "@type": "Question",
           "name": "I pasted a Suno playlist URL but it will not load. What now?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Three common causes: (1) the URL is a single song link, not a playlist link — make sure it contains /playlist/; (2) the playlist is private and your Pro cookie is not connected; (3) Suno is briefly rate-limiting. Refresh and try again, or paste only the playlist ID. The how-to guide has a worked example." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Common causes: (1) the link is not a playlist link. Paste suno.com/playlist/<id> or just the playlist ID; any text containing the ID works, but a single-song link carries a song ID and will not load as a playlist. (2) The playlist is private. Private playlists are not supported, with or without a Pro cookie; make it public or download from Suno directly. (3) Suno is temporarily rate-limiting or unavailable; wait a moment and try again. The how-to guide has a worked example." }
         },
         {
           "@type": "Question",
           "name": "My ZIP download stopped in the middle. What should I do?",
-          "acceptedAnswer": { "@type": "Answer", "text": "ZIP bundling holds the browser tab busy while every track is fetched. Closing the tab or sleeping the device interrupts the stream. Re-trigger the ZIP — completed tracks are re-fetched from Suno's CDN cache, so a second attempt is usually faster. For very large playlists, downloading in two batches is more reliable." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The ZIP is built in your browser while every track is fetched, so closing the tab or letting the device sleep interrupts it. If some tracks fail, SunoDown finishes the rest and shows how many succeeded and failed; you can then download the failed ones with the per-track buttons, or run the batch again. For very large playlists, downloading in smaller parts is more reliable." }
         },
         {
           "@type": "Question",
           "name": "Can my Suno account get suspended for using SunoDown?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SunoDown sends the same kind of requests your own browser would when streaming a track — no scraping at unnatural speed, no bypassing of access controls. We have not seen account actions tied to normal SunoDown use. As with any third-party tool, the safe path is to keep downloads reasonable (no thousands per minute) and read Suno's current terms before relying on it." }
+          "acceptedAnswer": { "@type": "Answer", "text": "We cannot promise anything about Suno's enforcement. MP3 downloads do not use your Suno account at all. WAV uses your own account session on our server, so Suno may see that activity under your account. Keep usage reasonable and read Suno's current terms before relying on it." }
         }
       ]
     }
@@ -232,12 +247,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site">
-              <a href="/blog">Blog</a>
-              <a href="/guide/how-to-download-suno-playlist">Guides</a>
-              <a href="/faq" aria-current="page">FAQ</a>
-              <a href="/about">About</a>
-            </nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq" aria-current="page">FAQ</a><a href="/about">About</a></nav>
             <nav class="lang-switch" aria-label="Language">
               <a href="/faq" class="current" hreflang="en">EN</a>
               <a href="/ko/faq" hreflang="ko">한국어</a>
@@ -252,8 +262,8 @@
       <div class="wrap">
         <article>
           <h1>SunoDown FAQ — Everything answered in one page</h1>
-          <p class="lede">Pricing, browsers, mobile, Suno Pro/Premier, cookie handling, Suno terms, copyright, and the most common errors — fifteen questions covering everything the in-app modals do not.</p>
-          <p class="meta">Updated: 2026-10-08 · Reading time ~4 min · 15 questions across 5 sections</p>
+          <p class="lede">Pricing, browsers, mobile, Suno Pro/Premier, cookie handling, the Audio Toolkit, Suno terms, copyright, and the most common errors — eighteen questions covering everything the in-app modals do not.</p>
+          <p class="meta">Updated: 2026-12-07 · Reading time ~5 min · 18 questions across 5 sections</p>
 
           <p style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--acc2);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--text-soft);margin:18px 0 8px">
             Step-by-step questions (how to copy the URL, where the cookie is, MP3 vs WAV) are answered in the three guides — links at the bottom. This page covers the broader service, account, legal and error questions.
@@ -263,10 +273,10 @@
           <p class="h2-sub">What SunoDown is, how it stays free, and whether there is a catch.</p>
           <dl class="faq">
             <dt>What exactly is SunoDown, and how can it be free?</dt>
-            <dd>SunoDown is an independent web tool that downloads tracks from a Suno AI playlist URL as MP3 or WAV. It is free for MP3 (no account needed) because Suno itself serves MP3 audio without authentication — SunoDown just streams those files to your browser and bundles them as a ZIP. Hosting is minimal (single Fly.io instance, no database), so there is no paid tier to monetize.</dd>
+            <dd>SunoDown is an independent web tool that downloads the tracks of a <strong>public</strong> Suno playlist as MP3 or WAV. MP3 needs no account: the audio is streamed from Suno's CDN through our server to your browser (we do not store the files), and the ZIP is built in your browser. WAV needs your own Suno Pro/Premier session. Hosting is a single small server with no database, and there is no paid tier.</dd>
 
             <dt>How is SunoDown different from other Suno downloaders?</dt>
-            <dd>Three things: (1) <strong>ZIP bulk download</strong> for the whole playlist in one click, no song-count cap; (2) <strong>WAV lossless</strong> support via your own Suno Pro cookie — most free tools cannot do this; (3) full <strong>Korean, English and Japanese</strong> UI. Runs in the browser, no install, no sign-up for MP3.</dd>
+            <dd>Four things: (1) <strong>ZIP bulk download</strong> for a whole playlist in one click (the ZIP is assembled in your browser); (2) <strong>WAV lossless</strong> support through your own Suno Pro/Premier session, which many free tools do not offer; (3) a full <strong>Korean, English and Japanese</strong> interface; (4) a browser-only <a href="/tools">Audio Toolkit</a> for inspecting and comparing audio files you already have. No install, and no sign-up for MP3.</dd>
 
             <dt>Are there ads, paid tiers, or hidden fees?</dt>
             <dd>Google AdSense ads may be shown to help cover running costs. Ads are not a condition for using the download features, and they never require payment or sign-up. There is no paid tier, no premium plan, no usage cap, and no credit card is ever requested. How ad cookies work and how to opt out of personalized ads is explained in the <a href="/privacy">privacy policy</a>.</dd>
@@ -276,13 +286,17 @@
           <p class="h2-sub">Limits, mobile, and the browsers that work.</p>
           <dl class="faq">
             <dt>Is there a limit on playlist size or number of tracks?</dt>
-            <dd>No hard cap. SunoDown has been tested on playlists of several hundred tracks. The browser tab and your network speed are the real limits — very large ZIPs take longer to bundle. If you hit a stall on a huge playlist, see the <a href="/guide/how-to-download-suno-playlist">step-by-step guide</a>.</dd>
+            <dd>SunoDown does not set its own track limit, but there are practical ones: the ZIP is assembled in your browser's memory, so very large playlists can be slow or fail on low-memory devices, and Suno may rate-limit requests. If a big playlist stalls, download it in smaller parts or use the per-track buttons. See the <a href="/guide/how-to-download-suno-playlist">step-by-step guide</a>.</dd>
 
             <dt>Does SunoDown work on mobile (iPhone / Android)?</dt>
-            <dd>Yes — the interface is responsive and MP3 downloads work in any modern mobile browser. WAV setup is harder on mobile because copying the <code>__client</code> cookie needs browser DevTools, which mobile browsers do not expose. Set the cookie up on a desktop browser first; the session then lasts across devices for the same SunoDown session.</dd>
+            <dd>MP3 downloads work in modern mobile browsers, although saving a large ZIP can be limited by the phone's memory and browser. WAV setup is harder on mobile because copying the <code>__client</code> cookie needs browser DevTools, which mobile browsers do not normally expose. The cookie is saved only in the browser where you pasted it, so a different device or browser needs its own setup.</dd>
 
             <dt>Which browsers are supported?</dt>
             <dd>All modern Chromium browsers (Chrome, Edge, Brave, Arc, Opera), Firefox, and Safari. The only browser-specific step is finding the <code>__client</code> cookie for WAV — the <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a> covers all four cases.</dd>
+            <dt>What is the Audio Toolkit, and are my files uploaded?</dt>
+            <dd>The <a href="/tools">Audio Toolkit</a> has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and an Audio Compare tool for two files side by side. Everything runs in your browser: your files are never uploaded to our server.</dd>
+            <dt>Can I export the playlist info as CSV?</dt>
+            <dd>Yes. After a playlist loads, the home page has an "Export CSV" button that saves title, track ID, links, creation date, duration, style tags and model. It is built in your browser from data already fetched, so nothing extra is sent to our server.</dd>
           </dl>
 
           <h2>Account &amp; Authentication</h2>
@@ -292,36 +306,39 @@
             <dd>Suno uses Clerk for authentication, which protects login with CAPTCHA and bot detection that a third party cannot bypass. SunoDown asks for a session cookie instead — it acts on behalf of your already-signed-in browser session without ever seeing your password. <a href="/guide/suno-pro-cookie-setup">Cookie setup walkthrough →</a></dd>
 
             <dt>Can I download WAV with a free Suno account?</dt>
-            <dd>No. Suno gates the WAV endpoint to paying subscribers (Pro or Premier). A free Suno account can still use SunoDown for unlimited MP3 downloads — just not the lossless WAV format. The format toggle simply will not expose WAV without an active paid plan. See the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV comparison</a> for the difference.</dd>
+            <dd>No. WAV conversion is only available through a Suno Pro or Premier plan. If you connect a free account, SunoDown's check rejects it. The WAV option in the format selector is labelled "(Pro)" until a cookie is connected. Free accounts can still use MP3 downloads. See the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV comparison</a> for the difference.</dd>
 
             <dt>Can I connect more than one Suno account?</dt>
-            <dd>One Pro session per SunoDown browser session. To switch accounts, click Disconnect in the Pro modal and paste a different <code>__client</code> cookie. Sessions are independent per visitor — your cookie is never visible to anyone else.</dd>
+            <dd>One account at a time per browser. To switch, click Disconnect in the Pro modal and paste a different <code>__client</code> cookie. Each browser has its own separate session on our server.</dd>
           </dl>
 
           <h2>Safety &amp; Terms</h2>
           <p class="h2-sub">What we store, how Suno's terms apply, and who owns the music.</p>
           <dl class="faq">
             <dt>How does SunoDown handle my data?</dt>
-            <dd>SunoDown has no database. Pro cookies are stored in server memory only, evicted immediately on Disconnect, session expiry, or server restart. No personal identifiers, no audio files, and no playlist URLs are persisted. Full detail is in the <a href="/privacy">privacy policy</a>.</dd>
+            <dd>SunoDown has no database and does not store audio files. For WAV, your <code>__client</code> cookie is saved in your browser's localStorage and sent to our server, which keeps it in memory only (never written to disk by our code) to refresh a Suno session; it is removed when you disconnect, when the session expires, or when the server restarts. Our hosting logs (Fly.io) can record the playlist and Suno URLs that requests are made to. The Audio Toolkit processes files entirely in your browser, and the CSV export is built in your browser from data already loaded. Full detail is in the <a href="/privacy">privacy policy</a>.</dd>
 
             <dt>Does using SunoDown violate Suno's terms of service?</dt>
-            <dd>SunoDown only accesses content that your own Suno session is already authorized to access — public playlist audio for MP3, your Pro entitlement for WAV. We do not bypass any paywall or limit. That said, Suno's terms can change; review the current Suno terms at <a href="https://suno.com" target="_blank" rel="noopener noreferrer">suno.com</a> and decide for yourself. SunoDown is not affiliated with Suno AI.</dd>
+            <dd>We cannot give you a legal ruling, but we also do not want to suggest that using SunoDown complies with Suno's Terms. SunoDown is an unofficial tool and is not a download channel provided by Suno. Suno's current Terms prohibit obtaining a copy of a track by any means other than a download channel Suno makes available, so using SunoDown may conflict with them, and you use it at your own risk. For MP3, SunoDown reads public playlists and Suno's public CDN; for WAV, it uses your own Pro session to ask Suno to convert tracks. The Terms can change, so read them at <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">suno.com/terms</a> and decide for yourself. SunoDown is not affiliated with Suno AI.</dd>
 
             <dt>Who owns the copyright to the downloaded music?</dt>
-            <dd>The original creator of the Suno song owns the copyright — typically the user who generated it on Suno, subject to Suno's own policy. Use downloads for <strong>personal listening, archival, or DAW work on your own tracks</strong>. Do not redistribute or commercially exploit tracks that are not yours without explicit permission.</dd>
+            <dd>Ownership of a Suno track depends on Suno's own terms and your plan at the time it was generated, so check Suno's current terms. SunoDown cannot verify who owns a track. Use downloads for <strong>personal listening, archival, or DAW work on your own tracks or tracks you have permission to use</strong>, and do not redistribute or commercially exploit tracks you do not have rights to. You are responsible for how you use what you download.</dd>
+
+            <dt>Can I use files downloaded with SunoDown commercially or for releases?</dt>
+            <dd>There is no guarantee that you can. Suno's current Terms tie commercial use of a track to downloads made through Suno's own download channels, and they prohibit obtaining a copy of a track by any other means (stream ripping, for example). SunoDown is an unofficial tool, not a download channel provided by Suno, and is not affiliated with Suno. If you plan to release or monetize a track, download it directly from Suno with your own plan; Suno limits downloads per plan, so check Suno's pricing and help pages for current figures. Treat copies from SunoDown as personal reference or backup, used at your own risk. See <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno's Terms</a>.</dd>
           </dl>
 
           <h2>Errors &amp; Troubleshooting</h2>
           <p class="h2-sub">The three issues people actually run into.</p>
           <dl class="faq">
             <dt>I pasted a Suno playlist URL but it will not load. What now?</dt>
-            <dd>Three common causes: (1) the URL is a single-song link, not a playlist link — make sure it contains <code>/playlist/</code>; (2) the playlist is private and your Pro cookie is not connected; (3) Suno is briefly rate-limiting. Refresh and try again, or paste only the playlist ID. The <a href="/guide/how-to-download-suno-playlist">how-to guide</a> has a worked example.</dd>
+            <dd>Common causes: (1) the link is not a playlist link. Paste <code>suno.com/playlist/&lt;id&gt;</code> or just the playlist ID; any text containing the ID works, but a single-song link carries a song ID and will not load as a playlist. (2) The playlist is private. Private playlists are not supported, with or without a Pro cookie; make it public or download from Suno directly. (3) Suno is temporarily rate-limiting or unavailable; wait a moment and try again. The <a href="/guide/how-to-download-suno-playlist">how-to guide</a> has a worked example.</dd>
 
             <dt>My ZIP download stopped in the middle. What should I do?</dt>
-            <dd>ZIP bundling holds the browser tab busy while every track is fetched. Closing the tab or sleeping the device interrupts the stream. Re-trigger the ZIP — completed tracks are re-fetched from Suno's CDN cache, so a second attempt is usually faster. For very large playlists, downloading in two batches is more reliable.</dd>
+            <dd>The ZIP is built in your browser while every track is fetched, so closing the tab or letting the device sleep interrupts it. If some tracks fail, SunoDown finishes the rest and shows how many succeeded and failed; you can then download the failed ones with the per-track buttons, or run the batch again. For very large playlists, downloading in smaller parts is more reliable.</dd>
 
             <dt>Can my Suno account get suspended for using SunoDown?</dt>
-            <dd>SunoDown sends the same kind of requests your own browser would when streaming a track — no scraping at unnatural speed, no bypassing of access controls. We have not seen account actions tied to normal SunoDown use. As with any third-party tool, the safe path is to keep downloads reasonable (no thousands per minute) and read <a href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno's current terms</a> before relying on it.</dd>
+            <dd>We cannot promise anything about Suno's enforcement. MP3 downloads do not use your Suno account at all. WAV uses your own account session on our server, so Suno may see that activity under your account. Keep usage reasonable and read <a href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno's current terms</a> before relying on it.</dd>
           </dl>
 
           <div class="cta">

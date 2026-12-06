@@ -79,14 +79,14 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "SunoプレイリストURLをコピー",
-          "text": "ブラウザでsuno.comにアクセスし、保存したいプレイリストを開いてアドレスバーのURLをコピーします。形式は https://suno.com/playlist/<id> です。",
+          "text": "ブラウザでsuno.comにアクセスし、保存したい公開プレイリストを開いてアドレスバーのURLをコピーします。形式は https://suno.com/playlist/<id> です。非公開プレイリストには対応していません。",
           "url": "https://suno-down.com/ja/guide/how-to-download-suno-playlist#step-1"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "SunoDownにURLを貼り付け",
-          "text": "suno-down.comの入力欄にコピーしたURLを貼り付けます。プレイリストID（UUID）だけでも自動認識されます。",
+          "text": "suno-down.comの入力欄にコピーしたURLを貼り付けます。プレイリストID（UUID）だけでも構いません。実際には貼り付けた文字列からこのUUIDを探して使うため、曲のリンクを貼ると曲IDがプレイリストIDと誤認され、読み込みに失敗します。",
           "url": "https://suno-down.com/ja/guide/how-to-download-suno-playlist#step-2"
         },
         {
@@ -100,7 +100,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "MP3（無料）またはWAV（Suno Pro）を選択",
-          "text": "MP3は会員登録不要・無料で即ダウンロード可能。WAVロスレスダウンロードはSuno Pro/Premierアカウントの __client クッキー連携が必要です。",
+          "text": "MP3は会員登録不要・無料で即ダウンロード可能。WAVロスレスダウンロードはご自身のSuno Pro/Premierアカウントの __client クッキー連携が必要です。",
           "url": "https://suno-down.com/ja/guide/how-to-download-suno-playlist#step-4"
         },
         {
@@ -256,7 +256,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="サイトメニュー"><a href="/blog">ブログ</a><a href="/ja/guide/how-to-download-suno-playlist" aria-current="page">ガイド</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+            <nav class="site-nav" aria-label="サイトメニュー"><a href="/ja/tools">ツール</a><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
             <nav class="lang-switch" aria-label="言語選択">
               <a href="/guide/how-to-download-suno-playlist" hreflang="en">EN</a>
               <a href="/ko/guide/how-to-download-suno-playlist" hreflang="ko">한국어</a>
@@ -271,18 +271,18 @@
       <div class="wrap">
         <article>
           <h1>Sunoプレイリストのダウンロード方法（MP3·WAV無料）</h1>
-          <p class="lede"><a href="/">SunoDown</a>でSuno AIプレイリストの全曲を保存する5ステップガイド — 無料、会員登録不要、Suno Pro連携でロスレスWAVも対応。保存対象はご自身が作成したSuno楽曲で、個人利用を前提としています。</p>
-          <p class="meta">更新日: 2026-10-08 · 所要時間 約3分 · 必要なもの: Webブラウザ、SunoDown</p>
+          <p class="lede"><a href="/">SunoDown</a>でSuno AIプレイリストの全曲を保存する5ステップガイド — MP3は無料・会員登録不要、ご自身のSuno Proアカウントを連携すればロスレスWAVにも対応。公開プレイリストのリンクで動作し、ご自身が作った曲または利用許諾を得た曲を個人利用で保存することを前提としています。</p>
+          <p class="meta">更新日: 2026-12-07 · 所要時間 約3分 · 必要なもの: Webブラウザ、SunoDown</p>
 
           <h2>始める前に</h2>
-          <p>必要なのは2つだけです — Suno AIプレイリストのURL（例: <code>https://suno.com/playlist/&lt;id&gt;</code>）と最新ブラウザ。MP3ダウンロードは完全無料でアカウントも不要です。WAVダウンロードだけがSuno Pro/Premier サブスクリプションのクッキーを必要とし、ステップ4で説明します。</p>
+          <p>必要なのは2つだけです — <strong>公開</strong>Suno AIプレイリストのリンク（例: <code>https://suno.com/playlist/&lt;id&gt;</code>）と最新ブラウザ。非公開プレイリストには対応していません。MP3ダウンロードは無料でアカウントも不要です。WAVダウンロードだけがSuno Pro/Premier サブスクリプションのクッキーを必要とし、ステップ4で説明します。</p>
 
           <h2>5ステップ手順</h2>
 
           <section class="step" id="step-1">
             <span class="step-num">ステップ1</span>
             <h3>SunoプレイリストURLをコピー</h3>
-            <p>ブラウザで<a href="https://suno.com" target="_blank" rel="noopener noreferrer">suno.com</a>にアクセスし、保存したいプレイリストを開いて、アドレスバーのURLをコピーします。形式は <code>https://suno.com/playlist/fe85c062-…</code> です。公開・限定公開・自分のプレイリスト、すべて対応 — ブラウザで開けるならSunoDownでも読み込めます。</p>
+            <p>ブラウザで<a href="https://suno.com" target="_blank" rel="noopener noreferrer">suno.com</a>にアクセスし、保存したいプレイリストを開いて、アドレスバーのURLをコピーします。形式は <code>https://suno.com/playlist/fe85c062-…</code> です。SunoDownは、ご自身のものでなくても公開プレイリストを読み込めます。プレイリストの取得にSunoのログインは使わないため、非公開プレイリストはProクッキーの有無にかかわらず読み込めません。ログインしないと開けない場合は、Suno側で先に公開にするか、Sunoから直接ダウンロードしてください。曲のリンクではなく、プレイリストのリンクを貼り付けてください。</p>
           </section>
 
           <section class="step" id="step-2">
@@ -294,7 +294,7 @@
           <section class="step" id="step-3">
             <span class="step-num">ステップ3</span>
             <h3>「読み込み」でトラックを取得</h3>
-            <p><strong>読み込み</strong>ボタンを押します。SunoDownがあなたの代わりにSuno APIを呼び出し、全トラックのタイトル、アーティスト、カバー画像、再生時間を表示します。大きなプレイリストは自動でページネーション処理されます。</p>
+            <p><strong>読み込み</strong>ボタンを押します。SunoDownがSunoの公開プレイリストAPIに問い合わせて、全トラックのタイトル、アーティスト、カバー画像、再生時間を表示します。大きなプレイリストは自動でページネーション処理されます。</p>
           </section>
 
           <section class="step" id="step-4">
@@ -302,8 +302,8 @@
             <h3>MP3（無料）またはWAV（Suno Pro）を選択</h3>
             <p>トラック一覧の上にある形式トグルを使用します:</p>
             <ul>
-              <li><strong>MP3</strong> — 圧縮オーディオ、全トラック無料、アカウント不要。</li>
-              <li><strong>WAV</strong> — ロスレス16-bit/44.1 kHz。Suno Pro/Premier の <code>__client</code> クッキー連携が必要。クッキーはサーバーメモリにのみ保管され、ディスクには書き込まれません。</li>
+              <li><strong>MP3</strong> — 圧縮オーディオ、アカウント不要。音声はSunoのCDNから当サーバー経由で、保存せずにストリーミングされます。</li>
+              <li><strong>WAV</strong> — ロスレスオーディオ。ご自身のSuno Pro/Premierの <code>__client</code> クッキー連携が必要です。クッキーはブラウザに保存され、サーバーではメモリにのみ保持されます（当方のコードはディスクに書き込みません）。どのトラックを変換するかはSunoが決め、実際にはご自身のトラックなので、ご自身の曲でないトラックはWAVに失敗することがあります。</li>
             </ul>
             <p>Pro連携なしでWAVを選択すると、ワンクリックで設定できる案内バナーが表示されます。</p>
           </section>
@@ -312,6 +312,16 @@
             <span class="step-num">ステップ5</span>
             <h3>個別ダウンロードまたはZIP</h3>
             <p>各トラックにダウンロードボタンがあります。複数の曲をひとつのファイルで保存するには<strong>全曲ZIPダウンロード</strong>を押してください — SunoDownがファイルを取得し、ブラウザ内でZIPにまとめてダウンロードを開始します。容量が大きいほどZIPの作成に時間がかかります。</p>
+          </section>
+          <section class="step" id="troubleshooting">
+            <span class="step-num">失敗したら</span>
+            <h3>プレイリストが読み込めない・一部の曲が失敗する場合</h3>
+            <ul>
+              <li><strong>無効なリンクや「トラックなし」</strong>: 曲のリンクではなくプレイリストのリンク（またはID）を貼り付けたか、プレイリストが公開で空でないかを確認してください。</li>
+              <li><strong>サーバーエラー</strong>: Sunoのレート制限や一時的な障害の可能性があります。少し待ってからもう一度「読み込み」を押してください。</li>
+              <li><strong>一部の曲が失敗</strong>: ステータスメッセージに成功数と失敗数が表示されます。失敗した曲は各トラックのダウンロードボタンで再試行してください。</li>
+              <li><strong>WAVの失敗・Proクッキーの期限切れ</strong>: クッキーを再接続（<a href="/ja/guide/suno-pro-cookie-setup">クッキー設定ガイド</a>）して再試行してください。WAVはSunoがご自身のアカウントに対して変換するトラックでのみ利用できます。</li>
+            </ul>
           </section>
 
           <div class="cta">
@@ -325,16 +335,16 @@
             <dd>はい。MP3ダウンロード（ZIP含む）はアカウント不要で完全無料です。ロスレスWAVのみ既存のSuno Pro/Premier サブスクリプションが必要で、その費用はSuno側のもので SunoDown側ではありません。</dd>
 
             <dt>入力したSunoクッキーはどこに保存されますか？</dt>
-            <dd>貼り付けた <code>__client</code> クッキーはサーバーメモリにのみ保持され、ログアウト・セッション期限切れ・サーバー再起動時に即時破棄されます。データベースやログには記録されません。詳細は<a href="/privacy">プライバシーポリシー</a>をご覧ください。</dd>
+            <dd>WAVを使う場合、貼り付けた <code>__client</code> クッキーはブラウザ（localStorage）に保存されてサーバーへ送信され、サーバーはメモリ上にのみ保持して、接続解除・セッション期限切れ・サーバー再起動時に破棄します。当方のコードがデータベースやログに記録することはありませんが、サーバーログにはリクエストされたSunoのURLが残ることがあります。詳細は<a href="/privacy">プライバシーポリシー</a>をご覧ください。</dd>
 
             <dt>一部の曲のダウンロードに失敗した場合は？</dt>
             <dd>成功した曲だけでZIPが作成され、ステータスメッセージに成功・失敗の曲数が表示されます。1曲も取得できなかった場合、ZIPは作成されません。失敗した曲は各トラックのダウンロードボタンから再試行できます。</dd>
 
             <dt>なぜWAVはProアカウントが必要ですか？</dt>
-            <dd>SunoがロスレスWAVを認証されたPro/Premierセッションにのみ提供するためです。SunoDownはユーザーのアカウントが既にアクセスできるものをプロキシするだけで、この制限を回避することはできません。</dd>
+            <dd>SunoがWAV変換をPro/Premierアカウントにのみ提供しており、SunoDownはご自身のセッションで変換を依頼するためです。この制限を回避することはできません。</dd>
 
             <dt>著作権はどうなりますか？</dt>
-            <dd>Sunoで生成された音楽はSunoの利用規約の対象です。本人のプレイリストやダウンロード権利のあるコンテンツに限り、個人保存目的でご利用ください。詳細は<a href="/terms">利用規約</a>をご参照ください。</dd>
+            <dd>Sunoで生成された音楽はSunoの利用規約の対象です。ご自身が作った曲、または利用許諾を得た曲に限り、個人保存目的でご利用ください。SunoDownは所有者を確認できないため、責任は利用者にあります。詳細は<a href="/terms">利用規約</a>をご参照ください。SunoDownは非公式ツールで、Sunoが提供するダウンロード経路ではありません。Sunoの最新の規約は、商用利用をSuno自身の経路でのダウンロードに結びつけ、それ以外の方法でコピーを入手することを禁止しているため、リリースや収益化を考える場合はSunoから直接ダウンロードし（<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Sunoの規約</a>）、SunoDownのファイルは個人の参考・バックアップ用にとどめてください。</dd>
           </dl>
 
           <h2>関連リンク</h2>

@@ -199,12 +199,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site">
-              <a href="/ko/blog" data-nav="blog">블로그</a>
-              <a href="/ko/guide/how-to-download-suno-playlist" data-nav="guide">가이드</a>
-              <a href="/ko/faq" data-nav="faq">FAQ</a>
-              <a href="/about" data-nav="about">소개</a>
-            </nav>
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
             <select class="lang-select" id="langSelect" aria-label="Language">
               <option value="ko">한국어</option>
               <option value="en">English</option>
@@ -221,21 +216,21 @@
         <!-- ───────── 한국어 ───────── -->
         <article class="lang-block" data-lang="ko" lang="ko">
           <h1>이용약관</h1>
-          <p class="effective">시행일: 2026년 10월 8일 · suno-down.com</p>
+          <p class="effective">시행일: 2026년 12월 7일 · suno-down.com</p>
 
           <p>본 약관은 SunoDown(이하 "본 서비스")의 이용 조건과 본 서비스 운영자(이하 "운영자")와 이용자 간의 권리·의무를 정합니다. 본 서비스에 접속하거나 본 서비스를 사용함으로써 이용자는 본 약관에 동의한 것으로 간주됩니다. 동의하지 않을 경우 본 서비스를 이용하지 마십시오.</p>
 
           <h2>1. 서비스 설명</h2>
-          <p>SunoDown은 이용자가 입력한 Suno AI 플레이리스트 URL에서 메타데이터를 가져와 MP3·WAV 파일을 다운로드할 수 있도록 돕는 무료 웹 도구입니다. 본 서비스는 이용자의 요청을 suno.com으로 프록시하는 기술적 도구일 뿐, 음원·플레이리스트·이미지 등 콘텐츠 자체를 호스팅하거나 제공하지 않습니다.</p>
+          <p>SunoDown은 이용자가 입력한 <strong>공개</strong> Suno AI 플레이리스트 URL(또는 ID)에서 메타데이터를 가져와 MP3·WAV 파일을 다운로드할 수 있도록 돕는 무료 웹 도구입니다. 비공개 플레이리스트는 지원하지 않습니다. MP3는 로그인 없이 이용할 수 있고, WAV는 이용자 본인의 Suno 계정 세션으로 Suno에 변환을 요청하는 방식이며 어떤 트랙을 변환할지는 Suno가 정합니다. 본 서비스는 이용자의 요청을 Suno로 전달하는 기술적 도구일 뿐, 음원·플레이리스트·이미지 등 콘텐츠 자체를 호스팅하거나 제공하지 않습니다. 또한 본 서비스에는 파일을 서버로 업로드하지 않고 이용자의 브라우저 안에서만 분석·비교하는 오디오 툴킷이 포함되어 있습니다.</p>
 
           <h2>2. Suno AI와의 무관성</h2>
-          <p>본 서비스는 Suno, Inc. 및 Suno AI와 어떠한 제휴·후원·승인 관계도 없는 독립 서비스입니다. "Suno", "Suno AI"는 각 권리자의 상표이며, 본 서비스는 단지 식별 목적으로만 해당 명칭을 사용합니다.</p>
+          <p>본 서비스는 Suno, Inc. 및 Suno AI와 어떠한 제휴·후원·승인 관계도 없는 독립 서비스입니다. "Suno", "Suno AI"는 각 권리자의 상표이며, 본 서비스는 단지 식별 목적으로만 해당 명칭을 사용합니다. 본 서비스는 비공식 도구이며, Suno가 제공하는 다운로드 채널이 아닙니다.</p>
 
           <h2>3. 이용 자격</h2>
           <ul>
             <li>이용자는 만 13세(또는 거주 국가의 디지털 동의 연령) 이상이어야 합니다.</li>
             <li>이용자는 본 약관, 본 서비스의 모든 안내, 그리고 거주지의 관련 법령을 준수하는 데 동의합니다.</li>
-            <li>WAV 다운로드 기능은 이용자 본인의 Suno Pro 계정 쿠키를 이용자가 직접 제공한 경우에만 사용할 수 있습니다.</li>
+            <li>WAV 다운로드 기능은 이용자 본인의 Suno Pro/Premier 계정 쿠키를 이용자가 직접 제공한 경우에만 사용할 수 있으며, 변환 가능 여부는 Suno가 결정합니다.</li>
           </ul>
 
           <h2>4. 허용되는 사용</h2>
@@ -248,7 +243,7 @@
           <h2>5. 금지 행위</h2>
           <ul>
             <li>이용자가 권리를 가지지 않은 콘텐츠의 다운로드·재배포·상업적 이용</li>
-            <li>Suno AI의 이용약관·기술적 보호조치·요금제(Pro 등급 등)에 위반되는 사용</li>
+            <li>Suno AI의 기술적 보호조치나 요금제(Pro 등급 등)에 따른 권한을 우회하는 사용</li>
             <li>대량 자동화(스크래핑·봇·과도한 요청), 우회·역분석, 본 서비스의 인프라·보안 메커니즘에 대한 공격</li>
             <li>다른 이용자의 쿠키·세션·계정에 대한 부정 접근 시도</li>
             <li>본 서비스를 통한 불법·악성·기만적·명예훼손적 행위</li>
@@ -258,6 +253,7 @@
           <h2>6. 이용자의 책임</h2>
           <ul>
             <li>이용자는 다운로드한 콘텐츠의 저작권·라이선스·이용 조건을 스스로 확인하고 준수할 책임이 있습니다.</li>
+            <li>이용자는 <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno 이용약관</a>을 스스로 확인하고 준수할 책임이 있습니다. SunoDown은 비공식 도구이며 Suno가 제공하는 다운로드 채널이 아닙니다. Suno의 현재 약관은 곡의 상업적 이용을 Suno가 제공하는 채널로 받은 다운로드에 연결하고, 그 밖의 방법으로 사본을 얻는 것을 금지합니다. 따라서 SunoDown으로 받은 파일의 상업적 이용·발매는 보장되지 않으며, 그런 용도라면 Suno에서 직접 다운로드하세요. SunoDown 파일은 개인 참고·백업 용도로 본인 책임하에 사용하세요.</li>
             <li>이용자는 본인이 제공한 Suno Pro 쿠키 및 그 보안에 대한 책임을 집니다.</li>
             <li>본 서비스를 통한 모든 행위에서 발생하는 법적 책임은 이용자에게 있습니다.</li>
           </ul>
@@ -279,11 +275,11 @@
           <p>이용자는 본인의 본 서비스 이용, 본 약관 위반, 또는 제3자 권리 침해로부터 발생하는 모든 청구·손해·비용(합리적 변호사 비용 포함)으로부터 운영자를 면책하고 방어하는 데 동의합니다.</p>
 
           <h2>12. 서비스 변경·중단</h2>
-          <p>운영자는 사전 통지 없이 본 서비스의 기능·범위·가용성을 변경하거나, 전부 또는 일부를 일시 또는 영구적으로 중단할 수 있습니다. 운영자는 이용자 또는 제3자에 대해 이로 인한 어떠한 책임도 지지 않습니다.</p>
+          <p>본 서비스가 특정 시점에 이용 가능하다는 점은 보장되지 않습니다. 운영자는 사전 통지 없이 본 서비스의 기능·범위·가용성을 변경하거나, 전부 또는 일부를 일시 또는 영구적으로 중단할 수 있습니다. 운영자는 이용자 또는 제3자에 대해 이로 인한 어떠한 책임도 지지 않습니다.</p>
 
           <h2>13. 약관 변경</h2>
           <p>본 약관은 수시로 변경될 수 있습니다. 변경 시 본 페이지 상단의 시행일이 갱신되며, 변경 후 본 서비스를 계속 이용하는 행위는 변경된 약관에 대한 동의로 간주됩니다.</p>
-          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 제7조(지적재산권)에 권리자 신고 절차 추가, 제8조 광고 서비스 표기 갱신</p>
+          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 제7조(지적재산권)에 권리자 신고 절차 추가, 제8조 광고 서비스 표기 갱신 · 2026-12-07 제1조·제3조를 실제 지원 범위(공개 플레이리스트, 비공개 미지원, 본인 계정 기반 WAV, 오디오 툴킷)에 맞게 수정, 제12조에 서비스 가용성 비보장 명시, 제2조·제5조·제6조에 Suno 약관 준수 책임과 상업적 이용 관련 안내 추가</p>
 
           <h2>14. 준거법 및 분쟁 해결</h2>
           <p>본 약관은 대한민국 법률에 따라 해석·적용됩니다. 본 약관 또는 본 서비스와 관련하여 발생하는 분쟁은 운영자의 주소지를 관할하는 법원을 1심 전속관할 법원으로 합니다. 단, 강행법규에 의해 이용자의 거주지 법원이 관할권을 갖는 경우는 예외로 합니다.</p>
@@ -302,21 +298,21 @@
         <!-- ───────── English ───────── -->
         <article class="lang-block" data-lang="en" lang="en">
           <h1>Terms of Service</h1>
-          <p class="effective">Effective: October 8, 2026 · suno-down.com</p>
+          <p class="effective">Effective: December 7, 2026 · suno-down.com</p>
 
           <p>These Terms govern your use of SunoDown ("the Service") and define the rights and obligations between the operator of the Service ("we", "us") and you. By accessing or using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
 
           <h2>1. The Service</h2>
-          <p>SunoDown is a free web tool that helps users fetch metadata for a Suno AI playlist URL they provide and download the associated MP3 or WAV files. The Service acts only as a technical proxy for requests to suno.com; it does not host or supply music, playlists, or images.</p>
+          <p>SunoDown is a free web tool that helps users fetch metadata for a <strong>public</strong> Suno AI playlist URL (or ID) they provide and download the associated MP3 or WAV files. Private playlists are not supported. MP3 needs no login; WAV works by asking Suno to convert tracks using the user&rsquo;s own Suno account session, and Suno decides which tracks it will convert. The Service acts only as a technical conduit for requests to Suno; it does not host or supply music, playlists, or images. The Service also includes an audio toolkit that analyzes and compares files entirely in your browser, without uploading them to our server.</p>
 
           <h2>2. No Affiliation with Suno AI</h2>
-          <p>The Service is independent and is not affiliated with, sponsored by, or endorsed by Suno, Inc. or Suno AI in any way. "Suno" and "Suno AI" are trademarks of their respective owners and are used here for identification only.</p>
+          <p>The Service is independent and is not affiliated with, sponsored by, or endorsed by Suno, Inc. or Suno AI in any way. "Suno" and "Suno AI" are trademarks of their respective owners and are used here for identification only. The Service is an unofficial tool and is not a download channel made available by Suno.</p>
 
           <h2>3. Eligibility</h2>
           <ul>
             <li>You must be at least 13 years old (or the digital consent age applicable in your country).</li>
             <li>You agree to comply with these Terms, all in-product notices, and the laws of your jurisdiction.</li>
-            <li>The WAV download feature is available only if you personally provide your own Suno Pro account cookie.</li>
+            <li>The WAV download feature is available only if you personally provide your own Suno Pro/Premier account cookie, and whether a track can be converted is decided by Suno.</li>
           </ul>
 
           <h2>4. Permitted Use</h2>
@@ -329,7 +325,7 @@
           <h2>5. Prohibited Conduct</h2>
           <ul>
             <li>Downloading, redistributing, or commercially exploiting content you do not have rights to.</li>
-            <li>Use that violates Suno AI&rsquo;s terms, technical protection measures, or paid-tier rules (e.g., Pro).</li>
+            <li>Use that circumvents Suno AI&rsquo;s technical protection measures or paid-tier entitlements (e.g., Pro).</li>
             <li>Bulk automation, scraping, bots, excessive requests, circumvention, reverse engineering, or attacks against the Service&rsquo;s infrastructure or security.</li>
             <li>Attempts to access another user&rsquo;s cookie, session, or account without authorization.</li>
             <li>Any illegal, malicious, deceptive, or defamatory activity through the Service.</li>
@@ -339,6 +335,7 @@
           <h2>6. Your Responsibilities</h2>
           <ul>
             <li>You are solely responsible for verifying the copyright, license, and usage terms of anything you download through the Service.</li>
+            <li>You are responsible for reading and complying with <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno&rsquo;s Terms</a>. SunoDown is unofficial and is not a download channel made available by Suno. Suno&rsquo;s current Terms tie commercial use of a track to downloads made through Suno&rsquo;s own channels and prohibit obtaining copies by other means, so commercial use or release of files obtained through SunoDown is not guaranteed; for that, download from Suno directly. Use SunoDown files for personal reference or backup, at your own risk.</li>
             <li>You are responsible for the security and use of any Suno Pro cookie you provide.</li>
             <li>You bear all legal responsibility for activity conducted through the Service.</li>
           </ul>
@@ -360,11 +357,11 @@
           <p>You agree to indemnify and hold the operator harmless from any claims, damages, and costs (including reasonable attorneys&rsquo; fees) arising out of your use of the Service, your breach of these Terms, or your violation of any third party&rsquo;s rights.</p>
 
           <h2>12. Changes &amp; Termination of the Service</h2>
-          <p>We may change, suspend, or discontinue the Service, in whole or in part, at any time without prior notice. We have no liability to you or any third party as a result.</p>
+          <p>We do not guarantee that the Service will be available at any particular time. We may change, suspend, or discontinue the Service, in whole or in part, at any time without prior notice. We have no liability to you or any third party as a result.</p>
 
           <h2>13. Changes to the Terms</h2>
           <p>We may revise these Terms from time to time. When we do, the effective date at the top of this page will be updated. Continued use of the Service after a change constitutes acceptance of the revised Terms.</p>
-          <p>Revision history: 2026-05-18 initial version · 2026-10-08 rights-holder reporting procedure added to Section 7 (Intellectual Property); advertising wording in Section 8 updated</p>
+          <p>Revision history: 2026-05-18 initial version · 2026-10-08 rights-holder reporting procedure added to Section 7 (Intellectual Property); advertising wording in Section 8 updated · 2026-12-07 Sections 1 and 3 aligned with the actual scope (public playlists, no private playlists, WAV via your own account, Audio Toolkit); availability disclaimer clarified in Section 12; Sections 2, 5 and 6 updated on responsibility for complying with Suno&rsquo;s Terms and on commercial use</p>
 
           <h2>14. Governing Law &amp; Disputes</h2>
           <p>These Terms are governed by and construed under the laws of the Republic of Korea. Disputes arising out of or relating to these Terms or the Service are subject to the exclusive jurisdiction of the court of competent jurisdiction at the operator&rsquo;s domicile, unless mandatory consumer-protection laws of your residence provide otherwise.</p>
@@ -383,21 +380,21 @@
         <!-- ───────── 日本語 ───────── -->
         <article class="lang-block" data-lang="ja" lang="ja">
           <h1>利用規約</h1>
-          <p class="effective">施行日: 2026年10月8日 · suno-down.com</p>
+          <p class="effective">施行日: 2026年12月7日 · suno-down.com</p>
 
           <p>本規約は、SunoDown（以下「本サービス」）の利用条件と、本サービスの運営者（以下「運営者」）と利用者との間の権利・義務を定めるものです。本サービスにアクセスし、または本サービスを利用することにより、利用者は本規約に同意したものとみなされます。同意できない場合は、本サービスを利用しないでください。</p>
 
           <h2>1. サービス内容</h2>
-          <p>SunoDownは、利用者が入力したSuno AIプレイリストURLからメタデータを取得し、MP3・WAVファイルのダウンロードを支援する無料Webツールです。本サービスはsuno.comへのリクエストを技術的にプロキシするのみであり、音源・プレイリスト・画像などのコンテンツ自体をホスティング・提供することはありません。</p>
+          <p>SunoDownは、利用者が入力した<strong>公開</strong>Suno AIプレイリストのURL（またはID）からメタデータを取得し、MP3・WAVファイルのダウンロードを支援する無料Webツールです。非公開プレイリストには対応していません。MP3はログイン不要で、WAVは利用者ご自身のSunoアカウントのセッションでSunoに変換を依頼する方式であり、どのトラックを変換するかはSunoが決定します。本サービスはSunoへのリクエストを技術的に中継するのみであり、音源・プレイリスト・画像などのコンテンツ自体をホスティング・提供することはありません。また、ファイルをサーバーにアップロードせず、ブラウザ内だけで分析・比較するオーディオツールキットを含みます。</p>
 
           <h2>2. Suno AIとの非関連性</h2>
-          <p>本サービスはSuno, Inc.およびSuno AIとは一切の提携・スポンサー・承認関係を持たない独立サービスです。「Suno」「Suno AI」は各権利者の商標であり、本サービスでは識別目的でのみ使用しています。</p>
+          <p>本サービスはSuno, Inc.およびSuno AIとは一切の提携・スポンサー・承認関係を持たない独立サービスです。「Suno」「Suno AI」は各権利者の商標であり、本サービスでは識別目的でのみ使用しています。本サービスは非公式ツールであり、Sunoが提供するダウンロード経路ではありません。</p>
 
           <h2>3. 利用資格</h2>
           <ul>
             <li>利用者は13歳以上（または居住国のデジタル同意年齢以上）である必要があります。</li>
             <li>利用者は本規約、本サービス内の各種案内、および居住地の関連法令を遵守することに同意します。</li>
-            <li>WAVダウンロード機能は、利用者本人がご自身のSuno Proアカウントのクッキーを提供した場合にのみ利用できます。</li>
+            <li>WAVダウンロード機能は、利用者本人がご自身のSuno Pro/Premierアカウントのクッキーを提供した場合にのみ利用でき、変換できるかどうかはSunoが決定します。</li>
           </ul>
 
           <h2>4. 許可される利用</h2>
@@ -410,7 +407,7 @@
           <h2>5. 禁止行為</h2>
           <ul>
             <li>利用者が権利を有しないコンテンツのダウンロード・再配布・商用利用</li>
-            <li>Suno AIの利用規約・技術的保護手段・有料プラン（Proなど）に違反する利用</li>
+            <li>Suno AIの技術的保護手段や有料プラン（Proなど）による権限を回避する利用</li>
             <li>大量自動化（スクレイピング・ボット・過度なリクエスト）、回避・リバースエンジニアリング、本サービスのインフラ・セキュリティへの攻撃</li>
             <li>他の利用者のクッキー・セッション・アカウントへの不正アクセス試行</li>
             <li>本サービスを通じた違法・悪質・欺罔的・名誉毀損的な行為</li>
@@ -420,6 +417,7 @@
           <h2>6. 利用者の責任</h2>
           <ul>
             <li>利用者は、本サービスを通じてダウンロードしたコンテンツの著作権・ライセンス・利用条件を自ら確認・遵守する責任を負います。</li>
+            <li>利用者は、<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Sunoの利用規約</a>を自ら確認・遵守する責任を負います。SunoDownは非公式ツールであり、Sunoが提供するダウンロード経路ではありません。Sunoの最新の規約は、楽曲の商用利用をSuno自身の経路で行ったダウンロードに結びつけ、それ以外の方法でコピーを入手することを禁止しています。そのため、SunoDownで取得したファイルの商用利用・リリースは保証されません。その場合はSunoから直接ダウンロードしてください。SunoDownのファイルは、個人の参考・バックアップ用として、ご自身の責任でご利用ください。</li>
             <li>利用者は、自身が提供したSuno Proクッキーおよびその安全管理について責任を負います。</li>
             <li>本サービスを通じたあらゆる行為に関する法的責任は利用者に帰属します。</li>
           </ul>
@@ -441,11 +439,11 @@
           <p>利用者は、自身の本サービスの利用、本規約違反、または第三者の権利侵害に起因する一切の請求・損害・費用（合理的な弁護士費用を含む）から運営者を補償し防御することに同意します。</p>
 
           <h2>12. サービスの変更・終了</h2>
-          <p>運営者は事前の通知なく、本サービスの機能・範囲・可用性を変更し、または全部または一部を一時的・恒久的に停止することができます。これにより利用者または第三者に生じた損害について運営者は責任を負いません。</p>
+          <p>本サービスが特定の時点で利用可能であることは保証されません。運営者は事前の通知なく、本サービスの機能・範囲・可用性を変更し、または全部または一部を一時的・恒久的に停止することができます。これにより利用者または第三者に生じた損害について運営者は責任を負いません。</p>
 
           <h2>13. 規約の変更</h2>
           <p>本規約は随時変更される場合があります。変更時は本ページ上部の施行日が更新され、変更後も本サービスの利用を継続する行為は、変更後の規約への同意とみなされます。</p>
-          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 第7条（知的財産権）に権利者による報告手続を追加、第8条の広告サービスの記載を更新</p>
+          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 第7条（知的財産権）に権利者による報告手続を追加、第8条の広告サービスの記載を更新 · 2026-12-07 第1条・第3条を実際の対応範囲（公開プレイリスト、非公開は非対応、ご自身のアカウントによるWAV、オーディオツールキット）に合わせて修正、第12条に可用性の非保証を明記、第2条・第5条・第6条にSunoの規約の遵守責任と商用利用に関する案内を追加</p>
 
           <h2>14. 準拠法および紛争解決</h2>
           <p>本規約は大韓民国の法律に従って解釈・適用されます。本規約または本サービスに関連して生じる紛争は、運営者の住所地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。ただし、利用者の居住地の強行法規により別途の管轄が定められる場合はこの限りではありません。</p>
