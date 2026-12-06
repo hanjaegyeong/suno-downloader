@@ -94,23 +94,23 @@
       "name": "Is my audio uploaded anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The file is read and decoded by your own browser and the charts are drawn locally. No audio data is sent to SunoDown or any third party."
+        "text": "No. Your browser reads and decodes the file and draws the charts locally. Nothing is sent to SunoDown or anyone else."
       }
     },
     {
       "@type": "Question",
-      "name": "Can the analyzer tell if a WAV was made from an MP3?",
+      "name": "Can it tell if a WAV was made from an MP3?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It can show hints. If the spectrum has a sharp cutoff in the high frequencies, the audio may have passed through a lossy encoder at some point. It cannot prove it, because some recordings are naturally limited in high frequencies and some lossy encodes keep them."
+        "text": "It gives a clue. A sharp cutoff in the high frequencies suggests a lossy encoder was involved at some point. Some recordings simply have little high-frequency content, so it cannot prove anything."
       }
     },
     {
       "@type": "Question",
-      "name": "Why does it say Not available for some fields?",
+      "name": "Why do some values say \"Not available\"?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool only shows values that the file actually states or that it can measure from the decoded audio. When a field is missing or the format is only read at a basic level, it says so instead of guessing."
+        "text": "Only values stored in the file or measurable from the decoded audio are shown. Nothing is guessed."
       }
     },
     {
@@ -118,15 +118,7 @@
       "name": "Why is the MP3 duration marked as estimated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Without a Xing, Info or VBRI header there is no frame count, so the length is calculated from the file size and the bitrate of the first frame. That is accurate for constant-bitrate files and approximate for variable-bitrate ones."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I edit tags or rename files here?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Not at the moment. This page is a metadata viewer: it reads ID3 and WAV INFO tags and shows them, but it never changes your files."
+        "text": "Without a Xing, Info or VBRI header the frame count is unknown, so the length is computed from file size and the first frame bitrate. That is exact for CBR and approximate for VBR."
       }
     }
   ]
@@ -332,6 +324,7 @@
       .tool-card .go { font-weight: 700; font-size: 14px; }
       .related li { line-height: 1.6; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
     <link rel="stylesheet" href="/tools/audio-tools.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -352,87 +345,46 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>Audio Analyzer</h1>
-          <p class="lede">Drop a music file and see what is actually inside it: container, bitrate, sample rate, bit depth, exact duration, embedded tags and cover art, loudness, clipping, waveform and an averaged spectrum. It is built for checking Suno downloads, but works with any audio file.</p>
-          <p class="meta">Updated: 2026-12-07</p>
-
-          <section class="at-tool" aria-label="Audio Analyzer">
-            <p class="at-privacy"><strong>Privacy:</strong> your audio files never leave your browser. Everything is analyzed locally on your device. Nothing is uploaded, stored or logged.</p>
-            <div id="at-app" data-mode="analyzer"></div>
-            <noscript><p class="at-err">This tool needs JavaScript. Please enable it and reload the page.</p></noscript>
-          </section>
-
-          <h2>How to use it</h2>
-          <ol>
-            <li>Drag one or more files onto the box above, or tap it to pick files. On a phone, choose them from your Files app or music library.</li>
-            <li>Each file gets its own result card. Header details such as format and tags appear first; the decoded analysis follows once the browser has finished decoding.</li>
-            <li>Scroll the card for the waveform and the spectrum. The dashed line on the spectrum, if present, marks the estimated high-frequency cutoff.</li>
-            <li>Use <em>Copy report</em> for a plain-text summary you can paste into a note or a bug report, or <em>Download JSON</em> to keep the full result.</li>
-          </ol>
-
-          <h2>What each value means</h2>
-          <h3>Container and format</h3>
-          <p>The container is detected from the first bytes of the file, not from its extension, so a renamed file is still identified correctly. WAV and MP3 are read in depth. FLAC, OGG and M4A show basic header information. Anything the file does not state is shown as &ldquo;Not available&rdquo; instead of being guessed.</p>
-          <h3>Sample rate and bit depth</h3>
-          <p>Sample rate is how many samples per second describe the sound; 44,100 Hz and 48,000 Hz are the most common. Bit depth is how finely each sample is stored and applies to PCM formats such as WAV: 16-bit gives a theoretical dynamic range of about 96 dB, 24-bit about 144 dB. An MP3 has no fixed bit depth because it stores compressed frequency data.</p>
-          <h3>Bitrate, CBR and VBR</h3>
-          <p>For MP3 the bitrate is the data rate of the compressed stream. CBR files use the same rate for every frame. VBR files change it from frame to frame, so the analyzer shows an average, taken from the Xing/Info or VBRI header when it exists. A WAV has a fixed data rate of sample rate &times; channels &times; bytes per sample, for example 1,411 kbps for 16-bit stereo at 44.1 kHz.</p>
-          <h3>Duration: exact or estimated</h3>
-          <p>WAV duration is exact: the size of the data chunk divided by the bytes per second. For MP3 the analyzer uses the frame count from a Xing/Info header when it is present and compensates for encoder delay and padding when the encoder wrote them. If there is no such header it estimates the length from file size and bitrate and labels it <em>estimated</em>, which is only accurate for constant-bitrate files.</p>
-          <h3>Peak, RMS, clipping and DC offset</h3>
-          <p>Peak is the highest absolute sample value in dBFS, where 0 dBFS is digital full scale. RMS is the average level and is closer to perceived loudness than peak. The clipping figure counts samples at or within about 0.01 dB of full scale; a large count can indicate clipping, though a single loud peak is not necessarily a problem. Decoded lossy audio can slightly overshoot 0 dBFS, so a small positive peak is possible. DC offset is the average sample value; a value far from zero wastes headroom.</p>
-          <h3>Waveform and spectrum</h3>
-          <p>The waveform shows the minimum and maximum of the channel mix for each pixel column, so you can spot silence, abrupt endings and heavy compression at a glance. The spectrum is an average of many short windows spread across the whole file (a 4096 or 8192 point FFT with a Hann window), drawn on a logarithmic frequency axis in dBFS.</p>
-          <h3>Estimated high-frequency cutoff</h3>
-          <p>Lossy encoders usually remove content above a certain frequency. The analyzer looks for a steep drop in the averaged spectrum above 8 kHz and reports where it happens. This is a heuristic estimate, not a measurement of how the file was made: some sources are naturally dark, and some encoders roll off gently, in which case the field says that no sharp cutoff was found.</p>
-
-          <h2>Reading the results</h2>
-          <ul>
-            <li><strong>A WAV that cuts off near 16 to 20 kHz</strong> may have been produced from a lossy file. Converting an MP3 to WAV makes a much larger file, but it cannot bring back the high frequencies the MP3 encoder discarded.</li>
-            <li><strong>A large file is not proof of quality.</strong> Uncompressed PCM is big by nature. What counts is where the audio came from.</li>
-            <li><strong>Same song, different peak or RMS</strong> between an MP3 and a WAV is normal, because lossy encoding changes sample values slightly.</li>
-            <li><strong>The decoding sample rate</strong> is shown on each card. Browsers resample audio to the rate of their audio context, so the tool creates the context at the file's own rate when it can. If the browser refuses, the card tells you which rate was used.</li>
-          </ul>
-
-          <h2>Metadata viewer</h2>
-          <p>The same card lists the tags stored in the file. For MP3 these are ID3v2 frames (version 2.3 and 2.4 with syncsafe sizes, and the text encodings ISO-8859-1, UTF-16 and UTF-8) such as title, artist, album, year, genre, comment, encoder settings, custom TXXX fields, web links and cover art, plus a legacy ID3v1 block at the end of the file if there is one. For WAV it lists the LIST/INFO entries such as title, artist, comment and software. This is a viewer only: it does not edit or write tags, and your original file is never modified.</p>
-
-          <h2>Limitations</h2>
-          <ul>
-            <li>Files over about 250 MB are not decoded, to protect your browser's memory. The header and tag information is still shown.</li>
-            <li>Which codecs can be decoded depends on your browser. If decoding fails, the card still shows what could be read from the header.</li>
-            <li>For FLAC, OGG and M4A only basic header fields are read, and unknown fields stay marked as not available.</li>
-            <li>The cutoff estimate and the clipping count are indicators, not proof. They cannot tell you which encoder or source was used.</li>
-            <li>Corrupt or truncated files are reported with a warning where the structure is cut short; some may not be readable at all.</li>
-          </ul>
-
-          <h2>Frequently asked questions</h2>
-          <dl class="faq">
-            <dt>Is my audio uploaded anywhere?</dt>
-            <dd>No. The file is read and decoded by your own browser and the charts are drawn locally. No audio data is sent to SunoDown or any third party.</dd>
-            <dt>Can the analyzer tell if a WAV was made from an MP3?</dt>
-            <dd>It can show hints. If the spectrum has a sharp cutoff in the high frequencies, the audio may have passed through a lossy encoder at some point. It cannot prove it, because some recordings are naturally limited in high frequencies and some lossy encodes keep them.</dd>
-            <dt>Why does it say Not available for some fields?</dt>
-            <dd>The tool only shows values that the file actually states or that it can measure from the decoded audio. When a field is missing or the format is only read at a basic level, it says so instead of guessing.</dd>
-            <dt>Why is the MP3 duration marked as estimated?</dt>
-            <dd>Without a Xing, Info or VBRI header there is no frame count, so the length is calculated from the file size and the bitrate of the first frame. That is accurate for constant-bitrate files and approximate for variable-bitrate ones.</dd>
-            <dt>Can I edit tags or rename files here?</dt>
-            <dd>Not at the moment. This page is a metadata viewer: it reads ID3 and WAV INFO tags and shows them, but it never changes your files.</dd>
-          </dl>
-
-          <h2>Related tools and guides</h2>
-          <ul class="related">
-            <li><a href="/tools/audio-compare">Audio Compare: put an MP3 and a WAV side by side</a></li>
-            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which format to download</a></li>
-            <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist</a></li>
-            <li><a href="/tools">All Audio Toolkit tools</a></li>
-          </ul>
-        </article>
-      </div>
-    </main>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>Compare</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Exporter</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="tk-hero-text"><h1>Audio Analyzer</h1><p class="tk-sub">Bitrate, sample rate, tags, loudness and spectrum of any audio file.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>No upload</li><li>No sign-up</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="Audio Analyzer">
+        <div id="at-app" data-mode="analyzer"></div>
+        <noscript><div class="tk-note is-error">This tool needs JavaScript.</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>How it works</h2>
+        <ol class="tk-steps"><li><b>Add files</b>Drop one or more files, or choose them.</li><li><b>Read the tiles</b>Key numbers first; open &quot;All technical details&quot; for the full table.</li><li><b>Check the charts</b>The dashed line on the spectrum marks the estimated cutoff.</li></ol>
+        <details class="tk-acc"><summary>What the numbers mean</summary><div><ul>
+<li><b>Bitrate:</b> CBR MP3 is constant; for VBR the average comes from the Xing/VBRI header. WAV is fixed at rate × channels × bit depth.</li>
+<li><b>Bit depth:</b> 16-bit gives about 96 dB of range, 24-bit about 144 dB. MP3 has no fixed bit depth.</li>
+<li><b>Duration:</b> exact for WAV and for MP3 with a Xing/Info header; otherwise estimated from file size, exact only for CBR.</li>
+<li><b>Peak / RMS:</b> in dBFS (0 = digital full scale). Peak is the largest sample, RMS the average level. Clipped samples are those within 0.01 dB of full scale.</li>
+<li><b>Cutoff:</b> a heuristic that looks for a sharp drop in the average spectrum above 8 kHz. It is an estimate, not proof of how the file was made.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>Reading the results</summary><div><ul>
+<li>A WAV that stops near 16-20 kHz may have been made from a lossy file; converting MP3 to WAV makes it bigger but brings nothing back.</li>
+<li>A larger file is not better sounding: uncompressed PCM is simply big.</li>
+<li>MP3 and WAV of the same song can show different peak and RMS; lossy encoding changes sample values slightly.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>Limits</summary><div><ul>
+<li>Files over about 250 MB are not decoded; header data and tags are still shown.</li>
+<li>Decoding depends on your browser's codecs. FLAC, OGG and M4A show basic header info only.</li>
+<li>This is a viewer: tags are shown, never changed.</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>Is my audio uploaded anywhere?</summary><div><p>No. Your browser reads and decodes the file and draws the charts locally. Nothing is sent to SunoDown or anyone else.</p></div></details>
+    <details class="tk-acc"><summary>Can it tell if a WAV was made from an MP3?</summary><div><p>It gives a clue. A sharp cutoff in the high frequencies suggests a lossy encoder was involved at some point. Some recordings simply have little high-frequency content, so it cannot prove anything.</p></div></details>
+    <details class="tk-acc"><summary>Why do some values say &quot;Not available&quot;?</summary><div><p>Only values stored in the file or measurable from the decoded audio are shown. Nothing is guessed.</p></div></details>
+    <details class="tk-acc"><summary>Why is the MP3 duration marked as estimated?</summary><div><p>Without a Xing, Info or VBRI header the frame count is unknown, so the length is computed from file size and the first frame bitrate. That is exact for CBR and approximate for VBR.</p></div></details>
+    <div class="tk-related"><a href="/tools/audio-compare">Audio Compare<span>Two files side by side</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/tools">All tools<span>Audio Toolkit overview</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-07</p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

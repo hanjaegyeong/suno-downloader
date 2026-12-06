@@ -870,24 +870,70 @@
 
   var I18N = {
     en: {
-      dzTitle: 'Drop MP3 or WAV files here, or click to choose',
-      dzHint: 'Files are read in your browser and never uploaded. Originals are never modified; edited copies are downloaded as new files.',
-      files: 'Files', clearAll: 'Remove all', resetAll: 'Reset all edits',
-      cols: { file: 'File', title: 'Title', artist: 'Artist', album: 'Album', albumArtist: 'Album artist', year: 'Year / date', genre: 'Genre', track: 'Track', comment: 'Comment', cover: 'Cover', save: 'Save' },
-      up: 'Move up', down: 'Move down', remove: 'Remove', download: 'Download',
-      coverReplace: 'Replace', coverRemove: 'Remove', coverAdd: 'Add', coverNone: 'No cover', coverNA: 'n/a for WAV',
-      coverNaTip: 'WAV files cannot hold cover art in this editor.', aaNaTip: 'WAV INFO has no standard album-artist field.',
-      bulkTitle: 'Apply to all files', bulkField: 'Field', bulkValue: 'Value', bulkApply: 'Apply to all',
-      bulkCover: 'Cover for all MP3s', bulkCoverSet: 'Choose image…', bulkCoverClear: 'Remove cover from all',
-      numTitle: 'Track numbers', numStart: 'Start at', numTotal: 'Write as N/Total', numApply: 'Number in list order',
-      renameTitle: 'Rename files', renameLabel: 'Filename pattern', renameHelp: 'Tokens: {n} {nn} {title} {artist} {album} {year} {orig}. The extension is added automatically. Use {orig} to keep the original name.',
-      renameOld: 'Original name', renameNew: 'New name',
-      previewTitle: 'Before / after preview', before: 'Before', after: 'After', field: 'Field', noChanges: 'No changes', fileName: 'File name',
-      coverFrom: 'cover', coverNew: 'new image', coverRemoved: 'removed', empty: '(empty)',
-      saveTitle: 'Save', saveZip: 'Download all as ZIP', saveNote: 'Edited copies are new files. Your originals on disk stay exactly as they were.',
-      saving: 'Processing {i} of {n}…', savedN: 'Saved {ok} file(s).', failedN: '{bad} file(s) could not be saved:', zipFail: 'Could not load the ZIP library.',
-      fixFirst: 'Fix the highlighted fields first.',
-      added: 'Added {n} file(s).', dupSkipped: 'Already added: {name}',
+      dzTitle: 'Drop MP3 or WAV files',
+      dzSub: 'Edit tags in your browser. Nothing is uploaded.',
+      choose: 'Choose files',
+      dzMore: 'Drop more files here',
+      add: 'Add files',
+      applyAll: 'Apply to all',
+      autoNum: 'Auto-number',
+      rename: 'Rename',
+      changes: 'Changes',
+      saveZip: 'Save ZIP',
+      reset: 'Reset edits',
+      clearAll: 'Remove all',
+      nFiles: '{n} files',
+      cols: {
+        file: 'File',
+        title: 'Title',
+        artist: 'Artist',
+        album: 'Album',
+        albumArtist: 'Album artist',
+        year: 'Year / date',
+        genre: 'Genre',
+        track: 'Track',
+        comment: 'Comment',
+        cover: 'Cover',
+        status: 'Status'
+      },
+      up: 'Move up',
+      down: 'Move down',
+      remove: 'Remove',
+      download: 'Download',
+      close: 'Close',
+      edit: 'Edit',
+      coverReplace: 'Replace',
+      coverRemove: 'Remove',
+      coverAdd: 'Add cover',
+      coverNone: 'No cover',
+      coverNA: 'WAV has no cover',
+      coverNaTip: 'WAV files cannot hold cover art in this editor.',
+      aaNaTip: 'WAV INFO has no standard album-artist field.',
+      bulkField: 'Field',
+      bulkValue: 'Value',
+      apply: 'Apply',
+      bulkCover: 'Cover (MP3)',
+      coverSet: 'Choose image',
+      coverClear: 'Remove covers',
+      numStart: 'Start at',
+      numTotal: 'Write as N/Total',
+      patLabel: 'Pattern',
+      patHint: '{orig} = original name',
+      stEdited: 'Edited',
+      stError: 'Error',
+      stSame: 'Unchanged',
+      noChanges: 'No changes',
+      fileName: 'File name',
+      coverFrom: 'cover',
+      coverNew: 'new image',
+      coverRemoved: 'removed',
+      empty: '(empty)',
+      saving: 'Processing {i} of {n}…',
+      savedN: 'Saved {ok} file(s).',
+      failedN: '{bad} file(s) could not be saved:',
+      zipFail: 'Could not load the ZIP library.',
+      added: 'Added {n} file(s).',
+      dupSkipped: 'Already added: {name}',
       errors: {
         UNSUPPORTED: 'Not a supported file. Only MP3 and WAV (PCM RIFF) files can be edited.',
         TOO_BIG: 'File is larger than 300 MB, which is too big to process in the browser.',
@@ -921,28 +967,73 @@
         duplicate: 'Name already used; saved as {name}.',
         wavNoAA: 'Album artist is not written to WAV files.',
         wavNoCover: 'Cover art is not written to WAV files.'
-      },
-      formatMp3: 'MP3', formatWav: 'WAV', tagSrc: { none: 'no tags', id3v1: 'ID3v1 only', id3v2: 'ID3v' }
+      }
     },
     ko: {
-      dzTitle: 'MP3 또는 WAV 파일을 여기에 끌어다 놓거나 클릭해 선택하세요',
-      dzHint: '파일은 브라우저에서만 읽으며 업로드되지 않습니다. 원본은 수정되지 않고, 편집한 사본이 새 파일로 다운로드됩니다.',
-      files: '파일 목록', clearAll: '모두 제거', resetAll: '편집 내용 모두 되돌리기',
-      cols: { file: '파일', title: '제목', artist: '아티스트', album: '앨범', albumArtist: '앨범 아티스트', year: '연도 / 날짜', genre: '장르', track: '트랙', comment: '코멘트', cover: '커버', save: '저장' },
-      up: '위로', down: '아래로', remove: '제거', download: '다운로드',
-      coverReplace: '교체', coverRemove: '삭제', coverAdd: '추가', coverNone: '커버 없음', coverNA: 'WAV 미지원',
-      coverNaTip: '이 편집기에서는 WAV 파일에 커버 이미지를 넣을 수 없습니다.', aaNaTip: 'WAV INFO에는 앨범 아티스트에 해당하는 표준 필드가 없습니다.',
-      bulkTitle: '모든 파일에 일괄 적용', bulkField: '항목', bulkValue: '값', bulkApply: '모두에 적용',
-      bulkCover: 'MP3 전체 커버 이미지', bulkCoverSet: '이미지 선택…', bulkCoverClear: '모든 커버 삭제',
-      numTitle: '트랙 번호', numStart: '시작 번호', numTotal: 'N/전체 형식으로 기록', numApply: '목록 순서대로 번호 매기기',
-      renameTitle: '파일 이름 변경', renameLabel: '파일명 패턴', renameHelp: '사용 가능한 토큰: {n} {nn} {title} {artist} {album} {year} {orig}. 확장자는 자동으로 붙습니다. 원래 이름을 유지하려면 {orig}를 사용하세요.',
-      renameOld: '원래 이름', renameNew: '새 이름',
-      previewTitle: '변경 전/후 미리보기', before: '변경 전', after: '변경 후', field: '항목', noChanges: '변경 사항 없음', fileName: '파일명',
-      coverFrom: '커버', coverNew: '새 이미지', coverRemoved: '삭제됨', empty: '(비어 있음)',
-      saveTitle: '저장', saveZip: '전체를 ZIP으로 다운로드', saveNote: '편집본은 새 파일입니다. 디스크에 있는 원본은 그대로 유지됩니다.',
-      saving: '처리 중 {i} / {n}…', savedN: '{ok}개 파일을 저장했습니다.', failedN: '{bad}개 파일은 저장하지 못했습니다:', zipFail: 'ZIP 라이브러리를 불러오지 못했습니다.',
-      fixFirst: '표시된 항목을 먼저 수정하세요.',
-      added: '{n}개 파일을 추가했습니다.', dupSkipped: '이미 추가된 파일: {name}',
+      dzTitle: 'MP3·WAV 파일을 놓으세요',
+      dzSub: '브라우저에서 태그 편집, 업로드 없음',
+      choose: '파일 선택',
+      dzMore: '파일을 더 놓으세요',
+      add: '파일 추가',
+      applyAll: '일괄 적용',
+      autoNum: '번호 매기기',
+      rename: '이름 변경',
+      changes: '변경 내역',
+      saveZip: 'ZIP 저장',
+      reset: '편집 되돌리기',
+      clearAll: '모두 제거',
+      nFiles: '파일 {n}개',
+      cols: {
+        file: '파일',
+        title: '제목',
+        artist: '아티스트',
+        album: '앨범',
+        albumArtist: '앨범 아티스트',
+        year: '연도 / 날짜',
+        genre: '장르',
+        track: '트랙',
+        comment: '코멘트',
+        cover: '커버',
+        status: '상태'
+      },
+      up: '위로',
+      down: '아래로',
+      remove: '제거',
+      download: '다운로드',
+      close: '닫기',
+      edit: '편집',
+      coverReplace: '교체',
+      coverRemove: '삭제',
+      coverAdd: '커버 추가',
+      coverNone: '커버 없음',
+      coverNA: 'WAV는 커버 없음',
+      coverNaTip: '이 편집기에서는 WAV 파일에 커버 이미지를 넣을 수 없습니다.',
+      aaNaTip: 'WAV INFO에는 앨범 아티스트에 해당하는 표준 필드가 없습니다.',
+      bulkField: '항목',
+      bulkValue: '값',
+      apply: '적용',
+      bulkCover: '커버 (MP3)',
+      coverSet: '이미지 선택',
+      coverClear: '커버 삭제',
+      numStart: '시작 번호',
+      numTotal: 'N/전체로 기록',
+      patLabel: '패턴',
+      patHint: '{orig} = 원래 이름',
+      stEdited: '수정됨',
+      stError: '오류',
+      stSame: '변경 없음',
+      noChanges: '변경 사항 없음',
+      fileName: '파일명',
+      coverFrom: '커버',
+      coverNew: '새 이미지',
+      coverRemoved: '삭제됨',
+      empty: '(비어 있음)',
+      saving: '처리 중 {i}/{n}…',
+      savedN: '{ok}개 파일을 저장했습니다.',
+      failedN: '{bad}개 파일은 저장하지 못했습니다:',
+      zipFail: 'ZIP 라이브러리를 불러오지 못했습니다.',
+      added: '{n}개 파일을 추가했습니다.',
+      dupSkipped: '이미 추가된 파일: {name}',
       errors: {
         UNSUPPORTED: '지원하지 않는 파일입니다. MP3와 WAV(PCM RIFF)만 편집할 수 있습니다.',
         TOO_BIG: '파일이 300MB를 넘어 브라우저에서 처리하기에 너무 큽니다.',
@@ -976,28 +1067,73 @@
         duplicate: '이미 사용된 이름이라 {name}(으)로 저장됩니다.',
         wavNoAA: '앨범 아티스트는 WAV 파일에 기록되지 않습니다.',
         wavNoCover: '커버 이미지는 WAV 파일에 기록되지 않습니다.'
-      },
-      formatMp3: 'MP3', formatWav: 'WAV', tagSrc: { none: '태그 없음', id3v1: 'ID3v1만 있음', id3v2: 'ID3v' }
+      }
     },
     ja: {
-      dzTitle: 'MP3 または WAV ファイルをここにドロップ、またはクリックして選択',
-      dzHint: 'ファイルはブラウザー内で読み込まれ、アップロードされません。元のファイルは変更されず、編集後のコピーが新しいファイルとしてダウンロードされます。',
-      files: 'ファイル一覧', clearAll: 'すべて削除', resetAll: '編集をすべて元に戻す',
-      cols: { file: 'ファイル', title: 'タイトル', artist: 'アーティスト', album: 'アルバム', albumArtist: 'アルバムアーティスト', year: '年 / 日付', genre: 'ジャンル', track: 'トラック', comment: 'コメント', cover: 'カバー', save: '保存' },
-      up: '上へ', down: '下へ', remove: '削除', download: 'ダウンロード',
-      coverReplace: '差し替え', coverRemove: '削除', coverAdd: '追加', coverNone: 'カバーなし', coverNA: 'WAV非対応',
-      coverNaTip: 'このエディターでは WAV ファイルにカバー画像を埋め込めません。', aaNaTip: 'WAV の INFO にはアルバムアーティストに相当する標準フィールドがありません。',
-      bulkTitle: 'すべてのファイルに一括適用', bulkField: '項目', bulkValue: '値', bulkApply: 'すべてに適用',
-      bulkCover: 'すべての MP3 のカバー', bulkCoverSet: '画像を選択…', bulkCoverClear: 'すべてのカバーを削除',
-      numTitle: 'トラック番号', numStart: '開始番号', numTotal: 'N/合計 の形式で書き込む', numApply: '一覧の順に番号を付ける',
-      renameTitle: 'ファイル名の変更', renameLabel: 'ファイル名パターン', renameHelp: '使えるトークン: {n} {nn} {title} {artist} {album} {year} {orig}。拡張子は自動で付きます。元の名前のままにするには {orig} を使います。',
-      renameOld: '元の名前', renameNew: '新しい名前',
-      previewTitle: '変更前 / 変更後のプレビュー', before: '変更前', after: '変更後', field: '項目', noChanges: '変更なし', fileName: 'ファイル名',
-      coverFrom: 'カバー', coverNew: '新しい画像', coverRemoved: '削除', empty: '(空)',
-      saveTitle: '保存', saveZip: 'すべて ZIP でダウンロード', saveNote: '編集後のファイルは新しいコピーです。ディスク上の元のファイルはそのまま残ります。',
-      saving: '処理中 {i} / {n}…', savedN: '{ok} 件のファイルを保存しました。', failedN: '{bad} 件のファイルは保存できませんでした:', zipFail: 'ZIP ライブラリを読み込めませんでした。',
-      fixFirst: '強調表示された項目を先に修正してください。',
-      added: '{n} 件のファイルを追加しました。', dupSkipped: '追加済み: {name}',
+      dzTitle: 'MP3・WAV をドロップ',
+      dzSub: 'ブラウザー内で編集、アップロードなし',
+      choose: 'ファイルを選択',
+      dzMore: 'ここにファイルを追加',
+      add: 'ファイル追加',
+      applyAll: '一括適用',
+      autoNum: '連番',
+      rename: '名前変更',
+      changes: '変更内容',
+      saveZip: 'ZIP 保存',
+      reset: '編集を戻す',
+      clearAll: 'すべて削除',
+      nFiles: '{n} ファイル',
+      cols: {
+        file: 'ファイル',
+        title: 'タイトル',
+        artist: 'アーティスト',
+        album: 'アルバム',
+        albumArtist: 'アルバムアーティスト',
+        year: '年 / 日付',
+        genre: 'ジャンル',
+        track: 'トラック',
+        comment: 'コメント',
+        cover: 'カバー',
+        status: '状態'
+      },
+      up: '上へ',
+      down: '下へ',
+      remove: '削除',
+      download: 'ダウンロード',
+      close: '閉じる',
+      edit: '編集',
+      coverReplace: '差し替え',
+      coverRemove: '削除',
+      coverAdd: 'カバー追加',
+      coverNone: 'カバーなし',
+      coverNA: 'WAV はカバー非対応',
+      coverNaTip: 'このエディターでは WAV ファイルにカバー画像を埋め込めません。',
+      aaNaTip: 'WAV の INFO にはアルバムアーティストに相当する標準フィールドがありません。',
+      bulkField: '項目',
+      bulkValue: '値',
+      apply: '適用',
+      bulkCover: 'カバー (MP3)',
+      coverSet: '画像を選択',
+      coverClear: 'カバー削除',
+      numStart: '開始番号',
+      numTotal: 'N/合計で書き込み',
+      patLabel: 'パターン',
+      patHint: '{orig} = 元の名前',
+      stEdited: '編集済み',
+      stError: 'エラー',
+      stSame: '変更なし',
+      noChanges: '変更なし',
+      fileName: 'ファイル名',
+      coverFrom: 'カバー',
+      coverNew: '新しい画像',
+      coverRemoved: '削除',
+      empty: '(空)',
+      saving: '処理中 {i}/{n}…',
+      savedN: '{ok} 件のファイルを保存しました。',
+      failedN: '{bad} 件のファイルは保存できませんでした:',
+      zipFail: 'ZIP ライブラリを読み込めませんでした。',
+      added: '{n} 件のファイルを追加しました。',
+      dupSkipped: '追加済み: {name}',
       errors: {
         UNSUPPORTED: '対応していないファイルです。編集できるのは MP3 と WAV(PCM RIFF)のみです。',
         TOO_BIG: 'ファイルが 300 MB を超えており、ブラウザーで処理するには大きすぎます。',
@@ -1031,66 +1167,35 @@
         duplicate: '名前が重複するため {name} として保存されます。',
         wavNoAA: 'アルバムアーティストは WAV には書き込まれません。',
         wavNoCover: 'カバー画像は WAV には書き込まれません。'
-      },
-      formatMp3: 'MP3', formatWav: 'WAV', tagSrc: { none: 'タグなし', id3v1: 'ID3v1 のみ', id3v2: 'ID3v' }
+      }
     }
   };
 
   // ---------------------------------------------------------------------------
-  // 3. DOM UI
+  // 3. DOM UI (styles live in /tools/metadata-editor.css, shell in /tools/toolkit.css)
   // ---------------------------------------------------------------------------
 
-  var CSS = '' +
-    '.me{margin:8px 0 8px}' +
-    '.me *{box-sizing:border-box}' +
-    '.me-dz{border:2px dashed var(--border);border-radius:14px;background:var(--bg-card);padding:34px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}' +
-    '.me-dz:hover,.me-dz:focus-visible,.me-dz.over{border-color:var(--acc1);background:rgba(192,132,252,.08);outline:none}' +
-    '.me-dz strong{display:block;color:#fff;font-size:16px;margin-bottom:6px}' +
-    '.me-dz span{color:var(--text-mute);font-size:13px}' +
-    '.me-sec{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:16px 0}' +
-    '.me-sec h3{margin:0 0 10px;color:#fff;font-size:1rem}' +
-    '.me-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}' +
-    '.me-row label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-mute)}' +
-    '.me input[type=text],.me input[type=number],.me select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;min-width:0}' +
-    '.me input[aria-invalid=true]{border-color:#f87171}' +
-    '.me input:disabled{opacity:.4}' +
-    '.me input:focus,.me select:focus{outline:1px solid var(--acc2);border-color:var(--acc2)}' +
-    '.me button,.me .me-btn{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}' +
-    '.me button:hover,.me .me-btn:hover{border-color:var(--acc2);color:var(--acc2)}' +
-    '.me button.primary{background:linear-gradient(120deg,var(--acc1),var(--acc2));color:#08080f;font-weight:800;border:0;padding:9px 18px}' +
-    '.me button.primary:hover{color:#08080f;filter:brightness(1.08)}' +
-    '.me button:disabled{opacity:.45;cursor:default}' +
-    '.me-tw{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--bg-card)}' +
-    '.me-t{width:100%;border-collapse:collapse;font-size:13px;min-width:1300px}' +
-    '.me-t th,.me-t td{padding:8px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}' +
-    '.me-t th{background:rgba(139,92,246,.08);color:#fff;font-size:12px;white-space:nowrap}' +
-    '.me-t tr:last-child td{border-bottom:0}' +
-    '.me-t td input[type=text]{width:100%;min-width:90px}' +
-    '.me-t td.k-year input{min-width:88px}.me-t td.k-track input{min-width:60px;width:64px}' +
-    '.me-fn{min-width:150px;max-width:220px;word-break:break-all;color:var(--text-soft)}' +
-    '.me-fn small{display:block;color:var(--text-mute)}' +
-    '.me-badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(34,211,238,.15);color:var(--acc2);margin-right:4px;white-space:nowrap}' +
-    '.me-badge.wav{background:rgba(192,132,252,.15);color:var(--acc1)}' +
-    '.me-act{white-space:nowrap;min-width:92px}.me-act button{padding:3px 7px;margin-right:2px}' +
-    '.me-cv{display:flex;align-items:center;gap:6px;min-width:150px}' +
-    '.me-cv img{width:40px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--border);background:var(--bg)}' +
-    '.me-cv .ph{width:40px;height:40px;border:1px dashed var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--text-mute);font-size:10px;text-align:center}' +
-    '.me-cv .col{display:flex;flex-direction:column;gap:3px}' +
-    '.me-cv button,.me-cv .me-btn{padding:2px 6px;font-size:11px}' +
-    '.me-mute{color:var(--text-mute);font-size:12px}' +
-    '.me-err{background:rgba(248,113,113,.08);border:1px solid #f87171;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px;color:#fecaca}' +
-    '.me-err button{float:right;padding:0 6px}' +
-    '.me-pv{border-top:1px solid var(--border);padding:10px 0}.me-pv:first-child{border-top:0;padding-top:0}' +
-    '.me-pv h4{margin:0 0 6px;color:var(--acc1);font-size:13px;word-break:break-all}' +
-    '.me-pv table{width:100%;border-collapse:collapse;font-size:12px}' +
-    '.me-pv td,.me-pv th{padding:4px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;word-break:break-word}' +
-    '.me-pv th{color:var(--text-mute);font-weight:600}' +
-    '.me-pv .a{color:var(--acc2)}' +
-    '.me-w{color:#fbbf24;font-size:12px;margin:4px 0 0;line-height:1.5}' +
-    '.me-status{min-height:20px;font-size:13px;color:var(--text-soft);margin:10px 0}' +
-    '.me-status ul{margin:4px 0 0;padding-left:18px;line-height:1.5}.me-status li{font-size:12px;margin:0}' +
-    '.me-tok button{margin:2px 4px 2px 0;font-family:"DM Mono",monospace;font-size:12px}' +
-    '.me [hidden]{display:none!important}';
+  var ICONS = {
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+    plus: '<path d="M5 12h14M12 5v14"/>',
+    layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    hash: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+    rename: '<path d="M5 4h1a3 3 0 0 1 3 3 3 3 0 0 1 3-3h1"/><path d="M13 20h-1a3 3 0 0 1-3-3 3 3 0 0 1-3 3H5"/><path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1"/><path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7"/><path d="M9 7v10"/>',
+    diff: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/>',
+    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    up: '<path d="m18 15-6-6-6 6"/>',
+    pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+    dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    zip: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>'
+  };
+  function ic(n) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1113,44 +1218,80 @@
     var lang = (document.documentElement.lang || 'en').slice(0, 2);
     var S = I18N[lang] || I18N.en;
     var commentLang = lang === 'ko' ? 'kor' : lang === 'ja' ? 'jpn' : 'eng';
-
-    var style = document.createElement('style');
-    style.textContent = CSS;
-    document.head.appendChild(style);
+    var narrowMq = window.matchMedia ? window.matchMedia('(max-width: 900px)') : { matches: false };
+    function narrow() { return narrowMq.matches; }
 
     var BULK_FIELDS = ['artist', 'album', 'albumArtist', 'year', 'genre', 'comment'];
-    rootEl.className = 'me';
+    var TOKENS = ['{n}', '{nn}', '{title}', '{artist}', '{album}', '{year}', '{orig}'];
+    var ACCEPT = '.mp3,.wav,audio/mpeg,audio/wav,audio/x-wav';
+    var IMG = 'image/jpeg,image/png';
+
+    function btn(id, icon, label, extra) {
+      return '<button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" id="' + id + '"' + (extra || '') + '>' + ic(icon) + '<span>' + esc(label) + '</span></button>';
+    }
+    function ghostRow(w1, w2, n) {
+      return '<div class="me-grid me-rowi"><div class="me-ord"><span class="me-idx">' + n + '</span></div>' +
+        '<div class="me-cov"><span class="me-sk" style="width:100%;height:100%"></span></div>' +
+        '<div class="me-c-title"><span class="me-sk" style="width:' + w1 + '%"></span></div>' +
+        '<div class="me-c-artist"><span class="me-sk" style="width:' + w2 + '%"></span></div>' +
+        '<div class="me-meta"><div class="me-c-trk"><span class="me-sk" style="width:24px"></span></div><div class="me-c-st"><span class="me-chip">' + esc(S.stSame) + '</span></div></div>' +
+        '<div class="me-act"></div></div>';
+    }
+    function headRow() {
+      return '<div class="me-grid me-head" aria-hidden="true"><span class="h-ord">#</span><span class="h-cov"></span><span class="h-title">' + esc(S.cols.title) + '</span><span class="h-artist">' + esc(S.cols.artist) + '</span><span class="h-trk">' + esc(S.cols.track) + '</span><span class="h-st">' + esc(S.cols.status) + '</span><span class="h-act"></span></div>';
+    }
+
+    rootEl.classList.add('me');
     rootEl.innerHTML =
-      '<div class="me-dz" id="me-dz" role="button" tabindex="0"><strong>' + esc(S.dzTitle) + '</strong><span>' + esc(S.dzHint) + '</span>' +
-      '<input type="file" id="me-file" multiple accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" hidden></div>' +
-      '<div id="me-errors" role="alert"></div>' +
-      '<div id="me-status" class="me-status" aria-live="polite"></div>' +
-      '<div id="me-main" hidden>' +
-      '<div class="me-sec"><h3>' + esc(S.bulkTitle) + '</h3>' +
-      '<div class="me-row"><label>' + esc(S.bulkField) + '<select id="me-bf">' +
-      BULK_FIELDS.map(function (k) { return '<option value="' + k + '">' + esc(S.cols[k]) + '</option>'; }).join('') + '</select></label>' +
-      '<label>' + esc(S.bulkValue) + '<input type="text" id="me-bv" size="26"></label>' +
-      '<button type="button" id="me-ba">' + esc(S.bulkApply) + '</button></div>' +
-      '<div class="me-row" style="margin-top:12px"><label>' + esc(S.bulkCover) + '<span class="me-row" style="gap:6px"><span class="me-btn" id="me-bcb" role="button" tabindex="0">' + esc(S.bulkCoverSet) + '</span>' +
-      '<button type="button" id="me-bcc">' + esc(S.bulkCoverClear) + '</button></span></label>' +
-      '<input type="file" id="me-bcf" accept="image/jpeg,image/png" hidden></div>' +
-      '<div class="me-row" style="margin-top:12px"><label>' + esc(S.numStart) + '<input type="number" id="me-ns" value="1" min="0" max="9999" style="width:80px"></label>' +
-      '<label style="flex-direction:row;align-items:center;gap:6px;color:var(--text-soft)"><input type="checkbox" id="me-nt"> ' + esc(S.numTotal) + '</label>' +
-      '<button type="button" id="me-na">' + esc(S.numApply) + '</button>' +
-      '<button type="button" id="me-reset">' + esc(S.resetAll) + '</button>' +
-      '<button type="button" id="me-clear">' + esc(S.clearAll) + '</button></div></div>' +
-      '<div class="me-tw"><table class="me-t"><thead><tr><th>#</th><th>' + esc(S.cols.file) + '</th>' +
-      ['title', 'artist', 'album', 'albumArtist', 'year', 'genre', 'track', 'comment', 'cover'].map(function (k) { return '<th>' + esc(S.cols[k]) + '</th>'; }).join('') +
-      '<th>' + esc(S.cols.save) + '</th></tr></thead><tbody id="me-tb"></tbody></table></div>' +
-      '<div class="me-sec"><h3>' + esc(S.renameTitle) + '</h3>' +
-      '<div class="me-row"><label style="flex:1;min-width:240px">' + esc(S.renameLabel) + '<input type="text" id="me-pat" value="{orig}"></label></div>' +
-      '<div class="me-tok" style="margin-top:6px">' + ['{n}', '{nn}', '{title}', '{artist}', '{album}', '{year}', '{orig}'].map(function (t) { return '<button type="button" data-tok="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
-      '<p class="me-mute" style="margin:6px 0 10px">' + esc(S.renameHelp) + '</p>' +
-      '<div class="me-tw" style="background:var(--bg)"><table class="me-t" style="min-width:520px"><thead><tr><th>' + esc(S.renameOld) + '</th><th>' + esc(S.renameNew) + '</th></tr></thead><tbody id="me-rn"></tbody></table></div></div>' +
-      '<div class="me-sec"><h3>' + esc(S.previewTitle) + '</h3><div id="me-pv"></div></div>' +
-      '<div class="me-sec"><h3>' + esc(S.saveTitle) + '</h3><div class="me-row"><button type="button" class="primary" id="me-zip">' + esc(S.saveZip) + '</button></div>' +
-      '<p class="me-mute" style="margin:8px 0 0">' + esc(S.saveNote) + '</p></div>' +
-      '</div>';
+      '<input type="file" id="me-file" multiple accept="' + ACCEPT + '" hidden>' +
+      '<input type="file" id="me-bcf" accept="' + IMG + '" hidden>' +
+      '<div class="tk-drop me-drop" id="me-dz" role="button" tabindex="0">' +
+      '<div class="tk-drop-icon">' + ic('upload') + '</div>' +
+      '<p class="tk-drop-title" id="me-dzt">' + esc(S.dzTitle) + '</p><p class="tk-drop-sub">' + esc(S.dzSub) + '</p>' +
+      '<button type="button" class="tk-btn" tabindex="-1">' + esc(S.choose) + '</button></div>' +
+      '<div id="me-errors" class="me-msgs"></div>' +
+      '<div id="me-status" class="me-msgs" role="status" aria-live="polite"></div>' +
+      '<div class="me-ghost" id="me-ghost" aria-hidden="true">' +
+      '<div class="me-bar"><div class="me-bar-l">' +
+      ['plus:add', 'layers:applyAll', 'hash:autoNum', 'rename:rename', 'diff:changes'].map(function (p) { p = p.split(':'); return '<span class="tk-btn tk-btn-sm tk-btn-ghost">' + ic(p[0]) + '<span>' + esc(S[p[1]]) + '</span></span>'; }).join('') +
+      '</div><div class="me-bar-r"><span class="tk-btn tk-btn-sm">' + ic('zip') + '<span>' + esc(S.saveZip) + '</span></span></div></div>' +
+      '<div class="me-list">' + headRow() + ghostRow(52, 38, 1) + ghostRow(38, 46, 2) + ghostRow(64, 30, 3) + '</div></div>' +
+      '<div id="me-app" hidden>' +
+      '<div class="me-bar" id="me-bar"><div class="me-bar-l">' +
+      btn('me-add', 'plus', S.add) +
+      btn('me-b-apply', 'layers', S.applyAll, ' data-pop="apply" aria-haspopup="dialog" aria-expanded="false"') +
+      btn('me-b-num', 'hash', S.autoNum, ' data-pop="num" aria-haspopup="dialog" aria-expanded="false"') +
+      btn('me-b-rename', 'rename', S.rename, ' data-pop="rename" aria-haspopup="dialog" aria-expanded="false"') +
+      '<button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" id="me-b-diff" aria-expanded="false" aria-controls="me-diff">' + ic('diff') + '<span>' + esc(S.changes) + '</span><span class="me-count" id="me-cnt" data-n="0">0</span></button>' +
+      '</div><div class="me-bar-r"><span class="tk-muted" id="me-n"></span>' +
+      '<button type="button" class="me-ib" id="me-reset" title="' + esc(S.reset) + '" aria-label="' + esc(S.reset) + '">' + ic('undo') + '</button>' +
+      '<button type="button" class="me-ib" id="me-clear" title="' + esc(S.clearAll) + '" aria-label="' + esc(S.clearAll) + '">' + ic('trash') + '</button>' +
+      '<button type="button" class="tk-btn" id="me-zip">' + ic('zip') + '<span>' + esc(S.saveZip) + '</span></button></div></div>' +
+      '<div class="me-work" id="me-work"><div class="me-main">' +
+      '<div class="me-list" id="me-listw">' + headRow() + '<div id="me-list" role="list"></div></div>' +
+      '<section class="me-diff" id="me-diff" hidden aria-label="' + esc(S.changes) + '"></section>' +
+      '</div><aside class="me-side" id="me-side" hidden></aside></div></div>' +
+      // popovers (children of root so they are not trapped in the sticky toolbar's stacking context)
+      '<div class="me-pop" id="me-p-apply" role="dialog" aria-label="' + esc(S.applyAll) + '" hidden>' +
+      '<h3>' + esc(S.applyAll) + '</h3>' +
+      '<label class="me-fld">' + esc(S.bulkField) + '<select id="me-bf">' + BULK_FIELDS.map(function (k) { return '<option value="' + k + '">' + esc(S.cols[k]) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="me-fld">' + esc(S.bulkValue) + '<input type="text" id="me-bv" autocomplete="off"></label>' +
+      '<button type="button" class="tk-btn tk-btn-sm" id="me-ba">' + esc(S.apply) + '</button>' +
+      '<div class="me-sep"></div><div class="me-fld">' + esc(S.bulkCover) + '</div>' +
+      '<div class="me-pop-row"><button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" id="me-bcb">' + ic('upload') + '<span>' + esc(S.coverSet) + '</span></button>' +
+      '<button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" id="me-bcc">' + esc(S.coverClear) + '</button></div></div>' +
+      '<div class="me-pop" id="me-p-num" role="dialog" aria-label="' + esc(S.autoNum) + '" hidden>' +
+      '<h3>' + esc(S.autoNum) + '</h3>' +
+      '<label class="me-fld">' + esc(S.numStart) + '<input type="number" id="me-ns" value="1" min="0" max="9999"></label>' +
+      '<label class="me-chk"><input type="checkbox" id="me-nt"> ' + esc(S.numTotal) + '</label>' +
+      '<button type="button" class="tk-btn tk-btn-sm" id="me-na">' + esc(S.apply) + '</button></div>' +
+      '<div class="me-pop is-wide" id="me-p-rename" role="dialog" aria-label="' + esc(S.rename) + '" hidden>' +
+      '<h3>' + esc(S.rename) + '</h3>' +
+      '<label class="me-fld">' + esc(S.patLabel) + '<input type="text" id="me-pat" value="{orig}" autocomplete="off" spellcheck="false"></label>' +
+      '<div class="me-tok" id="me-tok">' + TOKENS.map(function (t) { return '<button type="button" data-tok="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<p class="me-hint">' + esc(S.patHint) + '</p>' +
+      '<div class="me-names" id="me-rn"></div></div>' +
+      '<div class="me-bd" id="me-bd" hidden></div>';
 
     var $ = function (id) { return document.getElementById(id); };
     var items = [];
@@ -1158,8 +1299,14 @@
     var seenKeys = {};
     var pattern = '{orig}';
     var busy = false;
+    var selId = null;
+    var diffOpen = false;
+    var openPopName = null;
+    var lastPlan = [];
 
-    function setStatus(html) { $('me-status').innerHTML = html; }
+    function setStatus(html, kind) {
+      $('me-status').innerHTML = html ? '<div class="tk-note' + (kind ? ' is-' + kind : '') + '">' + html + '</div>' : '';
+    }
     function errMsg(e) {
       var code = e && e.code;
       var tpl = S.errors[code];
@@ -1168,8 +1315,8 @@
     }
     function showError(name, e) {
       var div = document.createElement('div');
-      div.className = 'me-err';
-      div.innerHTML = '<button type="button" aria-label="close">×</button><strong>' + esc(name) + '</strong> — ' + esc(typeof e === 'string' ? e : errMsg(e));
+      div.className = 'tk-note is-error';
+      div.innerHTML = '<span class="me-msg-t"><strong>' + esc(name) + '</strong> ' + esc(typeof e === 'string' ? e : errMsg(e)) + '</span><button type="button" class="me-ib" aria-label="' + esc(S.close) + '">' + ic('x') + '</button>';
       div.querySelector('button').onclick = function () { div.remove(); };
       $('me-errors').appendChild(div);
     }
@@ -1182,7 +1329,7 @@
       files.forEach(function (file) {
         chain = chain.then(function () {
           var key = file.name + '|' + file.size + '|' + file.lastModified;
-          if (seenKeys[key]) { setStatus(esc(fmt(S.dupSkipped, { name: file.name }))); return; }
+          if (seenKeys[key]) { setStatus(esc(fmt(S.dupSkipped, { name: file.name })), 'warn'); return; }
           if (file.size > core.MAX_FILE_BYTES) { showError(file.name, errMsg({ code: 'TOO_BIG' })); return; }
           return file.arrayBuffer().then(function (buf) {
             var u8 = new Uint8Array(buf);
@@ -1201,18 +1348,25 @@
         });
       });
       chain.then(function () {
-        if (added) setStatus(esc(fmt(S.added, { n: added })));
+        if (added) { setStatus(''); if (!selId && !narrow() && items.length) selId = items[0].id; }
         renderAll();
       });
     }
 
     var dz = $('me-dz'), fileIn = $('me-file');
-    dz.addEventListener('click', function () { fileIn.click(); });
-    dz.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } });
+    function chooseFiles() { fileIn.click(); }
+    dz.addEventListener('click', chooseFiles);
+    dz.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseFiles(); } });
+    $('me-add').addEventListener('click', chooseFiles);
     fileIn.addEventListener('change', function () { if (fileIn.files.length) addFiles(fileIn.files); fileIn.value = ''; });
-    ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
-    ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
-    dz.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+    var dragDepth = 0;
+    rootEl.addEventListener('dragenter', function (e) { e.preventDefault(); dragDepth++; rootEl.classList.add('is-over'); });
+    rootEl.addEventListener('dragover', function (e) { e.preventDefault(); });
+    rootEl.addEventListener('dragleave', function () { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) rootEl.classList.remove('is-over'); });
+    rootEl.addEventListener('drop', function (e) {
+      e.preventDefault(); dragDepth = 0; rootEl.classList.remove('is-over');
+      if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+    });
 
     // ---- helpers over items ----
     function byId(id) { for (var i = 0; i < items.length; i++) if (items[i].id === +id) return items[i]; return null; }
@@ -1229,36 +1383,6 @@
         return { mime: mime, data: u8, url: URL.createObjectURL(new Blob([u8], { type: mime })) };
       });
     }
-
-    // ---- rendering ----
-    function inputCell(it, k, extra) {
-      var disabled = it.fmt === 'wav' && k === 'albumArtist';
-      var errs = core.validateTags(it.tags, it.fmt);
-      return '<td class="k-' + k + '"><input type="text" data-k="' + k + '" value="' + esc(it.tags[k]) + '"' +
-        (disabled ? ' disabled title="' + esc(S.aaNaTip) + '"' : '') +
-        (errs[k] ? ' aria-invalid="true" title="' + esc(S.errors[errs[k]]) + '"' : '') + (extra || '') + ' aria-label="' + esc(S.cols[k] + ': ' + it.name) + '"></td>';
-    }
-    function coverCell(it) {
-      if (it.fmt !== 'mp3') return '<td><span class="me-mute" title="' + esc(S.coverNaTip) + '">' + esc(S.coverNA) + '</span></td>';
-      var cv = effectiveCover(it);
-      var thumb = cv ? '<img src="' + cv.url + '" alt="">' : '<div class="ph">' + (it.cover === undefined && it.hadCover ? '?' : esc(S.coverNone)) + '</div>';
-      return '<td><div class="me-cv">' + thumb + '<div class="col"><label class="me-btn" tabindex="0">' + esc(cv ? S.coverReplace : S.coverAdd) +
-        '<input type="file" data-cover accept="image/jpeg,image/png" hidden></label>' +
-        (cv ? '<button type="button" data-act="cvx">' + esc(S.coverRemove) + '</button>' : '') + '</div></div></td>';
-    }
-    function renderTable() {
-      $('me-tb').innerHTML = items.map(function (it, i) {
-        return '<tr data-id="' + it.id + '"><td class="me-act">' + (i + 1) + '<br>' +
-          '<button type="button" data-act="up" title="' + esc(S.up) + '" aria-label="' + esc(S.up) + '"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
-          '<button type="button" data-act="down" title="' + esc(S.down) + '" aria-label="' + esc(S.down) + '"' + (i === items.length - 1 ? ' disabled' : '') + '>↓</button>' +
-          '<button type="button" data-act="rm" title="' + esc(S.remove) + '" aria-label="' + esc(S.remove) + '">✕</button></td>' +
-          '<td class="me-fn"><span class="me-badge ' + it.fmt + '">' + it.fmt.toUpperCase() + '</span>' + esc(it.name) + '<small>' + human(it.size) + '</small></td>' +
-          inputCell(it, 'title') + inputCell(it, 'artist') + inputCell(it, 'album') + inputCell(it, 'albumArtist') +
-          inputCell(it, 'year', ' placeholder="YYYY"') + inputCell(it, 'genre') + inputCell(it, 'track', ' placeholder="1/12"') + inputCell(it, 'comment') +
-          coverCell(it) +
-          '<td><button type="button" data-act="dl">' + esc(S.download) + '</button></td></tr>';
-      }).join('');
-    }
     function names() {
       return core.planNames(items.map(function (it) { return { name: it.name, format: it.fmt, tags: it.tags }; }), pattern);
     }
@@ -1267,75 +1391,279 @@
       if (w.code === 'EMPTY_TOKEN') return fmt(S.warn.emptyToken, { token: w.token });
       return S.warn.emptyName;
     }
-    function renderRename() {
-      var plan = names();
-      $('me-rn').innerHTML = items.map(function (it, i) {
-        var p = plan[i];
-        var notes = p.warnings.map(function (w) { return '<div class="me-w">' + esc(warnText(w)) + '</div>'; }).join('');
-        if (p.duplicate) notes += '<div class="me-w">' + esc(fmt(S.warn.duplicate, { name: p.newName })) + '</div>';
-        return '<tr><td class="me-fn">' + esc(it.name) + '</td><td class="me-fn"><span class="' + (p.changed ? 'a' : '') + '" style="' + (p.changed ? 'color:var(--acc2)' : '') + '">' + esc(p.newName) + '</span>' + notes + '</td></tr>';
-      }).join('');
-      return plan;
+    function diffRows(it, p) {
+      var rows = [];
+      core.TAG_KEYS.forEach(function (k) {
+        if (it.fmt === 'wav' && k === 'albumArtist') return;
+        var a = (it.orig[k] || '').trim(), b = (it.tags[k] || '').trim();
+        if (a !== b) rows.push([S.cols[k], a, b]);
+      });
+      if (it.fmt === 'mp3' && it.cover !== undefined) {
+        var was = it.hadCover ? S.coverFrom : S.empty;
+        var now = it.cover === null ? S.coverRemoved : S.coverNew;
+        if (!(it.cover === null && !it.hadCover)) rows.push([S.cols.cover, was, now]);
+      }
+      if (p && p.newName !== it.name) rows.push([S.fileName, it.name, p.newName]);
+      return rows;
     }
-    function renderPreview(plan) {
-      var html = items.map(function (it, i) {
-        var rows = [];
-        core.TAG_KEYS.forEach(function (k) {
-          if (it.fmt === 'wav' && k === 'albumArtist') return;
-          var a = (it.orig[k] || '').trim(), b = (it.tags[k] || '').trim();
-          if (a !== b) rows.push([S.cols[k], a, b]);
-        });
-        if (it.fmt === 'mp3' && it.cover !== undefined) {
-          var was = it.hadCover ? S.coverFrom : S.empty;
-          var now = it.cover === null ? S.coverRemoved : S.coverNew;
-          if (!(it.cover === null && !it.hadCover)) rows.push([S.cols.cover, was, now]);
-        }
-        if (plan[i].newName !== it.name) rows.push([S.fileName, it.name, plan[i].newName]);
-        var body = rows.length ? '<table><thead><tr><th>' + esc(S.field) + '</th><th>' + esc(S.before) + '</th><th>' + esc(S.after) + '</th></tr></thead><tbody>' +
-          rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1] || S.empty) + '</td><td class="a">' + esc(r[2] || S.empty) + '</td></tr>'; }).join('') + '</tbody></table>'
-          : '<p class="me-mute" style="margin:0">' + esc(S.noChanges) + '</p>';
-        var w = [], inf = it.info;
-        if (it.fmt === 'mp3') {
-          if (inf.id3Version && inf.id3Version !== '2.3') w.push(fmt(S.warn.v24, { v: inf.id3Version.slice(2) }));
-          if (inf.dropped.length) w.push(fmt(S.warn.dropped, { v: inf.id3Version.slice(2), ids: inf.dropped.join(', ') }));
-          if (inf.hasV1) w.push(S.warn.v1);
-          if (inf.extraId3Tags) w.push(fmt(S.warn.extra, { n: inf.extraId3Tags }));
-          if (inf.unsupportedId3) w.push(S.warn.unsupportedId3);
-          if (inf.warnings.indexOf('DATE_REDUCED') >= 0) w.push(S.warn.dateReduced);
-        } else {
-          if (inf.hasId3Chunk) w.push(S.warn.id3chunk);
-          if (inf.warnings.indexOf('DATA_SIZE_BAD') >= 0) w.push(S.warn.wavUnbounded);
-          if (it.tags.albumArtist) w.push(S.warn.wavNoAA);
-        }
-        return '<div class="me-pv"><h4>' + esc(it.name) + '</h4>' + body + w.map(function (t) { return '<p class="me-w">' + esc(t) + '</p>'; }).join('') + '</div>';
-      }).join('');
-      $('me-pv').innerHTML = html;
-    }
-    function renderLight() { renderPreview(renderRename()); }
-    function renderAll() {
-      $('me-main').hidden = !items.length;
-      if (!items.length) return;
-      renderTable();
-      renderLight();
+    function fileWarnings(it) {
+      var w = [], inf = it.info;
+      if (it.fmt === 'mp3') {
+        if (inf.id3Version && inf.id3Version !== '2.3') w.push(fmt(S.warn.v24, { v: inf.id3Version.slice(2) }));
+        if (inf.dropped.length) w.push(fmt(S.warn.dropped, { v: inf.id3Version.slice(2), ids: inf.dropped.join(', ') }));
+        if (inf.hasV1) w.push(S.warn.v1);
+        if (inf.extraId3Tags) w.push(fmt(S.warn.extra, { n: inf.extraId3Tags }));
+        if (inf.unsupportedId3) w.push(S.warn.unsupportedId3);
+        if (inf.warnings.indexOf('DATE_REDUCED') >= 0) w.push(S.warn.dateReduced);
+      } else {
+        if (inf.hasId3Chunk) w.push(S.warn.id3chunk);
+        if (inf.warnings.indexOf('DATA_SIZE_BAD') >= 0) w.push(S.warn.wavUnbounded);
+        if (it.tags.albumArtist) w.push(S.warn.wavNoAA);
+      }
+      return w;
     }
 
-    // ---- table events ----
-    var tb = $('me-tb');
-    tb.addEventListener('input', function (e) {
-      var inp = e.target;
-      if (!inp.dataset || !inp.dataset.k) return;
-      var it = byId(inp.closest('tr').dataset.id);
-      if (!it) return;
-      it.tags[inp.dataset.k] = inp.value;
+    // ---- rendering: list ----
+    function coverThumb(it, cls) {
+      var cv = effectiveCover(it);
+      return cv ? '<img src="' + cv.url + '" alt="">' : '<span class="me-cov-ph">' + ic('music') + '</span>';
+    }
+    function fieldAttrs(it, k) {
       var errs = core.validateTags(it.tags, it.fmt);
-      if (errs[inp.dataset.k]) { inp.setAttribute('aria-invalid', 'true'); inp.title = S.errors[errs[inp.dataset.k]]; }
-      else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('title'); }
-      renderLight();
+      var disabled = it.fmt === 'wav' && k === 'albumArtist';
+      var title = disabled ? S.aaNaTip : (errs[k] ? S.errors[errs[k]] : '');
+      return (disabled ? ' disabled' : '') + (errs[k] ? ' aria-invalid="true"' : '') + (title ? ' title="' + esc(title) + '"' : '') +
+        ' aria-label="' + esc(S.cols[k] + ': ' + it.name) + '"';
+    }
+    function rowHtml(it, i) {
+      return '<div class="me-grid me-rowi' + (it.id === selId ? ' is-sel' : '') + '" data-id="' + it.id + '" role="listitem">' +
+        '<div class="me-ord"><span class="me-idx">' + (i + 1) + '</span><span class="me-mv">' +
+        '<button type="button" data-act="up" title="' + esc(S.up) + '" aria-label="' + esc(S.up) + '"' + (i === 0 ? ' disabled' : '') + '>' + ic('up') + '</button>' +
+        '<button type="button" data-act="down" title="' + esc(S.down) + '" aria-label="' + esc(S.down) + '"' + (i === items.length - 1 ? ' disabled' : '') + '>' + ic('down') + '</button></span></div>' +
+        '<div class="me-cov" data-act="sel" title="' + esc(it.name) + '">' + coverThumb(it) + '<span class="me-fmt ' + it.fmt + '">' + it.fmt.toUpperCase() + '</span></div>' +
+        '<div class="me-c-title"><input class="me-in" type="text" data-k="title" value="' + esc(it.tags.title) + '" placeholder="' + esc(baseName(it.name)) + '"' + fieldAttrs(it, 'title') + '></div>' +
+        '<div class="me-c-artist"><input class="me-in" type="text" data-k="artist" value="' + esc(it.tags.artist) + '"' + fieldAttrs(it, 'artist') + '></div>' +
+        '<div class="me-meta"><div class="me-c-trk"><input class="me-in" type="text" data-k="track" value="' + esc(it.tags.track) + '" placeholder="#"' + fieldAttrs(it, 'track') + '></div>' +
+        '<div class="me-c-st"></div></div>' +
+        '<div class="me-act"><button type="button" class="me-ib" data-act="sel" title="' + esc(S.edit) + '" aria-label="' + esc(S.edit + ': ' + it.name) + '">' + ic('pencil') + '</button>' +
+        '<button type="button" class="me-ib" data-act="dl" title="' + esc(S.download) + '" aria-label="' + esc(S.download + ': ' + it.name) + '">' + ic('dl') + '</button></div></div>';
+    }
+    function renderList() {
+      $('me-list').innerHTML = items.map(rowHtml).join('');
+    }
+
+    // ---- rendering: side panel / sheet ----
+    function sideField(it, k, ph) {
+      return '<label class="me-fld">' + esc(S.cols[k]) + '<input type="text" data-k="' + k + '" value="' + esc(it.tags[k]) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + fieldAttrs(it, k) + '></label>';
+    }
+    function renderSide() {
+      var it = byId(selId), side = $('me-side');
+      if (!it) { side.innerHTML = ''; return; }
+      var cv = effectiveCover(it);
+      var inf = it.info;
+      var src = it.fmt === 'mp3' ? (inf.id3Version ? 'ID3v' + inf.id3Version : inf.hasV1 ? 'ID3v1' : '') : 'RIFF INFO';
+      var cover;
+      if (it.fmt !== 'mp3') cover = '<p class="me-hint" title="' + esc(S.coverNaTip) + '">' + esc(S.coverNA) + '</p>';
+      else cover = '<div class="me-pop-row"><label class="tk-btn tk-btn-sm tk-btn-ghost" tabindex="0">' + esc(cv ? S.coverReplace : S.coverAdd) +
+        '<input type="file" data-cover accept="' + IMG + '" hidden></label>' +
+        (cv ? '<button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" data-act="cvx">' + esc(S.coverRemove) + '</button>' : '') + '</div>';
+      var w = fileWarnings(it).map(function (t) { return '<div class="tk-note is-warn">' + ic('warn') + '<span>' + esc(t) + '</span></div>'; }).join('');
+      side.innerHTML = '<div class="me-side-in" data-id="' + it.id + '">' +
+        '<div class="me-side-h"><div class="me-side-t"><b>' + esc(it.name) + '</b><span class="tk-muted">' + [it.fmt.toUpperCase(), human(it.size), src].filter(Boolean).join(' · ') + '</span></div>' +
+        '<button type="button" class="me-ib" data-act="close" title="' + esc(S.close) + '" aria-label="' + esc(S.close) + '">' + ic('x') + '</button></div>' +
+        '<div class="me-cvbox"><div class="me-cvbig">' + coverThumb(it) + '</div>' + cover + '</div>' +
+        '<div class="me-sf">' + sideField(it, 'title') + sideField(it, 'artist') + sideField(it, 'album') + sideField(it, 'albumArtist') +
+        '<div class="me-sf2">' + sideField(it, 'year', 'YYYY') + sideField(it, 'track', '1/12') + '</div>' +
+        sideField(it, 'genre') + sideField(it, 'comment') + '</div>' +
+        (w ? '<div class="me-sw">' + w + '</div>' : '') +
+        '<div class="me-side-f"><button type="button" class="tk-btn tk-btn-sm" data-act="dl">' + ic('dl') + '<span>' + esc(S.download) + '</span></button>' +
+        '<button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" data-act="rm">' + ic('trash') + '<span>' + esc(S.remove) + '</span></button></div></div>';
+    }
+    function applySel() {
+      var has = !!selId && !!byId(selId);
+      $('me-work').classList.toggle('has-side', has && !narrow());
+      $('me-side').hidden = !has;
+      Array.prototype.forEach.call($('me-list').children, function (row) { row.classList.toggle('is-sel', has && +row.dataset.id === selId); });
+      updateBackdrop();
+    }
+    function select(id) {
+      if (selId === id) return;
+      selId = id;
+      renderSide();
+      applySel();
+    }
+    function updateBackdrop() {
+      $('me-bd').hidden = !(narrow() && (openPopName || (selId && !$('me-side').hidden)));
+    }
+
+    // ---- rendering: rename list, chips, diff ----
+    function renderRename(plan) {
+      $('me-rn').innerHTML = items.map(function (it, i) {
+        var p = plan[i];
+        var notes = p.warnings.map(function (w) { return '<span class="me-w">' + esc(warnText(w)) + '</span>'; }).join('');
+        if (p.duplicate) notes += '<span class="me-w">' + esc(fmt(S.warn.duplicate, { name: p.newName })) + '</span>';
+        return '<div class="me-nm"><span>' + esc(it.name) + '</span><b class="' + (p.changed ? 'is-new' : '') + '">' + esc(p.newName) + notes + '</b></div>';
+      }).join('');
+      $('me-b-rename').classList.toggle('is-on', pattern !== '{orig}');
+    }
+    function renderChips(plan) {
+      var changed = 0;
+      items.forEach(function (it, i) {
+        var errs = core.validateTags(it.tags, it.fmt);
+        var rows = diffRows(it, plan[i]);
+        var hasErr = Object.keys(errs).length > 0;
+        if (rows.length) changed++;
+        var ws = fileWarnings(it);
+        var cell = rootEl.querySelector('.me-rowi[data-id="' + it.id + '"] .me-c-st');
+        if (!cell) return;
+        var cls = hasErr ? 'is-er' : rows.length ? 'is-ed' : '';
+        var txt = hasErr ? S.stError : rows.length ? S.stEdited : S.stSame;
+        cell.innerHTML = '<span class="me-chip ' + cls + '">' + esc(txt) + '</span>' +
+          (ws.length ? '<span class="me-wi" title="' + esc(ws.join('\n')) + '">' + ic('warn') + '</span>' : '');
+      });
+      var cnt = $('me-cnt');
+      cnt.textContent = changed;
+      cnt.setAttribute('data-n', changed);
+      $('me-n').textContent = fmt(S.nFiles, { n: items.length });
+    }
+    function renderDiff(plan) {
+      var html = '<div class="me-diff-h"><span>' + esc(S.changes) + '</span><button type="button" class="me-ib" data-act="diffx" aria-label="' + esc(S.close) + '">' + ic('x') + '</button></div>';
+      var any = false;
+      items.forEach(function (it, i) {
+        var rows = diffRows(it, plan[i]);
+        var ws = fileWarnings(it);
+        if (!rows.length && !ws.length) return;
+        any = true;
+        html += '<div class="me-df"><div class="me-df-n"><span class="me-fmt-i ' + it.fmt + '">' + it.fmt.toUpperCase() + '</span>' + esc(it.name) + '</div>' +
+          (rows.length ? '<dl class="me-dl">' + rows.map(function (r) {
+            return '<dt>' + esc(r[0]) + '</dt><dd>' + (r[1] ? '<del>' + esc(r[1]) + '</del>' : '<span class="me-e">' + esc(S.empty) + '</span>') + ' → ' + (r[2] ? '<ins>' + esc(r[2]) + '</ins>' : '<span class="me-e">' + esc(S.empty) + '</span>') + '</dd>';
+          }).join('') + '</dl>' : '') +
+          ws.map(function (t) { return '<p class="me-wl">' + ic('warn') + '<span>' + esc(t) + '</span></p>'; }).join('') + '</div>';
+      });
+      if (!any) html += '<p class="me-none">' + esc(S.noChanges) + '</p>';
+      $('me-diff').innerHTML = html;
+    }
+    function renderLight() {
+      var plan = lastPlan = names();
+      renderRename(plan);
+      renderChips(plan);
+      if (diffOpen) renderDiff(plan);
+    }
+    function renderAll() {
+      var has = items.length > 0;
+      $('me-app').hidden = !has;
+      $('me-ghost').hidden = has;
+      dz.classList.toggle('is-compact', has);
+      $('me-dzt').textContent = has ? S.dzMore : S.dzTitle;
+      if (selId && !byId(selId)) selId = null;
+      if (!has) { closePops(); diffOpen = false; $('me-diff').hidden = true; }
+      else renderList();
+      renderSide();
+      if (has) renderLight();
+      applySel();
+    }
+    function setDiff(open) {
+      diffOpen = open;
+      $('me-diff').hidden = !open;
+      $('me-b-diff').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        renderDiff(lastPlan);
+        $('me-diff').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    // ---- popovers ----
+    function closePops() {
+      ['apply', 'num', 'rename'].forEach(function (n) {
+        $('me-p-' + n).hidden = true;
+        $('me-b-' + n).setAttribute('aria-expanded', 'false');
+      });
+      openPopName = null;
+      if ($('me-bd')) updateBackdrop();
+    }
+    function openPop(name) {
+      closePops();
+      var pop = $('me-p-' + name), b = $('me-b-' + name);
+      pop.hidden = false;
+      b.setAttribute('aria-expanded', 'true');
+      openPopName = name;
+      if (narrow()) { pop.style.left = ''; pop.style.top = ''; }
+      else {
+        var r = b.getBoundingClientRect(), w = pop.offsetWidth;
+        pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+        pop.style.top = (r.bottom + 8) + 'px';
+      }
+      updateBackdrop();
+      var first = pop.querySelector('input,select');
+      if (first && !narrow()) first.focus();
+    }
+    rootEl.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-pop]') : null;
+      if (!t) return;
+      var name = t.getAttribute('data-pop');
+      if (openPopName === name) closePops(); else openPop(name);
     });
-    tb.addEventListener('change', function (e) {
+    document.addEventListener('click', function (e) {
+      if (!openPopName) return;
+      if (e.target.closest && (e.target.closest('.me-pop') || e.target.closest('[data-pop]'))) return;
+      closePops();
+    });
+    window.addEventListener('scroll', function () { if (openPopName && !narrow()) closePops(); }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (openPopName) { closePops(); return; }
+      if (narrow() && selId) { selId = null; renderSide(); applySel(); }
+    });
+    $('me-bd').addEventListener('click', function () {
+      closePops();
+      if (narrow() && selId) { selId = null; renderSide(); applySel(); }
+    });
+    $('me-b-diff').addEventListener('click', function () { setDiff(!diffOpen); });
+
+    // ---- list / side events ----
+    function itemOf(el) {
+      var h = el.closest('[data-id]');
+      return h ? byId(h.dataset.id) : null;
+    }
+    function moveItem(it, d) {
+      var idx = items.indexOf(it), to = idx + d;
+      if (to < 0 || to >= items.length) return;
+      items.splice(idx, 1);
+      items.splice(to, 0, it);
+      renderAll();
+    }
+    function releaseItem(it) {
+      delete seenKeys[it.key];
+      if (it.origCover) URL.revokeObjectURL(it.origCover.url);
+      if (it.cover && it.cover.url) URL.revokeObjectURL(it.cover.url);
+    }
+    function onField(inp) {
+      var it = itemOf(inp);
+      if (!it) return;
+      var k = inp.dataset.k;
+      it.tags[k] = inp.value;
+      var errs = core.validateTags(it.tags, it.fmt);
+      Array.prototype.forEach.call(rootEl.querySelectorAll('[data-id="' + it.id + '"] [data-k="' + k + '"]'), function (o) {
+        if (o !== inp) o.value = inp.value;
+        if (errs[k]) { o.setAttribute('aria-invalid', 'true'); o.title = S.errors[errs[k]]; }
+        else { o.removeAttribute('aria-invalid'); o.removeAttribute('title'); }
+      });
+      renderLight();
+    }
+    rootEl.addEventListener('input', function (e) {
+      var inp = e.target;
+      if (inp.dataset && inp.dataset.k) onField(inp);
+    });
+    rootEl.addEventListener('focusin', function (e) {
+      var inp = e.target;
+      if (narrow() || !inp.dataset || !inp.dataset.k) return;
+      var row = inp.closest('.me-rowi');
+      if (row) select(+row.dataset.id);
+    });
+    rootEl.addEventListener('change', function (e) {
       var inp = e.target;
       if (!inp.hasAttribute || !inp.hasAttribute('data-cover')) return;
-      var it = byId(inp.closest('tr').dataset.id);
+      var it = itemOf(inp);
       var file = inp.files[0];
       if (!it || !file) return;
       readImage(file).then(function (cv) {
@@ -1344,33 +1672,35 @@
         renderAll();
       }, function (er) { showError(file.name, errMsg(er)); });
     });
-    tb.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-act]');
-      if (!btn) return;
-      var tr = btn.closest('tr');
-      var it = byId(tr.dataset.id);
-      var idx = items.indexOf(it);
-      var act = btn.dataset.act;
-      if (act === 'up' && idx > 0) { items.splice(idx - 1, 0, items.splice(idx, 1)[0]); renderAll(); }
-      else if (act === 'down' && idx < items.length - 1) { items.splice(idx + 1, 0, items.splice(idx, 1)[0]); renderAll(); }
-      else if (act === 'rm') { releaseItem(it); items.splice(idx, 1); renderAll(); }
-      else if (act === 'cvx') { if (it.cover && it.cover.url) URL.revokeObjectURL(it.cover.url); it.cover = null; renderAll(); }
-      else if (act === 'dl') saveOne(it);
+    rootEl.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (el && (el.closest('#me-list') || el.closest('#me-side'))) {
+        var it = itemOf(el);
+        if (!it) return;
+        var act = el.dataset.act;
+        if (act === 'up') moveItem(it, -1);
+        else if (act === 'down') moveItem(it, 1);
+        else if (act === 'sel') select(it.id);
+        else if (act === 'close') { selId = null; renderSide(); applySel(); }
+        else if (act === 'rm') { releaseItem(it); items.splice(items.indexOf(it), 1); renderAll(); }
+        else if (act === 'cvx') { if (it.cover && it.cover.url) URL.revokeObjectURL(it.cover.url); it.cover = null; renderAll(); }
+        else if (act === 'dl') saveOne(it);
+        return;
+      }
+      if (el && el.dataset.act === 'diffx') { setDiff(false); return; }
+      // click on the empty part of a row selects it
+      var row = e.target.closest ? e.target.closest('.me-rowi') : null;
+      if (row && row.closest('#me-list') && !e.target.closest('input,button,label')) select(+row.dataset.id);
     });
-    function releaseItem(it) {
-      delete seenKeys[it.key];
-      if (it.origCover) URL.revokeObjectURL(it.origCover.url);
-      if (it.cover && it.cover.url) URL.revokeObjectURL(it.cover.url);
-    }
 
     // ---- bulk tools ----
     $('me-ba').onclick = function () {
       var k = $('me-bf').value, v = $('me-bv').value;
       items.forEach(function (it) { if (!(it.fmt === 'wav' && k === 'albumArtist')) it.tags[k] = v; });
+      closePops();
       renderAll();
     };
     $('me-bcb').onclick = function () { $('me-bcf').click(); };
-    $('me-bcb').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('me-bcf').click(); } };
     $('me-bcf').onchange = function () {
       var file = this.files[0];
       this.value = '';
@@ -1382,11 +1712,13 @@
           it.cover = { mime: cv.mime, data: cv.data, url: URL.createObjectURL(new Blob([cv.data], { type: cv.mime })) };
         });
         URL.revokeObjectURL(cv.url);
+        closePops();
         renderAll();
       }, function (er) { showError(file.name, errMsg(er)); });
     };
     $('me-bcc').onclick = function () {
       items.forEach(function (it) { if (it.fmt === 'mp3') { if (it.cover && it.cover.url) URL.revokeObjectURL(it.cover.url); it.cover = null; } });
+      closePops();
       renderAll();
     };
     $('me-na').onclick = function () {
@@ -1394,6 +1726,7 @@
       if (isNaN(start) || start < 0) start = 1;
       var withTotal = $('me-nt').checked;
       items.forEach(function (it, i) { it.tags.track = String(start + i) + (withTotal ? '/' + items.length : ''); });
+      closePops();
       renderAll();
     };
     $('me-reset').onclick = function () {
@@ -1407,22 +1740,23 @@
     $('me-clear').onclick = function () {
       items.forEach(releaseItem);
       items = [];
+      selId = null;
       $('me-errors').innerHTML = '';
       setStatus('');
       renderAll();
     };
     $('me-pat').addEventListener('input', function () { pattern = this.value; renderLight(); });
-    rootEl.querySelector('.me-tok').addEventListener('click', function (e) {
-      var t = e.target.getAttribute && e.target.getAttribute('data-tok');
+    $('me-tok').addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-tok]') : null;
       if (!t) return;
       var inp = $('me-pat');
-      inp.value += t;
+      inp.value += t.getAttribute('data-tok');
       pattern = inp.value;
       renderLight();
     });
 
     // ---- saving ----
-    function build(it, finalName) {
+    function build(it) {
       var errs = core.validateTags(it.tags, it.fmt);
       var ek = Object.keys(errs)[0];
       if (ek) throw { code: errs[ek] };
@@ -1451,7 +1785,7 @@
         setStatus(esc(fmt(S.savedN, { ok: 1 })));
         track(1, it.fmt);
       } catch (e) {
-        setStatus('<span style="color:#f87171">' + esc(name) + ': ' + esc(errMsg(e)) + '</span>');
+        setStatus(esc(name + ': ' + errMsg(e)), 'error');
       }
     }
     function loadJSZip() {
@@ -1467,8 +1801,8 @@
     $('me-zip').onclick = function () {
       if (busy || !items.length) return;
       busy = true;
-      var btn = $('me-zip');
-      btn.disabled = true;
+      var b = $('me-zip');
+      b.disabled = true;
       var plan = names();
       var snapshot = items.slice();
       var failed = [], ok = 0, formats = {};
@@ -1496,12 +1830,12 @@
         });
       }).then(function () {
         var html = ok ? esc(fmt(S.savedN, { ok: ok })) : '';
-        if (failed.length) html += ' <span style="color:#f87171">' + esc(fmt(S.failedN, { bad: failed.length })) + '</span><ul>' +
+        if (failed.length) html += ' ' + esc(fmt(S.failedN, { bad: failed.length })) + '<ul>' +
           failed.map(function (f) { return '<li>' + esc(f.name) + ' — ' + esc(f.msg) + '</li>'; }).join('') + '</ul>';
-        setStatus(html);
+        setStatus(html, failed.length ? 'error' : '');
       }, function () {
-        setStatus('<span style="color:#f87171">' + esc(S.zipFail) + '</span>');
-      }).then(function () { busy = false; btn.disabled = false; });
+        setStatus(esc(S.zipFail), 'error');
+      }).then(function () { busy = false; b.disabled = false; });
     };
   }
 

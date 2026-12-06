@@ -94,7 +94,7 @@
       "name": "どちらのファイルの音が良いか教えてくれますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。サイズ、サンプルレート、レベル、スペクトラムといった測定できる違いだけを報告します。どちらが良く聞こえるかは、元の音源、エンコーダー、再生機器、聴く人の耳によって変わります。"
+        "text": "いいえ。サイズ、サンプルレート、レベル、スペクトラムなど測定できる違いだけを報告します。どちらが良く聞こえるかは、元の音源、エンコーダー、再生機器、聴く人の耳によって変わります。"
       }
     },
     {
@@ -107,18 +107,10 @@
     },
     {
       "@type": "Question",
-      "name": "サンプルレートや形式が違うファイルも比較できますか？",
+      "name": "形式やサンプルレートが違うファイルも比較できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。各ファイルを個別に読み取り、2つのサンプルレートを表示し、スペクトラムは共通の周波数軸に描きます。MP3、WAV、FLAC、OGGなど、ブラウザがデコードできる形式同士でも比較できます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "再生時間が数ミリ秒違うのはなぜですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "MP3エンコーダーは、先頭と末尾に短い遅延とパディングを加えます。ギャップレス情報を持つファイルではツールが補正しますが、非可逆ファイルと元の音源の間の小さな差は普通のことです。"
+        "text": "はい。各ファイルを個別に読み取り、2つのサンプルレートを表示し、スペクトラムは共通の周波数軸に描きます。ブラウザがデコードできる形式なら比較できます。"
       }
     },
     {
@@ -126,7 +118,7 @@
       "name": "比較するときに何かアップロードされますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。2つのファイルはどちらもブラウザ内でローカルに読み取り・デコードされます。比較結果とグラフが端末の外に出ることはありません。"
+        "text": "いいえ。2つのファイルはどちらもブラウザ内でローカルに読み取り・デコードされ、端末の外に出ません。"
       }
     }
   ]
@@ -332,6 +324,7 @@
       .tool-card .go { font-weight: 700; font-size: 14px; }
       .related li { line-height: 1.6; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
     <link rel="stylesheet" href="/tools/audio-tools.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -352,80 +345,45 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>オーディオ比較</h1>
-          <p class="lede">同じSuno曲のMP3とWAVのように2つのファイルを読み込むと、ファイルサイズ、ビットレート、サンプルレート、ビット深度、再生時間、音量、波形、スペクトラムの重ね表示で違いを示し、数値から言えることと言えないことを慎重にまとめます。</p>
-          <p class="meta">更新: 2026-12-07</p>
-
-          <section class="at-tool" aria-label="Audio Compare">
-            <p class="at-privacy"><strong>プライバシー:</strong> 音声ファイルがブラウザの外に出ることはありません。解析はすべてお使いの端末の中で行われ、アップロード・保存・記録は一切ありません。</p>
-            <div id="at-app" data-mode="compare"></div>
-            <noscript><p class="at-err">このツールにはJavaScriptが必要です。JavaScriptを有効にしてページを再読み込みしてください。</p></noscript>
-          </section>
-
-          <h2>使い方</h2>
-          <ol>
-            <li>Aの枠にファイルをドロップまたは選択し、Bの枠にも別のファイルを入れます。順番は自由で、2つの枠はまったく同じように扱われます。</li>
-            <li>2つのファイルの読み取りとデコードが終わるまで少し待ちます。両方そろうと、比較表とグラフが表示されます。</li>
-            <li>表は左から、項目、Aの値、Bの値、差または比率の順です。</li>
-            <li>同じ時間軸で描かれた2つの波形と、Aがシアン、Bが紫で重ね描きされたスペクトラムを確認します。</li>
-            <li>最後に読み取り方のボックスを確認します。測定値をルールに基づく短い文章にして示します。</li>
-          </ol>
-
-          <h2>比較する項目</h2>
-          <ul>
-            <li><strong>ファイルサイズ:</strong> バイト数と、Aに対するBの比率で表示します。</li>
-            <li><strong>ビットレート:</strong> CBRのMP3は表記値、VBRのMP3は平均値、WAVは非圧縮のデータレートです。その他の形式は、ファイルサイズを再生時間で割った平均値として表示します。</li>
-            <li><strong>サンプルレートとビット深度:</strong> ファイルヘッダーから読み取ります。ビット深度はWAVなどPCM形式にのみ定義されます。</li>
-            <li><strong>再生時間:</strong> WAVは正確な値、多くのMP3はフレーム数に基づく値で、ファイルサイズから求めた場合は推定と表示します。</li>
-            <li><strong>ピークとRMS:</strong> デコードした音声から測定し、差をデシベルで表示します。</li>
-            <li><strong>カットオフの推定:</strong> <a href="/ja/tools/audio-analyzer">オーディオ分析</a>のページで説明している、ヒューリスティックによる高域カットオフです。</li>
-          </ul>
-
-          <h2>違いの読み方</h2>
-          <h3>サイズ</h3>
-          <p>同じ曲のMP3よりWAVが10倍大きい場合、それは音質ではなく保存方式の違いです。WAVはすべてのサンプルを圧縮せずに保存し、MP3は圧縮した近似値を保存します。44.1 kHz・16ビット・ステレオのWAVは、音楽の内容に関係なく3分で約30 MBになります。</p>
-          <h3>カットオフと非可逆の音源</h3>
-          <p>2つのファイルが似た周波数、たとえば16 kHz付近でどちらもカットオフを示す場合、WAVのほうは非可逆の音源から作られた可能性があります。MP3から作ったWAVは、失われた高域を取り戻しません。逆に、WAVがMP3よりはっきり高い周波数まで伸びているなら、より広い帯域を持つ音源から来たという見方と矛盾しません。検出はヒューリスティックなので、結論ではなく手がかりとして扱ってください。</p>
-          <h3>再生時間</h3>
-          <p>MP3エンコーダーは短い遅延とパディングを加えるため、MP3と元の音源とで数十ミリ秒ほどの差が出ることがあります。それより大きな差は、どちらかが異なるトリミングや編集を受けていることを示す場合が多いです。</p>
-          <h3>ピークとRMS</h3>
-          <p>非可逆エンコードはサンプル値をわずかに変えるため、ピークとRMSがぴったり一致することはまれです。よく似た2つのファイルの間に明確な音量差があると、続けて聴き比べたときに影響します。耳は、実際の品質とは関係なく大きい音を良く感じやすいためです。</p>
-
-          <h2>制限事項</h2>
-          <ul>
-            <li>このツールが比べるのは、測定できる特性だけです。どちらの音が良いかは、音源、エンコーダー、再生機器、聴く人によって変わるため判断しません。</li>
-            <li>波形の時間合わせは自動では行われません。片方の開始が遅いと、形がずれて見えます。</li>
-            <li>スペクトラムはファイル全体の平均なので、短いイベントは隠れます。カットオフの推定はヒューリスティックです。</li>
-            <li>約250 MBを超えるファイルはデコードしないため、ヘッダー情報のみになります。</li>
-          </ul>
-
-          <h2>よくある質問</h2>
-          <dl class="faq">
-            <dt>どちらのファイルの音が良いか教えてくれますか？</dt>
-            <dd>いいえ。サイズ、サンプルレート、レベル、スペクトラムといった測定できる違いだけを報告します。どちらが良く聞こえるかは、元の音源、エンコーダー、再生機器、聴く人の耳によって変わります。</dd>
-            <dt>WAVがMP3よりずっと大きいのはなぜですか？</dt>
-            <dd>WAVは非圧縮のPCMなので、サイズは「サンプルレート × チャンネル数 × 1サンプルのバイト数 × 再生時間」で決まります。MP3は音声を圧縮し細部の一部を捨てるため、ずっと小さくなります。</dd>
-            <dt>サンプルレートや形式が違うファイルも比較できますか？</dt>
-            <dd>はい。各ファイルを個別に読み取り、2つのサンプルレートを表示し、スペクトラムは共通の周波数軸に描きます。MP3、WAV、FLAC、OGGなど、ブラウザがデコードできる形式同士でも比較できます。</dd>
-            <dt>再生時間が数ミリ秒違うのはなぜですか？</dt>
-            <dd>MP3エンコーダーは、先頭と末尾に短い遅延とパディングを加えます。ギャップレス情報を持つファイルではツールが補正しますが、非可逆ファイルと元の音源の間の小さな差は普通のことです。</dd>
-            <dt>比較するときに何かアップロードされますか？</dt>
-            <dd>いいえ。2つのファイルはどちらもブラウザ内でローカルに読み取り・デコードされます。比較結果とグラフが端末の外に出ることはありません。</dd>
-          </dl>
-
-          <h2>関連ツールとガイド</h2>
-          <ul class="related">
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析: 1つのファイルを詳しく見る</a></li>
-            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: どちらの形式で保存する？</a></li>
-            <li><a href="/ja/guide/suno-pro-cookie-setup">WAVダウンロードのためのSuno Proクッキー設定</a></li>
-            <li><a href="/ja/tools">オーディオツール集をすべて見る</a></li>
-          </ul>
-        </article>
-      </div>
-    </main>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a><a href="/ja/tools/audio-compare" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>比較</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグ編集</a><a href="/ja/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>書き出し</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>オーディオ比較</h1><p class="tk-sub">2つのファイルのサイズ・ビットレート・音量・スペクトラムを並べて比較。</p></div>
+        <ul class="tk-chips"><li>無料</li><li>アップロードなし</li><li>登録不要</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="オーディオ比較">
+        <div id="at-app" data-mode="compare"></div>
+        <noscript><div class="tk-note is-error">このツールにはJavaScriptが必要です。</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>使い方とヘルプ</h2>
+        <ol class="tk-steps"><li><b>AとBを追加</b>各スロットにファイルをドロップします。順番は自由です。</li><li><b>表を見る</b>違いのある行が強調され、右に差が表示されます。</li><li><b>グラフを見る</b>スペクトラムは1つの軸に重なり、波形は同じ時間軸です。</li></ol>
+        <details class="tk-acc"><summary>比較する項目</summary><div><ul>
+<li><b>ビットレート:</b> CBRのMP3は固定値、VBRは平均、WAVは非圧縮のデータレートです。その他の形式はファイルサイズ ÷ 再生時間です。</li>
+<li><b>サンプルレート・ビット深度:</b> ヘッダーから読み取ります。ビット深度はWAVなどPCMにのみあります。</li>
+<li><b>ピーク・RMS・カットオフ:</b> デコードした音声から測定します。カットオフは<a href="/ja/tools/audio-analyzer">オーディオ分析</a>と同じヒューリスティックです。</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>違いの読み方</summary><div><ul>
+<li><b>サイズ:</b> WAVがMP3の10倍大きくても、保存方式の違いであって音質の差ではありません。16ビットステレオ44.1 kHzのWAV 3分は約30 MBです。</li>
+<li><b>カットオフ:</b> どちらも近い周波数（例: 16 kHz）で途切れるなら、WAVは非可逆の音源から作られた可能性があります。</li>
+<li><b>再生時間:</b> MP3エンコーダーのパディングは通常数十msです。それ以上の差はトリムや編集が原因のことが多いです。</li>
+<li><b>音量:</b> 短い聴き比べでは大きい方が良く聞こえがちなので、まずRMSの差を確認してください。</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>制限</summary><div><ul>
+<li>測定値のみを表示し、どちらの音が良いかは判断しません。</li>
+<li>波形は自動で位置合わせされないため、開始が遅いとずれて見えます。</li>
+<li>スペクトラムはファイル全体の平均です。約250 MBを超えるファイルはデコードしません。</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>どちらのファイルの音が良いか教えてくれますか？</summary><div><p>いいえ。サイズ、サンプルレート、レベル、スペクトラムなど測定できる違いだけを報告します。どちらが良く聞こえるかは、元の音源、エンコーダー、再生機器、聴く人の耳によって変わります。</p></div></details>
+    <details class="tk-acc"><summary>WAVがMP3よりずっと大きいのはなぜですか？</summary><div><p>WAVは非圧縮のPCMなので、サイズは「サンプルレート × チャンネル数 × 1サンプルのバイト数 × 再生時間」で決まります。MP3は音声を圧縮し細部の一部を捨てるため、ずっと小さくなります。</p></div></details>
+    <details class="tk-acc"><summary>形式やサンプルレートが違うファイルも比較できますか？</summary><div><p>はい。各ファイルを個別に読み取り、2つのサンプルレートを表示し、スペクトラムは共通の周波数軸に描きます。ブラウザがデコードできる形式なら比較できます。</p></div></details>
+    <details class="tk-acc"><summary>比較するときに何かアップロードされますか？</summary><div><p>いいえ。2つのファイルはどちらもブラウザ内でローカルに読み取り・デコードされ、端末の外に出ません。</p></div></details>
+    <div class="tk-related"><a href="/ja/tools/audio-analyzer">オーディオ分析<span>1つのファイルを詳しく</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>どちらの形式で保存する？</span></a><a href="/ja/tools">ツール一覧<span>オーディオツール集</span></a></div>
+        <p class="tk-updated">更新: 2026-12-07</p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

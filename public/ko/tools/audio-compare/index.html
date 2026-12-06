@@ -94,7 +94,7 @@
       "name": "어느 파일이 더 좋게 들리는지 알려주나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아니요. 크기, 샘플레이트, 레벨, 스펙트럼처럼 측정 가능한 차이만 보고합니다. 어느 쪽이 더 좋게 들리는지는 원본 음원, 인코더, 재생 장비, 청취자의 귀에 따라 달라집니다."
+        "text": "아니요. 크기, 샘플레이트, 레벨, 스펙트럼처럼 측정 가능한 차이만 보고합니다. 어느 쪽이 더 좋게 들리는지는 원본, 인코더, 재생 장비, 청취자의 귀에 따라 달라집니다."
       }
     },
     {
@@ -107,18 +107,10 @@
     },
     {
       "@type": "Question",
-      "name": "샘플레이트나 포맷이 다른 파일도 비교할 수 있나요?",
+      "name": "포맷이나 샘플레이트가 다른 파일도 비교할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. 각 파일을 따로 읽어 두 샘플레이트를 모두 보여주고, 스펙트럼은 공통 주파수 축에 그립니다. MP3, WAV, FLAC, OGG처럼 브라우저가 디코딩할 수 있는 포맷끼리도 비교됩니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "재생 시간이 몇 밀리초 다른 이유는 무엇인가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "MP3 인코더는 시작과 끝에 짧은 딜레이와 패딩을 넣습니다. 갭리스 정보가 있는 파일은 도구가 이를 보정하지만, 손실 파일과 원본 사이의 작은 차이는 정상입니다."
+        "text": "네. 각 파일을 따로 읽어 두 샘플레이트를 모두 보여주고, 스펙트럼은 공통 주파수 축에 그립니다. 브라우저가 디코딩할 수 있는 포맷이면 됩니다."
       }
     },
     {
@@ -126,7 +118,7 @@
       "name": "비교할 때 무언가 업로드되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아니요. 두 파일 모두 브라우저에서 로컬로 읽고 디코딩합니다. 비교 결과와 차트는 내 기기를 벗어나지 않습니다."
+        "text": "아니요. 두 파일 모두 브라우저에서 로컬로 읽고 디코딩하며 내 기기를 벗어나지 않습니다."
       }
     }
   ]
@@ -332,6 +324,7 @@
       .tool-card .go { font-weight: 700; font-size: 14px; }
       .related li { line-height: 1.6; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
     <link rel="stylesheet" href="/tools/audio-tools.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -352,80 +345,45 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>오디오 비교</h1>
-          <p class="lede">같은 Suno 곡의 MP3와 WAV처럼 두 파일을 불러오면 파일 크기, 비트레이트, 샘플레이트, 비트 심도, 재생 시간, 음량, 파형, 스펙트럼 겹쳐보기로 차이를 보여주고, 숫자가 말해 주는 것과 말해 주지 못하는 것을 신중하게 정리해 줍니다.</p>
-          <p class="meta">업데이트: 2026-12-07</p>
-
-          <section class="at-tool" aria-label="Audio Compare">
-            <p class="at-privacy"><strong>개인정보 안내:</strong> 오디오 파일은 브라우저 밖으로 나가지 않습니다. 모든 분석은 내 기기에서만 이루어지며, 업로드·저장·기록되는 것이 없습니다.</p>
-            <div id="at-app" data-mode="compare"></div>
-            <noscript><p class="at-err">이 도구는 JavaScript가 필요합니다. JavaScript를 켠 뒤 페이지를 새로고침해 주세요.</p></noscript>
-          </section>
-
-          <h2>사용 방법</h2>
-          <ol>
-            <li>A 칸에 파일을 놓거나 선택하고, B 칸에도 다른 파일을 넣습니다. 순서는 상관없고 두 칸은 똑같이 처리됩니다.</li>
-            <li>두 파일을 읽고 디코딩하는 동안 잠시 기다리세요. 둘 다 준비되면 비교 표와 차트가 나타납니다.</li>
-            <li>표는 왼쪽부터 항목, A 값, B 값, 차이 또는 비율 순서입니다.</li>
-            <li>같은 시간 축을 쓰는 두 파형과, A는 청록색 B는 보라색으로 겹쳐 그린 스펙트럼을 확인하세요.</li>
-            <li>마지막으로 해석 상자를 보세요. 측정값을 규칙에 따라 짧은 문장으로 풀어 줍니다.</li>
-          </ol>
-
-          <h2>비교하는 항목</h2>
-          <ul>
-            <li><strong>파일 크기:</strong> 바이트 수와 A 대비 B의 비율로 표시합니다.</li>
-            <li><strong>비트레이트:</strong> CBR MP3는 표기값, VBR MP3는 평균값, WAV는 비압축 데이터 전송률입니다. 다른 포맷은 파일 크기를 재생 시간으로 나눈 평균값으로 표시합니다.</li>
-            <li><strong>샘플레이트와 비트 심도:</strong> 파일 헤더에서 읽습니다. 비트 심도는 WAV 같은 PCM 포맷에만 정의됩니다.</li>
-            <li><strong>재생 시간:</strong> WAV는 정확한 값, 대부분의 MP3는 프레임 수 기준이며, 파일 크기로 계산한 경우에는 추정이라고 표시합니다.</li>
-            <li><strong>피크와 RMS:</strong> 디코딩된 오디오에서 측정하고 차이를 데시벨로 보여줍니다.</li>
-            <li><strong>컷오프 추정:</strong> <a href="/ko/tools/audio-analyzer">오디오 분석기</a> 페이지에서 설명한 휴리스틱 고주파 컷오프입니다.</li>
-          </ul>
-
-          <h2>차이를 읽는 방법</h2>
-          <h3>크기</h3>
-          <p>같은 곡의 MP3보다 WAV가 열 배 크다면 그것은 음질이 아니라 저장 방식의 차이입니다. WAV는 모든 샘플을 압축 없이 저장하고 MP3는 압축된 근사값을 저장합니다. 44.1 kHz 16비트 스테레오 WAV는 음악 내용과 상관없이 3분에 약 30 MB입니다.</p>
-          <h3>컷오프와 손실 음원</h3>
-          <p>두 파일이 비슷한 주파수, 예를 들어 16 kHz 부근에서 모두 컷오프를 보인다면, 그중 WAV는 손실 음원에서 만들어졌을 수 있습니다. MP3로 만든 WAV는 사라진 고주파를 되찾지 못합니다. 반대로 WAV가 MP3보다 눈에 띄게 높은 주파수까지 이어진다면 더 넓은 대역을 가진 음원에서 왔다는 해석과 일치합니다. 감지 방식은 휴리스틱이므로 판결이 아니라 단서로 보세요.</p>
-          <h3>재생 시간</h3>
-          <p>MP3 인코더는 짧은 딜레이와 패딩을 넣기 때문에 MP3와 원본 사이에 수십 밀리초 차이가 날 수 있습니다. 이보다 크게 벌어진다면 한쪽을 다르게 자르거나 편집했을 가능성이 큽니다.</p>
-          <h3>피크와 RMS</h3>
-          <p>손실 인코딩은 샘플 값을 조금씩 바꾸므로 피크와 RMS가 정확히 일치하는 경우는 드뭅니다. 비슷한 두 파일 사이에 뚜렷한 음량 차이가 있다면 번갈아 들을 때 영향을 줍니다. 귀는 더 큰 소리를 실제와 상관없이 더 좋게 느끼는 경향이 있기 때문입니다.</p>
-
-          <h2>한계</h2>
-          <ul>
-            <li>이 도구는 측정 가능한 속성만 비교합니다. 어느 파일이 더 좋게 들리는지는 원본, 인코더, 재생 장비, 청취자에 따라 다르므로 판단하지 않습니다.</li>
-            <li>파형은 자동으로 시간 정렬되지 않습니다. 한쪽이 늦게 시작하면 모양이 밀려 보입니다.</li>
-            <li>스펙트럼은 파일 전체의 평균이라 짧은 이벤트는 가려집니다. 컷오프 추정은 휴리스틱입니다.</li>
-            <li>약 250 MB를 넘는 파일은 디코딩하지 않으므로 헤더 정보만 제공됩니다.</li>
-          </ul>
-
-          <h2>자주 묻는 질문</h2>
-          <dl class="faq">
-            <dt>어느 파일이 더 좋게 들리는지 알려주나요?</dt>
-            <dd>아니요. 크기, 샘플레이트, 레벨, 스펙트럼처럼 측정 가능한 차이만 보고합니다. 어느 쪽이 더 좋게 들리는지는 원본 음원, 인코더, 재생 장비, 청취자의 귀에 따라 달라집니다.</dd>
-            <dt>WAV가 MP3보다 왜 이렇게 큰가요?</dt>
-            <dd>WAV는 비압축 PCM이라 크기가 샘플레이트 × 채널 수 × 샘플당 바이트 × 재생 시간으로 정해집니다. MP3는 오디오를 압축하면서 일부 세부 정보를 버리기 때문에 훨씬 작습니다.</dd>
-            <dt>샘플레이트나 포맷이 다른 파일도 비교할 수 있나요?</dt>
-            <dd>네. 각 파일을 따로 읽어 두 샘플레이트를 모두 보여주고, 스펙트럼은 공통 주파수 축에 그립니다. MP3, WAV, FLAC, OGG처럼 브라우저가 디코딩할 수 있는 포맷끼리도 비교됩니다.</dd>
-            <dt>재생 시간이 몇 밀리초 다른 이유는 무엇인가요?</dt>
-            <dd>MP3 인코더는 시작과 끝에 짧은 딜레이와 패딩을 넣습니다. 갭리스 정보가 있는 파일은 도구가 이를 보정하지만, 손실 파일과 원본 사이의 작은 차이는 정상입니다.</dd>
-            <dt>비교할 때 무언가 업로드되나요?</dt>
-            <dd>아니요. 두 파일 모두 브라우저에서 로컬로 읽고 디코딩합니다. 비교 결과와 차트는 내 기기를 벗어나지 않습니다.</dd>
-          </dl>
-
-          <h2>관련 도구와 가이드</h2>
-          <ul class="related">
-            <li><a href="/ko/tools/audio-analyzer">오디오 분석기: 파일 하나를 자세히 보기</a></li>
-            <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: 어떤 포맷으로 받을까</a></li>
-            <li><a href="/ko/guide/suno-pro-cookie-setup">WAV 다운로드를 위한 Suno Pro 쿠키 설정</a></li>
-            <li><a href="/ko/tools">오디오 도구 모음 전체 보기</a></li>
-          </ul>
-        </article>
-      </div>
-    </main>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="도구"><a href="/ko/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>분석기</a><a href="/ko/tools/audio-compare" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>비교</a><a href="/ko/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집</a><a href="/ko/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>내보내기</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>다운로더</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>오디오 비교</h1><p class="tk-sub">두 파일의 크기·비트레이트·음량·스펙트럼을 나란히.</p></div>
+        <ul class="tk-chips"><li>무료</li><li>업로드 없음</li><li>가입 불필요</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="오디오 비교">
+        <div id="at-app" data-mode="compare"></div>
+        <noscript><div class="tk-note is-error">이 도구는 JavaScript가 필요합니다.</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>사용법과 도움말</h2>
+        <ol class="tk-steps"><li><b>A·B 추가</b>각 슬롯에 파일을 놓으세요. 순서는 상관없습니다.</li><li><b>표 확인</b>다른 항목은 강조되고 오른쪽에 차이가 표시됩니다.</li><li><b>차트 확인</b>스펙트럼은 한 축에 겹쳐 보이고 파형은 같은 시간 축을 씁니다.</li></ol>
+        <details class="tk-acc"><summary>비교 항목</summary><div><ul>
+<li><b>비트레이트:</b> CBR MP3는 고정값, VBR은 평균, WAV는 비압축 전송률입니다. 그 외 포맷은 파일 크기 ÷ 재생 시간입니다.</li>
+<li><b>샘플레이트·비트 심도:</b> 헤더에서 읽습니다. 비트 심도는 WAV 같은 PCM에만 있습니다.</li>
+<li><b>피크·RMS·컷오프:</b> 디코딩한 오디오에서 측정합니다. 컷오프는 <a href="/ko/tools/audio-analyzer">분석기</a>와 같은 휴리스틱입니다.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>차이 읽는 법</summary><div><ul>
+<li><b>크기:</b> WAV가 MP3보다 10배 커도 저장 방식의 차이일 뿐 음질 차이가 아닙니다. 16비트 스테레오 44.1 kHz WAV 3분은 약 30 MB입니다.</li>
+<li><b>컷오프:</b> 둘 다 비슷한 주파수(예: 16 kHz)에서 끊기면 WAV가 손실 원본에서 만들어졌을 수 있습니다.</li>
+<li><b>재생 시간:</b> MP3 인코더 패딩은 보통 수십 ms입니다. 더 큰 차이는 트림·편집 때문일 가능성이 큽니다.</li>
+<li><b>음량:</b> 짧게 번갈아 들으면 큰 쪽이 더 좋게 들리기 쉬우니 RMS 차이를 먼저 보세요.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>한계</summary><div><ul>
+<li>측정값만 보여주며 어느 파일이 더 좋게 들리는지는 판단하지 않습니다.</li>
+<li>파형은 자동 정렬되지 않아 시작이 늦으면 밀려 보입니다.</li>
+<li>스펙트럼은 파일 전체 평균입니다. 약 250 MB를 넘는 파일은 디코딩하지 않습니다.</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>어느 파일이 더 좋게 들리는지 알려주나요?</summary><div><p>아니요. 크기, 샘플레이트, 레벨, 스펙트럼처럼 측정 가능한 차이만 보고합니다. 어느 쪽이 더 좋게 들리는지는 원본, 인코더, 재생 장비, 청취자의 귀에 따라 달라집니다.</p></div></details>
+    <details class="tk-acc"><summary>WAV가 MP3보다 왜 이렇게 큰가요?</summary><div><p>WAV는 비압축 PCM이라 크기가 샘플레이트 × 채널 수 × 샘플당 바이트 × 재생 시간으로 정해집니다. MP3는 오디오를 압축하면서 일부 세부 정보를 버리기 때문에 훨씬 작습니다.</p></div></details>
+    <details class="tk-acc"><summary>포맷이나 샘플레이트가 다른 파일도 비교할 수 있나요?</summary><div><p>네. 각 파일을 따로 읽어 두 샘플레이트를 모두 보여주고, 스펙트럼은 공통 주파수 축에 그립니다. 브라우저가 디코딩할 수 있는 포맷이면 됩니다.</p></div></details>
+    <details class="tk-acc"><summary>비교할 때 무언가 업로드되나요?</summary><div><p>아니요. 두 파일 모두 브라우저에서 로컬로 읽고 디코딩하며 내 기기를 벗어나지 않습니다.</p></div></details>
+    <div class="tk-related"><a href="/ko/tools/audio-analyzer">오디오 분석기<span>파일 하나를 자세히</span></a><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>어떤 포맷으로 받을까</span></a><a href="/ko/tools">도구 전체<span>오디오 도구 모음</span></a></div>
+        <p class="tk-updated">업데이트: 2026-12-07</p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

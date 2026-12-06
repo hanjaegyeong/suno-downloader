@@ -149,177 +149,51 @@
     </script>
 
     <style>
-      :root {
-        --bg: #08080f;
-        --bg-card: #111119;
-        --border: #242430;
-        --text: #ededf5;
-        --text-soft: #c0c0d0;
-        --text-mute: #6b6b80;
-        --acc1: #c084fc;
-        --acc2: #22d3ee;
-        --acc3: #8b5cf6;
-      }
+      :root { --bg:#08080f; --bg-card:#111119; --border:#242430; --text:#ededf5; --text-soft:#c0c0d0; --text-mute:#8a8aa0; --acc1:#c084fc; --acc2:#22d3ee; --acc3:#8b5cf6; }
       * { box-sizing: border-box; }
       html, body { background: var(--bg); margin: 0; padding: 0; }
-      body {
-        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        color: var(--text);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
+      body { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      body > header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
       .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo {
-        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
-        color: var(--acc1); text-decoration: none;
-      }
+      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
       .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3); color: #fff; padding: 2px 8px;
-        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
-        vertical-align: 2px; margin-left: 4px;
-      }
+      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
       .header-right { display: flex; align-items: center; gap: 14px; }
       .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a {
-        color: var(--text-mute); text-decoration: none;
-        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
-      }
+      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
       .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
       .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
       .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
       .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
       .site-nav a:hover { color: var(--acc2); }
       .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
-
-      main { padding: 48px 0 80px; }
-
-      h1 {
-        font-size: clamp(28px, 4.5vw, 40px);
-        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
-        margin: 0 0 12px;
-        background: linear-gradient(120deg, var(--acc1), var(--acc2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
-      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
-      h2 {
-        font-size: 1.3rem; font-weight: 800; color: #fff;
-        margin: 40px 0 12px; letter-spacing: -0.01em;
-      }
-      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
-      p, li { color: var(--text-soft); font-size: 15px; }
-      ul, ol { padding-left: 22px; line-height: 1.9; }
-      li { margin-bottom: 6px; }
-      code {
-        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
-        padding: 2px 6px; border-radius: 4px;
-        font-family: 'DM Mono', monospace; font-size: 0.9em;
-      }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } .wrap { padding: 0 14px; } }
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
-
-      .verdict {
-        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
-        border: 1px solid var(--acc3);
-        border-radius: 14px;
-        padding: 22px 24px;
-        margin: 20px 0 32px;
-      }
-      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
-      .verdict p { margin: 8px 0; }
-
-      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
-      table.compare {
-        width: 100%; border-collapse: collapse; min-width: 600px;
-        font-size: 14px; background: var(--bg-card);
-      }
-      table.compare th, table.compare td {
-        padding: 12px 14px; text-align: left; vertical-align: top;
-        border-bottom: 1px solid var(--border);
-      }
-      table.compare th {
-        background: rgba(139, 92, 246, 0.08); color: #fff;
-        font-weight: 700; font-size: 13px;
-        position: sticky; top: 0;
-      }
-      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
-      table.compare tr:last-child td { border-bottom: 0; }
-      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
-      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
-      .fmt-wav { color: var(--acc1); font-weight: 700; }
-
-      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
-      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-      .card {
-        background: var(--bg-card); border: 1px solid var(--border);
-        border-radius: 12px; padding: 18px 20px;
-      }
-      .card.mp3 { border-left: 3px solid var(--acc2); }
-      .card.wav { border-left: 3px solid var(--acc1); }
-      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
-      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
-      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
-      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
-      .card ul { padding-left: 18px; margin: 8px 0 0; }
-      .card li { font-size: 14px; }
-
-      .flow {
-        background: var(--bg-card); border: 1px solid var(--border);
-        border-left: 3px solid var(--acc3); border-radius: 10px;
-        padding: 18px 22px; margin: 18px 0 24px;
-      }
-      .flow ol { margin: 6px 0 0; padding-left: 22px; }
-      .flow li { margin-bottom: 8px; }
-
-      .note {
-        background: var(--bg-card); border: 1px solid var(--border);
-        border-left: 3px solid var(--acc2); border-radius: 8px;
-        padding: 14px 18px; margin: 20px 0;
-      }
-      .note p { margin: 0; font-size: 14px; }
-
-      .cta {
-        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
-        border: 1px solid var(--acc3); border-radius: 14px;
-        padding: 24px; margin: 32px 0; text-align: center;
-      }
-      .cta-btn {
-        display: inline-block;
-        background: linear-gradient(120deg, var(--acc1), var(--acc2));
-        color: #08080f; font-weight: 800; text-decoration: none;
-        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
-      }
-
-      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
-      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
       footer a { color: var(--text-mute); margin: 0 8px; }
       footer a:hover { color: var(--acc2); }
-      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
-      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
-      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
-      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
-      .tool-card h2 a { color: #fff; text-decoration: none; }
-      .tool-card h2 a:hover { color: var(--acc2); }
-      .tool-card p { margin: 0 0 10px; }
-      .tool-card .go { font-weight: 700; font-size: 14px; }
-      .related li { line-height: 1.6; }
+      .tk-learn code { white-space: nowrap; }
+      .tk-learn .tk-table td:first-child { color: #fff; font-weight: 600; white-space: nowrap; }
+      .tk-learn .tk-scroll { margin-top: 4px; }
+      .tk-learn .tk-table { min-width: 460px; font-size: 13px; }
+      .tk-learn .tk-table td, .tk-learn .tk-table th { color: var(--text-soft); line-height: 1.5; }
+      .tk-learn .tk-table th { color: var(--text-mute); }
+      .tk-learn ul { margin: 0; padding-left: 20px; }
+      .tk-learn ul li { margin-bottom: 4px; }
+      .tk-learn .tk-acc > div { color: var(--text-soft); font-size: 14.5px; }
+      .hub-bullets { list-style: none; padding: 0 !important; display: grid; gap: 8px; margin: 0 0 24px !important; }
+      .hub-bullets li { display: flex; gap: 10px; align-items: baseline; margin: 0 !important; }
+      .hub-bullets li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #34d399; transform: translateY(-2px); }
+      .tk-card.is-wide .tk-card-icon { flex: none; }
+      .tk-card.is-wide .hub-wide-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+      .tk-card .tk-card-go::after { content: " →"; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
+
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -339,64 +213,69 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>Audio Toolkit</h1>
-          <p class="lede">A small set of free tools for people who keep AI-generated music. Check what a file really is, compare two versions of a song, and back up your playlist details. The file tools run entirely in your browser, so your audio stays on your device.</p>
-          <p class="meta">Updated: 2026-12-07</p>
-
-          <div class="note"><p><strong>Privacy:</strong> your audio files never leave your browser. Everything is analyzed locally on your device. Nothing is uploaded, stored or logged.</p></div>
-
-          <div class="tool-cards">
-            <div class="tool-card">
-              <h2><a href="/">Playlist Downloader</a></h2>
-              <p>Paste a public Suno playlist link and download every track as MP3, or as WAV if you have a Suno Pro session, one by one or as a single ZIP. It is the quickest way to make a personal backup of music you generated.</p>
-              <a class="go" href="/">Open the downloader</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/tools/playlist-exporter">Playlist Exporter</a></h2>
-              <p>Paste a public Suno playlist link and export the track details Suno provides (title, song ID and link, creator, creation date, duration, style tags, model, plays, likes and optionally lyrics) as CSV, TSV, JSON or a Markdown table. You choose the columns and the sort order; empty cells mean Suno did not provide that value. The same CSV export is also available on the home page after you load a playlist.</p>
-              <a class="go" href="/tools/playlist-exporter">Export a playlist</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/tools/audio-analyzer">Audio Analyzer</a></h2>
-              <p>Drop one or more files and see the container, codec details, bitrate, sample rate, bit depth, exact duration, ID3 and WAV tags, cover art, loudness, clipping, waveform and spectrum. Useful when you want to know whether a download is really lossless or what settings a file uses.</p>
-              <a class="go" href="/tools/audio-analyzer">Analyze a file</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/tools/audio-compare">Audio Compare</a></h2>
-              <p>Load two files, for example the MP3 and the WAV of the same song, and read their properties side by side with stacked waveforms, an overlaid spectrum and a plain-language summary of the measurable differences. It never claims which one sounds better.</p>
-              <a class="go" href="/tools/audio-compare">Compare two files</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/tools/metadata-editor">Metadata Editor</a></h2>
-              <p>Add several MP3 or WAV files, edit title, artist, album, year, genre, track number, comment and (for MP3) cover art, apply a value to all files at once, and batch-rename them with a pattern such as {nn} - {title}. You see a before/after preview, and the edited copies are saved as new files, individually or as a ZIP. Your originals are not touched.</p>
-              <a class="go" href="/tools/metadata-editor">Edit tags</a>
-            </div>
-          </div>
-
-          <h2>Privacy: files never leave your browser</h2>
-          <p>The Audio Analyzer, Audio Compare and Metadata Editor read your files with the browser's own file and audio APIs. The bytes are parsed and decoded on your device, the charts are drawn on a local canvas, and no audio data is sent to SunoDown or anyone else. Closing the tab discards everything. The only thing we measure is anonymous usage, for example that an analysis happened and which container type it was, never file names or contents. See the <a href="/privacy">privacy policy</a> for details. The Playlist Exporter is the one exception that talks to a server: the playlist ID goes through our proxy to Suno to fetch the public track list, and the file is then built in your browser.</p>
-
-          <h2>Which tool should I use?</h2>
-          <ul>
-            <li><strong>I want my songs offline:</strong> start with the <a href="/">Playlist Downloader</a>.</li>
-            <li><strong>I am not sure what I downloaded:</strong> run the <a href="/tools/audio-analyzer">Audio Analyzer</a> to see format, bitrate and spectrum.</li>
-            <li><strong>I have an MP3 and a WAV and want to see the difference:</strong> use <a href="/tools/audio-compare">Audio Compare</a>, and read the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV guide</a> for background.</li>
-          <li><strong>I need a track list of a playlist in a spreadsheet:</strong> use the <a href="/tools/playlist-exporter">Playlist Exporter</a>.</li>
-            <li><strong>My downloaded files need proper titles, artist names, cover art or consistent file names:</strong> use the <a href="/tools/metadata-editor">Metadata Editor</a>, and see the <a href="/guide/audio-metadata-guide">audio metadata guide</a>.</li>
-          </ul>
-
-          <h2>Related guides</h2>
-          <ul class="related">
-            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which format to download</a></li>
-            <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist</a></li>
-            <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup for WAV downloads</a></li>
-          </ul>
-        </article>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>Compare</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Exporter</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>Audio toolkit</h1><p class="tk-sub">Free tools to check, compare, tag and export your Suno music.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>Files stay in your browser</li><li>No sign-up</li></ul>
+      </header>
+      <div class="tk-cards">
+        <a class="tk-card is-wide" href="/"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div><div class="hub-wide-text"><h2>Playlist downloader</h2><p>Paste a public playlist link and get every track as MP3 or WAV.</p></div><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/audio-analyzer"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>Analyzer</h2><p>See codec, bitrate, loudness, waveform and spectrum of a file.</p><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/audio-compare"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div><h2>Compare</h2><p>Put two versions of a song side by side, such as MP3 and WAV.</p><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/metadata-editor"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h2>Tag editor</h2><p>Edit titles, artists and cover art, and batch-rename files.</p><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/playlist-exporter"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h2>Exporter</h2><p>Turn a playlist into a CSV, JSON or Markdown table.</p><span class="tk-card-go">Open</span></a>
       </div>
-    </main>
+      <section class="tk-learn">
+        <h2>Help</h2>
+        <ul class="hub-bullets"><li>Analyzer, Compare and Tag editor run in your browser. Audio is never uploaded.</li><li>Exporter sends only the playlist ID through our proxy to Suno.</li><li>Only anonymous usage is measured, never file names or contents.</li></ul>
+        <details class="tk-acc"><summary>Which tool should I use?</summary><div><ul><li>Songs offline: <a href="/">Downloader</a></li><li>Not sure what a file is: <a href="/tools/audio-analyzer">Analyzer</a></li><li>MP3 vs WAV difference: <a href="/tools/audio-compare">Compare</a></li><li>Track list in a spreadsheet: <a href="/tools/playlist-exporter">Exporter</a></li><li>Fix titles, artists, cover art: <a href="/tools/metadata-editor">Tag editor</a></li></ul></div></details>
+        <div class="tk-related"><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/guide/how-to-download-suno-playlist">How to download a playlist<span>Step-by-step guide</span></a><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup<span>Needed for WAV downloads</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-07 · <a href="/privacy">Privacy policy</a></p>
+      </section>
+    </div></main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">Home</a> ·
+          <a href="/about">About</a> ·
+          <a href="/contact">Contact</a> ·
+          <a href="/faq">FAQ</a> ·
+          <a href="/tools">Tools</a> ·
+          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
+          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
+          <a href="/privacy">Privacy</a> ·
+          <a href="/terms">Terms</a>
+        </p>
+        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+      </div>
+    </footer>
+  </body>
+</html>    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>Compare</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Exporter</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>Audio toolkit</h1><p class="tk-sub">Free tools to check, compare, tag and export your Suno music.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>Files stay in your browser</li><li>No sign-up</li></ul>
+      </header>
+      <div class="tk-cards">
+        <a class="tk-card is-wide" href="/"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div><div class="hub-wide-text"><h2>Playlist downloader</h2><p>Paste a public playlist link and get every track as MP3 or WAV.</p></div><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/audio-analyzer"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>Analyzer</h2><p>See codec, bitrate, loudness, waveform and spectrum of a file.</p><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/audio-compare"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div><h2>Compare</h2><p>Put two versions of a song side by side, such as MP3 and WAV.</p><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/metadata-editor"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h2>Tag editor</h2><p>Edit titles, artists and cover art, and batch-rename files.</p><span class="tk-card-go">Open</span></a>
+        <a class="tk-card" href="/tools/playlist-exporter"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h2>Exporter</h2><p>Turn a playlist into a CSV, JSON or Markdown table.</p><span class="tk-card-go">Open</span></a>
+      </div>
+      <section class="tk-learn">
+        <h2>Help</h2>
+        <ul class="hub-bullets"><li>Analyzer, Compare and Tag editor run in your browser. Audio is never uploaded.</li><li>Exporter sends only the playlist ID through our proxy to Suno.</li><li>Only anonymous usage is measured, never file names or contents.</li></ul>
+        <details class="tk-acc"><summary>Which tool should I use?</summary><div><ul><li>Songs offline: <a href="/">Downloader</a></li><li>Not sure what a file is: <a href="/tools/audio-analyzer">Analyzer</a></li><li>MP3 vs WAV difference: <a href="/tools/audio-compare">Compare</a></li><li>Track list in a spreadsheet: <a href="/tools/playlist-exporter">Exporter</a></li><li>Fix titles, artists, cover art: <a href="/tools/metadata-editor">Tag editor</a></li></ul></div></details>
+        <div class="tk-related"><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/guide/how-to-download-suno-playlist">How to download a playlist<span>Step-by-step guide</span></a><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup<span>Needed for WAV downloads</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-07 · <a href="/privacy">Privacy policy</a></p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

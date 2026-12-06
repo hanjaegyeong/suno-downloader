@@ -149,177 +149,51 @@
     </script>
 
     <style>
-      :root {
-        --bg: #08080f;
-        --bg-card: #111119;
-        --border: #242430;
-        --text: #ededf5;
-        --text-soft: #c0c0d0;
-        --text-mute: #6b6b80;
-        --acc1: #c084fc;
-        --acc2: #22d3ee;
-        --acc3: #8b5cf6;
-      }
+      :root { --bg:#08080f; --bg-card:#111119; --border:#242430; --text:#ededf5; --text-soft:#c0c0d0; --text-mute:#8a8aa0; --acc1:#c084fc; --acc2:#22d3ee; --acc3:#8b5cf6; }
       * { box-sizing: border-box; }
       html, body { background: var(--bg); margin: 0; padding: 0; }
-      body {
-        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        color: var(--text);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
-
-      header {
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
+      body { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      body > header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
       .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .logo {
-        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
-        color: var(--acc1); text-decoration: none;
-      }
+      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
       .logo-dot { color: var(--acc2); }
-      .pill {
-        background: var(--acc3); color: #fff; padding: 2px 8px;
-        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
-        vertical-align: 2px; margin-left: 4px;
-      }
+      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
       .header-right { display: flex; align-items: center; gap: 14px; }
       .lang-switch { display: flex; gap: 8px; font-size: 13px; }
-      .lang-switch a {
-        color: var(--text-mute); text-decoration: none;
-        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
-      }
+      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
       .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
       .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
       .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
       .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
       .site-nav a:hover { color: var(--acc2); }
       .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
-      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
-
-      main { padding: 48px 0 80px; }
-
-      h1 {
-        font-size: clamp(28px, 4.5vw, 40px);
-        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
-        margin: 0 0 12px;
-        background: linear-gradient(120deg, var(--acc1), var(--acc2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
-      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
-      h2 {
-        font-size: 1.3rem; font-weight: 800; color: #fff;
-        margin: 40px 0 12px; letter-spacing: -0.01em;
-      }
-      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
-      p, li { color: var(--text-soft); font-size: 15px; }
-      ul, ol { padding-left: 22px; line-height: 1.9; }
-      li { margin-bottom: 6px; }
-      code {
-        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
-        padding: 2px 6px; border-radius: 4px;
-        font-family: 'DM Mono', monospace; font-size: 0.9em;
-      }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } .wrap { padding: 0 14px; } }
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
-
-      .verdict {
-        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
-        border: 1px solid var(--acc3);
-        border-radius: 14px;
-        padding: 22px 24px;
-        margin: 20px 0 32px;
-      }
-      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
-      .verdict p { margin: 8px 0; }
-
-      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
-      table.compare {
-        width: 100%; border-collapse: collapse; min-width: 600px;
-        font-size: 14px; background: var(--bg-card);
-      }
-      table.compare th, table.compare td {
-        padding: 12px 14px; text-align: left; vertical-align: top;
-        border-bottom: 1px solid var(--border);
-      }
-      table.compare th {
-        background: rgba(139, 92, 246, 0.08); color: #fff;
-        font-weight: 700; font-size: 13px;
-        position: sticky; top: 0;
-      }
-      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
-      table.compare tr:last-child td { border-bottom: 0; }
-      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
-      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
-      .fmt-wav { color: var(--acc1); font-weight: 700; }
-
-      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
-      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-      .card {
-        background: var(--bg-card); border: 1px solid var(--border);
-        border-radius: 12px; padding: 18px 20px;
-      }
-      .card.mp3 { border-left: 3px solid var(--acc2); }
-      .card.wav { border-left: 3px solid var(--acc1); }
-      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
-      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
-      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
-      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
-      .card ul { padding-left: 18px; margin: 8px 0 0; }
-      .card li { font-size: 14px; }
-
-      .flow {
-        background: var(--bg-card); border: 1px solid var(--border);
-        border-left: 3px solid var(--acc3); border-radius: 10px;
-        padding: 18px 22px; margin: 18px 0 24px;
-      }
-      .flow ol { margin: 6px 0 0; padding-left: 22px; }
-      .flow li { margin-bottom: 8px; }
-
-      .note {
-        background: var(--bg-card); border: 1px solid var(--border);
-        border-left: 3px solid var(--acc2); border-radius: 8px;
-        padding: 14px 18px; margin: 20px 0;
-      }
-      .note p { margin: 0; font-size: 14px; }
-
-      .cta {
-        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
-        border: 1px solid var(--acc3); border-radius: 14px;
-        padding: 24px; margin: 32px 0; text-align: center;
-      }
-      .cta-btn {
-        display: inline-block;
-        background: linear-gradient(120deg, var(--acc1), var(--acc2));
-        color: #08080f; font-weight: 800; text-decoration: none;
-        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
-      }
-
-      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
-      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
       footer a { color: var(--text-mute); margin: 0 8px; }
       footer a:hover { color: var(--acc2); }
-      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
-      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
-      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
-      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
-      .tool-card h2 a { color: #fff; text-decoration: none; }
-      .tool-card h2 a:hover { color: var(--acc2); }
-      .tool-card p { margin: 0 0 10px; }
-      .tool-card .go { font-weight: 700; font-size: 14px; }
-      .related li { line-height: 1.6; }
+      .tk-learn code { white-space: nowrap; }
+      .tk-learn .tk-table td:first-child { color: #fff; font-weight: 600; white-space: nowrap; }
+      .tk-learn .tk-scroll { margin-top: 4px; }
+      .tk-learn .tk-table { min-width: 460px; font-size: 13px; }
+      .tk-learn .tk-table td, .tk-learn .tk-table th { color: var(--text-soft); line-height: 1.5; }
+      .tk-learn .tk-table th { color: var(--text-mute); }
+      .tk-learn ul { margin: 0; padding-left: 20px; }
+      .tk-learn ul li { margin-bottom: 4px; }
+      .tk-learn .tk-acc > div { color: var(--text-soft); font-size: 14.5px; }
+      .hub-bullets { list-style: none; padding: 0 !important; display: grid; gap: 8px; margin: 0 0 24px !important; }
+      .hub-bullets li { display: flex; gap: 10px; align-items: baseline; margin: 0 !important; }
+      .hub-bullets li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #34d399; transform: translateY(-2px); }
+      .tk-card.is-wide .tk-card-icon { flex: none; }
+      .tk-card.is-wide .hub-wide-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+      .tk-card .tk-card-go::after { content: " →"; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
+
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -339,64 +213,69 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>오디오 도구 모음</h1>
-          <p class="lede">AI로 만든 음악을 보관하는 분들을 위한 작은 무료 도구 모음입니다. 파일이 실제로 어떤 파일인지 확인하고, 같은 곡의 두 버전을 비교하고, 플레이리스트 정보를 백업할 수 있습니다. 파일 도구는 전부 브라우저 안에서 동작하므로 오디오가 내 기기를 떠나지 않습니다.</p>
-          <p class="meta">업데이트: 2026-12-07</p>
-
-          <div class="note"><p><strong>개인정보 안내:</strong> 오디오 파일은 브라우저 밖으로 나가지 않습니다. 모든 분석은 내 기기에서만 이루어지며, 업로드·저장·기록되는 것이 없습니다.</p></div>
-
-          <div class="tool-cards">
-            <div class="tool-card">
-              <h2><a href="/">플레이리스트 다운로더</a></h2>
-              <p>공개된 Suno 플레이리스트 링크를 붙여넣으면 전곡을 MP3로, Suno Pro 세션이 있다면 WAV로도 한 곡씩 또는 ZIP 하나로 받을 수 있습니다. 직접 만든 음악을 개인 소장용으로 백업하는 가장 빠른 방법입니다.</p>
-              <a class="go" href="/">다운로더 열기</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/ko/tools/playlist-exporter">플레이리스트 내보내기</a></h2>
-              <p>공개된 Suno 플레이리스트 링크를 붙여넣으면 Suno가 제공하는 곡 정보(제목, 곡 ID와 링크, 제작자, 생성일, 재생 시간, 스타일 태그, 모델, 재생 수, 좋아요 수, 선택 시 가사)를 CSV·TSV·JSON 또는 마크다운 표로 내보냅니다. 열과 정렬 순서를 직접 고를 수 있고, 빈 칸은 Suno가 해당 값을 제공하지 않았다는 뜻입니다. 같은 CSV 내보내기는 홈에서 플레이리스트를 불러온 뒤에도 쓸 수 있습니다.</p>
-              <a class="go" href="/ko/tools/playlist-exporter">플레이리스트 내보내기</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/ko/tools/audio-analyzer">오디오 분석기</a></h2>
-              <p>파일을 올리면 컨테이너, 코덱 정보, 비트레이트, 샘플레이트, 비트 심도, 정확한 재생 시간, ID3·WAV 태그, 커버 이미지, 음량, 클리핑, 파형, 스펙트럼을 보여줍니다. 받은 파일이 정말 무손실인지, 어떤 설정으로 만들어졌는지 궁금할 때 유용합니다.</p>
-              <a class="go" href="/ko/tools/audio-analyzer">파일 분석하기</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/ko/tools/audio-compare">오디오 비교</a></h2>
-              <p>같은 곡의 MP3와 WAV처럼 두 파일을 불러오면 속성을 나란히 보여주고, 파형과 겹쳐 그린 스펙트럼, 측정 가능한 차이에 대한 쉬운 요약을 제공합니다. 어느 쪽이 더 좋게 들리는지는 단정하지 않습니다.</p>
-              <a class="go" href="/ko/tools/audio-compare">두 파일 비교하기</a>
-            </div>
-            <div class="tool-card">
-              <h2><a href="/ko/tools/metadata-editor">메타데이터 편집기</a></h2>
-              <p>MP3·WAV 파일 여러 개를 올려 제목, 아티스트, 앨범, 연도, 장르, 트랙 번호, 코멘트, (MP3는) 커버 이미지를 편집하고, 한 값을 전체 파일에 한 번에 적용하거나 {nn} - {title} 같은 패턴으로 파일명을 일괄 변경합니다. 저장 전 변경 전후를 미리 볼 수 있고, 편집본은 새 파일로 개별 또는 ZIP으로 저장되며 원본은 그대로 남습니다.</p>
-              <a class="go" href="/ko/tools/metadata-editor">태그 편집하기</a>
-            </div>
-          </div>
-
-          <h2>개인정보: 파일은 브라우저 밖으로 나가지 않습니다</h2>
-          <p>오디오 분석기, 오디오 비교, 메타데이터 편집기는 브라우저 자체의 파일·오디오 기능으로 파일을 읽습니다. 바이트 해석과 디코딩은 내 기기에서 이루어지고, 차트도 로컬 캔버스에 그려지며, 오디오 데이터는 SunoDown이나 제3자에게 전송되지 않습니다. 탭을 닫으면 모든 것이 사라집니다. 수집하는 것은 분석이 실행되었다는 사실과 컨테이너 종류 같은 익명 이용 통계뿐이며, 파일 이름이나 내용은 수집하지 않습니다. 자세한 내용은 <a href="/privacy">개인정보처리방침</a>을 확인해 주세요. 단, 플레이리스트 내보내기는 공개 곡 목록을 가져오기 위해 플레이리스트 ID를 저희 프록시를 거쳐 Suno에 요청하며, 파일 자체는 브라우저에서 만들어집니다.</p>
-
-          <h2>어떤 도구를 쓰면 될까요?</h2>
-          <ul>
-            <li><strong>내 곡을 오프라인에 보관하고 싶다면:</strong> <a href="/">플레이리스트 다운로더</a>부터 시작하세요.</li>
-            <li><strong>받은 파일이 정확히 무엇인지 모르겠다면:</strong> <a href="/ko/tools/audio-analyzer">오디오 분석기</a>로 형식·비트레이트·스펙트럼을 확인하세요.</li>
-            <li><strong>MP3와 WAV가 있고 차이를 보고 싶다면:</strong> <a href="/ko/tools/audio-compare">오디오 비교</a>를 쓰고, 배경 지식은 <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV 가이드</a>를 참고하세요.</li>
-          <li><strong>플레이리스트 곡 목록을 스프레드시트로 정리하고 싶다면:</strong> <a href="/ko/tools/playlist-exporter">플레이리스트 내보내기</a>를 쓰세요.</li>
-            <li><strong>받은 파일의 제목·아티스트·커버·파일명을 정리하고 싶다면:</strong> <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>를 쓰고, <a href="/ko/guide/audio-metadata-guide">오디오 메타데이터 가이드</a>를 참고하세요.</li>
-          </ul>
-
-          <h2>관련 가이드</h2>
-          <ul class="related">
-            <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: 어떤 포맷으로 받을까</a></li>
-            <li><a href="/ko/guide/how-to-download-suno-playlist">Suno 플레이리스트 다운로드 방법</a></li>
-            <li><a href="/ko/guide/suno-pro-cookie-setup">WAV 다운로드를 위한 Suno Pro 쿠키 설정</a></li>
-          </ul>
-        </article>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="도구"><a href="/ko/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>분석기</a><a href="/ko/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>비교</a><a href="/ko/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집</a><a href="/ko/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>내보내기</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>다운로더</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>오디오 도구 모음</h1><p class="tk-sub">Suno 음악을 확인·비교·편집·내보내는 무료 도구.</p></div>
+        <ul class="tk-chips"><li>무료</li><li>파일은 브라우저 안에서</li><li>가입 불필요</li></ul>
+      </header>
+      <div class="tk-cards">
+        <a class="tk-card is-wide" href="/"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div><div class="hub-wide-text"><h2>플레이리스트 다운로더</h2><p>공개 플레이리스트 링크로 전곡을 MP3·WAV로 받습니다.</p></div><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/audio-analyzer"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>분석기</h2><p>코덱, 비트레이트, 음량, 파형, 스펙트럼을 확인합니다.</p><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/audio-compare"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div><h2>비교</h2><p>MP3와 WAV 같은 두 버전을 나란히 비교합니다.</p><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/metadata-editor"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h2>태그 편집</h2><p>제목·아티스트·커버를 고치고 파일명을 일괄 변경합니다.</p><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/playlist-exporter"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h2>내보내기</h2><p>플레이리스트를 CSV·JSON·마크다운 표로 바꿉니다.</p><span class="tk-card-go">열기</span></a>
       </div>
-    </main>
+      <section class="tk-learn">
+        <h2>도움말</h2>
+        <ul class="hub-bullets"><li>분석기·비교·태그 편집은 브라우저에서만 동작하며 오디오를 업로드하지 않습니다.</li><li>내보내기는 플레이리스트 ID만 프록시를 거쳐 Suno에 보냅니다.</li><li>익명 이용 통계만 수집하며 파일 이름·내용은 수집하지 않습니다.</li></ul>
+        <details class="tk-acc"><summary>어떤 도구를 쓸까요?</summary><div><ul><li>곡을 오프라인에 보관: <a href="/">다운로더</a></li><li>받은 파일이 뭔지 확인: <a href="/ko/tools/audio-analyzer">분석기</a></li><li>MP3와 WAV 차이 확인: <a href="/ko/tools/audio-compare">비교</a></li><li>곡 목록을 스프레드시트로: <a href="/ko/tools/playlist-exporter">내보내기</a></li><li>제목·아티스트·커버 정리: <a href="/ko/tools/metadata-editor">태그 편집</a></li></ul></div></details>
+        <div class="tk-related"><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>어떤 포맷으로 받을까</span></a><a href="/ko/guide/how-to-download-suno-playlist">플레이리스트 다운로드 방법<span>단계별 가이드</span></a><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정<span>WAV 다운로드에 필요</span></a></div>
+        <p class="tk-updated">업데이트: 2026-12-07 · <a href="/privacy">개인정보처리방침</a></p>
+      </section>
+    </div></main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">홈</a> ·
+          <a href="/about">소개</a> ·
+          <a href="/ko/contact">문의</a> ·
+          <a href="/ko/faq">FAQ</a> ·
+          <a href="/ko/tools">도구</a> ·
+          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
+          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
+          <a href="/privacy">개인정보</a> ·
+          <a href="/terms">이용약관</a>
+        </p>
+        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="도구"><a href="/ko/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>분석기</a><a href="/ko/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>비교</a><a href="/ko/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집</a><a href="/ko/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>내보내기</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>다운로더</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>오디오 도구 모음</h1><p class="tk-sub">Suno 음악을 확인·비교·편집·내보내는 무료 도구.</p></div>
+        <ul class="tk-chips"><li>무료</li><li>파일은 브라우저 안에서</li><li>가입 불필요</li></ul>
+      </header>
+      <div class="tk-cards">
+        <a class="tk-card is-wide" href="/"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div><div class="hub-wide-text"><h2>플레이리스트 다운로더</h2><p>공개 플레이리스트 링크로 전곡을 MP3·WAV로 받습니다.</p></div><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/audio-analyzer"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>분석기</h2><p>코덱, 비트레이트, 음량, 파형, 스펙트럼을 확인합니다.</p><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/audio-compare"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div><h2>비교</h2><p>MP3와 WAV 같은 두 버전을 나란히 비교합니다.</p><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/metadata-editor"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h2>태그 편집</h2><p>제목·아티스트·커버를 고치고 파일명을 일괄 변경합니다.</p><span class="tk-card-go">열기</span></a>
+        <a class="tk-card" href="/ko/tools/playlist-exporter"><div class="tk-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h2>내보내기</h2><p>플레이리스트를 CSV·JSON·마크다운 표로 바꿉니다.</p><span class="tk-card-go">열기</span></a>
+      </div>
+      <section class="tk-learn">
+        <h2>도움말</h2>
+        <ul class="hub-bullets"><li>분석기·비교·태그 편집은 브라우저에서만 동작하며 오디오를 업로드하지 않습니다.</li><li>내보내기는 플레이리스트 ID만 프록시를 거쳐 Suno에 보냅니다.</li><li>익명 이용 통계만 수집하며 파일 이름·내용은 수집하지 않습니다.</li></ul>
+        <details class="tk-acc"><summary>어떤 도구를 쓸까요?</summary><div><ul><li>곡을 오프라인에 보관: <a href="/">다운로더</a></li><li>받은 파일이 뭔지 확인: <a href="/ko/tools/audio-analyzer">분석기</a></li><li>MP3와 WAV 차이 확인: <a href="/ko/tools/audio-compare">비교</a></li><li>곡 목록을 스프레드시트로: <a href="/ko/tools/playlist-exporter">내보내기</a></li><li>제목·아티스트·커버 정리: <a href="/ko/tools/metadata-editor">태그 편집</a></li></ul></div></details>
+        <div class="tk-related"><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>어떤 포맷으로 받을까</span></a><a href="/ko/guide/how-to-download-suno-playlist">플레이리스트 다운로드 방법<span>단계별 가이드</span></a><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정<span>WAV 다운로드에 필요</span></a></div>
+        <p class="tk-updated">업데이트: 2026-12-07 · <a href="/privacy">개인정보처리방침</a></p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

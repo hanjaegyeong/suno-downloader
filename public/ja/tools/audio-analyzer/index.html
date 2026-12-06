@@ -94,7 +94,7 @@
       "name": "音声はどこかにアップロードされますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。ファイルはお使いのブラウザが直接読み取ってデコードし、グラフもローカルで描画されます。音声データがSunoDownや第三者に送信されることはありません。"
+        "text": "いいえ。ファイルはお使いのブラウザが直接読み取ってデコードし、グラフもローカルで描画します。SunoDownや第三者に送信されることはありません。"
       }
     },
     {
@@ -102,7 +102,7 @@
       "name": "WAVがMP3から作られたかどうかわかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "手がかりは得られます。スペクトラムの高域に急峻なカットオフがあれば、音声がどこかの時点で非可逆エンコーダーを通った可能性があります。ただし、もともと高域が少ない録音もあれば高域を残す非可逆エンコードもあるため、証明はできません。"
+        "text": "手がかりは得られます。高域に急峻なカットオフがあれば、どこかで非可逆エンコーダーを通った可能性があります。ただし、もともと高域が少ない録音もあるため、証明はできません。"
       }
     },
     {
@@ -110,7 +110,7 @@
       "name": "一部の項目が「取得不可」になるのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ファイルが実際に記録している値と、デコードした音声から測定できる値だけを表示しているためです。項目がない場合や基本的な読み取りにとどまる形式では、推測せずにそのとおり表示します。"
+        "text": "ファイルに実際に記録された値と、デコードした音声から測定できる値だけを表示し、推測はしないためです。"
       }
     },
     {
@@ -118,15 +118,7 @@
       "name": "MP3の再生時間が「推定」になるのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRファイルでは正確で、VBRファイルでは近似値になります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ここでタグの編集やファイル名の変更はできますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "今のところできません。このページはメタデータの表示専用で、ID3とWAV INFOのタグを読み取って表示するだけです。ファイルは変更しません。"
+        "text": "Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRでは正確で、VBRでは近似値です。"
       }
     }
   ]
@@ -332,6 +324,7 @@
       .tool-card .go { font-weight: 700; font-size: 14px; }
       .related li { line-height: 1.6; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
     <link rel="stylesheet" href="/tools/audio-tools.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -352,87 +345,46 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>オーディオ分析</h1>
-          <p class="lede">音楽ファイルをドロップすると、中身が実際にどうなっているかを表示します。コンテナ、ビットレート、サンプルレート、ビット深度、正確な再生時間、埋め込みタグとカバー画像、音量、クリッピング、波形、平均スペクトラムまで確認できます。Sunoのダウンロードファイルの点検を想定して作りましたが、どんな音声ファイルにも使えます。</p>
-          <p class="meta">更新: 2026-12-07</p>
-
-          <section class="at-tool" aria-label="Audio Analyzer">
-            <p class="at-privacy"><strong>プライバシー:</strong> 音声ファイルがブラウザの外に出ることはありません。解析はすべてお使いの端末の中で行われ、アップロード・保存・記録は一切ありません。</p>
-            <div id="at-app" data-mode="analyzer"></div>
-            <noscript><p class="at-err">このツールにはJavaScriptが必要です。JavaScriptを有効にしてページを再読み込みしてください。</p></noscript>
-          </section>
-
-          <h2>使い方</h2>
-          <ol>
-            <li>上のボックスにファイルを1つ以上ドラッグ＆ドロップするか、ボックスをタップしてファイルを選びます。スマートフォンでは、ファイルアプリやミュージックライブラリから選べます。</li>
-            <li>ファイルごとに結果カードが作られます。形式やタグなどのヘッダー情報が先に表示され、ブラウザのデコードが終わるとデコード後の解析結果が続きます。</li>
-            <li>カードをスクロールして波形とスペクトラムを確認します。スペクトラム上の点線は、推定された高域カットオフの位置です（検出された場合）。</li>
-            <li><em>レポートをコピー</em>でメモや問い合わせに貼り付けられるテキストの要約を、<em>JSONをダウンロード</em>で結果全体を保存できます。</li>
-          </ol>
-
-          <h2>各項目の意味</h2>
-          <h3>コンテナとフォーマット</h3>
-          <p>コンテナは拡張子ではなくファイル先頭のバイト列で判定するため、名前を変えたファイルでも正しく識別されます。WAVとMP3は詳しく解析し、FLAC・OGG・M4Aは基本的なヘッダー情報のみを表示します。ファイルに書かれていない値は推測せず「取得不可」と表示します。</p>
-          <h3>サンプルレートとビット深度</h3>
-          <p>サンプルレートは、音を1秒間に何個のサンプルで表すかを示す値で、44,100 Hzと48,000 Hzが一般的です。ビット深度は1サンプルをどれだけ細かく記録するかを表し、WAVのようなPCM形式に当てはまります。16ビットで理論上約96 dB、24ビットで約144 dBのダイナミックレンジです。MP3は圧縮された周波数データを保存するため、決まったビット深度はありません。</p>
-          <h3>ビットレート、CBR、VBR</h3>
-          <p>MP3のビットレートは、圧縮ストリームのデータ転送レートです。CBRはすべてのフレームで同じ値、VBRはフレームごとに値が変わるため、分析ツールはXing/InfoまたはVBRIヘッダーがある場合にそこから求めた平均値を表示します。WAVのレートは「サンプルレート × チャンネル数 × 1サンプルのバイト数」で固定され、44.1 kHz・16ビット・ステレオなら1,411 kbpsです。</p>
-          <h3>再生時間: 正確な値と推定値</h3>
-          <p>WAVの再生時間は、dataチャンクのサイズを1秒あたりのバイト数で割った正確な値です。MP3はXing/Infoヘッダーにフレーム数があればそれを使い、エンコーダーが遅延とパディングを記録していれば補正します。こうしたヘッダーがない場合は、ファイルサイズとビットレートから長さを計算して<em>推定</em>と表示します。この方法が正確なのはCBRファイルだけです。</p>
-          <h3>ピーク、RMS、クリッピング、DCオフセット</h3>
-          <p>ピークは最も大きいサンプル値の絶対値をdBFSで表したもので、0 dBFSがデジタルのフルスケールです。RMSは平均レベルで、ピークよりも体感の音量に近い値です。クリッピングの数値は、フルスケールから約0.01 dB以内のサンプルの個数です。多ければクリッピングが疑われますが、大きなピークが1回あるだけで問題とは限りません。非可逆圧縮の音声をデコードすると、0 dBFSをわずかに超えることもあります。DCオフセットはサンプルの平均値で、0から離れるほどヘッドルームを無駄にします。</p>
-          <h3>波形とスペクトラム</h3>
-          <p>波形は、ピクセル列ごとにチャンネルをミックスした値の最小・最大を描くので、無音、唐突な終わり方、過度な圧縮がひと目でわかります。スペクトラムは、ファイル全体に均等に配置した多数の短い区間（4096または8192ポイントのFFT、Hann窓）の平均で、対数の周波数軸とdBFSで描画します。</p>
-          <h3>高域カットオフ（推定）</h3>
-          <p>非可逆圧縮のエンコーダーは、ある周波数より上の成分を取り除くのが普通です。分析ツールは、8 kHz以上で平均スペクトラムが急に落ち込む位置を探して報告します。これはファイルがどう作られたかを測定した値ではなく、ヒューリスティックによる推定です。もともと高域が少ない音源もあれば、なだらかに減衰するエンコーダーもあり、その場合は急峻なカットオフは見つからなかったと表示されます。</p>
-
-          <h2>結果の読み方</h2>
-          <ul>
-            <li><strong>16〜20 kHz付近で切れているWAV</strong>は、非可逆ファイルから作られた可能性があります。MP3をWAVに変換するとサイズはずっと大きくなりますが、MP3エンコーダーが捨てた高域は戻りません。</li>
-            <li><strong>サイズが大きいからといって高音質とは限りません。</strong>非圧縮PCMは本来大きいものです。重要なのは、音声の出どころです。</li>
-            <li><strong>同じ曲でMP3とWAVのピークやRMSが違う</strong>のは普通のことです。非可逆エンコードによってサンプル値がわずかに変わるためです。</li>
-            <li><strong>デコード時のサンプルレート</strong>は各カードに表示されます。ブラウザは音声コンテキストのレートにリサンプリングするため、このツールは可能な限りファイル本来のレートでコンテキストを作ります。ブラウザが受け付けない場合は、使われたレートがカードに表示されます。</li>
-          </ul>
-
-          <h2>メタデータビューアー</h2>
-          <p>同じカードに、ファイルに保存されているタグも一覧表示されます。MP3ではID3v2フレーム（syncsafeサイズを使うバージョン2.3・2.4、文字コードはISO-8859-1・UTF-16・UTF-8）から、タイトル、アーティスト、アルバム、年、ジャンル、コメント、エンコーダー設定、独自のTXXXフィールド、Webリンク、カバー画像を読み取り、ファイル末尾に旧来のID3v1ブロックがあれば併せて表示します。WAVでは、タイトル、アーティスト、コメント、ソフトウェアなどのLIST/INFO項目を表示します。表示専用の機能で、タグの編集や書き込みは行わず、元のファイルは変更されません。</p>
-
-          <h2>制限事項</h2>
-          <ul>
-            <li>約250 MBを超えるファイルは、ブラウザのメモリを守るためデコードしません。ヘッダーとタグの情報は表示されます。</li>
-            <li>どのコーデックをデコードできるかはブラウザによって異なります。デコードに失敗しても、ヘッダーから読み取れた情報はカードに表示されます。</li>
-            <li>FLAC・OGG・M4Aは基本的なヘッダー項目のみを読み取り、不明な項目は取得不可のままになります。</li>
-            <li>カットオフの推定とクリッピングの数値は目安であり、証拠ではありません。どのエンコーダーや音源が使われたかを断定することはできません。</li>
-            <li>破損・途切れたファイルは、構造が途切れた箇所で警告とともに表示されます。まったく読み取れない場合もあります。</li>
-          </ul>
-
-          <h2>よくある質問</h2>
-          <dl class="faq">
-            <dt>音声はどこかにアップロードされますか？</dt>
-            <dd>いいえ。ファイルはお使いのブラウザが直接読み取ってデコードし、グラフもローカルで描画されます。音声データがSunoDownや第三者に送信されることはありません。</dd>
-            <dt>WAVがMP3から作られたかどうかわかりますか？</dt>
-            <dd>手がかりは得られます。スペクトラムの高域に急峻なカットオフがあれば、音声がどこかの時点で非可逆エンコーダーを通った可能性があります。ただし、もともと高域が少ない録音もあれば高域を残す非可逆エンコードもあるため、証明はできません。</dd>
-            <dt>一部の項目が「取得不可」になるのはなぜですか？</dt>
-            <dd>ファイルが実際に記録している値と、デコードした音声から測定できる値だけを表示しているためです。項目がない場合や基本的な読み取りにとどまる形式では、推測せずにそのとおり表示します。</dd>
-            <dt>MP3の再生時間が「推定」になるのはなぜですか？</dt>
-            <dd>Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRファイルでは正確で、VBRファイルでは近似値になります。</dd>
-            <dt>ここでタグの編集やファイル名の変更はできますか？</dt>
-            <dd>今のところできません。このページはメタデータの表示専用で、ID3とWAV INFOのタグを読み取って表示するだけです。ファイルは変更しません。</dd>
-          </dl>
-
-          <h2>関連ツールとガイド</h2>
-          <ul class="related">
-            <li><a href="/ja/tools/audio-compare">オーディオ比較: MP3とWAVを並べて確認</a></li>
-            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: どちらの形式で保存する？</a></li>
-            <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoプレイリストのダウンロード方法</a></li>
-            <li><a href="/ja/tools">オーディオツール集をすべて見る</a></li>
-          </ul>
-        </article>
-      </div>
-    </main>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a><a href="/ja/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>比較</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグ編集</a><a href="/ja/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>書き出し</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="tk-hero-text"><h1>オーディオ分析</h1><p class="tk-sub">ビットレート・サンプルレート・タグ・音量・スペクトラムを一目で。</p></div>
+        <ul class="tk-chips"><li>無料</li><li>アップロードなし</li><li>登録不要</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="オーディオ分析">
+        <div id="at-app" data-mode="analyzer"></div>
+        <noscript><div class="tk-note is-error">このツールにはJavaScriptが必要です。</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>使い方とヘルプ</h2>
+        <ol class="tk-steps"><li><b>ファイル追加</b>ファイルをドロップするか、選択します。</li><li><b>数値を見る</b>主要な数値が先に表示され、全体の表は「技術詳細をすべて表示」にあります。</li><li><b>グラフを見る</b>スペクトラムの点線は推定カットオフの位置です。</li></ol>
+        <details class="tk-acc"><summary>項目の意味</summary><div><ul>
+<li><b>ビットレート:</b> CBRのMP3は固定値、VBRはXing/VBRIヘッダーから計算した平均です。WAVはサンプルレート × チャンネル × ビット深度で固定されます。</li>
+<li><b>ビット深度:</b> 16ビットは約96 dB、24ビットは約144 dBのダイナミックレンジです。MP3に固定のビット深度はありません。</li>
+<li><b>再生時間:</b> WAVとXing/Infoヘッダーのあるファイルは正確で、ない場合はファイルサイズから推定します（CBRのみ正確）。</li>
+<li><b>ピーク・RMS:</b> dBFS単位（0 = デジタルフルスケール）。ピークは最大のサンプル、RMSは平均レベルです。クリップ数はフルスケールから0.01 dB以内のサンプル数です。</li>
+<li><b>カットオフ:</b> 8 kHz以上で平均スペクトラムが急に落ちる位置を探すヒューリスティックな推定です。ファイルの作られ方の証拠ではありません。</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>結果の読み方</summary><div><ul>
+<li>16〜20 kHz付近で途切れるWAVは、非可逆ファイルから作られた可能性があります。MP3をWAVに変換すると容量は増えますが、失われた高域は戻りません。</li>
+<li>容量が大きいから音が良いわけではありません。非圧縮PCMは元々大きいものです。</li>
+<li>同じ曲のMP3とWAVでピーク・RMSが異なることがあります。非可逆エンコードがサンプル値をわずかに変えるためです。</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>制限</summary><div><ul>
+<li>約250 MBを超えるファイルはデコードせず、ヘッダーとタグのみ表示します。</li>
+<li>デコードはブラウザが対応するコーデックに依存します。FLAC・OGG・M4Aは基本的なヘッダー情報のみです。</li>
+<li>表示専用です。タグは表示するだけで変更しません。</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>音声はどこかにアップロードされますか？</summary><div><p>いいえ。ファイルはお使いのブラウザが直接読み取ってデコードし、グラフもローカルで描画します。SunoDownや第三者に送信されることはありません。</p></div></details>
+    <details class="tk-acc"><summary>WAVがMP3から作られたかどうかわかりますか？</summary><div><p>手がかりは得られます。高域に急峻なカットオフがあれば、どこかで非可逆エンコーダーを通った可能性があります。ただし、もともと高域が少ない録音もあるため、証明はできません。</p></div></details>
+    <details class="tk-acc"><summary>一部の項目が「取得不可」になるのはなぜですか？</summary><div><p>ファイルに実際に記録された値と、デコードした音声から測定できる値だけを表示し、推測はしないためです。</p></div></details>
+    <details class="tk-acc"><summary>MP3の再生時間が「推定」になるのはなぜですか？</summary><div><p>Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRでは正確で、VBRでは近似値です。</p></div></details>
+    <div class="tk-related"><a href="/ja/tools/audio-compare">オーディオ比較<span>2つのファイルを並べて</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>どちらの形式で保存する？</span></a><a href="/ja/tools">ツール一覧<span>オーディオツール集</span></a></div>
+        <p class="tk-updated">更新: 2026-12-07</p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

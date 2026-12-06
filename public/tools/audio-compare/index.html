@@ -94,7 +94,7 @@
       "name": "Can this tell me which file sounds better?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It reports measurable differences such as size, sample rate, level and spectrum. Which file sounds better depends on the source material, the encoder, your playback equipment and your own hearing."
+        "text": "No. It reports measurable differences such as size, sample rate, level and spectrum. Which one sounds better depends on the source, the encoder, your equipment and your ears."
       }
     },
     {
@@ -102,31 +102,23 @@
       "name": "Why is the WAV so much larger than the MP3?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WAV stores uncompressed PCM, so its size is sample rate times channels times bytes per sample times duration. MP3 compresses the audio and discards some detail, which makes it much smaller."
+        "text": "WAV stores uncompressed PCM, so its size is sample rate times channels times bytes per sample times duration. MP3 compresses the audio and discards some detail."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I compare files with different sample rates or formats?",
+      "name": "Can I compare different formats or sample rates?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The tool reads each file on its own, shows both sample rates, and draws the spectra on a shared frequency axis. It also compares formats such as MP3, WAV, FLAC and OGG, as far as your browser can decode them."
+        "text": "Yes. Each file is read on its own, both sample rates are shown, and the spectra share one frequency axis. Any format your browser can decode works."
       }
     },
     {
       "@type": "Question",
-      "name": "Why do the durations differ by a few milliseconds?",
+      "name": "Is anything uploaded when I compare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MP3 encoders add a short delay and padding at the start and end. Many files include gapless information that lets the tool compensate for it, but small differences between a lossy file and its source are normal."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is anything uploaded when I compare files?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Both files are read and decoded locally in your browser. The comparison and the charts never leave your device."
+        "text": "No. Both files are read and decoded locally in your browser, and nothing leaves your device."
       }
     }
   ]
@@ -332,6 +324,7 @@
       .tool-card .go { font-weight: 700; font-size: 14px; }
       .related li { line-height: 1.6; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
     <link rel="stylesheet" href="/tools/audio-tools.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -352,80 +345,45 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <h1>Audio Compare</h1>
-          <p class="lede">Load two files, such as the MP3 and WAV of the same Suno song, and see how they differ: file size, bitrate, sample rate, bit depth, duration, loudness, waveforms and a spectrum overlay, followed by a careful summary of what the numbers do and do not say.</p>
-          <p class="meta">Updated: 2026-12-07</p>
-
-          <section class="at-tool" aria-label="Audio Compare">
-            <p class="at-privacy"><strong>Privacy:</strong> your audio files never leave your browser. Everything is analyzed locally on your device. Nothing is uploaded, stored or logged.</p>
-            <div id="at-app" data-mode="compare"></div>
-            <noscript><p class="at-err">This tool needs JavaScript. Please enable it and reload the page.</p></noscript>
-          </section>
-
-          <h2>How to use it</h2>
-          <ol>
-            <li>Drop or choose a file in slot A, then another in slot B. Any order works; the two slots are treated the same way.</li>
-            <li>Wait a moment while both files are read and decoded. The comparison table and charts appear when both are ready.</li>
-            <li>Read the table from left to right: the metric, value A, value B, and the difference or ratio.</li>
-            <li>Check the two waveforms, which share one time scale, and the overlaid spectra, where A is cyan and B is purple.</li>
-            <li>Finish with the interpretation box, which turns the measurements into short, rule-based statements.</li>
-          </ol>
-
-          <h2>What is compared</h2>
-          <ul>
-            <li><strong>File size:</strong> shown as bytes and as a ratio of B to A.</li>
-            <li><strong>Bitrate:</strong> the nominal rate for CBR MP3, the average for VBR MP3, and the uncompressed data rate for WAV. For other formats it is the file size divided by the duration, labelled average.</li>
-            <li><strong>Sample rate and bit depth:</strong> read from the file header. Bit depth is only defined for PCM formats like WAV.</li>
-            <li><strong>Duration:</strong> exact for WAV, from the frame count for most MP3s, and labelled estimated when it is derived from file size.</li>
-            <li><strong>Peak and RMS:</strong> measured on the decoded audio, with the difference in decibels.</li>
-            <li><strong>Cutoff estimate:</strong> the heuristic high-frequency cutoff described on the <a href="/tools/audio-analyzer">Audio Analyzer</a> page.</li>
-          </ul>
-
-          <h2>How to interpret the differences</h2>
-          <h3>Size</h3>
-          <p>A WAV that is ten times larger than an MP3 of the same song is mostly a matter of storage, not quality. WAV stores every sample uncompressed, while MP3 stores a compressed approximation. A 3-minute 16-bit stereo WAV at 44.1 kHz is about 30 MB regardless of the music.</p>
-          <h3>Cutoff and lossy sources</h3>
-          <p>If both files show a cutoff near the same frequency, for example around 16 kHz, then the one that is a WAV may have been made from a lossy source. A WAV created from an MP3 will not regain the lost high frequencies. If the WAV extends clearly higher than the MP3, that is consistent with it coming from a source with more bandwidth. The detector is a heuristic, so treat it as a lead, not a verdict.</p>
-          <h3>Duration</h3>
-          <p>MP3 encoders add a short delay and padding, so an MP3 and its source can differ by a few tens of milliseconds. A bigger gap usually means one file was trimmed or edited differently.</p>
-          <h3>Peak and RMS</h3>
-          <p>Lossy encoding changes sample values slightly, so peak and RMS rarely match exactly. A clear level difference between two otherwise similar files matters when you listen back to back, because louder usually sounds better to the ear even when it is not.</p>
-
-          <h2>Limitations</h2>
-          <ul>
-            <li>The tool compares measurable properties. It never decides which file sounds better, because that depends on the source, the encoder, your equipment and your ears.</li>
-            <li>The waveforms are not time-aligned automatically. If one file starts later, the shapes will look shifted.</li>
-            <li>The spectrum is averaged over the whole file, so it hides short events. The cutoff estimate is a heuristic.</li>
-            <li>Files over about 250 MB are not decoded, so only header information is available for them.</li>
-          </ul>
-
-          <h2>Frequently asked questions</h2>
-          <dl class="faq">
-            <dt>Can this tell me which file sounds better?</dt>
-            <dd>No. It reports measurable differences such as size, sample rate, level and spectrum. Which file sounds better depends on the source material, the encoder, your playback equipment and your own hearing.</dd>
-            <dt>Why is the WAV so much larger than the MP3?</dt>
-            <dd>WAV stores uncompressed PCM, so its size is sample rate times channels times bytes per sample times duration. MP3 compresses the audio and discards some detail, which makes it much smaller.</dd>
-            <dt>Can I compare files with different sample rates or formats?</dt>
-            <dd>Yes. The tool reads each file on its own, shows both sample rates, and draws the spectra on a shared frequency axis. It also compares formats such as MP3, WAV, FLAC and OGG, as far as your browser can decode them.</dd>
-            <dt>Why do the durations differ by a few milliseconds?</dt>
-            <dd>MP3 encoders add a short delay and padding at the start and end. Many files include gapless information that lets the tool compensate for it, but small differences between a lossy file and its source are normal.</dd>
-            <dt>Is anything uploaded when I compare files?</dt>
-            <dd>No. Both files are read and decoded locally in your browser. The comparison and the charts never leave your device.</dd>
-          </dl>
-
-          <h2>Related tools and guides</h2>
-          <ul class="related">
-            <li><a href="/tools/audio-analyzer">Audio Analyzer: inspect one file in detail</a></li>
-            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which format to download</a></li>
-            <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup for WAV downloads</a></li>
-            <li><a href="/tools">All Audio Toolkit tools</a></li>
-          </ul>
-        </article>
-      </div>
-    </main>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/audio-compare" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>Compare</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Exporter</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>Audio Compare</h1><p class="tk-sub">Put two files side by side: size, bitrate, level, waveform, spectrum.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>No upload</li><li>No sign-up</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="Audio Compare">
+        <div id="at-app" data-mode="compare"></div>
+        <noscript><div class="tk-note is-error">This tool needs JavaScript.</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>How it works</h2>
+        <ol class="tk-steps"><li><b>Add A and B</b>Drop a file in each slot, in any order.</li><li><b>Scan the table</b>Rows that differ are highlighted, with the difference on the right.</li><li><b>Check the charts</b>Spectra overlay on one axis; waveforms share one time scale.</li></ol>
+        <details class="tk-acc"><summary>What is compared</summary><div><ul>
+<li><b>Bitrate:</b> nominal for CBR MP3, average for VBR, uncompressed rate for WAV; other formats use file size divided by duration.</li>
+<li><b>Sample rate, bit depth:</b> read from the header. Bit depth exists only for PCM such as WAV.</li>
+<li><b>Peak, RMS, cutoff:</b> measured on the decoded audio. The cutoff is the heuristic from the <a href="/tools/audio-analyzer">Analyzer</a>.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>Reading the differences</summary><div><ul>
+<li><b>Size:</b> a WAV ten times larger than the MP3 is a storage difference, not a quality one. 3 minutes of 16-bit stereo 44.1 kHz WAV is about 30 MB.</li>
+<li><b>Cutoff:</b> if both stop near the same frequency (for example 16 kHz), the WAV may come from a lossy source.</li>
+<li><b>Duration:</b> MP3 encoders add tens of milliseconds of padding; a bigger gap usually means a trim or edit.</li>
+<li><b>Level:</b> louder often sounds better in a quick A/B, so check the RMS gap first.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>Limits</summary><div><ul>
+<li>It reports measurements only and never says which file sounds better.</li>
+<li>Waveforms are not time-aligned; a late start looks shifted.</li>
+<li>The spectrum is averaged over the whole file. Files over about 250 MB are not decoded.</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>Can this tell me which file sounds better?</summary><div><p>No. It reports measurable differences such as size, sample rate, level and spectrum. Which one sounds better depends on the source, the encoder, your equipment and your ears.</p></div></details>
+    <details class="tk-acc"><summary>Why is the WAV so much larger than the MP3?</summary><div><p>WAV stores uncompressed PCM, so its size is sample rate times channels times bytes per sample times duration. MP3 compresses the audio and discards some detail.</p></div></details>
+    <details class="tk-acc"><summary>Can I compare different formats or sample rates?</summary><div><p>Yes. Each file is read on its own, both sample rates are shown, and the spectra share one frequency axis. Any format your browser can decode works.</p></div></details>
+    <details class="tk-acc"><summary>Is anything uploaded when I compare?</summary><div><p>No. Both files are read and decoded locally in your browser, and nothing leaves your device.</p></div></details>
+    <div class="tk-related"><a href="/tools/audio-analyzer">Audio Analyzer<span>One file in detail</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/tools">All tools<span>Audio Toolkit overview</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-07</p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

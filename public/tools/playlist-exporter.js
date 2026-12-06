@@ -327,12 +327,83 @@
   // 3. DOM UI
   // ---------------------------------------------------------------------------
 
+  var XT = {
+    en: {
+      stTracks: 'Tracks', stTotal: 'Total duration', stCreators: 'Creators',
+      cols: 'Columns', sort: 'Sort', export: 'Export', copyShort: 'Copy Markdown', csv: 'CSV', tsv: 'TSV', json: 'JSON',
+      colsAll: 'All', colsReset: 'Reset', tableLabel: 'Playlist preview', showing: 'Showing first ', of: ' of ',
+    },
+    ko: {
+      stTracks: '곡 수', stTotal: '총 재생 시간', stCreators: '제작자',
+      cols: '열', sort: '정렬', export: '내보내기', copyShort: '마크다운 복사', csv: 'CSV', tsv: 'TSV', json: 'JSON',
+      colsAll: '전체', colsReset: '기본값', tableLabel: '플레이리스트 미리보기', showing: '', of: ' / ',
+    },
+    ja: {
+      stTracks: '曲数', stTotal: '合計再生時間', stCreators: '作成者',
+      cols: '列', sort: '並び順', export: '書き出し', copyShort: 'Markdownコピー', csv: 'CSV', tsv: 'TSV', json: 'JSON',
+      colsAll: 'すべて', colsReset: '初期値', tableLabel: 'プレイリストのプレビュー', showing: '', of: ' / ',
+    },
+  };
+
+  var CSS = [
+    '.pe-panel-body [hidden]{display:none!important}',
+    '.pe-form{display:flex;gap:8px}',
+    '.pe-form .tk-input{padding:14px 16px;font-size:15px;border-radius:12px}',
+    '.pe-form .tk-btn{padding:0 24px;border-radius:12px;font-size:15px}',
+    '.pe-form .tk-btn:disabled{cursor:wait}',
+    '.pe-panel-body{display:flex;flex-direction:column;gap:14px}',
+    '.pe-stats{margin-top:2px}',
+    '.pe-ghost .tk-table td{padding:12px 10px}',
+    '.pe-bar{display:block;height:9px;border-radius:5px;background:var(--tk-line);max-width:100%}',
+    '.pe-ghost{pointer-events:none;user-select:none}',
+    '.pe-ghost .tk-scroll{opacity:.8;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}',
+    '.pe-ghost .tk-table th{color:var(--text-mute)}',
+    '.pe-bar-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}',
+    '.pe-left{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
+    '.pe-pop{position:relative}',
+    '.pe-pop-btn{gap:6px}',
+    '.pe-pop-btn .pe-count{padding:1px 7px;border-radius:99px;background:rgba(139,92,246,.2);color:var(--acc1);font-size:12px}',
+    '.pe-pop-btn::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}',
+    '.pe-pop-menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:300px;max-width:calc(100vw - 56px);padding:10px;border-radius:12px;background:var(--tk-panel-2);border:1px solid var(--tk-line-2);box-shadow:0 18px 50px rgba(0,0,0,.55)}',
+    '.pe-pop-menu[hidden]{display:none}',
+    '.pe-pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}',
+    '.pe-check{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:7px;font-size:13px;color:var(--text-soft);cursor:pointer}',
+    '.pe-check:hover{background:var(--tk-panel)}',
+    '.pe-check input{accent-color:#8b5cf6;width:15px;height:15px;margin:0}',
+    '.pe-pop-foot{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--tk-line)}',
+    '.pe-sortwrap{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mute)}',
+    '.tk-panel .pe-sortwrap select{padding:7px 10px;font-size:13px;border-radius:8px}',
+    '.pe-seg{display:inline-flex;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--tk-line-2)}',
+    '.pe-seg .tk-btn{border-radius:0;box-shadow:none;padding:8px 14px;font-size:13px}',
+    '.pe-seg .tk-btn-ghost{background:var(--tk-panel-2)}',
+    '.pe-seg .tk-btn-ghost:hover{background:#1c1c2e;box-shadow:none;color:#fff}',
+    '.pe-seg .tk-btn+.tk-btn{border-left:1px solid var(--tk-line-2)}',
+    '.pe-seg .tk-btn svg{width:14px;height:14px}',
+    '.pe-table-scroll{max-height:440px;overflow:auto}',
+    '.pe-table-scroll .tk-table{min-width:760px}',
+    '.pe-table-scroll .tk-table th{position:sticky;top:0;z-index:1;background:#181826;color:var(--text-soft);white-space:nowrap;box-shadow:0 1px 0 var(--tk-line)}',
+    '.pe-table-scroll .tk-table td{color:var(--text-soft);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.pe-table-scroll .tk-table td:first-child,.pe-ghost .tk-table td:first-child{color:var(--text-mute);font-variant-numeric:tabular-nums}',
+    '.pe-table-scroll .tk-table td:nth-child(2){color:#fff;font-weight:600}',
+    '.pe-table-scroll .tk-table tbody tr:hover td{background:rgba(139,92,246,.06)}',
+    '.pe-toast{font-size:13px;color:#34d399;min-height:0}',
+    '.pe-toast:empty{display:none}',
+    '.pe-toast.is-err{color:#f87171}',
+    '@media (max-width:640px){.tk-stats.pe-stats{grid-template-columns:repeat(3,1fr);gap:8px}.pe-stats .tk-stat{padding:10px}.pe-stats .tk-stat-label{font-size:10.5px;letter-spacing:.02em}.pe-stats .tk-stat-value{font-size:16px}.pe-sortwrap{flex:1;min-width:0}.tk-panel .pe-sortwrap select{flex:1;min-width:0}.pe-form{flex-direction:column}.pe-form .tk-btn{padding:14px}.pe-bar-toolbar{flex-direction:column;align-items:stretch}.pe-seg{width:100%}.pe-seg .tk-btn{flex:1;padding:9px 6px}.pe-left{justify-content:space-between}.pe-pop-menu{left:0}.pe-table-scroll{max-height:380px}}',
+  ].join('\n');
+
   function initUi() {
     var host = document.getElementById('pe-root');
-    if (!host) return;
+    if (!host || host.getAttribute('data-pe-init')) return;
+    host.setAttribute('data-pe-init', '1');
     var lang = (document.documentElement.lang || 'en').slice(0, 2);
     var T = STR[lang] || STR.en;
+    var X = XT[lang] || XT.en;
     var state = { songs: [], id: '', order: 'playlist', busy: false };
+
+    var styleEl = document.createElement('style');
+    styleEl.textContent = CSS;
+    document.head.appendChild(styleEl);
 
     function el(tag, cls, text) {
       var e = document.createElement(tag);
@@ -341,43 +412,90 @@
       return e;
     }
 
-    var wrap = el('div', 'pe-tool');
-    wrap.appendChild(el('p', 'pe-privacy', T.privacy));
+    var body = el('div', 'pe-panel-body');
 
-    var label = el('label', 'pe-label', T.inputLabel);
-    label.setAttribute('for', 'pe-url');
-    var row = el('div', 'pe-row');
-    var input = el('input', 'pe-input');
+    // Input row
+    var form = el('div', 'pe-form');
+    var input = el('input', 'tk-input');
     input.id = 'pe-url';
     input.type = 'text';
     input.placeholder = T.placeholder;
     input.autocomplete = 'off';
     input.spellcheck = false;
-    var loadBtn = el('button', 'pe-btn pe-btn-main', T.load);
+    input.setAttribute('aria-label', T.inputLabel);
+    var loadBtn = el('button', 'tk-btn', T.load);
     loadBtn.type = 'button';
-    row.appendChild(input);
-    row.appendChild(loadBtn);
-    var status = el('p', 'pe-status');
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
+    form.appendChild(input);
+    form.appendChild(loadBtn);
 
+    var errBox = el('div', 'tk-note is-error', '');
+    errBox.setAttribute('role', 'alert');
+    errBox.hidden = true;
+    var loadingBox = el('div', 'tk-muted', '');
+    loadingBox.setAttribute('role', 'status');
+    loadingBox.setAttribute('aria-live', 'polite');
+    loadingBox.hidden = true;
+
+    // Ghost (empty state)
+    var ghost = el('div', 'pe-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    function statsEl(vals, ghostMode) {
+      var s = el('div', 'tk-stats pe-stats' + (ghostMode ? ' is-ghost' : ''));
+      [[X.stTracks, vals[0]], [X.stTotal, vals[1]], [X.stCreators, vals[2]]].forEach(function (p) {
+        var t = el('div', 'tk-stat');
+        t.appendChild(el('div', 'tk-stat-label', p[0]));
+        t.appendChild(el('div', 'tk-stat-value', p[1]));
+        s.appendChild(t);
+      });
+      return s;
+    }
+    ghost.appendChild(statsEl(['—', '—', '—'], true));
+    var gs = el('div', 'tk-scroll');
+    gs.style.marginTop = '10px';
+    var gt = el('table', 'tk-table');
+    var gh = el('tr');
+    [T.colNo, T.colTitle, T.colCreator, T.colCreated, T.colDuration, T.colStyle, T.colModel, T.colPlays, T.colLikes].forEach(function (h) { gh.appendChild(el('th', null, h)); });
+    var gth = el('thead'); gth.appendChild(gh); gt.appendChild(gth);
+    var gtb = el('tbody');
+    var widths = [[14, 120, 70, 70, 30, 100, 24, 28, 24], [14, 90, 60, 70, 30, 120, 24, 36, 20], [14, 140, 80, 70, 30, 80, 24, 24, 28]];
+    widths.forEach(function (ws, i) {
+      var tr = el('tr');
+      ws.forEach(function (w, j) {
+        var td = el('td');
+        var b = el('span', 'pe-bar');
+        b.style.width = w + 'px';
+        td.appendChild(j === 0 ? el('span', null, String(i + 1)) : b);
+        tr.appendChild(td);
+      });
+      gtb.appendChild(tr);
+    });
+    gt.appendChild(gtb);
+    gs.appendChild(gt);
+    ghost.appendChild(gs);
+
+    // Result
     var result = el('div', 'pe-result');
     result.hidden = true;
+    result.style.display = 'none';
+    var statsHost = el('div');
+    var toolbar = el('div', 'pe-bar-toolbar');
+    var left = el('div', 'pe-left');
 
-    wrap.appendChild(label);
-    wrap.appendChild(row);
-    wrap.appendChild(status);
-    wrap.appendChild(result);
-    host.appendChild(wrap);
-
-    function setStatus(msg, isError) {
-      status.textContent = msg || '';
-      status.className = 'pe-status' + (isError ? ' pe-err' : '');
-    }
-
-    // Column chooser
-    var colBox = el('fieldset', 'pe-cols');
-    colBox.appendChild(el('legend', null, T.columnsTitle));
+    // column popover
+    var pop = el('div', 'pe-pop');
+    var popBtn = el('button', 'tk-btn tk-btn-sm tk-btn-ghost pe-pop-btn');
+    popBtn.type = 'button';
+    popBtn.setAttribute('aria-haspopup', 'true');
+    popBtn.setAttribute('aria-expanded', 'false');
+    var popLabel = el('span', null, X.cols);
+    var popCount = el('span', 'pe-count', '');
+    popBtn.appendChild(popLabel);
+    popBtn.appendChild(popCount);
+    var popMenu = el('div', 'pe-pop-menu');
+    popMenu.hidden = true;
+    popMenu.setAttribute('role', 'group');
+    popMenu.setAttribute('aria-label', T.columnsTitle);
+    var grid = el('div', 'pe-pop-grid');
     var checks = {};
     COLUMNS.forEach(function (c) {
       var lab = el('label', 'pe-check');
@@ -386,56 +504,111 @@
       cb.checked = c.on;
       cb.value = c.key;
       checks[c.key] = cb;
+      cb.addEventListener('change', updateCount);
       lab.appendChild(cb);
-      lab.appendChild(document.createTextNode(' ' + T.colLabels[c.key]));
-      colBox.appendChild(lab);
+      lab.appendChild(el('span', null, T.colLabels[c.key]));
+      grid.appendChild(lab);
     });
+    var foot = el('div', 'pe-pop-foot');
+    var allBtn = el('button', 'tk-btn tk-btn-sm tk-btn-ghost', X.colsAll);
+    allBtn.type = 'button';
+    var resetBtn = el('button', 'tk-btn tk-btn-sm tk-btn-ghost', X.colsReset);
+    resetBtn.type = 'button';
+    foot.appendChild(allBtn);
+    foot.appendChild(resetBtn);
+    popMenu.appendChild(grid);
+    popMenu.appendChild(foot);
+    pop.appendChild(popBtn);
+    pop.appendChild(popMenu);
 
-    var sortRow = el('div', 'pe-sort');
-    var sortLab = el('label', null, T.sortLabel + ' ');
-    sortLab.setAttribute('for', 'pe-sort');
+    function updateCount() {
+      var n = COLUMNS.filter(function (c) { return checks[c.key].checked; }).length;
+      popCount.textContent = n + '/' + COLUMNS.length;
+    }
+    function setPop(open) {
+      popMenu.hidden = !open;
+      popBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    popBtn.addEventListener('click', function (e) { e.stopPropagation(); setPop(popMenu.hidden); });
+    popMenu.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function () { setPop(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !popMenu.hidden) { setPop(false); popBtn.focus(); } });
+    allBtn.addEventListener('click', function () { COLUMNS.forEach(function (c) { checks[c.key].checked = true; }); updateCount(); });
+    resetBtn.addEventListener('click', function () { COLUMNS.forEach(function (c) { checks[c.key].checked = c.on; }); updateCount(); });
+    updateCount();
+
+    // sort
+    var sortWrap = el('label', 'pe-sortwrap');
+    sortWrap.appendChild(el('span', null, X.sort));
     var sortSel = document.createElement('select');
     sortSel.id = 'pe-sort';
-    sortSel.className = 'pe-select';
     [['playlist', T.sortPlaylist], ['created', T.sortCreated], ['title', T.sortTitle]].forEach(function (o) {
       var op = document.createElement('option');
       op.value = o[0];
       op.textContent = o[1];
       sortSel.appendChild(op);
     });
-    sortRow.appendChild(sortLab);
-    sortRow.appendChild(sortSel);
+    sortWrap.appendChild(sortSel);
+    left.appendChild(pop);
+    left.appendChild(sortWrap);
 
-    var summary = el('p', 'pe-summary');
-    var tableWrap = el('div', 'pe-table-wrap');
-    var actions = el('div', 'pe-actions');
+    // export segmented group
+    var seg = el('div', 'pe-seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', X.export);
     var btns = {};
-    [['csv', T.dlCsv], ['tsv', T.dlTsv], ['json', T.dlJson], ['markdown', T.copyMd]].forEach(function (f) {
-      var b = el('button', 'pe-btn' + (f[0] === 'csv' ? ' pe-btn-main' : ''), f[1]);
+    [['csv', X.csv + ' ↓', T.dlCsv], ['tsv', X.tsv, T.dlTsv], ['json', X.json, T.dlJson], ['markdown', X.copyShort, T.copyMd]].forEach(function (f) {
+      var b = el('button', 'tk-btn tk-btn-sm' + (f[0] === 'csv' ? '' : ' tk-btn-ghost'), f[1]);
       b.type = 'button';
+      b.title = f[2];
+      b.setAttribute('aria-label', f[2]);
       b.addEventListener('click', function () { exportAs(f[0]); });
       btns[f[0]] = b;
-      actions.appendChild(b);
+      seg.appendChild(b);
     });
-    var actionMsg = el('p', 'pe-status');
-    actionMsg.setAttribute('role', 'status');
-    actionMsg.setAttribute('aria-live', 'polite');
-    var note = el('p', 'pe-note', T.csvNote);
+    toolbar.appendChild(left);
+    toolbar.appendChild(seg);
 
-    result.appendChild(summary);
-    result.appendChild(el('h3', null, T.previewTitle));
+    var toast = el('div', 'pe-toast');
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    var tableWrap = el('div', 'tk-scroll pe-table-scroll');
+    tableWrap.setAttribute('role', 'region');
+    tableWrap.setAttribute('aria-label', X.tableLabel);
+    tableWrap.tabIndex = 0;
+
+    result.appendChild(statsHost);
+    result.appendChild(toolbar);
+    result.appendChild(toast);
     result.appendChild(tableWrap);
-    result.appendChild(colBox);
-    result.appendChild(sortRow);
-    result.appendChild(actions);
-    result.appendChild(actionMsg);
-    result.appendChild(note);
+
+    body.appendChild(form);
+    body.appendChild(errBox);
+    body.appendChild(loadingBox);
+    body.appendChild(ghost);
+    body.appendChild(result);
+    host.appendChild(body);
+
+    function setStatus(msg, isError) {
+      errBox.hidden = !(msg && isError);
+      errBox.textContent = isError ? msg || '' : '';
+      loadingBox.hidden = !(msg && !isError);
+      loadingBox.textContent = !isError ? msg || '' : '';
+    }
+    function say(msg, isErr) {
+      toast.textContent = msg || '';
+      toast.className = 'pe-toast' + (isErr ? ' is-err' : '');
+    }
 
     function renderPreview() {
       var rows = sortSongs(state.songs, state.order);
       var total = totalSeconds(state.songs);
-      summary.textContent = state.songs.length + ' ' + T.tracks + (total > 0 ? ' · ' + T.totalDuration + ' ' + formatTotal(total) : '');
-      var table = el('table', 'pe-table');
+      var creators = {};
+      state.songs.forEach(function (s) { if (s.creator) creators[s.creator] = 1; });
+      statsHost.textContent = '';
+      statsHost.appendChild(statsEl([String(state.songs.length), total > 0 ? formatTotal(total) : '—', String(Object.keys(creators).length || '—')], false));
+      statsHost.firstChild.style.marginBottom = '14px';
+      var table = el('table', 'tk-table');
       var thead = el('thead');
       var hr = el('tr');
       [T.colNo, T.colTitle, T.colCreator, T.colCreated, T.colDuration, T.colStyle, T.colModel, T.colPlays, T.colLikes].forEach(function (h) {
@@ -446,8 +619,10 @@
       var tbody = el('tbody');
       rows.forEach(function (s) {
         var tr = el('tr');
-        [s.no, s.title, s.creator, String(s.createdAt || '').slice(0, 10), formatDuration(s.duration), s.tags, s.model, s.plays, s.likes].forEach(function (v) {
-          tr.appendChild(el('td', null, v === '' || v == null ? '' : String(v)));
+        [s.no, s.title, s.creator, String(s.createdAt || '').slice(0, 10), formatDuration(s.duration), s.tags, s.model, s.plays, s.likes].forEach(function (v, i) {
+          var td = el('td', null, v === '' || v == null ? '' : String(v));
+          if (i === 1 || i === 5) td.title = td.textContent;
+          tr.appendChild(td);
         });
         tbody.appendChild(tr);
       });
@@ -489,17 +664,15 @@
 
     function exportAs(format) {
       var cols = selectedColumns();
-      if (!cols.length) { actionMsg.textContent = T.noColumns; actionMsg.className = 'pe-status pe-err'; return; }
+      if (!cols.length) { say(T.noColumns, true); return; }
       var f = FORMATS[format];
       var text = f.build(sortSongs(state.songs, state.order), cols);
       if (format === 'markdown') {
         copyText(text).then(function () {
-          actionMsg.textContent = T.copied;
-          actionMsg.className = 'pe-status';
+          say(T.copied, false);
           track(format);
         }, function () {
-          actionMsg.textContent = T.copyFail;
-          actionMsg.className = 'pe-status pe-err';
+          say(T.copyFail, true);
         });
         return;
       }
@@ -512,7 +685,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
-      actionMsg.textContent = '';
+      say('', false);
       track(format);
     }
 
@@ -529,7 +702,9 @@
       if (state.busy) return;
       var parsed = parsePlaylistInput(input.value);
       result.hidden = true;
-      actionMsg.textContent = '';
+      result.style.display = 'none';
+      say('', false);
+      setStatus('', false);
       if (!parsed.id) { fail(parsed.error); return; }
       state.busy = true;
       loadBtn.disabled = true;
@@ -538,7 +713,7 @@
       var songs = [];
 
       function fetchPage(page) {
-        setStatus(T.loadingPages + page);
+        setStatus(T.loadingPages + page, false);
         return fetch('/api/playlist/' + pid + '?page=' + page).then(function (resp) {
           if (!resp.ok) { var e = new Error('HTTP ' + resp.status); e.peType = classifyPlaylistStatus(resp.status); throw e; }
           return resp.json();
@@ -559,9 +734,12 @@
         if (!songs.length) { fail('empty'); return; }
         state.songs = songs;
         state.id = pid;
-        setStatus('');
+        setStatus('', false);
         renderPreview();
+        ghost.hidden = true;
+        ghost.style.display = 'none';
         result.hidden = false;
+        result.style.display = '';
       }, function (err) {
         fail(err && err.peType ? err.peType : 'network');
       }).then(function () {

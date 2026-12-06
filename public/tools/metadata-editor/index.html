@@ -275,10 +275,16 @@
       footer a:hover { color: var(--acc2); }
     
       .wrap { max-width: 1100px; }
-      .prose { max-width: 820px; }
-      th { text-align: left; }
-      .nowrap { white-space: nowrap; }
+      main { padding: 0; }
+      .tk li { margin-bottom: 0; }
+      .tk-acc ul { padding-left: 18px; margin: 10px 0 0; line-height: 1.6; }
+      .tk-acc li { margin-bottom: 6px; }
+      .tk-acc > div p { margin: 10px 0 0; }
+      .tk-acc .tk-scroll { margin-bottom: 4px; }
+      .tk-table td:first-child { color: var(--text-soft); white-space: nowrap; }
     </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
+    <link rel="stylesheet" href="/tools/metadata-editor.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -287,7 +293,7 @@
         <div class="header-inner">
           <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
           <div class="header-right">
-            <nav class="site-nav" aria-label="Site"><a href="/tools" aria-current="true">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="site-nav" aria-label="Site"><a href="/blog">Blog</a><a href="/guide/how-to-download-suno-playlist">Guides</a><a href="/tools" aria-current="true">Tools</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
             <nav class="lang-switch" aria-label="Language">
               <a href="/tools/metadata-editor" class="current" hreflang="en">EN</a>
               <a href="/ko/tools/metadata-editor" hreflang="ko">한국어</a>
@@ -298,136 +304,75 @@
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <article>
-          <div class="prose">
-            <h1>Metadata Editor for MP3 and WAV</h1>
-            <p class="lede">Add several MP3 or WAV files, see the tags they contain, fix them in one table, rename the files with a pattern, check a before/after preview, and download the edited copies. Everything happens in this browser tab: your audio is never uploaded.</p>
-            <p class="meta">Updated: 2026-12-07 · Formats: MP3 (ID3v2.3) and WAV (RIFF INFO) · Free, no account</p>
-          </div>
-
-          <div id="me-root"></div>
-          <noscript><p class="note">This tool needs JavaScript. It runs entirely in your browser; no files are uploaded.</p></noscript>
-
-          <div class="prose">
-          <h2 id="how">How to use it</h2>
-          <ol>
-            <li><strong>Add files.</strong> Drop MP3 or WAV files on the box above or click it to choose them. Each file appears as a row with the tags that were read from it. Files that are not valid MP3 or WAV audio are rejected with a message and the rest still load.</li>
-            <li><strong>Edit.</strong> Change any cell. The <em>Apply to all files</em> panel copies one value (artist, album, album artist, year, genre, comment) or one cover image to every file. <em>Number in list order</em> fills the track column using the current order; use the arrow buttons to reorder first.</li>
-            <li><strong>Rename (optional).</strong> Type a filename pattern such as <code>{nn} - {artist} - {title}</code>. The table shows the old and new name of every file. Leave it as <code>{orig}</code> to keep the names.</li>
-            <li><strong>Check the preview.</strong> The <em>Before / after</em> panel lists only what changes for each file, plus warnings (for example tag frames that cannot be carried over).</li>
-            <li><strong>Download.</strong> Save one file with its own button or everything as one ZIP. Your originals are never touched. A web page cannot modify files on your disk, so the editor always produces new copies.</li>
-          </ol>
-
-          <h2 id="tags">What ID3v2 and RIFF INFO tags are</h2>
-          <p>Audio files carry two things: the audio itself and a small block of text and pictures that describes it. That description is called metadata or tags. How it is stored depends on the file format.</p>
-          <h3>MP3: ID3v2</h3>
-          <p>An MP3 file is a stream of audio frames. Tags are stored in an <strong>ID3v2</strong> block placed in front of the first audio frame. The block is a list of frames, each with a four-letter ID (<code>TIT2</code> for the title, <code>TPE1</code> for the artist, <code>APIC</code> for attached pictures, and so on). Older files may instead have a fixed 128-byte <strong>ID3v1</strong> block at the very end, which has short fields and no cover art. ID3v2 comes in versions 2.2, 2.3 and 2.4 that differ in details such as text encodings and how dates are stored.</p>
-          <h3>WAV: RIFF INFO</h3>
-          <p>A WAV file is a RIFF container made of chunks. The audio lives in the <code>data</code> chunk and its format in <code>fmt </code>. Text tags are usually stored in a <code>LIST</code> chunk of type <code>INFO</code>, with small four-letter fields such as <code>INAM</code> (title) and <code>IART</code> (artist). INFO has no standard field for pictures or album artist, and some programs ignore it entirely.</p>
-
-          <h2 id="fields">Supported fields</h2>
-          <div class="compare-wrap">
-            <table class="compare" style="min-width:620px">
-              <thead><tr><th>Field</th><th>MP3 (ID3v2.3 frame)</th><th>WAV (INFO field)</th><th>Notes</th></tr></thead>
-              <tbody>
-                <tr><td>Title</td><td><code>TIT2</code></td><td><code>INAM</code></td><td></td></tr>
-                <tr><td>Artist</td><td><code>TPE1</code></td><td><code>IART</code></td><td></td></tr>
-                <tr><td>Album</td><td><code>TALB</code></td><td><code>IPRD</code></td><td></td></tr>
-                <tr><td>Album artist</td><td><code>TPE2</code></td><td>not supported</td><td>WAV INFO has no standard field for it</td></tr>
-                <tr><td>Year / date</td><td><code>TYER</code>, plus <code>TDAT</code> for a full date</td><td><code>ICRD</code></td><td>Enter <code>YYYY</code> or <code>YYYY-MM-DD</code>. Time of day is not written.</td></tr>
-                <tr><td>Genre</td><td><code>TCON</code></td><td><code>IGNR</code></td><td>Written as free text</td></tr>
-                <tr><td>Track</td><td><code>TRCK</code></td><td><code>ITRK</code></td><td><code>N</code> or <code>N/Total</code></td></tr>
-                <tr><td>Comment</td><td><code>COMM</code> (language eng, kor or jpn by page language)</td><td><code>ICMT</code></td><td></td></tr>
-                <tr><td>Cover art</td><td><code>APIC</code>, type 3 (front cover), JPEG or PNG</td><td>not supported</td><td>See limitations below</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Text that is plain ASCII is stored as ISO-8859-1. Anything else (Korean, Japanese, accents, symbols) is stored as UTF-16 with a byte-order mark, which is what ID3v2.3 defines for Unicode text. WAV text is written as UTF-8 and NUL-terminated. The WAV INFO specification names ASCII, so non-ASCII text in a WAV is the part most likely to display incorrectly in a given program.</p>
-
-          <h2 id="players">Where the tags show up</h2>
-          <p>Most desktop music players, library managers and phone music apps read ID3v2.3 text frames and front-cover pictures from MP3 files, so title, artist, album and cover usually appear after you add the edited file to your library. This is common behaviour, not a guarantee: programs differ, some cache what they read the first time, and some prefer a different tag block than the one you edited. If a player still shows old values, remove the file from its library and add it again, or try a different player to confirm the file itself is correct.</p>
-          <p>WAV tag support is much less consistent. Some audio editors and file managers show INFO fields, many players ignore them, and a few read an <code>id3 </code> chunk instead. Treat WAV tags as useful for archiving and editors rather than something every player will display. The editor tells you when a WAV already contains an <code>id3 </code> chunk, because it keeps that chunk unchanged.</p>
-
-          <h2 id="rename">Filename patterns</h2>
-          <p>The pattern is plain text with tokens in braces. Each token is replaced with that file&rsquo;s value after your edits.</p>
-          <div class="compare-wrap">
-            <table class="compare" style="min-width:520px">
-              <thead><tr><th>Token</th><th>Replaced with</th></tr></thead>
-              <tbody>
-                <tr><td><code>{n}</code></td><td>Position in the list, starting at 1</td></tr>
-                <tr><td><code>{nn}</code></td><td>Position padded to at least two digits (01, 02, &hellip;)</td></tr>
-                <tr><td><code>{title}</code>, <code>{artist}</code>, <code>{album}</code>, <code>{year}</code></td><td>The value in that column</td></tr>
-                <tr><td><code>{orig}</code></td><td>The original file name without its extension</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Example: <code>{nn} - {artist} - {title}</code> turns a file with artist <em>Nova</em> and title <em>Night Drive</em> in position 3 into <code>03 - Nova - Night Drive.mp3</code>. The extension (.mp3 or .wav) is kept from the original file.</p>
-          <ul>
-            <li>Characters that are not allowed in file names on common systems (<code>\ / : * ? " &lt; &gt; |</code> and control characters) are replaced with <code>_</code>. Leading and trailing spaces and trailing dots are removed, and reserved Windows names such as <code>CON</code> get an underscore prefix.</li>
-            <li>If two files would end up with the same name (compared ignoring upper and lower case), the later one gets <code>(2)</code>, <code>(3)</code> and so on, and the preview marks it.</li>
-            <li>An unknown token such as <code>{genre}</code> is kept as literal text and flagged. A token whose value is empty for a file is replaced with nothing and flagged. If the whole name would be empty, the original name is used.</li>
-          </ul>
-
-          <h2 id="safe">What the editor does to your files</h2>
-          <h3>MP3</h3>
-          <ul>
-            <li>A new ID3v2.3 tag is written in front of the audio. The audio frames after it are copied byte for byte; nothing is re-encoded.</li>
-            <li>Any existing ID3v2 tag is replaced (version 2.2, 2.3 or 2.4, including a 2.4 footer), and a trailing ID3v1 tag is removed. Other trailing data such as an APE tag is left alone.</li>
-            <li>Frames the editor does not manage are kept. From ID3v2.3 sources they are copied verbatim. From 2.4 or 2.2 sources, text, comment, URL and picture frames are converted to the 2.3 form and a few binary frames are copied as they are. Frames that cannot be converted safely (for example <code>TSOP</code> sort names, <code>RVA2</code>, or frames that are compressed or encrypted) are dropped, and the preview lists their IDs before you save.</li>
-            <li>Multiple values (for example two artists in a 2.4 tag) are joined with <code>/</code>, the separator ID3v2.3 uses.</li>
-          </ul>
-          <h3>WAV</h3>
-          <ul>
-            <li>The <code>LIST</code>/<code>INFO</code> chunk is written or replaced; INFO fields the editor does not manage (for example <code>ICOP</code>) are kept. All other chunks stay byte for byte, the RIFF size is updated, and the audio data is not touched.</li>
-            <li>If the file already has an INFO chunk it is replaced in place; otherwise a new one is added after the existing chunks.</li>
-            <li>No cover art is written. WAV has no widely supported place for it: some tools embed an ID3 block in a WAV, but support is inconsistent, so the editor does not add one.</li>
-          </ul>
-          <p>During development, edited MP3 and WAV test files were read back with the editor&rsquo;s own parser and with <code>ffprobe</code>, and the decoded audio of each output was compared with the input. Not every player, car stereo or tagging program has been tried, so check a file in your own player before you edit a whole library.</p>
-
-          <h2 id="limits">Limitations</h2>
-          <ul>
-            <li>Only MP3 and PCM WAV files. FLAC, M4A/AAC, OGG and other formats are rejected. RF64/BW64 WAV files are not supported.</li>
-            <li>MP3 tags are always written as ID3v2.3, not 2.4, for the widest compatibility with older software and devices.</li>
-            <li>WAV: no album artist and no cover art. WAV text is UTF-8, which some programs may not display correctly.</li>
-            <li>Cover art must be a JPEG or PNG file; other image types are rejected. Only the front cover is edited; other embedded pictures are preserved.</li>
-            <li>Files are processed in memory, so each file is limited to 300 MB, and very large batches or ZIPs may be slow or fail on devices with little memory. The ZIP is stored without compression because audio does not shrink much.</li>
-            <li>An ID3 date with a time of day (2.4 <code>TDRC</code>) is reduced to the date. Tags other than the fields above are not shown for editing.</li>
-          </ul>
-
-          <h2 id="privacy">Privacy</h2>
-          <p>Your files are read with the browser&rsquo;s File API and processed by JavaScript in this page. They are not uploaded to SunoDown or anyone else, and file names and tags are not sent anywhere. If analytics is active, the only thing recorded when you save is an anonymous count of files and the format (MP3, WAV or mixed). See the <a href="/privacy">privacy policy</a>.</p>
-
-          <h2>Frequently asked questions</h2>
-          <dl class="faq">
-            <dt>Does editing tags change the sound or quality?</dt>
-            <dd>No. For MP3 the audio frames are copied byte for byte and for WAV the <code>data</code> chunk is copied unchanged. Only the tag data and, for WAV, the container size fields differ.</dd>
-
-            <dt>My player still shows the old title or cover. Why?</dt>
-            <dd>Players and library managers often cache tags or artwork and may not re-read a file that has the same name and location. Remove the old file from the library and add the edited copy again. Also check that you are playing the edited copy, since the editor never overwrites the original.</dd>
-
-            <dt>Why can I not add cover art to a WAV file?</dt>
-            <dd>RIFF INFO has no picture field, and the workaround of putting an ID3 block inside a WAV is only partly supported by software. Rather than write something many programs will ignore, the editor leaves WAV covers out. Use MP3 if you need embedded artwork.</dd>
-
-            <dt>Why ID3v2.3 and not 2.4?</dt>
-            <dd>Version 2.3 is understood by a very wide range of software and hardware, while some older programs read 2.4 incorrectly or not at all. Both can hold Unicode text, so for tags like these 2.3 is the safer choice.</dd>
-
-            <dt>Is the file renamed on my disk?</dt>
-            <dd>No. The browser cannot rename or modify files on your disk. The new name is only used for the downloaded copy, so your original stays as it was.</dd>
-          </dl>
-
-          <h2>Related</h2>
-          <ul>
-            <li><a href="/tools/audio-analyzer">Audio Analyzer: check format, bitrate and sample rate</a></li>
-            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which format to download</a></li>
-            <li><a href="/tools">All SunoDown tools</a></li>
-            <li><a href="/">SunoDown: download a Suno playlist</a></li>
-          </ul>
-          </div>
-        </article>
-      </div>
-    </main>
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="Tools">
+          <a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a>
+          <a href="/tools/audio-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>Compare</a>
+          <a href="/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a>
+          <a href="/tools/playlist-exporter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Exporter</a>
+          <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a>
+      </nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
+        <div class="tk-hero-text"><h1>Metadata Editor</h1><p class="tk-sub">Edit tags, cover art and file names for many MP3 and WAV files at once.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>Nothing uploaded</li><li>No sign-up</li></ul>
+      </header>
+      <section class="tk-panel" id="me-root" aria-label="Metadata editor">
+        <div class="tk-note is-warn">This tool needs JavaScript. It runs entirely in your browser; no files are uploaded.</div>
+      </section>
+      <section class="tk-learn">
+        <h2>How it works</h2>
+        <ol class="tk-steps">
+          <li><b>Add files</b>Drop MP3 or WAV files. Each one becomes a row.</li>
+          <li><b>Edit</b>Change tags in the row or side panel, or apply one value to all.</li>
+          <li><b>Save</b>Review Changes, then download one file or a ZIP of copies.</li>
+        </ol>
+        <details class="tk-acc"><summary>Supported fields</summary><div><div class="tk-scroll"><table class="tk-table" style="min-width:560px"><thead><tr><th>Field</th><th>MP3 (ID3v2.3)</th><th>WAV (INFO)</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Title</td><td><code>TIT2</code></td><td><code>INAM</code></td><td></td></tr>
+<tr><td>Artist</td><td><code>TPE1</code></td><td><code>IART</code></td><td></td></tr>
+<tr><td>Album</td><td><code>TALB</code></td><td><code>IPRD</code></td><td></td></tr>
+<tr><td>Album artist</td><td><code>TPE2</code></td><td>none</td><td>No standard WAV field</td></tr>
+<tr><td>Year / date</td><td><code>TYER</code> + <code>TDAT</code></td><td><code>ICRD</code></td><td><code>YYYY</code> or <code>YYYY-MM-DD</code></td></tr>
+<tr><td>Genre</td><td><code>TCON</code></td><td><code>IGNR</code></td><td>Free text</td></tr>
+<tr><td>Track</td><td><code>TRCK</code></td><td><code>ITRK</code></td><td><code>N</code> or <code>N/Total</code></td></tr>
+<tr><td>Comment</td><td><code>COMM</code></td><td><code>ICMT</code></td><td>Language by page</td></tr>
+<tr><td>Cover</td><td><code>APIC</code> front, JPEG/PNG</td><td>none</td><td></td></tr>
+</tbody></table></div>
+<p>MP3 keeps tags in an ID3v2 block before the audio; WAV uses a <code>LIST</code>/<code>INFO</code> chunk. Plain ASCII text is stored as ISO-8859-1, anything else as UTF-16 (MP3) or UTF-8 (WAV, which some programs misread).</p>
+<p>Most players read ID3v2.3 text and front covers from MP3. WAV tag support is inconsistent, and a WAV <code>id3 </code> chunk is kept unchanged with a warning.</p></div></details>
+        <details class="tk-acc"><summary>Rename patterns</summary><div><div class="tk-scroll"><table class="tk-table" style="min-width:420px"><thead><tr><th>Token</th><th>Replaced with</th></tr></thead><tbody>
+<tr><td><code>{n}</code> <code>{nn}</code></td><td>List position (<code>{nn}</code> pads to 01, 02, &hellip;)</td></tr>
+<tr><td><code>{title}</code> <code>{artist}</code> <code>{album}</code> <code>{year}</code></td><td>That column&rsquo;s value</td></tr>
+<tr><td><code>{orig}</code></td><td>Original name without extension</td></tr>
+</tbody></table></div>
+<p><code>{nn} - {artist} - {title}</code> gives <code>03 - Nova - Night Drive.mp3</code>. The extension is kept.</p>
+<ul><li>Characters not allowed in file names become <code>_</code>; reserved Windows names get a prefix.</li><li>Duplicate names get <code>(2)</code>, <code>(3)</code>&hellip; and are flagged.</li><li>Unknown or empty tokens are flagged; an empty result falls back to the original name.</li></ul></div></details>
+        <details class="tk-acc"><summary>What it does to your files</summary><div><ul>
+<li><strong>MP3:</strong> a new ID3v2.3 tag is written before the audio, which is copied byte for byte (no re-encoding). Existing ID3v2 tags (2.2&ndash;2.4) and a trailing ID3v1 tag are replaced; other trailing data such as APE stays.</li>
+<li>Unmanaged frames are kept. Those that cannot be converted safely (for example <code>TSOP</code>, <code>RVA2</code>, compressed or encrypted frames) are dropped and listed under Changes before you save.</li>
+<li><strong>WAV:</strong> the <code>LIST</code>/<code>INFO</code> chunk is written or replaced, other INFO fields and chunks are kept, and the audio is untouched. No cover is written because WAV has no widely supported place for one.</li>
+<li><strong>Privacy:</strong> files are processed by JavaScript in this page and never uploaded; names and tags are not sent anywhere. If analytics is active, saving records only an anonymous file count and format. See the <a href="/privacy">privacy policy</a>.</li>
+<li>Outputs were checked by reading them back with the editor&rsquo;s parser and <code>ffprobe</code> and comparing decoded audio. Not every player has been tried, so test one file before editing a library.</li></ul></div></details>
+        <details class="tk-acc"><summary>Limitations</summary><div><ul>
+<li>Only MP3 and PCM WAV. FLAC, M4A/AAC, OGG and RF64/BW64 WAV are rejected.</li>
+<li>MP3 tags are always ID3v2.3. WAV has no album artist or cover.</li>
+<li>Covers must be JPEG or PNG; only the front cover is edited, other pictures are kept.</li>
+<li>Files are handled in memory (300 MB max each); large batches may be slow. The ZIP is stored uncompressed.</li>
+<li>An ID3 date with a time of day is reduced to the date. Tags other than the listed fields are not shown.</li></ul></div></details>
+        <h2 class="tk-learn-h" style="margin-top:28px">FAQ</h2>
+        <details class="tk-acc"><summary>Does editing tags change the sound?</summary><div><p>No. MP3 audio frames and the WAV data chunk are copied unchanged. Only tag data (and WAV size fields) differ.</p></div></details>
+        <details class="tk-acc"><summary>My player still shows the old title or cover.</summary><div><p>Players often cache tags and artwork. Remove the old file from the library and add the edited copy again, and make sure you are playing the copy, since originals are never overwritten.</p></div></details>
+        <details class="tk-acc"><summary>Why no cover art for WAV?</summary><div><p>RIFF INFO has no picture field, and an ID3 block inside a WAV is only partly supported. Use MP3 if you need embedded artwork.</p></div></details>
+        <details class="tk-acc"><summary>Why ID3v2.3 and not 2.4?</summary><div><p>Version 2.3 is read by far more software and devices, and it still holds Unicode text.</p></div></details>
+        <details class="tk-acc"><summary>Is the file renamed on my disk?</summary><div><p>No. A web page cannot modify files on your disk. The new name applies only to the downloaded copy.</p></div></details>
+        <div class="tk-related">
+          <a href="/tools/audio-analyzer">Audio Analyzer<span>Check format, bitrate and sample rate</span></a>
+          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV<span>Which format to download</span></a>
+          <a href="/">Downloader<span>Download a Suno playlist</span></a>
+        </div>
+        <p class="tk-updated">Updated: 2026-12-07</p>
+      </section>
+    </div></main>
 
     <footer>
       <div class="wrap">

@@ -728,13 +728,41 @@
   var S = {
     en: {
       drop_title: 'Drop audio files here',
-      drop_hint: 'or tap to choose files (WAV, MP3, FLAC, OGG, M4A). Files stay on your device.',
-      drop_one: 'Drop an audio file here, or tap to choose',
-      slot_a: 'File A', slot_b: 'File B',
-      analyzing: 'Analyzing…', remove: 'Remove', copy: 'Copy report', copied: 'Copied', json: 'Download JSON',
+      drop_hint: 'WAV · MP3 · FLAC · OGG · M4A',
+      drop_one: 'Drop file {x}',
+      slot_a: 'A', slot_b: 'B',
+      btn_choose: 'Choose files',
+      btn_choose_one: 'Choose file',
+      btn_replace: 'Replace',
+      sec_details: 'All technical details',
+      s_format: 'Format',
+      s_bitrate: 'Bitrate',
+      s_rate: 'Sample rate',
+      s_depth: 'Bit depth',
+      s_channels: 'Channels',
+      s_dur: 'Duration',
+      s_peak: 'Peak',
+      s_rms: 'RMS',
+      s_cut: 'Est. cutoff',
+      s_cbr: 'CBR',
+      s_vbr: 'VBR average',
+      s_pcm: 'uncompressed',
+      s_avg: 'average',
+      s_nom: 'nominal',
+      s_none: 'None',
+      s_cut_sub: 'heuristic',
+      s_clip: '{n} clipped samples',
+      s_noclip: 'no clipping',
+      s_est: 'estimated',
+      s_bit: '{n}-bit',
+      s_more: 'more tags in details',
+      s_remove_aria: 'Remove file',
+      s_fmt_lossless: 'lossless',
+      s_fmt_lossy: 'lossy',
+      analyzing: 'Analyzing…', remove: 'Remove', copy: 'Copy report', copied: 'Copied', json: 'JSON',
       na: 'Not available', yes: 'Yes', no: 'No', estimated: 'estimated',
-      sec_file: 'File', sec_format: 'Format details', sec_tags: 'Tags and metadata', sec_decoded: 'Decoded audio analysis',
-      sec_waveform: 'Waveform', sec_spectrum: 'Average spectrum (log frequency)',
+      sec_file: 'File', sec_format: 'Format details', sec_tags: 'Tags', sec_decoded: 'Decoded audio analysis',
+      sec_waveform: 'Waveform', sec_spectrum: 'Spectrum',
       l_name: 'Name', l_size: 'Size', l_container: 'Detected container',
       l_wavfmt: 'Encoding', l_channels: 'Channels', l_rate: 'Sample rate', l_bits: 'Bits per sample', l_byterate: 'Byte rate',
       l_blockalign: 'Block align', l_datasize: 'Audio data size', l_duration: 'Duration', l_riff: 'RIFF type', l_chunks: 'Chunks', l_mask: 'Channel mask',
@@ -767,41 +795,69 @@
       n_dc_unit: '{v} ({pc}% of full scale)',
       m_warn: 'Warning: {w}',
       sec_note: 'Note',
-      c_th_metric: 'Metric', c_th_a: 'A', c_th_b: 'B', c_th_diff: 'Difference / ratio',
+      c_th_metric: 'Metric', c_th_a: 'A', c_th_b: 'B', c_th_diff: 'Diff',
       c_size: 'File size', c_container: 'Container', c_bitrate: 'Bitrate', c_rate: 'Sample rate', c_bits: 'Bit depth', c_channels: 'Channels', c_dur: 'Duration', c_peak: 'Peak', c_rms: 'RMS', c_cut: 'Cutoff (estimate)',
       c_bitrate_pcm: '{v} kbps (uncompressed)', c_bitrate_avg: '{v} kbps (average)', c_bitrate_nom: '{v} kbps',
-      c_nodepth: 'n/a (lossy)', c_nocut: 'No sharp cutoff',
+      c_nodepth: 'n/a (lossy)', c_nocut: 'None',
       c_same: 'same',
-      c_x_larger: 'B = {r} × A', c_diff_s: '{v} s', c_diff_db: '{v} dB', c_diff_hz: '{v} kHz',
-      c_waveforms: 'Waveforms (same time scale)', c_spectra: 'Spectra overlay', c_legend_a: 'A', c_legend_b: 'B',
-      c_interp: 'Interpretation', c_need_two: 'Add both files to see the comparison.',
-      c_disclaimer: 'These statements describe measurable properties only. They do not say which file sounds better; that depends on the source, the encoder, your equipment and your ears.',
-      i_size_big: '{big} is about {r}x larger than {small}.',
-      i_size_pcm: ' This is mainly because {big} stores uncompressed PCM, while {small} is lossy-compressed.',
-      i_size_other: ' The difference mostly comes from compression and bitrate settings.',
-      i_size_same: 'File sizes are within about 10% of each other.',
-      i_dur_same: 'Durations match within 0.1 s.',
-      i_dur_diff: 'Durations differ by {v} s. That can come from different edits or trims; MP3 encoder delay and padding alone are normally only a few tens of milliseconds.',
-      i_rate_same: 'Both files use the same sample rate ({v} Hz).',
-      i_rate_diff: 'Sample rates differ ({a} Hz vs {b} Hz). Frequency content above half of the lower rate can only exist in the file with the higher rate.',
-      i_depth: 'Bit depth only applies to PCM-style formats such as WAV; a lossy file has no fixed bit depth.',
-      i_cut_both: 'Both show a high-frequency cutoff near {a} kHz and {b} kHz. If one of them is a WAV, it may have been made from a lossy source; converting a lossy file to WAV does not bring back content that was removed.',
-      i_cut_one: '{x} shows a cutoff near {k} kHz while {y} does not show a clear one. That is consistent with {x} being lossy-encoded or low-passed, but this heuristic cannot prove how either file was made.',
-      i_cut_none: 'Neither spectrum shows a clear high-frequency cutoff under this heuristic.',
-      i_rms_same: 'Average level (RMS) is similar: within {v} dB.',
-      i_rms_diff: 'Average level (RMS) differs by {v} dB; level differences can affect perceived quality when you listen back-to-back.',
-      i_clip: '{x} has {n} samples at/near full scale (possible clipping).',
-      i_fail: 'Metrics that need decoding are not available for {x}.'
+      c_x_larger: '{x} ×{r}', c_diff_s: '{v} s', c_diff_db: '{v} dB', c_diff_hz: '{v} kHz',
+      c_waveforms: 'Waveforms', c_spectra: 'Spectrum overlay', c_legend_a: 'A', c_legend_b: 'B',
+      c_interp: 'What differs', c_need_two: 'Add both files to compare.',
+      c_disclaimer: 'Measurements only, not a verdict on which sounds better.',
+      i_size_big: '{big} is ~{r}× larger than {small}.',
+      i_size_pcm: ' {big} is uncompressed PCM, {small} is lossy.',
+      i_size_other: ' Compression and bitrate differ.',
+      i_size_same: 'File sizes within 10%.',
+      i_dur_same: 'Durations match (±0.1 s).',
+      i_dur_diff: 'Durations differ by {v} s (edit or trim; encoder padding is only tens of ms).',
+      i_rate_same: 'Same sample rate ({v} Hz).',
+      i_rate_diff: 'Sample rates differ ({a} vs {b} Hz).',
+      i_depth: 'Bit depth applies to PCM only; lossy files have none.',
+      i_cut_both: 'Both cut off near {a} / {b} kHz. A WAV like this may come from a lossy source; converting does not restore lost highs.',
+      i_cut_one: '{x} cuts off near {k} kHz, {y} shows no clear cutoff. Consistent with {x} being lossy; the heuristic cannot prove it.',
+      i_cut_none: 'No clear high-frequency cutoff in either.',
+      i_rms_same: 'Average level (RMS) within {v} dB.',
+      i_rms_diff: 'RMS differs by {v} dB; level gaps can bias back-to-back listening.',
+      i_clip: '{x}: {n} samples at/near full scale (possible clipping).',
+      i_fail: '{x}: decoded metrics unavailable.'
     },
     ko: {
-      drop_title: '오디오 파일을 여기에 끌어다 놓으세요',
-      drop_hint: '또는 눌러서 파일 선택 (WAV, MP3, FLAC, OGG, M4A). 파일은 내 기기를 벗어나지 않습니다.',
-      drop_one: '오디오 파일을 놓거나 눌러서 선택하세요',
-      slot_a: '파일 A', slot_b: '파일 B',
-      analyzing: '분석 중…', remove: '삭제', copy: '리포트 복사', copied: '복사됨', json: 'JSON 다운로드',
+      drop_title: '오디오 파일을 여기에 놓으세요',
+      drop_hint: 'WAV · MP3 · FLAC · OGG · M4A',
+      drop_one: '파일 {x} 놓기',
+      slot_a: 'A', slot_b: 'B',
+      btn_choose: '파일 선택',
+      btn_choose_one: '파일 선택',
+      btn_replace: '바꾸기',
+      sec_details: '기술 상세 전체',
+      s_format: '포맷',
+      s_bitrate: '비트레이트',
+      s_rate: '샘플레이트',
+      s_depth: '비트 심도',
+      s_channels: '채널',
+      s_dur: '재생 시간',
+      s_peak: '피크',
+      s_rms: 'RMS',
+      s_cut: '컷오프(추정)',
+      s_cbr: 'CBR',
+      s_vbr: 'VBR 평균',
+      s_pcm: '비압축',
+      s_avg: '평균',
+      s_nom: '고정',
+      s_none: '없음',
+      s_cut_sub: '휴리스틱',
+      s_clip: '클리핑 {n}개',
+      s_noclip: '클리핑 없음',
+      s_est: '추정',
+      s_bit: '{n}비트',
+      s_more: '나머지 태그는 상세에서',
+      s_remove_aria: '파일 삭제',
+      s_fmt_lossless: '무손실',
+      s_fmt_lossy: '손실',
+      analyzing: '분석 중…', remove: '삭제', copy: '리포트 복사', copied: '복사됨', json: 'JSON',
       na: '확인 불가', yes: '예', no: '아니요', estimated: '추정',
-      sec_file: '파일', sec_format: '포맷 상세', sec_tags: '태그·메타데이터', sec_decoded: '디코딩 분석 결과',
-      sec_waveform: '파형', sec_spectrum: '평균 스펙트럼 (로그 주파수)',
+      sec_file: '파일', sec_format: '포맷 상세', sec_tags: '태그', sec_decoded: '디코딩 분석 결과',
+      sec_waveform: '파형', sec_spectrum: '스펙트럼',
       l_name: '이름', l_size: '크기', l_container: '감지된 컨테이너',
       l_wavfmt: '인코딩', l_channels: '채널', l_rate: '샘플레이트', l_bits: '샘플당 비트 수', l_byterate: '바이트 레이트',
       l_blockalign: '블록 정렬', l_datasize: '오디오 데이터 크기', l_duration: '재생 시간', l_riff: 'RIFF 유형', l_chunks: '청크', l_mask: '채널 마스크',
@@ -834,41 +890,69 @@
       n_dc_unit: '{v} (풀스케일의 {pc}%)',
       m_warn: '경고: {w}',
       sec_note: '참고',
-      c_th_metric: '항목', c_th_a: 'A', c_th_b: 'B', c_th_diff: '차이 / 비율',
+      c_th_metric: '항목', c_th_a: 'A', c_th_b: 'B', c_th_diff: '차이',
       c_size: '파일 크기', c_container: '컨테이너', c_bitrate: '비트레이트', c_rate: '샘플레이트', c_bits: '비트 심도', c_channels: '채널', c_dur: '재생 시간', c_peak: '피크', c_rms: 'RMS', c_cut: '컷오프(추정)',
       c_bitrate_pcm: '{v} kbps (비압축)', c_bitrate_avg: '{v} kbps (평균)', c_bitrate_nom: '{v} kbps',
-      c_nodepth: '해당 없음 (손실 압축)', c_nocut: '뚜렷한 컷오프 없음',
+      c_nodepth: '해당 없음(손실)', c_nocut: '없음',
       c_same: '동일',
-      c_x_larger: 'B = A × {r}', c_diff_s: '{v}초', c_diff_db: '{v} dB', c_diff_hz: '{v} kHz',
-      c_waveforms: '파형 (같은 시간 축)', c_spectra: '스펙트럼 겹쳐보기', c_legend_a: 'A', c_legend_b: 'B',
-      c_interp: '해석', c_need_two: '두 파일을 모두 추가하면 비교 결과가 표시됩니다.',
-      c_disclaimer: '위 문장은 측정 가능한 특성만 설명합니다. 어느 파일이 더 좋게 들리는지는 원본 곡, 인코더, 재생 장비, 청취자에 따라 달라 이 도구가 판단하지 않습니다.',
+      c_x_larger: '{x} ×{r}', c_diff_s: '{v}초', c_diff_db: '{v} dB', c_diff_hz: '{v} kHz',
+      c_waveforms: '파형', c_spectra: '스펙트럼 겹쳐보기', c_legend_a: 'A', c_legend_b: 'B',
+      c_interp: '차이점 요약', c_need_two: '두 파일을 모두 추가하면 비교합니다.',
+      c_disclaimer: '측정값만 보여줍니다. 어느 쪽이 더 좋게 들리는지는 판단하지 않습니다.',
       i_size_big: '{big}가 {small}보다 약 {r}배 큽니다.',
-      i_size_pcm: ' 이는 주로 {big}는 비압축 PCM이고 {small}는 손실 압축이기 때문입니다.',
-      i_size_other: ' 압축 방식과 비트레이트 설정에서 비롯된 차이일 가능성이 큽니다.',
-      i_size_same: '두 파일의 크기 차이는 약 10% 이내입니다.',
-      i_dur_same: '재생 시간이 0.1초 이내로 일치합니다.',
-      i_dur_diff: '재생 시간이 {v}초 차이 납니다. 편집·트림이 다르기 때문일 수 있습니다. MP3 인코더 딜레이·패딩만으로는 보통 수십 밀리초 정도입니다.',
-      i_rate_same: '두 파일의 샘플레이트가 같습니다 ({v} Hz).',
-      i_rate_diff: '샘플레이트가 다릅니다 ({a} Hz / {b} Hz). 낮은 쪽의 절반을 넘는 주파수 성분은 샘플레이트가 높은 파일에만 존재할 수 있습니다.',
-      i_depth: '비트 심도는 WAV 같은 PCM 계열 포맷에만 해당합니다. 손실 압축 파일에는 고정된 비트 심도가 없습니다.',
-      i_cut_both: '두 파일 모두 약 {a} kHz, {b} kHz 부근에서 고주파 컷오프가 보입니다. 둘 중 하나가 WAV라면 손실 압축 원본에서 만들어졌을 수 있습니다. 손실 파일을 WAV로 변환해도 이미 제거된 성분은 돌아오지 않습니다.',
-      i_cut_one: '{x}에서는 약 {k} kHz 부근의 컷오프가 보이지만 {y}에서는 뚜렷하지 않습니다. {x}가 손실 인코딩되었거나 로우패스가 걸렸다는 해석과 일치하지만, 이 휴리스틱만으로 두 파일의 제작 과정을 단정할 수는 없습니다.',
-      i_cut_none: '이 휴리스틱 기준으로는 두 스펙트럼 모두 뚜렷한 고주파 컷오프가 없습니다.',
-      i_rms_same: '평균 레벨(RMS)이 비슷합니다 (차이 {v} dB 이내).',
-      i_rms_diff: '평균 레벨(RMS)이 {v} dB 차이 납니다. 번갈아 들을 때는 음량 차이가 음질 인상에 영향을 줄 수 있습니다.',
-      i_clip: '{x}에 풀스케일 근처 샘플이 {n}개 있습니다 (클리핑 가능성).',
-      i_fail: '{x}는 디코딩이 필요한 지표를 확인할 수 없습니다.'
+      i_size_pcm: ' {big}는 비압축 PCM, {small}는 손실 압축입니다.',
+      i_size_other: ' 압축 방식·비트레이트가 다릅니다.',
+      i_size_same: '파일 크기 차이 10% 이내.',
+      i_dur_same: '재생 시간 일치(±0.1초).',
+      i_dur_diff: '재생 시간이 {v}초 다릅니다(편집·트림 가능성. 인코더 패딩은 보통 수십 ms).',
+      i_rate_same: '샘플레이트 동일({v} Hz).',
+      i_rate_diff: '샘플레이트가 다릅니다({a} / {b} Hz).',
+      i_depth: '비트 심도는 PCM에만 해당하며 손실 파일에는 없습니다.',
+      i_cut_both: '둘 다 약 {a} / {b} kHz에서 컷오프가 보입니다. 이런 WAV는 손실 원본에서 만들어졌을 수 있고, 변환해도 사라진 고음은 돌아오지 않습니다.',
+      i_cut_one: '{x}는 약 {k} kHz에서 컷오프, {y}는 뚜렷하지 않습니다. {x}가 손실 인코딩이라는 해석과 맞지만 휴리스틱이라 단정할 수 없습니다.',
+      i_cut_none: '둘 다 뚜렷한 고주파 컷오프가 없습니다.',
+      i_rms_same: '평균 레벨(RMS) 차이 {v} dB 이내.',
+      i_rms_diff: 'RMS가 {v} dB 다릅니다. 음량 차이는 번갈아 들을 때 인상에 영향을 줄 수 있습니다.',
+      i_clip: '{x}: 풀스케일 근처 샘플 {n}개(클리핑 가능성).',
+      i_fail: '{x}: 디코딩 지표를 확인할 수 없습니다.'
     },
     ja: {
       drop_title: 'ここに音声ファイルをドロップ',
-      drop_hint: 'またはタップしてファイルを選択（WAV、MP3、FLAC、OGG、M4A）。ファイルは端末の外に出ません。',
-      drop_one: '音声ファイルをドロップ、またはタップして選択',
-      slot_a: 'ファイル A', slot_b: 'ファイル B',
-      analyzing: '解析中…', remove: '削除', copy: 'レポートをコピー', copied: 'コピーしました', json: 'JSONをダウンロード',
+      drop_hint: 'WAV · MP3 · FLAC · OGG · M4A',
+      drop_one: 'ファイル {x} をドロップ',
+      slot_a: 'A', slot_b: 'B',
+      btn_choose: 'ファイルを選択',
+      btn_choose_one: 'ファイルを選択',
+      btn_replace: '変更',
+      sec_details: '技術詳細をすべて表示',
+      s_format: '形式',
+      s_bitrate: 'ビットレート',
+      s_rate: 'サンプルレート',
+      s_depth: 'ビット深度',
+      s_channels: 'チャンネル',
+      s_dur: '再生時間',
+      s_peak: 'ピーク',
+      s_rms: 'RMS',
+      s_cut: 'カットオフ(推定)',
+      s_cbr: 'CBR',
+      s_vbr: 'VBR平均',
+      s_pcm: '非圧縮',
+      s_avg: '平均',
+      s_nom: '固定',
+      s_none: 'なし',
+      s_cut_sub: 'ヒューリスティック',
+      s_clip: 'クリップ {n}個',
+      s_noclip: 'クリッピングなし',
+      s_est: '推定',
+      s_bit: '{n}ビット',
+      s_more: '残りのタグは詳細に',
+      s_remove_aria: 'ファイルを削除',
+      s_fmt_lossless: '可逆',
+      s_fmt_lossy: '非可逆',
+      analyzing: '解析中…', remove: '削除', copy: 'レポートをコピー', copied: 'コピーしました', json: 'JSON',
       na: '取得不可', yes: 'はい', no: 'いいえ', estimated: '推定',
-      sec_file: 'ファイル', sec_format: 'フォーマット詳細', sec_tags: 'タグ・メタデータ', sec_decoded: 'デコード解析結果',
-      sec_waveform: '波形', sec_spectrum: '平均スペクトラム（対数周波数）',
+      sec_file: 'ファイル', sec_format: 'フォーマット詳細', sec_tags: 'タグ', sec_decoded: 'デコード解析結果',
+      sec_waveform: '波形', sec_spectrum: 'スペクトラム',
       l_name: '名前', l_size: 'サイズ', l_container: '検出したコンテナ',
       l_wavfmt: 'エンコード', l_channels: 'チャンネル', l_rate: 'サンプルレート', l_bits: 'ビット深度', l_byterate: 'バイトレート',
       l_blockalign: 'ブロックアライン', l_datasize: '音声データサイズ', l_duration: '再生時間', l_riff: 'RIFFタイプ', l_chunks: 'チャンク', l_mask: 'チャンネルマスク',
@@ -901,31 +985,31 @@
       n_dc_unit: '{v}（フルスケールの{pc}%）',
       m_warn: '警告: {w}',
       sec_note: '補足',
-      c_th_metric: '項目', c_th_a: 'A', c_th_b: 'B', c_th_diff: '差 / 比率',
+      c_th_metric: '項目', c_th_a: 'A', c_th_b: 'B', c_th_diff: '差',
       c_size: 'ファイルサイズ', c_container: 'コンテナ', c_bitrate: 'ビットレート', c_rate: 'サンプルレート', c_bits: 'ビット深度', c_channels: 'チャンネル', c_dur: '再生時間', c_peak: 'ピーク', c_rms: 'RMS', c_cut: 'カットオフ（推定）',
       c_bitrate_pcm: '{v} kbps（非圧縮）', c_bitrate_avg: '{v} kbps（平均）', c_bitrate_nom: '{v} kbps',
-      c_nodepth: '該当なし（非可逆圧縮）', c_nocut: '明確なカットオフなし',
+      c_nodepth: '該当なし（非可逆）', c_nocut: 'なし',
       c_same: '同じ',
-      c_x_larger: 'B = A × {r}', c_diff_s: '{v}秒', c_diff_db: '{v} dB', c_diff_hz: '{v} kHz',
-      c_waveforms: '波形（同じ時間軸）', c_spectra: 'スペクトラムの重ね表示', c_legend_a: 'A', c_legend_b: 'B',
-      c_interp: '読み取り方', c_need_two: '両方のファイルを追加すると比較結果が表示されます。',
-      c_disclaimer: 'ここに示す文は測定できる特性だけを述べたものです。どちらの音が良いかは、元の曲・エンコーダー・再生機器・聴く人によって変わるため、このツールは判断しません。',
+      c_x_larger: '{x} ×{r}', c_diff_s: '{v}秒', c_diff_db: '{v} dB', c_diff_hz: '{v} kHz',
+      c_waveforms: '波形', c_spectra: 'スペクトラム重ね表示', c_legend_a: 'A', c_legend_b: 'B',
+      c_interp: '違いの要約', c_need_two: '両方のファイルを追加すると比較します。',
+      c_disclaimer: '測定値のみ表示します。どちらの音が良いかは判断しません。',
       i_size_big: '{big}は{small}の約{r}倍の大きさです。',
-      i_size_pcm: 'これは主に、{big}が非圧縮PCMで、{small}が非可逆圧縮であるためです。',
-      i_size_other: '差の主な原因は、圧縮方式とビットレートの設定と考えられます。',
-      i_size_same: '2つのファイルのサイズ差は約10%以内です。',
-      i_dur_same: '再生時間は0.1秒以内で一致しています。',
-      i_dur_diff: '再生時間が{v}秒異なります。編集やトリミングの違いが考えられます。MP3のエンコーダー遅延とパディングだけなら、通常は数十ミリ秒程度です。',
-      i_rate_same: '2つのファイルのサンプルレートは同じです（{v} Hz）。',
-      i_rate_diff: 'サンプルレートが異なります（{a} Hz / {b} Hz）。低い方の半分を超える周波数成分は、サンプルレートの高いファイルにしか存在できません。',
-      i_depth: 'ビット深度はWAVなどPCM系の形式にだけ当てはまります。非可逆ファイルに固定のビット深度はありません。',
-      i_cut_both: '両方のファイルで約{a} kHz、{b} kHz付近に高域カットオフが見られます。どちらかがWAVの場合、非可逆の音源から作られた可能性があります。非可逆ファイルをWAVに変換しても、すでに失われた成分は戻りません。',
-      i_cut_one: '{x}には約{k} kHz付近のカットオフが見られますが、{y}には明確なものがありません。{x}が非可逆エンコードされた、またはローパスがかかっているという見方と矛盾しませんが、このヒューリスティックだけで制作過程は断定できません。',
-      i_cut_none: 'このヒューリスティックでは、どちらのスペクトラムにも明確な高域カットオフは見られません。',
-      i_rms_same: '平均レベル（RMS）は近い値です（差 {v} dB以内）。',
-      i_rms_diff: '平均レベル（RMS）に{v} dBの差があります。続けて聴き比べると、音量差が音質の印象に影響することがあります。',
-      i_clip: '{x}にはフルスケール付近のサンプルが{n}個あります（クリッピングの可能性）。',
-      i_fail: '{x}はデコードが必要な指標を取得できませんでした。'
+      i_size_pcm: '{big}は非圧縮PCM、{small}は非可逆圧縮です。',
+      i_size_other: '圧縮方式とビットレートが異なります。',
+      i_size_same: 'ファイルサイズの差は10%以内。',
+      i_dur_same: '再生時間が一致（±0.1秒）。',
+      i_dur_diff: '再生時間が{v}秒異なります（編集・トリムの可能性。エンコーダーのパディングは通常数十ms）。',
+      i_rate_same: 'サンプルレートは同じ（{v} Hz）。',
+      i_rate_diff: 'サンプルレートが異なります（{a} / {b} Hz）。',
+      i_depth: 'ビット深度はPCMのみで、非可逆ファイルにはありません。',
+      i_cut_both: 'どちらも約{a} / {b} kHzにカットオフが見られます。このようなWAVは非可逆の音源由来の可能性があり、変換しても失われた高域は戻りません。',
+      i_cut_one: '{x}は約{k} kHzにカットオフ、{y}は明確ではありません。{x}が非可逆エンコードという見方と一致しますが、ヒューリスティックなので断定はできません。',
+      i_cut_none: 'どちらにも明確な高域カットオフはありません。',
+      i_rms_same: '平均レベル（RMS）の差は{v} dB以内。',
+      i_rms_diff: 'RMSに{v} dBの差があります。音量差は聴き比べの印象に影響することがあります。',
+      i_clip: '{x}: フルスケール付近のサンプルが{n}個（クリッピングの可能性）。',
+      i_fail: '{x}: デコードが必要な指標を取得できません。'
     }
   };
 
@@ -1067,16 +1151,23 @@
       else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
       else e.setAttribute(k, attrs[k]);
     }
-    for (i = 2; i < arguments.length; i++) if (arguments[i]) e.appendChild(typeof arguments[i] === 'string' ? document.createTextNode(arguments[i]) : arguments[i]);
+    function add(c) {
+      if (!c) return;
+      if (Array.isArray(c)) { c.forEach(add); return; }
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    for (i = 2; i < arguments.length; i++) add(arguments[i]);
     return e;
   }
 
   var COL = { bg: '#0b0b14', grid: '#242430', text: '#8a8aa0', a: '#22d3ee', b: '#c084fc', cut: '#fbbf24' };
 
   function setupCanvas(w, h) {
+    var dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
     var c = document.createElement('canvas');
-    c.width = w; c.height = h; c.className = 'at-canvas';
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.className = 'tk-chart';
     var g = c.getContext('2d');
+    g.scale(dpr, dpr);
     g.fillStyle = COL.bg; g.fillRect(0, 0, w, h);
     return { c: c, g: g };
   }
@@ -1145,73 +1236,195 @@
 
   var FILE_ACCEPT = 'audio/*,.wav,.wave,.mp3,.flac,.ogg,.oga,.opus,.m4a,.mp4,.aac';
 
+  var ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>';
+
+  function iconEl(svg) { var s = el('span', { class: 'tk-drop-icon' }); s.innerHTML = svg; return s; }
+
+  // opts: {multiple, title, hint, btn, letter, onFiles}. zone.setFile(name, meta) switches a slot to its "filled" look.
   function makeDropzone(opts) {
-    var input = el('input', { type: 'file', accept: FILE_ACCEPT, class: 'at-input' });
+    var input = el('input', { type: 'file', accept: FILE_ACCEPT, class: 'at-input', tabindex: '-1', 'aria-label': opts.title });
     if (opts.multiple) input.multiple = true;
-    var zone = el('label', { class: 'at-drop', tabindex: '0' },
-      el('strong', { text: opts.title }), el('span', { text: opts.hint || '' }), input);
+    var btn = el('span', { class: 'tk-btn' + (opts.letter ? ' tk-btn-ghost' : ''), text: opts.btn });
+    var info = el('div', { class: 'at-fileinfo' }), infoName = el('strong'), infoMeta = el('span');
+    info.appendChild(infoName); info.appendChild(infoMeta);
+    var zone = el('label', { class: 'tk-drop' + (opts.letter ? ' at-slotdrop at-slot-' + opts.letter.toLowerCase() : ''), tabindex: '0' },
+      opts.letter ? el('span', { class: 'at-chip at-chip-' + opts.letter.toLowerCase(), text: opts.letter }) : null,
+      iconEl(ICON_UPLOAD), el('p', { class: 'tk-drop-title', text: opts.title }), el('p', { class: 'tk-drop-sub', text: opts.hint || '' }), info, btn, input);
+    zone.setFile = function (name, meta, busy) {
+      zone.classList.add('is-filled'); zone.classList.toggle('is-busy', !!busy);
+      infoName.textContent = name; infoMeta.textContent = meta || '';
+      btn.textContent = opts.replaceLabel || opts.btn;
+    };
     function handle(files) { if (files && files.length) opts.onFiles(Array.prototype.slice.call(files)); }
     input.addEventListener('change', function () { handle(input.files); input.value = ''; });
-    ['dragenter', 'dragover'].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('is-over'); }); });
-    ['dragleave', 'drop'].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('is-over'); }); });
+    ['dragenter', 'dragover'].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('is-drag'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('is-drag'); }); });
     zone.addEventListener('drop', function (e) { handle(e.dataTransfer && e.dataTransfer.files); });
     zone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
     return zone;
   }
 
-  function renderCard(res, list) {
+  // ---- formatting helpers for the summary tiles ----
+  function fmtKhz(hz) { return parseFloat((hz / 1000).toFixed(2)) + ' kHz'; }
+  function fmtClock(s) {
+    if (s == null || !isFinite(s)) return '—';
+    var m = Math.floor(s / 60), r = s - m * 60;
+    return m + ':' + (r < 10 ? '0' : '') + r.toFixed(1);
+  }
+  function fmtBytesShort(n) {
+    var u = ['B', 'KB', 'MB', 'GB'], i = 0, v = n;
+    while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+    return (i === 0 ? v : v.toFixed(v >= 100 ? 0 : 1)) + ' ' + u[i];
+  }
+  function dbVal(v) { return v == null ? '—' : (v === -Infinity ? '-∞' : v.toFixed(2)) + ' dBFS'; }
+  function chShort(n, mode) {
+    if (mode) return t('v_' + mode);
+    return n == null ? '—' : n === 1 ? t('v_mono') : n === 2 ? t('v_stereo') : t('v_chn', { n: n });
+  }
+  function stat(label, value, sub, cls) {
+    return el('div', { class: 'tk-stat' + (cls ? ' ' + cls : '') }, el('div', { class: 'tk-stat-label', text: label }),
+      el('div', { class: 'tk-stat-value', text: value }), sub ? el('div', { class: 'tk-stat-sub', text: sub }) : null);
+  }
+  var STAT_KEYS = ['s_format', 's_bitrate', 's_rate', 's_depth', 's_dur', 's_peak', 's_rms', 's_cut'];
+
+  function summaryTiles(res) {
+    var m = getMetrics(res), p = res.parsed || {}, d = res.decode, tiles = [], sub = '', roman;
+    // Format / codec
+    if (p.container === 'WAV') sub = p.fmt ? p.fmt.formatName : '';
+    else if (p.container === 'MP3' && p.mpeg) { roman = p.mpeg.layer === 3 ? 'III' : p.mpeg.layer === 2 ? 'II' : 'I'; sub = 'MPEG-' + p.mpeg.version + ' Layer ' + roman; }
+    else if (p.container === 'FLAC') sub = t('s_fmt_lossless');
+    else if (p.container === 'OGG') sub = p.codec || '';
+    else if (p.container === 'M4A') sub = p.brand || '';
+    tiles.push(stat(t('s_format'), res.container === 'UNKNOWN' ? '?' : res.container, sub));
+    // Bitrate
+    sub = '';
+    if (m.bitrateKbps != null) {
+      sub = p.container === 'MP3' && p.mpeg ? t(p.mpeg.mode === 'VBR' ? 's_vbr' : 's_cbr') : m.bitrateKind === 'pcm' ? t('s_pcm') : t('s_avg');
+    }
+    tiles.push(stat(t('s_bitrate'), m.bitrateKbps != null ? Math.round(m.bitrateKbps) + ' kbps' : '—', sub));
+    // Sample rate
+    tiles.push(stat(t('s_rate'), m.sampleRate ? fmtKhz(m.sampleRate) : '—', m.sampleRate ? m.sampleRate.toLocaleString('en-US') + ' Hz' : ''));
+    // Bit depth or channels
+    var mode = p.container === 'MP3' && p.mpeg ? p.mpeg.channelMode : null;
+    if (m.bitDepth) tiles.push(stat(t('s_depth'), t('s_bit', { n: m.bitDepth }), chShort(m.channels, mode)));
+    else tiles.push(stat(t('s_channels'), chShort(m.channels, mode), p.container === 'MP3' ? t('s_fmt_lossy') : ''));
+    // Duration
+    tiles.push(stat(t('s_dur'), fmtClock(m.duration), m.duration != null ? m.duration.toFixed(2) + ' s' + (m.durationEstimated ? ' · ' + t('s_est') : '') : ''));
+    // Peak / RMS / cutoff (need decoding)
+    var clipped = d && d.clipCount;
+    var warn = d && (clipped || (isFinite(d.peakDb) && d.peakDb >= -0.1));
+    tiles.push(stat(t('s_peak'), d ? dbVal(d.peakDb) : '—', d ? (clipped ? t('s_clip', { n: d.clipCount.toLocaleString('en-US') }) : t('s_noclip')) : '', warn ? 'is-warn' : ''));
+    tiles.push(stat(t('s_rms'), d ? dbVal(d.rmsDb) : '—', ''));
+    var co = d && d.cutoff, cv = '—', cs = t('s_cut_sub');
+    if (co && co.hz) cv = '~' + (co.hz / 1000).toFixed(1) + ' kHz';
+    else if (d && !isNaReason(co)) cv = t('s_none');
+    tiles.push(stat(t('s_cut'), cv, cs, co && co.hz ? 'is-hl' : ''));
+    return tiles;
+  }
+
+  var TAGLBL = { TIT2: 't_title', TPE1: 't_artist', TALB: 't_album', TDRC: 't_year', TYER: 't_year', TDAT: 't_year', TCON: 't_genre', TRCK: 't_track', COMM: 't_comment', TSSE: 't_enc', TPE2: 't_albumArtist' };
+
+  function chartWidth(host, pad, cols) {
+    var avail = Math.max(260, (host.clientWidth || 640) - pad);
+    return window.innerWidth > 760 && cols > 1 ? Math.floor((avail - 12) / cols) : Math.floor(avail);
+  }
+  function drawTimeAxis(g, w, h, dur, fraction) {
+    g.font = '11px sans-serif'; g.fillStyle = COL.text;
+    g.fillText('0:00', 4, h - 5);
+    var s = fmtClock(dur); g.textAlign = 'right'; g.fillText(s, Math.max(40, w * (fraction || 1) - 4), h - 5); g.textAlign = 'left';
+  }
+
+  function renderCard(res, list, onChange) {
     var card = el('article', { class: 'at-card' });
     var url = null;
-    var head = el('div', { class: 'at-card-head' }, el('h3', { text: res.name }));
+    var badge = el('span', { class: 'at-badge', text: res.container === 'UNKNOWN' ? '?' : res.container });
+    var head = el('div', { class: 'at-card-head' },
+      el('div', { class: 'at-card-title' }, badge, el('h3', { text: res.name, title: res.name }), el('span', { class: 'tk-muted', text: fmtBytesShort(res.size) })));
     var actions = el('div', { class: 'at-actions' });
-    var copyBtn = el('button', { type: 'button', class: 'at-btn', text: t('copy') });
+    var copyBtn = el('button', { type: 'button', class: 'tk-btn tk-btn-sm tk-btn-ghost', text: t('copy') });
     copyBtn.addEventListener('click', function () {
       var txt = reportText(res);
       var done = function () { copyBtn.textContent = t('copied'); setTimeout(function () { copyBtn.textContent = t('copy'); }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
       else { fallbackCopy(txt); done(); }
     });
-    var jsonBtn = el('button', { type: 'button', class: 'at-btn', text: t('json'), onclick: function () {
+    var jsonBtn = el('button', { type: 'button', class: 'tk-btn tk-btn-sm tk-btn-ghost', text: t('json'), onclick: function () {
       var blob = new Blob([exportJson(res)], { type: 'application/json' });
       var u = URL.createObjectURL(blob);
       var a = el('a', { href: u, download: res.name.replace(/\.[^.]+$/, '') + '-analysis.json' });
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
     } });
-    var rmBtn = el('button', { type: 'button', class: 'at-btn at-btn-ghost', text: t('remove'), onclick: function () { if (url) URL.revokeObjectURL(url); card.remove(); } });
+    var rmBtn = el('button', { type: 'button', class: 'tk-btn tk-btn-sm tk-btn-ghost at-x', text: '×', title: t('remove'), 'aria-label': t('s_remove_aria') + ': ' + res.name, onclick: function () {
+      if (url) URL.revokeObjectURL(url); card.remove(); if (onChange) onChange();
+    } });
     actions.appendChild(copyBtn); actions.appendChild(jsonBtn); actions.appendChild(rmBtn);
     head.appendChild(actions);
     card.appendChild(head);
 
-    var pic = res.parsed && res.parsed.id3v2 && res.parsed.id3v2.picture;
-    var coverBox = null;
-    if (pic && /^image\//.test(pic.mime)) {
-      url = URL.createObjectURL(new Blob([pic.bytes], { type: pic.mime }));
-      coverBox = el('div', { class: 'at-cover' }, el('img', { src: url, alt: t('l_cover'), width: '96', height: '96' }),
-        el('span', { text: t('l_cover') + ': ' + pic.mime + ', ' + t('v_bytes', { n: pic.size.toLocaleString('en-US') }) }));
-      card.appendChild(coverBox);
-    }
-    buildSections(res).forEach(function (s) {
-      var dl = el('dl', { class: 'at-kv' });
-      s.rows.forEach(function (r) { dl.appendChild(el('dt', { text: String(r[0]) })); dl.appendChild(el('dd', { text: String(r[1]) })); });
-      card.appendChild(el('h4', { text: s.title }));
-      card.appendChild(dl);
-    });
+    var sections = buildSections(res);
+
+    // notices
+    if (res.parseError || res.container === 'UNKNOWN') card.appendChild(el('div', { class: 'tk-note is-error', text: res.parseError ? t('v_parse_fail', { e: res.parseError }) : t('v_unknown_container') }));
+    if (res.decodeSkipped) card.appendChild(el('div', { class: 'tk-note is-warn', text: t('v_dec_skip_large') }));
+    else if (res.decodeError) card.appendChild(el('div', { class: 'tk-note is-warn', text: t('v_dec_fail', { e: res.decodeError }) }));
+
+    card.appendChild(el('div', { class: 'tk-stats at-stats' }, summaryTiles(res)));
+
     if (res.decode) {
-      var d = res.decode;
-      var wfc = setupCanvas(1200, 150);
-      drawWaveform(wfc.g, 1200, 150, d.waveform, COL.a, 1);
-      card.appendChild(el('h4', { text: t('sec_waveform') }));
-      card.appendChild(wfc.c);
+      var d = res.decode, W = chartWidth(list, 42, 2), H = window.innerWidth > 760 ? 220 : 160, charts = el('div', { class: 'at-charts' });
+      var wfc = setupCanvas(W, H);
+      drawWaveform(wfc.g, W, H, d.waveform, COL.a, 1);
+      drawTimeAxis(wfc.g, W, H, d.duration, 1);
+      wfc.c.setAttribute('role', 'img'); wfc.c.setAttribute('aria-label', t('sec_waveform'));
+      charts.appendChild(el('figure', { class: 'at-fig' }, el('figcaption', { text: t('sec_waveform') }), wfc.c));
       if (d.spectrum) {
-        var fmax = d.sampleRate / 2, sc = setupCanvas(1200, 280);
-        drawSpectrumGrid(sc.g, 1200, 280, fmax);
-        drawSpectrumLine(sc.g, 1200, 280, d.spectrum, fmax, COL.a, d.cutoff && d.cutoff.hz);
-        card.appendChild(el('h4', { text: t('sec_spectrum') }));
-        card.appendChild(sc.c);
-        card.appendChild(el('p', { class: 'at-note', text: t('n_spec', { w: d.spectrum.windows, n: d.spectrum.fftSize }) }));
+        var fmax = d.sampleRate / 2, sc = setupCanvas(W, H);
+        drawSpectrumGrid(sc.g, W, H, fmax);
+        drawSpectrumLine(sc.g, W, H, d.spectrum, fmax, COL.a, d.cutoff && d.cutoff.hz);
+        sc.c.setAttribute('role', 'img'); sc.c.setAttribute('aria-label', t('sec_spectrum'));
+        charts.appendChild(el('figure', { class: 'at-fig' }, el('figcaption', { text: t('sec_spectrum') }), sc.c));
       }
+      card.appendChild(charts);
     }
+
+    // tags (visible, compact) + cover
+    var tagSec = null;
+    sections.forEach(function (s) { if (s.id === 'tags') tagSec = s; });
+    var pic = res.parsed && res.parsed.id3v2 && res.parsed.id3v2.picture;
+    var hasCover = pic && /^image\//.test(pic.mime);
+    if (tagSec || hasCover) {
+      var box = el('div', { class: 'at-tags' });
+      if (hasCover) {
+        url = URL.createObjectURL(new Blob([pic.bytes], { type: pic.mime }));
+        box.appendChild(el('img', { class: 'at-cover', src: url, alt: t('l_cover'), width: '72', height: '72', title: t('l_cover') + ': ' + pic.mime }));
+      }
+      if (tagSec) {
+        var dl = el('dl', { class: 'at-tagdl' }), shown = 0;
+        tagSec.rows.forEach(function (r) {
+          if (shown >= 6 || !r[1] || r[1] === t('na')) return;
+          shown++;
+          dl.appendChild(el('div', null, el('dt', { text: TAGLBL[r[0]] ? t(TAGLBL[r[0]]) : String(r[0]) }), el('dd', { text: String(r[1]), title: String(r[1]) })));
+        });
+        box.appendChild(el('div', { class: 'at-tagwrap' }, el('div', { class: 'tk-stat-label', text: t('sec_tags') }), dl,
+          tagSec.rows.length > shown ? el('div', { class: 'tk-muted', text: '+' + (tagSec.rows.length - shown) + ' · ' + t('s_more') }) : null));
+      }
+      card.appendChild(box);
+    }
+
+    // full technical table
+    var det = el('details', { class: 'tk-acc at-details' }, el('summary', { text: t('sec_details') }));
+    var inner = el('div');
+    sections.forEach(function (s) {
+      var tb = el('tbody');
+      s.rows.forEach(function (r) { tb.appendChild(el('tr', null, el('th', { scope: 'row', text: String(r[0]) }), el('td', { text: String(r[1]) }))); });
+      inner.appendChild(el('h4', { class: 'at-h4', text: s.title }));
+      inner.appendChild(el('div', { class: 'tk-scroll' }, el('table', { class: 'tk-table at-kv' }, tb)));
+    });
+    if (res.decode && res.decode.spectrum) inner.appendChild(el('p', { class: 'tk-muted', text: t('n_spec', { w: res.decode.spectrum.windows, n: res.decode.spectrum.fftSize }) }));
+    det.appendChild(inner);
+    card.appendChild(det);
+
     list.appendChild(card);
     return card;
   }
@@ -1224,60 +1437,68 @@
   }
 
   function errorCard(file, e, list) {
-    list.appendChild(el('article', { class: 'at-card' }, el('h3', { text: file.name }), el('p', { class: 'at-err', text: t('v_parse_fail', { e: e && e.message ? e.message : String(e) }) })));
+    list.appendChild(el('article', { class: 'at-card' }, el('h3', { text: file.name }), el('div', { class: 'tk-note is-error', text: t('v_parse_fail', { e: e && e.message ? e.message : String(e) }) })));
   }
 
   // ---- Analyzer page ----
   function initAnalyzer(host) {
     var list = el('div', { class: 'at-results' });
     var queue = Promise.resolve();
+    var drop = makeDropzone({ multiple: true, title: t('drop_title'), hint: t('drop_hint'), btn: t('btn_choose'), onFiles: addFiles });
+    var ghostTiles = STAT_KEYS.map(function (k) { return stat(t(k), '—', ''); });
+    var ghost = el('div', { class: 'at-ghost', 'aria-hidden': 'true' },
+      el('div', { class: 'tk-stats is-ghost at-stats' }, ghostTiles),
+      el('div', { class: 'at-charts' },
+        el('div', { class: 'at-ghostchart' }, el('span', { text: t('sec_waveform') })),
+        el('div', { class: 'at-ghostchart' }, el('span', { text: t('sec_spectrum') }))));
+    function sync() {
+      var has = list.children.length > 0;
+      drop.classList.toggle('is-compact', has);
+      ghost.hidden = has;
+    }
     function addFiles(files) {
       files.forEach(function (file) {
-        var ph = el('div', { class: 'at-card at-busy', text: file.name + ' — ' + t('analyzing') });
+        var ph = el('div', { class: 'at-card at-busy' }, el('span', { class: 'at-spin' }), el('span', { text: file.name + ' — ' + t('analyzing') }));
         list.insertBefore(ph, list.firstChild);
+        sync();
         queue = queue.then(function () {
           return analyzeFile(file).then(function (res) {
-            var card = renderCard(res, list);
+            var card = renderCard(res, list, sync);
             list.replaceChild(card, ph);
             sendEvent('tool_analyze', { format: res.container || 'UNKNOWN' });
-          }, function (e) { ph.remove(); errorCard(file, e, list); });
+          }, function (e) { ph.remove(); errorCard(file, e, list); sync(); });
         });
       });
     }
-    host.appendChild(makeDropzone({ multiple: true, title: t('drop_title'), hint: t('drop_hint'), onFiles: addFiles }));
+    host.appendChild(drop);
+    host.appendChild(ghost);
     host.appendChild(list);
   }
 
   // ---- Compare page ----
-  function fmtNum(v, d) { return v == null || !isFinite(v) ? t('na') : v.toFixed(d == null ? 1 : d); }
-
   function initCompare(host) {
     var slots = { a: null, b: null };
-    var slotEls = {};
     var out = el('div', { class: 'at-compare-out' });
     var grid = el('div', { class: 'at-slots' });
+    var zones = {};
 
     ['a', 'b'].forEach(function (k) {
-      var box = el('div', { class: 'at-slot' }), status = el('div', { class: 'at-slot-status' });
-      box.appendChild(el('h3', { text: t('slot_' + k) }));
-      box.appendChild(makeDropzone({ multiple: false, title: t('drop_one'), hint: '', onFiles: function (files) { load(k, files[0], status); } }));
-      box.appendChild(status);
-      slotEls[k] = status;
-      grid.appendChild(box);
+      var zone = makeDropzone({ multiple: false, letter: k.toUpperCase(), title: t('drop_one', { x: k.toUpperCase() }), hint: t('drop_hint'), btn: t('btn_choose_one'), replaceLabel: t('btn_replace'), onFiles: function (files) { load(k, files[0]); } });
+      zones[k] = zone;
+      grid.appendChild(zone);
     });
     host.appendChild(grid);
     host.appendChild(out);
-    render();
 
-    function load(k, file, status) {
-      status.textContent = file.name + ' — ' + t('analyzing');
+    function load(k, file) {
+      zones[k].setFile(file.name, t('analyzing'), true);
       slots[k] = null; render();
       analyzeFile(file).then(function (res) {
         slots[k] = res;
-        status.textContent = file.name + ' (' + fmtBytes(file.size) + ')';
+        zones[k].setFile(file.name, (res.container === 'UNKNOWN' ? '?' : res.container) + ' · ' + fmtBytesShort(file.size), false);
         if (slots.a && slots.b) sendEvent('tool_compare');
         render();
-      }, function (e) { status.textContent = file.name + ' — ' + (e && e.message ? e.message : 'error'); });
+      }, function (e) { zones[k].setFile(file.name, e && e.message ? e.message : 'error', false); });
     }
 
     function bitrateText(m) {
@@ -1286,59 +1507,87 @@
       return t(m.bitrateKind === 'pcm' ? 'c_bitrate_pcm' : m.bitrateKind === 'average' ? 'c_bitrate_avg' : 'c_bitrate_nom', { v: v });
     }
     function cutText(m) { return m.cutoffHz ? '~' + (m.cutoffHz / 1000).toFixed(1) + ' kHz' : (m.peakDb == null ? t('na') : (m.cutoffReason === 'none' ? t('c_nocut') : t('na'))); }
+    function sgn(v, d) { return (v >= 0 ? '+' : '') + v.toFixed(d); }
+    function durText(M) { return M.duration == null ? t('na') : M.duration.toFixed(3) + ' s' + (M.durationEstimated ? ' [' + t('estimated') + ']' : ''); }
+    function okDb(v) { return v != null && isFinite(v); }
+
+    var LABELS = ['c_size', 'c_container', 'c_bitrate', 'c_rate', 'c_bits', 'c_channels', 'c_dur', 'c_peak', 'c_rms', 'c_cut'];
+
+    function ghostTable() {
+      var tb = el('tbody');
+      LABELS.forEach(function (k) { tb.appendChild(el('tr', null, el('th', { scope: 'row', text: t(k) }), el('td', { text: '—' }), el('td', { text: '—' }), el('td', { text: '' }))); });
+      return el('div', { class: 'tk-scroll is-ghost' }, el('table', { class: 'tk-table at-cmp' },
+        el('thead', null, el('tr', null, el('th', { text: t('c_th_metric') }), el('th', null, el('span', { class: 'at-chip at-chip-a', text: 'A' })), el('th', null, el('span', { class: 'at-chip at-chip-b', text: 'B' })), el('th', { text: t('c_th_diff') }))), tb));
+    }
+
+    function colHead(letter, res) {
+      return el('th', { class: 'at-colhead' }, el('span', { class: 'at-chip at-chip-' + letter.toLowerCase(), text: letter }), el('span', { class: 'at-colname', text: res.name, title: res.name }));
+    }
 
     function render() {
       out.textContent = '';
-      if (!slots.a || !slots.b) { out.appendChild(el('p', { class: 'at-note', text: t('c_need_two') })); return; }
-      var A = getMetrics(slots.a), B = getMetrics(slots.b);
-      var rows = [];
-      var ratio = A.size > 0 && B.size > 0 ? B.size / A.size : null;
-      rows.push([t('c_size'), fmtBytes(A.size), fmtBytes(B.size), ratio ? t('c_x_larger', { r: ratio.toFixed(2) }) : t('na')]);
-      rows.push([t('c_container'), A.container, B.container, A.container === B.container ? t('c_same') : '']);
-      rows.push([t('c_bitrate'), bitrateText(A), bitrateText(B), A.bitrateKbps && B.bitrateKbps ? 'x' + (B.bitrateKbps / A.bitrateKbps).toFixed(2) : '']);
-      rows.push([t('c_rate'), fmtHz(A.sampleRate), fmtHz(B.sampleRate), A.sampleRate && B.sampleRate ? (A.sampleRate === B.sampleRate ? t('c_same') : (B.sampleRate - A.sampleRate).toLocaleString('en-US') + ' Hz') : '']);
-      rows.push([t('c_bits'), A.bitDepth ? A.bitDepth + ' bit' : (A.lossy ? t('c_nodepth') : t('na')), B.bitDepth ? B.bitDepth + ' bit' : (B.lossy ? t('c_nodepth') : t('na')), A.bitDepth && B.bitDepth ? (A.bitDepth === B.bitDepth ? t('c_same') : (B.bitDepth - A.bitDepth) + ' bit') : '']);
-      rows.push([t('c_channels'), chText(A.channels), chText(B.channels), A.channels && B.channels ? (A.channels === B.channels ? t('c_same') : '') : '']);
-      rows.push([t('c_dur'), A.duration == null ? t('na') : A.duration.toFixed(3) + ' s' + (A.durationEstimated ? ' [' + t('estimated') + ']' : ''), B.duration == null ? t('na') : B.duration.toFixed(3) + ' s' + (B.durationEstimated ? ' [' + t('estimated') + ']' : ''),
-        A.duration != null && B.duration != null ? t('c_diff_s', { v: (B.duration - A.duration >= 0 ? '+' : '') + (B.duration - A.duration).toFixed(3) }) : '']);
-      rows.push([t('c_peak'), fmtDb(A.peakDb), fmtDb(B.peakDb), A.peakDb != null && B.peakDb != null && isFinite(A.peakDb) && isFinite(B.peakDb) ? t('c_diff_db', { v: (B.peakDb - A.peakDb >= 0 ? '+' : '') + (B.peakDb - A.peakDb).toFixed(2) }) : '']);
-      rows.push([t('c_rms'), fmtDb(A.rmsDb), fmtDb(B.rmsDb), A.rmsDb != null && B.rmsDb != null && isFinite(A.rmsDb) && isFinite(B.rmsDb) ? t('c_diff_db', { v: (B.rmsDb - A.rmsDb >= 0 ? '+' : '') + (B.rmsDb - A.rmsDb).toFixed(2) }) : '']);
-      rows.push([t('c_cut'), cutText(A), cutText(B), A.cutoffHz && B.cutoffHz ? t('c_diff_hz', { v: ((B.cutoffHz - A.cutoffHz) / 1000 >= 0 ? '+' : '') + ((B.cutoffHz - A.cutoffHz) / 1000).toFixed(2) }) : '']);
-
-      var table = el('table', { class: 'at-table' });
-      table.appendChild(el('thead', null, el('tr', null, el('th', { text: t('c_th_metric') }), el('th', { text: t('c_th_a') }), el('th', { text: t('c_th_b') }), el('th', { text: t('c_th_diff') }))));
-      var tb = el('tbody');
-      rows.forEach(function (r) { tb.appendChild(el('tr', null, el('th', { scope: 'row', text: r[0] }), el('td', { text: r[1] }), el('td', { text: r[2] }), el('td', { text: r[3] }))); });
-      table.appendChild(tb);
-      out.appendChild(el('div', { class: 'at-table-wrap' }, table));
-
-      var da = slots.a.decode, db = slots.b.decode;
-      if (da && db) {
-        var maxDur = Math.max(da.duration, db.duration) || 1;
-        out.appendChild(el('h4', { text: t('c_waveforms') }));
-        [[da, COL.a, 'A'], [db, COL.b, 'B']].forEach(function (x) {
-          var c = setupCanvas(1200, 110);
-          drawWaveform(c.g, 1200, 110, x[0].waveform, x[1], x[0].duration / maxDur);
-          out.appendChild(el('div', { class: 'at-legend' }, el('i', { style: 'background:' + x[1] }), x[2]));
-          out.appendChild(c.c);
-        });
-        if (da.spectrum && db.spectrum) {
-          var fmax = Math.max(da.sampleRate, db.sampleRate) / 2, sc = setupCanvas(1200, 300);
-          drawSpectrumGrid(sc.g, 1200, 300, fmax);
-          drawSpectrumLine(sc.g, 1200, 300, da.spectrum, fmax, COL.a, da.cutoff && da.cutoff.hz);
-          drawSpectrumLine(sc.g, 1200, 300, db.spectrum, fmax, COL.b, db.cutoff && db.cutoff.hz);
-          out.appendChild(el('h4', { text: t('c_spectra') }));
-          out.appendChild(el('div', { class: 'at-legend' }, el('i', { style: 'background:' + COL.a }), t('c_legend_a'), el('i', { style: 'background:' + COL.b }), t('c_legend_b')));
-          out.appendChild(sc.c);
-        }
+      if (!slots.a || !slots.b) {
+        out.appendChild(el('div', { class: 'tk-note at-need', text: t('c_need_two') }));
+        out.appendChild(el('div', { class: 'at-ghost', 'aria-hidden': 'true' }, ghostTable()));
+        return;
       }
-      var box = el('div', { class: 'at-interp' }, el('h4', { text: t('c_interp') }));
+      var A = getMetrics(slots.a), B = getMetrics(slots.b);
+      var rows = [];  // [label, a, b, diffText]
+      function xr(a, b) { return a > 0 && b > 0 ? t('c_x_larger', { x: a >= b ? 'A' : 'B', r: (Math.max(a, b) / Math.min(a, b)).toFixed(a === b ? 0 : 2) }) : ''; }
+      rows.push([t('c_size'), fmtBytesShort(A.size), fmtBytesShort(B.size), xr(A.size, B.size)]);
+      rows.push([t('c_container'), A.container, B.container, A.container === B.container ? '' : '≠']);
+      rows.push([t('c_bitrate'), bitrateText(A), bitrateText(B), xr(A.bitrateKbps, B.bitrateKbps)]);
+      rows.push([t('c_rate'), fmtHz(A.sampleRate), fmtHz(B.sampleRate), A.sampleRate && B.sampleRate && A.sampleRate !== B.sampleRate ? (B.sampleRate - A.sampleRate).toLocaleString('en-US') + ' Hz' : '']);
+      rows.push([t('c_bits'), A.bitDepth ? A.bitDepth + ' bit' : (A.lossy ? t('c_nodepth') : t('na')), B.bitDepth ? B.bitDepth + ' bit' : (B.lossy ? t('c_nodepth') : t('na')), A.bitDepth && B.bitDepth && A.bitDepth !== B.bitDepth ? (B.bitDepth - A.bitDepth) + ' bit' : '']);
+      rows.push([t('c_channels'), chText(A.channels), chText(B.channels), '']);
+      rows.push([t('c_dur'), durText(A), durText(B), A.duration != null && B.duration != null && Math.abs(B.duration - A.duration) >= 0.0005 ? t('c_diff_s', { v: sgn(B.duration - A.duration, 3) }) : '']);
+      rows.push([t('c_peak'), fmtDb(A.peakDb), fmtDb(B.peakDb), okDb(A.peakDb) && okDb(B.peakDb) ? t('c_diff_db', { v: sgn(B.peakDb - A.peakDb, 2) }) : '']);
+      rows.push([t('c_rms'), fmtDb(A.rmsDb), fmtDb(B.rmsDb), okDb(A.rmsDb) && okDb(B.rmsDb) ? t('c_diff_db', { v: sgn(B.rmsDb - A.rmsDb, 2) }) : '']);
+      rows.push([t('c_cut'), cutText(A), cutText(B), A.cutoffHz && B.cutoffHz ? t('c_diff_hz', { v: sgn((B.cutoffHz - A.cutoffHz) / 1000, 2) }) : '']);
+
+      var tb = el('tbody');
+      rows.forEach(function (r) {
+        var differs = r[1] !== r[2];
+        var dtxt = differs ? (r[3] || '≠') : '=';
+        tb.appendChild(el('tr', { class: differs ? 'is-diff' : 'is-same' }, el('th', { scope: 'row', text: r[0] }), el('td', { text: r[1] }), el('td', { text: r[2] }),
+          el('td', null, el('span', { class: differs ? 'at-delta' : 'at-eq', text: dtxt }))));
+      });
+      var table = el('table', { class: 'tk-table at-cmp' }, el('thead', null, el('tr', null, el('th', { text: t('c_th_metric') }), colHead('A', slots.a), colHead('B', slots.b), el('th', { text: t('c_th_diff') }))), tb);
+
+      var box = el('aside', { class: 'at-differs' }, el('h3', { text: t('c_interp') }));
       var ul = el('ul');
       interpret(A, B, slots.a, slots.b).forEach(function (s) { ul.appendChild(el('li', { text: s })); });
       box.appendChild(ul);
-      box.appendChild(el('p', { class: 'at-note', text: t('c_disclaimer') }));
-      out.appendChild(box);
+      box.appendChild(el('p', { class: 'tk-muted', text: t('c_disclaimer') }));
+      out.appendChild(el('div', { class: 'at-top' }, el('div', { class: 'tk-scroll at-tablewrap' }, table), box));
+
+      var da = slots.a.decode, db = slots.b.decode;
+      if (da && db) {
+        var maxDur = Math.max(da.duration, db.duration) || 1, charts = el('div', { class: 'at-charts at-charts-cmp' });
+        var W = chartWidth(out, 0, 2), WH = 118, SH = 2 * (WH + 28) + 8;
+        if (da.spectrum && db.spectrum) {
+          var fmax = Math.max(da.sampleRate, db.sampleRate) / 2, sc = setupCanvas(W, SH);
+          drawSpectrumGrid(sc.g, W, SH, fmax);
+          drawSpectrumLine(sc.g, W, SH, da.spectrum, fmax, COL.a, da.cutoff && da.cutoff.hz);
+          drawSpectrumLine(sc.g, W, SH, db.spectrum, fmax, COL.b, db.cutoff && db.cutoff.hz);
+          sc.c.setAttribute('role', 'img'); sc.c.setAttribute('aria-label', t('c_spectra'));
+          charts.appendChild(el('figure', { class: 'at-fig' }, el('figcaption', null, t('c_spectra'),
+            el('span', { class: 'at-key' }, el('i', { class: 'at-dot-a' }), 'A', el('i', { class: 'at-dot-b' }), 'B')), sc.c));
+        }
+        var wfs = el('figure', { class: 'at-fig' }, el('figcaption', { text: t('c_waveforms') }));
+        [[da, COL.a, 'A'], [db, COL.b, 'B']].forEach(function (x) {
+          var c = setupCanvas(W, WH + 28);
+          drawWaveform(c.g, W, WH + 28, x[0].waveform, x[1], x[0].duration / maxDur);
+          drawTimeAxis(c.g, W, WH + 28, x[0].duration, x[0].duration / maxDur);
+          c.g.fillStyle = x[1]; c.g.font = '700 12px sans-serif'; c.g.fillText(x[2], W - 14, 16);
+          c.c.setAttribute('role', 'img'); c.c.setAttribute('aria-label', t('c_waveforms') + ' ' + x[2]);
+          wfs.appendChild(c.c);
+        });
+        charts.appendChild(wfs);
+        out.appendChild(charts);
+      }
     }
+    render();
   }
 
   function interpret(A, B, ra, rb) {
