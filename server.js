@@ -628,7 +628,7 @@ if (isProd) {
 
   CONTENT_PAGES.forEach((slug) => {
     app.get([`/${slug}`, `/${slug}/`], (_req, res) => {
-      res.set('Cache-Control', 'public, max-age=3600');
+      res.set('Cache-Control', 'no-cache');
       res.set('X-Robots-Tag', 'index, follow');
       res.sendFile(path.join(distDir, slug, 'index.html'));
     });
@@ -655,7 +655,7 @@ if (isProd) {
 
   // 홈페이지: index.html을 200으로 명시 서빙 (catch-all에 의존하지 않음)
   app.get('/', (_req, res) => {
-    res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Cache-Control', 'no-cache');
     res.set('X-Robots-Tag', 'index, follow');
     res.sendFile(path.join(distDir, 'index.html'));
   });
@@ -665,10 +665,16 @@ if (isProd) {
     // index.html 자동 서빙 비활성화: 디렉터리 요청이 index.html로 200 응답되는
     // soft-404를 막고, 매칭 안 되는 경로는 아래 404 핸들러로 넘긴다.
     index: false,
+    // HTML·해시 없는 CSS/JS는 no-cache(ETag 재검증) → 배포 즉시 반영.
+    // Vite 해시 파일(/assets/)만 1년 immutable, 이미지 등은 7일.
     setHeaders(res, filePath) {
       if (filePath.endsWith('.html')) {
-        res.set('Cache-Control', 'public, max-age=3600');
+        res.set('Cache-Control', 'no-cache');
         res.set('X-Robots-Tag', 'index, follow');
+      } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (/\.(css|js|mjs|json|txt|xml)$/.test(filePath)) {
+        res.set('Cache-Control', 'no-cache');
       }
     },
   }));
