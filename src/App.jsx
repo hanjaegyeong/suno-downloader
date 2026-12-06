@@ -212,7 +212,13 @@ export default function App() {
               {t('heroTitle1')}<br />
               <em>{t('heroTitle2')}</em>
             </h1>
-            <p style={{ whiteSpace: 'pre-line' }}>{t('heroDesc')}</p>
+            <p className="hero-sub">{t('heroSub')}</p>
+            <ul className="chips">
+              <li>{t('heroChip1')}</li>
+              <li>{t('heroChip2')}</li>
+              <li>{t('heroChip3')}</li>
+              <li>{t('heroChip4')}</li>
+            </ul>
           </section>
 
           <Downloader
@@ -233,7 +239,7 @@ export default function App() {
           )}
 
           {fmt === 'wav' && !proActive && (
-            <div className="wav-warn">
+            <div className="wav-warn" role="status">
               <span>{t('wavWarn')}</span>
               <button onClick={() => setShowCookie(true)}>{t('wavWarnBtn')}</button>
             </div>
@@ -252,9 +258,10 @@ export default function App() {
 
           <ToolkitPromo lang={lang} />
 
-          <HomeGuide lang={lang} />
-
-          <BackupInfo lang={lang} />
+          <div className="learn">
+            <HomeGuide lang={lang} />
+            <BackupInfo lang={lang} />
+          </div>
         </div>
       </main>
 

@@ -14,6 +14,15 @@ const ERR_KEY = {
   empty: 'noTracks',
 };
 
+const ICON_DL = 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3';
+function Icon({ d }) {
+  return (
+    <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
 export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, lang, onPlaylistId }) {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
@@ -74,7 +83,7 @@ export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, la
 
       onSongs(allSongs);
       track('playlist_load', { status: 'ok', tracks: allSongs.length });
-      onStatus({ msg: `✅ ${allSongs.length}${t('tracksFound')}`, type: 'ok' });
+      onStatus({ msg: '', type: '' }); // track count is shown in the song list header
     } catch (err) {
       const type = err instanceof TrackError ? err.type : 'network';
       track('playlist_load', { status: 'error', error_type: type, tracks: 0 });
@@ -94,36 +103,45 @@ export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, la
           onChange={(e) => setUrl(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && !loading && go()}
           placeholder={t('inputPlaceholder')}
+          aria-label={t('inputHint')}
           autoComplete="off"
           spellCheck="false"
         />
-        <select className="fmt" aria-label={t('fmtLabel')} value={fmt} onChange={(e) => onFmt(e.target.value)}>
-          <option value="mp3">MP3</option>
-          <option value="wav">WAV {!hasToken ? '(Pro)' : ''}</option>
-        </select>
         <button className="btn-main" onClick={go} disabled={loading}>
-          {loading ? <><span className="spin" /> {t('loading')}</> : t('load')}
+          {loading ? <><span className="spin" /> {t('loading')}</> : <><Icon d={ICON_DL} /> {t('load')}</>}
         </button>
       </div>
-      <p className="hint">
-        {t('inputHint')}<br />
-        <b>{t('inputExample')}</b>
-      </p>
-      <ul className="input-guide">
-        <li>{t('guideAccepted')}</li>
-        <li>{t('guidePublic')}</li>
-        <li>{t('guideSong')}</li>
-        <li>{t('guideFormats')}</li>
-      </ul>
-      <div className="fmt-note">
-        <b>{t('limitsTitle')}</b>
-        <ul>
-          <li>{t('limitsMp3')}</li>
-          <li>{t('limitsWav')}</li>
-          <li>{t('limitsZip')}</li>
-          <li>{t('limitsRights')} <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">suno.com/terms</a></li>
-        </ul>
+      <div className="dl-meta">
+        <div className="seg" role="radiogroup" aria-label={t('fmtLabel')}>
+          <button type="button" role="radio" aria-checked={fmt === 'mp3'} className={fmt === 'mp3' ? 'on' : ''} onClick={() => onFmt('mp3')}>MP3</button>
+          <button type="button" role="radio" aria-checked={fmt === 'wav'} className={fmt === 'wav' ? 'on' : ''} onClick={() => onFmt('wav')}>
+            WAV{!hasToken && <span className="seg-pro">Pro</span>}
+          </button>
+        </div>
+        <span className="dl-hint">{t('inputHint')}</span>
       </div>
+      <p className="legal-line">
+        {t('legalLine')} (<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">{t('legalLink')}</a>)
+      </p>
+      <details className="info-acc">
+        <summary><span aria-hidden="true">ⓘ</span> {t('moreInfo')}</summary>
+        <div>
+          <p className="info-eg"><b>{t('inputExample')}</b></p>
+          <ul>
+            <li>{t('guideAccepted')}</li>
+            <li>{t('guidePublic')}</li>
+            <li>{t('guideSong')}</li>
+            <li>{t('guideFormats')}</li>
+          </ul>
+          <b className="info-h">{t('limitsTitle')}</b>
+          <ul>
+            <li>{t('limitsMp3')}</li>
+            <li>{t('limitsWav')}</li>
+            <li>{t('limitsZip')}</li>
+            <li>{t('limitsRights')} <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">suno.com/terms</a></li>
+          </ul>
+        </div>
+      </details>
     </div>
   );
 }

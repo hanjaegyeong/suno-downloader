@@ -3,6 +3,14 @@ import { t } from '../i18n';
 import { TrackError, errorType, classifyDownloadStatus } from '../dlUtils';
 import { track } from '../analytics';
 
+function Ico({ d }) {
+  return (
+    <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
 const REASON_KEY = {
   network: 'rNetwork',
   unavailable: 'rUnavailable',
@@ -399,59 +407,79 @@ export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired, 
 
   const btnLabel = (state, defaultLabel) => {
     if (state === 'loading') return <span className="spin" />;
-    if (state === 'done')    return '✅';
-    if (state === 'error')   return '❌';
+    if (state === 'done')    return <Ico d="M20 6 9 17l-5-5" />;
+    if (state === 'error')   return <Ico d="M18 6 6 18M6 6l12 12" />;
     return defaultLabel;
   };
 
+  const totalSec = songs.reduce((a, s) => a + (Number.isFinite(Number(s.duration)) ? Number(s.duration) : 0), 0);
+  const totalDur = totalSec > 0 ? (() => {
+    const m = Math.round(totalSec / 60);
+    return m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m}m`;
+  })() : '';
+  const pct = dlProgress ? Math.round((dlProgress.current / dlProgress.total) * 100) : 0;
+
   return (
-    <div id="results">
+    <div id="results" className="results">
       <div className="results-bar">
-        <h2>🎵 {songs.length}{t('trackCount')}</h2>
+        <h2>
+          <span className="rb-count">{songs.length}</span> {t('trackUnit')}
+          {totalDur && <span className="rb-dur">{totalDur}</span>}
+        </h2>
         {dlProgress ? (
-          <button className="btn-all btn-cancel" onClick={cancelDl}>
-            {dlProgress.phase === 'zip'
-              ? `${t('dlZipping')} ${dlProgress.current}%`
-              : `⏳ ${dlProgress.current}/${dlProgress.total} ${t('dlProgress')}`}
-            {' '}— {t('dlCancel')} ✕
+          <button className="btn-cancel" onClick={cancelDl}>
+            <Ico d="M18 6 6 18M6 6l12 12" /> {t('btnCancel')}
           </button>
         ) : (
           <button className="btn-all" onClick={dlAll}>
-            {t('dlAllZip')}
+            <Ico d="M21 8v13H3V8M1 3h22v5H1zM10 12h4" /> {t('btnZip')} {fmt.toUpperCase()}
           </button>
         )}
       </div>
 
-      <div className="bulk-live" role="status" aria-live="polite">
-        {dlProgress && dlProgress.phase === 'download' && (
-          <span>{`${dlProgress.current}/${dlProgress.total} ${t('dlProgress')}`}</span>
-        )}
-        {!dlProgress && summary && (
-          <>
-            <span>{t('bulkSummary').replace('{s}', summary.s).replace('{f}', summary.f)}</span>
-            {failedCount > 0 && (
-              <button className="btn-export" onClick={retryFailed}>{t('retryFailed')} ({failedCount})</button>
-            )}
-          </>
-        )}
-      </div>
+      {dlProgress && (
+        <div className="bulk-progress" role="status" aria-live="polite">
+          <div className="bar"><i style={{ width: `${pct}%` }} /></div>
+          <span className="bp-num">
+            {dlProgress.phase === 'zip' ? `ZIP ${dlProgress.current}%` : `${dlProgress.current}/${dlProgress.total}`}
+          </span>
+          <span className="sr-only">{dlProgress.phase === 'zip' ? t('dlZipping') : t('dlProgress')}</span>
+        </div>
+      )}
+      {!dlProgress && summary && (
+        <div className="bulk-live" role="status" aria-live="polite">
+          <span className="sr-only">{t('bulkSummary').replace('{s}', summary.s).replace('{f}', summary.f)}</span>
+          <span className="chip-ok" aria-hidden="true">✓ {summary.s}</span>
+          {summary.f > 0 && <span className="chip-err" aria-hidden="true">✕ {summary.f}</span>}
+          {failedCount > 0 && (
+            <button className="btn-export" onClick={retryFailed}>{t('retryFailed')} ({failedCount})</button>
+          )}
+        </div>
+      )}
 
-      <div className="export-bar">
-        <button className="btn-export" onClick={() => exportData('csv')}>{t('exportCsv')}</button>
-        <button className="btn-export" onClick={() => exportData('json')}>{t('exportJson')}</button>
+      <div className="export-bar" title={t('exportNote')}>
+        <div className="btn-group" role="group" aria-label={t('exportCsv')}>
+          <button onClick={() => exportData('csv')} aria-label={t('exportCsv')}>
+            <Ico d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8" /> {t('btnCsv')}
+          </button>
+          <button onClick={() => exportData('json')} aria-label={t('exportJson')}>
+            <Ico d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /> {t('btnJson')}
+          </button>
+        </div>
         <label className="export-opt">
           <input type="checkbox" checked={incLyrics} onChange={(e) => setIncLyrics(e.target.checked)} />
-          {t('exportLyrics')}
+          {t('btnLyrics')}
         </label>
-        <span className="export-note">{t('exportNote')}</span>
       </div>
 
       <div className="song-list">
         {songs.map((song, i) => {
           const mainKey = `${i}-${fmt}`;
+          const st = trackStates[song.id];
+          const dur = formatDuration(song.duration);
 
           return (
-            <div className="song-card" key={song.id}>
+            <div className={`song-card${st ? ` is-${st.s}` : ''}`} key={song.id}>
               <span className="s-num">{String(i + 1).padStart(2, '0')}</span>
 
               {song.img
@@ -464,28 +492,35 @@ export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired, 
                     onError={(e) => { e.target.style.display = 'none'; }}
                   />
                 )
-                : <div className="s-placeholder">🎵</div>
+                : <div className="s-placeholder" aria-hidden="true" />
               }
 
               <div className="s-info">
                 <div className="s-title" title={song.title}>{song.title}</div>
-                <div className="s-id">{song.id}</div>
-                {trackStates[song.id] && (
-                  <div className={`s-state ${trackStates[song.id].s}`}>
-                    {trackStates[song.id].s === 'downloading' && <><span className="spin" /> {t('stDownloading')}</>}
-                    {trackStates[song.id].s === 'done' && <>✓ {t('stDone')}</>}
-                    {trackStates[song.id].s === 'failed' && <>✕ {t('stFailed')}: {reasonText(trackStates[song.id].type)}</>}
-                  </div>
-                )}
+                {dur && <div className="s-id" title={song.id}>{dur}</div>}
               </div>
+
+              {st && (
+                <span
+                  className={`s-badge ${st.s}`}
+                  role="img"
+                  aria-label={st.s === 'downloading' ? t('stDownloading') : st.s === 'done' ? t('stDone') : `${t('stFailed')}: ${reasonText(st.type)}`}
+                  title={st.s === 'downloading' ? t('stDownloading') : st.s === 'done' ? t('stDone') : `${t('stFailed')}: ${reasonText(st.type)}`}
+                >
+                  {st.s === 'downloading' && <span className="spin" />}
+                  {st.s === 'done' && <Ico d="M20 6 9 17l-5-5" />}
+                  {st.s === 'failed' && <Ico d="M18 6 6 18M6 6l12 12" />}
+                </span>
+              )}
 
               <div className="s-btns">
                 <button
                   className="s-btn"
                   onClick={() => dlOne(song, fmt, mainKey)}
                   disabled={btnStates[mainKey] === 'loading'}
+                  aria-label={`${song.title} ${fmt.toUpperCase()}`}
                 >
-                  {btnLabel(btnStates[mainKey], `⬇ ${fmt.toUpperCase()}`)}
+                  {btnStates[mainKey] ? btnLabel(btnStates[mainKey]) : <><Ico d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /> {fmt.toUpperCase()}</>}
                 </button>
 
                 <a
@@ -493,8 +528,9 @@ export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired, 
                   href={`https://suno.com/song/${song.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${song.title} — suno.com`}
                 >
-                  🔗
+                  <Ico d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
                 </a>
               </div>
             </div>
