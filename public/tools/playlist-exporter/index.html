@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>Suno Playlist Exporter: Export Song Info to CSV, JSON or Markdown | SunoDown</title>
+    <meta name="description" content="Paste a public Suno playlist link and export every track's title, song ID, creation date, style tags, model, plays and likes to CSV, TSV, JSON or a Markdown table. Free, runs in your browser." />
+    <link rel="canonical" href="https://suno-down.com/tools/playlist-exporter" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/playlist-exporter" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/playlist-exporter" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/playlist-exporter" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/playlist-exporter" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Suno Playlist Exporter: Export Song Info to CSV, JSON or Markdown" />
+    <meta property="og:description" content="Export title, song ID, created date, style tags, model, plays and likes of a public Suno playlist to CSV, TSV, JSON or Markdown." />
+    <meta property="og:url" content="https://suno-down.com/tools/playlist-exporter" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-playlist-exporter.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Suno Playlist Exporter — export playlist song info to CSV, TSV, JSON or Markdown" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Suno Playlist Exporter: Export Song Info to CSV, JSON or Markdown" />
+    <meta name="twitter:description" content="Free tool: turn a public Suno playlist into a spreadsheet-ready CSV, TSV, JSON or Markdown table." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-playlist-exporter.png" />
+    <meta name="twitter:image:alt" content="Suno Playlist Exporter — export playlist song info to CSV, TSV, JSON or Markdown" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Suno Playlist Exporter",
+      "url": "https://suno-down.com/tools/playlist-exporter",
+      "description": "Free web tool that reads a public Suno playlist and exports the song information Suno provides (title, song ID and URL, creator, creation date, duration, style tags, model, plays, likes, optional lyrics/prompt) as CSV, TSV, JSON or a Markdown table.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://suno-down.com/og/tools-playlist-exporter.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://suno-down.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Playlist Exporter",
+          "item": "https://suno-down.com/tools/playlist-exporter"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root { --bg:#08080f; --bg-card:#111119; --border:#242430; --text:#ededf5; --text-soft:#c0c0d0; --text-mute:#6b6b80; --acc1:#c084fc; --acc2:#22d3ee; --acc3:#8b5cf6; }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 18px; }
+      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
+      .logo-dot { color: var(--acc2); }
+      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+      main { padding: 48px 0 80px; }
+      h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; margin: 0 0 12px; background: linear-gradient(120deg, var(--acc1), var(--acc2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 24px; }
+      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 12px; letter-spacing: -0.01em; }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 20px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px; background: var(--bg-card); }
+      table.compare th, table.compare td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+      table.compare th { background: rgba(139, 92, 246, 0.08); color: #fff; font-weight: 700; font-size: 13px; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: #fff; font-weight: 600; white-space: nowrap; }
+      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc2); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+      .note p { margin: 0; font-size: 14px; }
+      .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
+      .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin: 6px 4px 0; }
+      .cta-btn:hover { color: #08080f; }
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+
+      /* Playlist Exporter tool */
+      .pe-tool { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 20px 0 8px; }
+      .pe-privacy { font-size: 13px; color: var(--text-mute); margin: 0 0 14px; }
+      .pe-label { display: block; font-size: 13px; color: var(--text-mute); margin-bottom: 6px; }
+      .pe-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pe-input { flex: 1 1 320px; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px; }
+      .pe-input:focus, .pe-select:focus { outline: 2px solid var(--acc3); outline-offset: 1px; }
+      .pe-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+      .pe-btn:hover { border-color: var(--acc2); color: var(--acc2); }
+      .pe-btn:disabled { opacity: .6; cursor: wait; }
+      .pe-btn-main { background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; border-color: transparent; }
+      .pe-btn-main:hover { color: #08080f; border-color: transparent; filter: brightness(1.08); }
+      .pe-status { font-size: 14px; color: var(--text-mute); margin: 10px 0 0; min-height: 1.4em; }
+      .pe-err { color: #f87171; }
+      .pe-result { margin-top: 12px; }
+      .pe-summary { color: #fff; font-weight: 700; margin: 6px 0 0; }
+      .pe-table-wrap { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; }
+      .pe-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+      .pe-table th, .pe-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text-soft); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .pe-table th { position: sticky; top: 0; background: #1a1a26; color: #fff; z-index: 1; }
+      .pe-cols { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px 12px; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
+      .pe-cols legend { color: var(--acc1); font-weight: 700; font-size: 14px; padding: 0 6px; }
+      .pe-check { font-size: 14px; color: var(--text-soft); cursor: pointer; }
+      .pe-sort { margin: 0 0 14px; font-size: 14px; color: var(--text-soft); }
+      .pe-select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; }
+      .pe-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .pe-note { font-size: 12.5px; color: var(--text-mute); margin: 10px 0 0; }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="Site"><a href="/tools" aria-current="true">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="lang-switch" aria-label="Language">
+              <a href="/tools/playlist-exporter" class="current" hreflang="en">EN</a>
+              <a href="/ko/tools/playlist-exporter" hreflang="ko">한국어</a>
+              <a href="/ja/tools/playlist-exporter" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>Suno Playlist Exporter</h1>
+          <p class="lede">Paste a <strong>public</strong> Suno playlist link and get the song information Suno provides as a spreadsheet-ready file: CSV (with an Excel-friendly BOM), TSV, JSON, or a Markdown table you can paste into docs. It is the same data and the same CSV as the export button on the <a href="/">SunoDown home page</a>, in a dedicated tool with a column chooser and sorting.</p>
+          <p class="meta">Updated: 2026-12-07 · Scope: public playlists only · Values come straight from Suno; nothing is estimated.</p>
+
+          <div id="pe-root"><noscript><p class="pe-err">This tool needs JavaScript to fetch a playlist and build the export.</p></noscript></div>
+
+          <h2>How to use it</h2>
+          <ol>
+            <li>Open the playlist on Suno and copy its URL (or just the playlist ID). The playlist must be public.</li>
+            <li>Paste it above and press <strong>Load playlist</strong>. You get a preview table with the track count and total duration.</li>
+            <li>Tick the columns you want (lyrics are off by default because they make files large), choose a sort order, then download CSV, TSV or JSON, or copy a Markdown table.</li>
+          </ol>
+          <p>The file name is <code>suno-playlist-&lt;playlist id&gt;.csv</code> (or <code>.tsv</code> / <code>.json</code>). Sorting by creation date or title only changes the row order; the <code>No</code> column keeps each track's original position in the playlist so you can always trace a row back.</p>
+
+          <h2>What each column means and where it comes from</h2>
+          <p>Every value is read from the playlist data Suno returns for each track. If Suno does not provide a value for a track, the cell is simply empty. The tool never fills gaps with guesses.</p>
+          <div class="compare-wrap">
+            <table class="compare">
+              <thead><tr><th>Column</th><th>Meaning</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>No</td><td>Position in the playlist (1 = first)</td><td>Order returned by Suno</td></tr>
+                <tr><td>Title</td><td>Song title</td><td>Suno title field. If a track has no title, the creator name or &ldquo;Track N&rdquo; is used</td></tr>
+                <tr><td>Song ID</td><td>Unique ID of the song (UUID)</td><td>Suno clip ID</td></tr>
+                <tr><td>Song URL</td><td>Link to the song page</td><td>Built as <code>https://suno.com/song/&lt;Song ID&gt;</code></td></tr>
+                <tr><td>Creator</td><td>Display name of the account that made the song</td><td>Suno display name, falling back to the handle</td></tr>
+                <tr><td>Created At</td><td>Creation timestamp (ISO 8601, UTC)</td><td>Suno creation time</td></tr>
+                <tr><td>Duration (sec / m:ss)</td><td>Track length, as seconds and as minutes:seconds</td><td>Duration in Suno's song metadata</td></tr>
+                <tr><td>Style/Tags</td><td>The style prompt or tags stored with the song</td><td>Suno song metadata (tags)</td></tr>
+                <tr><td>Model</td><td>Suno model version used (for example v4)</td><td>Suno model version field</td></tr>
+                <tr><td>Plays / Likes</td><td>Play count and like count at the moment you load the playlist</td><td>Suno counters; they change over time</td></tr>
+                <tr><td>Lyrics / prompt</td><td>The text Suno stored in the song's prompt field. This is usually the lyrics, and can be empty (for example instrumentals)</td><td>Suno song metadata (prompt). Off by default</td></tr>
+                <tr><td>Audio URL</td><td>Direct link to the MP3 on Suno's CDN</td><td>Suno audio URL</td></tr>
+                <tr><td>Video URL</td><td>Link to the song's video file, when one exists</td><td>Suno video URL. Off by default</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note"><p><strong>Empty means &ldquo;not provided&rdquo;.</strong> An empty Model, Style/Tags or Lyrics cell means Suno did not return that field for the track, not that the song has none. Information Suno does not expose, such as private prompts or generation settings, cannot be exported.</p></div>
+
+          <h2>What people use it for</h2>
+          <ul>
+            <li><strong>Cataloguing your releases.</strong> Keep a spreadsheet of every song with its ID, creation date and model so you know which track is which a year later.</li>
+            <li><strong>Tracking which style prompts you used.</strong> Sort by creation date and compare the Style/Tags column against Plays and Likes to see which prompts worked.</li>
+            <li><strong>Preparing distributor metadata.</strong> Titles, durations and creation dates are a starting point for the track list a music distributor asks for. Check the rights and licensing terms that apply to your Suno plan yourself.</li>
+            <li><strong>Working in spreadsheets or docs.</strong> Open the CSV in Excel or Google Sheets, load the JSON into a script, or paste the Markdown table into a README, Notion page or wiki.</li>
+          </ul>
+
+          <h2>Limits</h2>
+          <ul>
+            <li>Only public playlists work. Private or restricted playlists return an error.</li>
+            <li>The tool exports data about the songs, not the audio. To download the audio files use the <a href="/">playlist downloader</a>.</li>
+            <li>Plays and Likes are a snapshot from the moment of loading.</li>
+            <li>Very large playlists load page by page and can take a little while. If Suno rate-limits the requests, wait a minute and retry.</li>
+            <li>Lyrics and prompts can contain line breaks and commas. They are quoted correctly in CSV and TSV, but some tools display multi-line cells awkwardly.</li>
+          </ul>
+
+          <h2>Privacy</h2>
+          <p>To read the playlist, your browser sends the playlist ID to the SunoDown server, which requests the public data from Suno and returns it to you. We do not store the playlist, the IDs or the exported files. After the data arrives, sorting, column selection and the CSV, TSV, JSON and Markdown output are all generated locally in your browser. If analytics is active, only the export format and the track count are recorded, with no IDs or titles. See the <a href="/privacy">privacy policy</a> for details.</p>
+
+          <h2>CSV safety notes</h2>
+          <p>Cells that start with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> or a tab get a leading apostrophe, so a song titled like a formula is not executed when you open the file in a spreadsheet. The apostrophe is visible in the raw file and is the standard way to keep such text as plain text.</p>
+
+          <h2>FAQ</h2>
+          <dl class="faq">
+            <dt>Why does it say my playlist is private or not found?</dt>
+            <dd>Only public playlists can be read. Open the link in a private browser window while logged out; if Suno shows it there, the exporter can read it too. Also make sure you pasted a playlist link, not a single song link.</dd>
+            <dt>Why are some cells empty?</dt>
+            <dd>Suno did not return that value for that track. Older songs, uploaded audio and instrumentals often lack tags, a model version or lyrics.</dd>
+            <dt>Excel shows broken characters. What should I do?</dt>
+            <dd>Open the CSV by double-clicking it. The file starts with a UTF-8 BOM, which Excel uses to detect the encoding. If you import it through the Data menu, choose UTF-8 as the file origin. TSV and JSON are also available.</dd>
+            <dt>Is this the same as the CSV on the home page?</dt>
+            <dd>Yes. The default columns, escaping and file format are identical, so both produce the same file for the same playlist. This page adds column selection, sorting, TSV, JSON and Markdown.</dd>
+            <dt>Does it download the audio or need a Suno account?</dt>
+            <dd>No. It only reads song information from a public playlist and needs no login or cookie.</dd>
+          </dl>
+
+          <div class="cta">
+            <p style="margin:0 0 6px;color:#fff;font-weight:700">Need the audio files too?</p>
+            <a class="cta-btn" href="/">Download the playlist</a>
+            <a class="cta-btn" href="/tools">More audio tools</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">Home</a> ·
+          <a href="/about">About</a> ·
+          <a href="/contact">Contact</a> ·
+          <a href="/faq">FAQ</a> ·
+          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
+          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
+          <a href="/privacy">Privacy</a> ·
+          <a href="/terms">Terms</a>
+        </p>
+        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+      </div>
+    </footer>
+    <script src="/tools/playlist-exporter.js" defer></script>
+  </body>
+</html>

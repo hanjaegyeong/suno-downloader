@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>Audio Compare: MP3 vs WAV Side by Side, Waveform and Spectrum | SunoDown</title>
+    <meta name="description" content="Compare two audio files in your browser: size, bitrate, sample rate, bit depth, duration, peak and RMS, waveforms and spectrum overlay, with a careful plain-language summary. Nothing is uploaded." />
+    <link rel="canonical" href="https://suno-down.com/tools/audio-compare" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-compare" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/audio-compare" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/audio-compare" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/audio-compare" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Audio Compare: MP3 vs WAV, Waveform and Spectrum" />
+    <meta property="og:description" content="Load two files and compare their measurable properties side by side. Runs in your browser." />
+    <meta property="og:url" content="https://suno-down.com/tools/audio-compare" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-audio-compare.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown Audio Compare: two audio files compared side by side with waveform and spectrum overlay" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Audio Compare: MP3 vs WAV, Waveform and Spectrum" />
+    <meta name="twitter:description" content="Load two files and compare their measurable properties side by side. Runs in your browser." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-audio-compare.png" />
+    <meta name="twitter:image:alt" content="SunoDown Audio Compare: two audio files compared side by side with waveform and spectrum overlay" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SunoDown Audio Compare",
+  "description": "A free browser-based tool that compares two audio files side by side: size, bitrate, sample rate, bit depth, duration, peak and RMS levels, waveforms and spectrum overlay. Files are processed locally and never uploaded.",
+  "url": "https://suno-down.com/tools/audio-compare",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can this tell me which file sounds better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It reports measurable differences such as size, sample rate, level and spectrum. Which file sounds better depends on the source material, the encoder, your playback equipment and your own hearing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the WAV so much larger than the MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV stores uncompressed PCM, so its size is sample rate times channels times bytes per sample times duration. MP3 compresses the audio and discards some detail, which makes it much smaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare files with different sample rates or formats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tool reads each file on its own, shows both sample rates, and draws the spectra on a shared frequency axis. It also compares formats such as MP3, WAV, FLAC and OGG, as far as your browser can decode them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do the durations differ by a few milliseconds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3 encoders add a short delay and padding at the start and end. Many files include gapless information that lets the tool compensate for it, but small differences between a lossy file and its source are normal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything uploaded when I compare files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both files are read and decoded locally in your browser. The comparison and the charts never leave your device."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://suno-down.com/tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Audio Compare",
+      "item": "https://suno-down.com/tools/audio-compare"
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
+      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
+      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
+      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      .tool-card h2 a { color: #fff; text-decoration: none; }
+      .tool-card h2 a:hover { color: var(--acc2); }
+      .tool-card p { margin: 0 0 10px; }
+      .tool-card .go { font-weight: 700; font-size: 14px; }
+      .related li { line-height: 1.6; }
+    </style>
+    <link rel="stylesheet" href="/tools/audio-tools.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="Site"><a href="/tools" aria-current="true">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="lang-switch" aria-label="Language">
+              <a href="/tools/audio-compare" class="current" hreflang="en">EN</a>
+              <a href="/ko/tools/audio-compare" hreflang="ko">한국어</a>
+              <a href="/ja/tools/audio-compare" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>Audio Compare</h1>
+          <p class="lede">Load two files, such as the MP3 and WAV of the same Suno song, and see how they differ: file size, bitrate, sample rate, bit depth, duration, loudness, waveforms and a spectrum overlay, followed by a careful summary of what the numbers do and do not say.</p>
+          <p class="meta">Updated: 2026-12-07</p>
+
+          <section class="at-tool" aria-label="Audio Compare">
+            <p class="at-privacy"><strong>Privacy:</strong> your audio files never leave your browser. Everything is analyzed locally on your device. Nothing is uploaded, stored or logged.</p>
+            <div id="at-app" data-mode="compare"></div>
+            <noscript><p class="at-err">This tool needs JavaScript. Please enable it and reload the page.</p></noscript>
+          </section>
+
+          <h2>How to use it</h2>
+          <ol>
+            <li>Drop or choose a file in slot A, then another in slot B. Any order works; the two slots are treated the same way.</li>
+            <li>Wait a moment while both files are read and decoded. The comparison table and charts appear when both are ready.</li>
+            <li>Read the table from left to right: the metric, value A, value B, and the difference or ratio.</li>
+            <li>Check the two waveforms, which share one time scale, and the overlaid spectra, where A is cyan and B is purple.</li>
+            <li>Finish with the interpretation box, which turns the measurements into short, rule-based statements.</li>
+          </ol>
+
+          <h2>What is compared</h2>
+          <ul>
+            <li><strong>File size:</strong> shown as bytes and as a ratio of B to A.</li>
+            <li><strong>Bitrate:</strong> the nominal rate for CBR MP3, the average for VBR MP3, and the uncompressed data rate for WAV. For other formats it is the file size divided by the duration, labelled average.</li>
+            <li><strong>Sample rate and bit depth:</strong> read from the file header. Bit depth is only defined for PCM formats like WAV.</li>
+            <li><strong>Duration:</strong> exact for WAV, from the frame count for most MP3s, and labelled estimated when it is derived from file size.</li>
+            <li><strong>Peak and RMS:</strong> measured on the decoded audio, with the difference in decibels.</li>
+            <li><strong>Cutoff estimate:</strong> the heuristic high-frequency cutoff described on the <a href="/tools/audio-analyzer">Audio Analyzer</a> page.</li>
+          </ul>
+
+          <h2>How to interpret the differences</h2>
+          <h3>Size</h3>
+          <p>A WAV that is ten times larger than an MP3 of the same song is mostly a matter of storage, not quality. WAV stores every sample uncompressed, while MP3 stores a compressed approximation. A 3-minute 16-bit stereo WAV at 44.1 kHz is about 30 MB regardless of the music.</p>
+          <h3>Cutoff and lossy sources</h3>
+          <p>If both files show a cutoff near the same frequency, for example around 16 kHz, then the one that is a WAV may have been made from a lossy source. A WAV created from an MP3 will not regain the lost high frequencies. If the WAV extends clearly higher than the MP3, that is consistent with it coming from a source with more bandwidth. The detector is a heuristic, so treat it as a lead, not a verdict.</p>
+          <h3>Duration</h3>
+          <p>MP3 encoders add a short delay and padding, so an MP3 and its source can differ by a few tens of milliseconds. A bigger gap usually means one file was trimmed or edited differently.</p>
+          <h3>Peak and RMS</h3>
+          <p>Lossy encoding changes sample values slightly, so peak and RMS rarely match exactly. A clear level difference between two otherwise similar files matters when you listen back to back, because louder usually sounds better to the ear even when it is not.</p>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li>The tool compares measurable properties. It never decides which file sounds better, because that depends on the source, the encoder, your equipment and your ears.</li>
+            <li>The waveforms are not time-aligned automatically. If one file starts later, the shapes will look shifted.</li>
+            <li>The spectrum is averaged over the whole file, so it hides short events. The cutoff estimate is a heuristic.</li>
+            <li>Files over about 250 MB are not decoded, so only header information is available for them.</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Can this tell me which file sounds better?</dt>
+            <dd>No. It reports measurable differences such as size, sample rate, level and spectrum. Which file sounds better depends on the source material, the encoder, your playback equipment and your own hearing.</dd>
+            <dt>Why is the WAV so much larger than the MP3?</dt>
+            <dd>WAV stores uncompressed PCM, so its size is sample rate times channels times bytes per sample times duration. MP3 compresses the audio and discards some detail, which makes it much smaller.</dd>
+            <dt>Can I compare files with different sample rates or formats?</dt>
+            <dd>Yes. The tool reads each file on its own, shows both sample rates, and draws the spectra on a shared frequency axis. It also compares formats such as MP3, WAV, FLAC and OGG, as far as your browser can decode them.</dd>
+            <dt>Why do the durations differ by a few milliseconds?</dt>
+            <dd>MP3 encoders add a short delay and padding at the start and end. Many files include gapless information that lets the tool compensate for it, but small differences between a lossy file and its source are normal.</dd>
+            <dt>Is anything uploaded when I compare files?</dt>
+            <dd>No. Both files are read and decoded locally in your browser. The comparison and the charts never leave your device.</dd>
+          </dl>
+
+          <h2>Related tools and guides</h2>
+          <ul class="related">
+            <li><a href="/tools/audio-analyzer">Audio Analyzer: inspect one file in detail</a></li>
+            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which format to download</a></li>
+            <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup for WAV downloads</a></li>
+            <li><a href="/tools">All Audio Toolkit tools</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">Home</a> ·
+          <a href="/about">About</a> ·
+          <a href="/contact">Contact</a> ·
+          <a href="/faq">FAQ</a> ·
+          <a href="/tools">Tools</a> ·
+          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
+          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
+          <a href="/privacy">Privacy</a> ·
+          <a href="/terms">Terms</a>
+        </p>
+        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+      </div>
+    </footer>
+    <script src="/tools/audio-tools.js" defer></script>
+  </body>
+</html>

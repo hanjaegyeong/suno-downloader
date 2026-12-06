@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>오디오 비교: MP3 vs WAV 나란히 비교, 파형·스펙트럼 | SunoDown</title>
+    <meta name="description" content="브라우저에서 두 오디오 파일을 비교합니다. 크기, 비트레이트, 샘플레이트, 비트 심도, 재생 시간, 피크·RMS, 파형과 스펙트럼 겹쳐보기, 신중한 요약까지. 업로드하지 않습니다." />
+    <link rel="canonical" href="https://suno-down.com/ko/tools/audio-compare" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-compare" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/audio-compare" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/audio-compare" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/audio-compare" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="오디오 비교: MP3 vs WAV, 파형과 스펙트럼" />
+    <meta property="og:description" content="두 파일을 불러와 측정 가능한 속성을 나란히 비교합니다. 브라우저 안에서 동작합니다." />
+    <meta property="og:url" content="https://suno-down.com/ko/tools/audio-compare" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-audio-compare.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown 오디오 비교: 두 오디오 파일을 파형과 스펙트럼 겹쳐보기로 비교" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="오디오 비교: MP3 vs WAV, 파형과 스펙트럼" />
+    <meta name="twitter:description" content="두 파일을 불러와 측정 가능한 속성을 나란히 비교합니다. 브라우저 안에서 동작합니다." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-audio-compare.png" />
+    <meta name="twitter:image:alt" content="SunoDown 오디오 비교: 두 오디오 파일을 파형과 스펙트럼 겹쳐보기로 비교" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SunoDown 오디오 비교",
+  "description": "두 오디오 파일을 나란히 비교하는 무료 브라우저 도구. 크기, 비트레이트, 샘플레이트, 비트 심도, 재생 시간, 피크·RMS, 파형, 스펙트럼 겹쳐보기를 제공합니다. 파일은 로컬에서만 처리되며 업로드되지 않습니다.",
+  "url": "https://suno-down.com/ko/tools/audio-compare",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "inLanguage": "ko",
+  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "어느 파일이 더 좋게 들리는지 알려주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 크기, 샘플레이트, 레벨, 스펙트럼처럼 측정 가능한 차이만 보고합니다. 어느 쪽이 더 좋게 들리는지는 원본 음원, 인코더, 재생 장비, 청취자의 귀에 따라 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WAV가 MP3보다 왜 이렇게 큰가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV는 비압축 PCM이라 크기가 샘플레이트 × 채널 수 × 샘플당 바이트 × 재생 시간으로 정해집니다. MP3는 오디오를 압축하면서 일부 세부 정보를 버리기 때문에 훨씬 작습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "샘플레이트나 포맷이 다른 파일도 비교할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 각 파일을 따로 읽어 두 샘플레이트를 모두 보여주고, 스펙트럼은 공통 주파수 축에 그립니다. MP3, WAV, FLAC, OGG처럼 브라우저가 디코딩할 수 있는 포맷끼리도 비교됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재생 시간이 몇 밀리초 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3 인코더는 시작과 끝에 짧은 딜레이와 패딩을 넣습니다. 갭리스 정보가 있는 파일은 도구가 이를 보정하지만, 손실 파일과 원본 사이의 작은 차이는 정상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비교할 때 무언가 업로드되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 두 파일 모두 브라우저에서 로컬로 읽고 디코딩합니다. 비교 결과와 차트는 내 기기를 벗어나지 않습니다."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "도구",
+      "item": "https://suno-down.com/ko/tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "오디오 비교",
+      "item": "https://suno-down.com/ko/tools/audio-compare"
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
+      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
+      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
+      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      .tool-card h2 a { color: #fff; text-decoration: none; }
+      .tool-card h2 a:hover { color: var(--acc2); }
+      .tool-card p { margin: 0 0 10px; }
+      .tool-card .go { font-weight: 700; font-size: 14px; }
+      .related li { line-height: 1.6; }
+    </style>
+    <link rel="stylesheet" href="/tools/audio-tools.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools" aria-current="true">도구</a><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+            <nav class="lang-switch" aria-label="언어 선택">
+              <a href="/tools/audio-compare" hreflang="en">EN</a>
+              <a href="/ko/tools/audio-compare" class="current" hreflang="ko">한국어</a>
+              <a href="/ja/tools/audio-compare" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>오디오 비교</h1>
+          <p class="lede">같은 Suno 곡의 MP3와 WAV처럼 두 파일을 불러오면 파일 크기, 비트레이트, 샘플레이트, 비트 심도, 재생 시간, 음량, 파형, 스펙트럼 겹쳐보기로 차이를 보여주고, 숫자가 말해 주는 것과 말해 주지 못하는 것을 신중하게 정리해 줍니다.</p>
+          <p class="meta">업데이트: 2026-12-07</p>
+
+          <section class="at-tool" aria-label="Audio Compare">
+            <p class="at-privacy"><strong>개인정보 안내:</strong> 오디오 파일은 브라우저 밖으로 나가지 않습니다. 모든 분석은 내 기기에서만 이루어지며, 업로드·저장·기록되는 것이 없습니다.</p>
+            <div id="at-app" data-mode="compare"></div>
+            <noscript><p class="at-err">이 도구는 JavaScript가 필요합니다. JavaScript를 켠 뒤 페이지를 새로고침해 주세요.</p></noscript>
+          </section>
+
+          <h2>사용 방법</h2>
+          <ol>
+            <li>A 칸에 파일을 놓거나 선택하고, B 칸에도 다른 파일을 넣습니다. 순서는 상관없고 두 칸은 똑같이 처리됩니다.</li>
+            <li>두 파일을 읽고 디코딩하는 동안 잠시 기다리세요. 둘 다 준비되면 비교 표와 차트가 나타납니다.</li>
+            <li>표는 왼쪽부터 항목, A 값, B 값, 차이 또는 비율 순서입니다.</li>
+            <li>같은 시간 축을 쓰는 두 파형과, A는 청록색 B는 보라색으로 겹쳐 그린 스펙트럼을 확인하세요.</li>
+            <li>마지막으로 해석 상자를 보세요. 측정값을 규칙에 따라 짧은 문장으로 풀어 줍니다.</li>
+          </ol>
+
+          <h2>비교하는 항목</h2>
+          <ul>
+            <li><strong>파일 크기:</strong> 바이트 수와 A 대비 B의 비율로 표시합니다.</li>
+            <li><strong>비트레이트:</strong> CBR MP3는 표기값, VBR MP3는 평균값, WAV는 비압축 데이터 전송률입니다. 다른 포맷은 파일 크기를 재생 시간으로 나눈 평균값으로 표시합니다.</li>
+            <li><strong>샘플레이트와 비트 심도:</strong> 파일 헤더에서 읽습니다. 비트 심도는 WAV 같은 PCM 포맷에만 정의됩니다.</li>
+            <li><strong>재생 시간:</strong> WAV는 정확한 값, 대부분의 MP3는 프레임 수 기준이며, 파일 크기로 계산한 경우에는 추정이라고 표시합니다.</li>
+            <li><strong>피크와 RMS:</strong> 디코딩된 오디오에서 측정하고 차이를 데시벨로 보여줍니다.</li>
+            <li><strong>컷오프 추정:</strong> <a href="/ko/tools/audio-analyzer">오디오 분석기</a> 페이지에서 설명한 휴리스틱 고주파 컷오프입니다.</li>
+          </ul>
+
+          <h2>차이를 읽는 방법</h2>
+          <h3>크기</h3>
+          <p>같은 곡의 MP3보다 WAV가 열 배 크다면 그것은 음질이 아니라 저장 방식의 차이입니다. WAV는 모든 샘플을 압축 없이 저장하고 MP3는 압축된 근사값을 저장합니다. 44.1 kHz 16비트 스테레오 WAV는 음악 내용과 상관없이 3분에 약 30 MB입니다.</p>
+          <h3>컷오프와 손실 음원</h3>
+          <p>두 파일이 비슷한 주파수, 예를 들어 16 kHz 부근에서 모두 컷오프를 보인다면, 그중 WAV는 손실 음원에서 만들어졌을 수 있습니다. MP3로 만든 WAV는 사라진 고주파를 되찾지 못합니다. 반대로 WAV가 MP3보다 눈에 띄게 높은 주파수까지 이어진다면 더 넓은 대역을 가진 음원에서 왔다는 해석과 일치합니다. 감지 방식은 휴리스틱이므로 판결이 아니라 단서로 보세요.</p>
+          <h3>재생 시간</h3>
+          <p>MP3 인코더는 짧은 딜레이와 패딩을 넣기 때문에 MP3와 원본 사이에 수십 밀리초 차이가 날 수 있습니다. 이보다 크게 벌어진다면 한쪽을 다르게 자르거나 편집했을 가능성이 큽니다.</p>
+          <h3>피크와 RMS</h3>
+          <p>손실 인코딩은 샘플 값을 조금씩 바꾸므로 피크와 RMS가 정확히 일치하는 경우는 드뭅니다. 비슷한 두 파일 사이에 뚜렷한 음량 차이가 있다면 번갈아 들을 때 영향을 줍니다. 귀는 더 큰 소리를 실제와 상관없이 더 좋게 느끼는 경향이 있기 때문입니다.</p>
+
+          <h2>한계</h2>
+          <ul>
+            <li>이 도구는 측정 가능한 속성만 비교합니다. 어느 파일이 더 좋게 들리는지는 원본, 인코더, 재생 장비, 청취자에 따라 다르므로 판단하지 않습니다.</li>
+            <li>파형은 자동으로 시간 정렬되지 않습니다. 한쪽이 늦게 시작하면 모양이 밀려 보입니다.</li>
+            <li>스펙트럼은 파일 전체의 평균이라 짧은 이벤트는 가려집니다. 컷오프 추정은 휴리스틱입니다.</li>
+            <li>약 250 MB를 넘는 파일은 디코딩하지 않으므로 헤더 정보만 제공됩니다.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <dl class="faq">
+            <dt>어느 파일이 더 좋게 들리는지 알려주나요?</dt>
+            <dd>아니요. 크기, 샘플레이트, 레벨, 스펙트럼처럼 측정 가능한 차이만 보고합니다. 어느 쪽이 더 좋게 들리는지는 원본 음원, 인코더, 재생 장비, 청취자의 귀에 따라 달라집니다.</dd>
+            <dt>WAV가 MP3보다 왜 이렇게 큰가요?</dt>
+            <dd>WAV는 비압축 PCM이라 크기가 샘플레이트 × 채널 수 × 샘플당 바이트 × 재생 시간으로 정해집니다. MP3는 오디오를 압축하면서 일부 세부 정보를 버리기 때문에 훨씬 작습니다.</dd>
+            <dt>샘플레이트나 포맷이 다른 파일도 비교할 수 있나요?</dt>
+            <dd>네. 각 파일을 따로 읽어 두 샘플레이트를 모두 보여주고, 스펙트럼은 공통 주파수 축에 그립니다. MP3, WAV, FLAC, OGG처럼 브라우저가 디코딩할 수 있는 포맷끼리도 비교됩니다.</dd>
+            <dt>재생 시간이 몇 밀리초 다른 이유는 무엇인가요?</dt>
+            <dd>MP3 인코더는 시작과 끝에 짧은 딜레이와 패딩을 넣습니다. 갭리스 정보가 있는 파일은 도구가 이를 보정하지만, 손실 파일과 원본 사이의 작은 차이는 정상입니다.</dd>
+            <dt>비교할 때 무언가 업로드되나요?</dt>
+            <dd>아니요. 두 파일 모두 브라우저에서 로컬로 읽고 디코딩합니다. 비교 결과와 차트는 내 기기를 벗어나지 않습니다.</dd>
+          </dl>
+
+          <h2>관련 도구와 가이드</h2>
+          <ul class="related">
+            <li><a href="/ko/tools/audio-analyzer">오디오 분석기: 파일 하나를 자세히 보기</a></li>
+            <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: 어떤 포맷으로 받을까</a></li>
+            <li><a href="/ko/guide/suno-pro-cookie-setup">WAV 다운로드를 위한 Suno Pro 쿠키 설정</a></li>
+            <li><a href="/ko/tools">오디오 도구 모음 전체 보기</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">홈</a> ·
+          <a href="/about">소개</a> ·
+          <a href="/ko/contact">문의</a> ·
+          <a href="/ko/faq">FAQ</a> ·
+          <a href="/ko/tools">도구</a> ·
+          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
+          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
+          <a href="/privacy">개인정보</a> ·
+          <a href="/terms">이용약관</a>
+        </p>
+        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+      </div>
+    </footer>
+    <script src="/tools/audio-tools.js" defer></script>
+  </body>
+</html>

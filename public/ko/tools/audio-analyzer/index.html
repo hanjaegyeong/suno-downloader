@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>오디오 분석기: MP3·WAV 비트레이트, 샘플레이트, 메타데이터, 스펙트럼 확인 | SunoDown</title>
+    <meta name="description" content="브라우저에서 바로 쓰는 무료 오디오 분석기. MP3·WAV 파일을 올리면 비트레이트, 샘플레이트, 비트 심도, 정확한 재생 시간, ID3 태그, 커버, 피크·RMS, 파형, 스펙트럼을 확인합니다. 업로드 없음." />
+    <link rel="canonical" href="https://suno-down.com/ko/tools/audio-analyzer" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-analyzer" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/audio-analyzer" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/audio-analyzer" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/audio-analyzer" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="오디오 분석기: 비트레이트·샘플레이트·태그·스펙트럼" />
+    <meta property="og:description" content="MP3, WAV, FLAC, OGG, M4A 파일을 브라우저에서 분석합니다. 업로드하지 않습니다." />
+    <meta property="og:url" content="https://suno-down.com/ko/tools/audio-analyzer" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-audio-analyzer.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown 오디오 분석기: 오디오 파일의 비트레이트, 샘플레이트, 메타데이터, 파형, 스펙트럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="오디오 분석기: 비트레이트·샘플레이트·태그·스펙트럼" />
+    <meta name="twitter:description" content="MP3, WAV, FLAC, OGG, M4A 파일을 브라우저에서 분석합니다. 업로드하지 않습니다." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-audio-analyzer.png" />
+    <meta name="twitter:image:alt" content="SunoDown 오디오 분석기: 오디오 파일의 비트레이트, 샘플레이트, 메타데이터, 파형, 스펙트럼" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SunoDown 오디오 분석기",
+  "description": "오디오 파일의 헤더와 태그를 읽고 디코딩한 오디오를 분석하는 무료 브라우저 도구. 형식, 비트레이트, 샘플레이트, 비트 심도, 재생 시간, 메타데이터, 피크·RMS, 파형, 스펙트럼을 보여줍니다. 파일은 로컬에서만 처리되며 업로드되지 않습니다.",
+  "url": "https://suno-down.com/ko/tools/audio-analyzer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "inLanguage": "ko",
+  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "내 오디오가 어딘가로 업로드되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 파일은 내 브라우저가 직접 읽고 디코딩하며 차트도 로컬에서 그려집니다. 오디오 데이터는 SunoDown이나 제3자에게 전송되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WAV가 MP3에서 만들어졌는지 알 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단서는 얻을 수 있습니다. 스펙트럼의 고주파 영역에 급격한 컷오프가 있다면 오디오가 어느 시점에 손실 인코더를 거쳤을 가능성이 있습니다. 다만 원래 고주파가 적은 녹음도 있고 고주파를 유지하는 손실 인코딩도 있어서 증명은 할 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일부 항목이 왜 확인 불가로 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파일이 실제로 기록해 둔 값이나 디코딩된 오디오에서 측정할 수 있는 값만 보여주기 때문입니다. 항목이 없거나 기본 수준으로만 읽는 포맷이면 추측하지 않고 그대로 알려줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MP3 재생 시간이 왜 추정으로 표시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Xing, Info, VBRI 헤더가 없으면 프레임 수를 알 수 없어서 파일 크기와 첫 프레임의 비트레이트로 길이를 계산합니다. CBR 파일에는 정확하고 VBR 파일에는 근사값입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "여기서 태그 편집이나 파일명 변경도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아직은 안 됩니다. 이 페이지는 메타데이터 보기 전용으로 ID3와 WAV INFO 태그를 읽어서 보여줄 뿐 파일을 바꾸지 않습니다."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "도구",
+      "item": "https://suno-down.com/ko/tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "오디오 분석기",
+      "item": "https://suno-down.com/ko/tools/audio-analyzer"
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
+      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
+      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
+      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      .tool-card h2 a { color: #fff; text-decoration: none; }
+      .tool-card h2 a:hover { color: var(--acc2); }
+      .tool-card p { margin: 0 0 10px; }
+      .tool-card .go { font-weight: 700; font-size: 14px; }
+      .related li { line-height: 1.6; }
+    </style>
+    <link rel="stylesheet" href="/tools/audio-tools.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools" aria-current="true">도구</a><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+            <nav class="lang-switch" aria-label="언어 선택">
+              <a href="/tools/audio-analyzer" hreflang="en">EN</a>
+              <a href="/ko/tools/audio-analyzer" class="current" hreflang="ko">한국어</a>
+              <a href="/ja/tools/audio-analyzer" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>오디오 분석기</h1>
+          <p class="lede">음악 파일을 올리면 안에 실제로 무엇이 들어 있는지 보여줍니다. 컨테이너, 비트레이트, 샘플레이트, 비트 심도, 정확한 재생 시간, 내장 태그와 커버, 음량, 클리핑, 파형, 평균 스펙트럼까지 확인할 수 있습니다. Suno 다운로드 파일을 점검하려고 만들었지만 어떤 오디오 파일에도 쓸 수 있습니다.</p>
+          <p class="meta">업데이트: 2026-12-07</p>
+
+          <section class="at-tool" aria-label="Audio Analyzer">
+            <p class="at-privacy"><strong>개인정보 안내:</strong> 오디오 파일은 브라우저 밖으로 나가지 않습니다. 모든 분석은 내 기기에서만 이루어지며, 업로드·저장·기록되는 것이 없습니다.</p>
+            <div id="at-app" data-mode="analyzer"></div>
+            <noscript><p class="at-err">이 도구는 JavaScript가 필요합니다. JavaScript를 켠 뒤 페이지를 새로고침해 주세요.</p></noscript>
+          </section>
+
+          <h2>사용 방법</h2>
+          <ol>
+            <li>위 상자에 파일을 하나 이상 끌어다 놓거나, 상자를 눌러 파일을 선택합니다. 휴대폰에서는 파일 앱이나 음악 보관함에서 고르면 됩니다.</li>
+            <li>파일마다 결과 카드가 만들어집니다. 형식과 태그 같은 헤더 정보가 먼저 나오고, 브라우저가 디코딩을 마치면 디코딩 분석 결과가 이어집니다.</li>
+            <li>카드를 내려서 파형과 스펙트럼을 확인하세요. 스펙트럼의 점선은 추정된 고주파 컷오프 위치입니다(있는 경우).</li>
+            <li><em>리포트 복사</em>로 메모나 문의에 붙여넣을 수 있는 텍스트 요약을, <em>JSON 다운로드</em>로 전체 결과를 저장할 수 있습니다.</li>
+          </ol>
+
+          <h2>항목별 의미</h2>
+          <h3>컨테이너와 포맷</h3>
+          <p>컨테이너는 확장자가 아니라 파일 맨 앞의 바이트로 판별하므로 이름을 바꾼 파일도 올바르게 식별됩니다. WAV와 MP3는 깊이 있게 분석하고, FLAC·OGG·M4A는 기본 헤더 정보만 보여줍니다. 파일에 적혀 있지 않은 값은 추측하지 않고 &ldquo;확인 불가&rdquo;로 표시합니다.</p>
+          <h3>샘플레이트와 비트 심도</h3>
+          <p>샘플레이트는 소리를 초당 몇 개의 샘플로 나타냈는지를 뜻하며 44,100 Hz와 48,000 Hz가 가장 흔합니다. 비트 심도는 샘플 하나를 얼마나 촘촘하게 저장했는지를 나타내며 WAV 같은 PCM 포맷에 해당합니다. 16비트는 이론상 약 96 dB, 24비트는 약 144 dB의 다이내믹 레인지를 가집니다. MP3는 압축된 주파수 데이터를 저장하므로 고정된 비트 심도가 없습니다.</p>
+          <h3>비트레이트, CBR, VBR</h3>
+          <p>MP3의 비트레이트는 압축 스트림의 데이터 전송률입니다. CBR은 모든 프레임에 같은 값을 쓰고, VBR은 프레임마다 값이 바뀌므로 분석기는 Xing/Info 또는 VBRI 헤더가 있을 때 그 정보로 계산한 평균값을 보여줍니다. WAV의 전송률은 샘플레이트 × 채널 수 × 샘플당 바이트로 고정되며, 44.1 kHz 16비트 스테레오라면 1,411 kbps입니다.</p>
+          <h3>재생 시간: 정확한 값과 추정값</h3>
+          <p>WAV의 재생 시간은 데이터 청크 크기를 초당 바이트 수로 나눈 정확한 값입니다. MP3는 Xing/Info 헤더에 프레임 수가 있으면 그 값을 쓰고, 인코더가 딜레이·패딩 정보를 기록했다면 이를 보정합니다. 이런 헤더가 없으면 파일 크기와 비트레이트로 길이를 계산해 <em>추정</em>이라고 표시하며, 이 방식은 CBR 파일에서만 정확합니다.</p>
+          <h3>피크, RMS, 클리핑, DC 오프셋</h3>
+          <p>피크는 가장 큰 샘플 절댓값을 dBFS로 나타낸 값이며 0 dBFS가 디지털 풀스케일입니다. RMS는 평균 레벨로 피크보다 체감 음량에 가깝습니다. 클리핑 수치는 풀스케일에서 약 0.01 dB 이내인 샘플의 개수입니다. 개수가 많으면 클리핑을 의심할 수 있지만 한 번의 큰 피크가 문제라는 뜻은 아닙니다. 손실 압축 오디오를 디코딩하면 0 dBFS를 조금 넘을 수도 있습니다. DC 오프셋은 샘플의 평균값으로, 0에서 멀수록 헤드룸을 낭비합니다.</p>
+          <h3>파형과 스펙트럼</h3>
+          <p>파형은 픽셀 열마다 채널 믹스의 최솟값과 최댓값을 그려서 무음, 갑작스러운 끝, 과한 압축을 한눈에 볼 수 있게 합니다. 스펙트럼은 파일 전체에 고르게 분포한 여러 짧은 구간(4096 또는 8192 포인트 FFT, Hann 윈도우)의 평균이며, 로그 주파수 축과 dBFS 단위로 그립니다.</p>
+          <h3>고주파 컷오프(추정)</h3>
+          <p>손실 압축 인코더는 보통 일정 주파수 위의 성분을 제거합니다. 분석기는 8 kHz 이상에서 평균 스펙트럼이 급격히 떨어지는 지점을 찾아 그 위치를 알려줍니다. 이것은 파일이 어떻게 만들어졌는지를 측정한 값이 아니라 휴리스틱 추정입니다. 원래 고음이 적은 음원도 있고 완만하게 감쇠하는 인코더도 있으며, 이 경우에는 급격한 컷오프가 없다고 표시됩니다.</p>
+
+          <h2>결과 읽는 법</h2>
+          <ul>
+            <li><strong>16~20 kHz 부근에서 끊기는 WAV</strong>는 손실 압축 파일에서 만들어졌을 수 있습니다. MP3를 WAV로 변환하면 용량은 훨씬 커지지만, MP3 인코더가 버린 고주파는 돌아오지 않습니다.</li>
+            <li><strong>용량이 크다고 음질이 좋은 것은 아닙니다.</strong> 비압축 PCM은 원래 큽니다. 중요한 것은 오디오가 어디서 왔는가입니다.</li>
+            <li><strong>같은 곡인데 MP3와 WAV의 피크·RMS가 다른 것</strong>은 정상입니다. 손실 인코딩이 샘플 값을 조금씩 바꾸기 때문입니다.</li>
+            <li><strong>디코딩 샘플레이트</strong>는 카드마다 표시됩니다. 브라우저는 오디오 컨텍스트의 샘플레이트에 맞춰 리샘플링하므로, 이 도구는 가능하면 파일 자체의 샘플레이트로 컨텍스트를 만듭니다. 브라우저가 거부하면 어떤 값을 썼는지 카드에 알려줍니다.</li>
+          </ul>
+
+          <h2>메타데이터 보기</h2>
+          <p>같은 카드에 파일에 저장된 태그도 표시됩니다. MP3는 ID3v2 프레임(syncsafe 크기를 쓰는 2.3·2.4 버전, ISO-8859-1·UTF-16·UTF-8 인코딩)에서 제목, 아티스트, 앨범, 연도, 장르, 코멘트, 인코더 설정, 사용자 정의 TXXX 필드, 웹 링크, 커버 이미지를 읽고, 파일 끝에 옛 방식의 ID3v1 블록이 있으면 함께 보여줍니다. WAV는 제목, 아티스트, 코멘트, 소프트웨어 같은 LIST/INFO 항목을 보여줍니다. 보기 전용 기능이므로 태그를 수정하거나 쓰지 않으며 원본 파일은 변경되지 않습니다.</p>
+
+          <h2>한계</h2>
+          <ul>
+            <li>약 250 MB를 넘는 파일은 브라우저 메모리를 보호하기 위해 디코딩하지 않습니다. 헤더와 태그 정보는 그대로 표시됩니다.</li>
+            <li>어떤 코덱을 디코딩할 수 있는지는 브라우저에 따라 다릅니다. 디코딩에 실패해도 헤더에서 읽을 수 있는 정보는 카드에 표시됩니다.</li>
+            <li>FLAC·OGG·M4A는 기본 헤더 필드만 읽으며, 알 수 없는 항목은 확인 불가로 남습니다.</li>
+            <li>컷오프 추정과 클리핑 수치는 참고 지표일 뿐 증거가 아닙니다. 어떤 인코더나 원본을 썼는지는 알려주지 못합니다.</li>
+            <li>손상되거나 잘린 파일은 구조가 끊긴 지점에서 경고와 함께 표시되며, 일부는 아예 읽지 못할 수 있습니다.</li>
+          </ul>
+
+          <h2>자주 묻는 질문</h2>
+          <dl class="faq">
+            <dt>내 오디오가 어딘가로 업로드되나요?</dt>
+            <dd>아니요. 파일은 내 브라우저가 직접 읽고 디코딩하며 차트도 로컬에서 그려집니다. 오디오 데이터는 SunoDown이나 제3자에게 전송되지 않습니다.</dd>
+            <dt>WAV가 MP3에서 만들어졌는지 알 수 있나요?</dt>
+            <dd>단서는 얻을 수 있습니다. 스펙트럼의 고주파 영역에 급격한 컷오프가 있다면 오디오가 어느 시점에 손실 인코더를 거쳤을 가능성이 있습니다. 다만 원래 고주파가 적은 녹음도 있고 고주파를 유지하는 손실 인코딩도 있어서 증명은 할 수 없습니다.</dd>
+            <dt>일부 항목이 왜 확인 불가로 나오나요?</dt>
+            <dd>파일이 실제로 기록해 둔 값이나 디코딩된 오디오에서 측정할 수 있는 값만 보여주기 때문입니다. 항목이 없거나 기본 수준으로만 읽는 포맷이면 추측하지 않고 그대로 알려줍니다.</dd>
+            <dt>MP3 재생 시간이 왜 추정으로 표시되나요?</dt>
+            <dd>Xing, Info, VBRI 헤더가 없으면 프레임 수를 알 수 없어서 파일 크기와 첫 프레임의 비트레이트로 길이를 계산합니다. CBR 파일에는 정확하고 VBR 파일에는 근사값입니다.</dd>
+            <dt>여기서 태그 편집이나 파일명 변경도 되나요?</dt>
+            <dd>아직은 안 됩니다. 이 페이지는 메타데이터 보기 전용으로 ID3와 WAV INFO 태그를 읽어서 보여줄 뿐 파일을 바꾸지 않습니다.</dd>
+          </dl>
+
+          <h2>관련 도구와 가이드</h2>
+          <ul class="related">
+            <li><a href="/ko/tools/audio-compare">오디오 비교: MP3와 WAV를 나란히 보기</a></li>
+            <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: 어떤 포맷으로 받을까</a></li>
+            <li><a href="/ko/guide/how-to-download-suno-playlist">Suno 플레이리스트 다운로드 방법</a></li>
+            <li><a href="/ko/tools">오디오 도구 모음 전체 보기</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">홈</a> ·
+          <a href="/about">소개</a> ·
+          <a href="/ko/contact">문의</a> ·
+          <a href="/ko/faq">FAQ</a> ·
+          <a href="/ko/tools">도구</a> ·
+          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
+          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
+          <a href="/privacy">개인정보</a> ·
+          <a href="/terms">이용약관</a>
+        </p>
+        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+      </div>
+    </footer>
+    <script src="/tools/audio-tools.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>メタデータエディター — MP3 ID3・WAVタグ編集とファイル名一括変更 | SunoDown</title>
+    <meta name="description" content="MP3・WAVのタグをブラウザーで無料編集。複数ファイルのタイトル・アーティスト・アルバム・年・ジャンル・トラック・コメント・カバー画像をまとめて確認・修正し、パターンでファイル名を一括変更、変更前後をプレビューできます。ファイルはアップロードされません。" />
+    <link rel="canonical" href="https://suno-down.com/ja/tools/metadata-editor" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/metadata-editor" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/metadata-editor" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/metadata-editor" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/metadata-editor" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="メタデータエディター — MP3 ID3・WAVタグ編集、ファイル名一括変更" />
+    <meta property="og:description" content="複数の MP3(ID3v2.3)・WAV(INFO)ファイルのタグをまとめて確認・編集し、ファイル名を一括変更。処理はすべてブラウザー内で行われます。" />
+    <meta property="og:url" content="https://suno-down.com/ja/tools/metadata-editor" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-metadata-editor.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown メタデータエディター — ブラウザーで MP3・WAV のタグを編集" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="メタデータエディター — MP3 ID3・WAVタグ編集、ファイル名一括変更" />
+    <meta name="twitter:description" content="MP3・WAVのタグ編集とファイル名の一括変更。保存前にプレビュー、アップロードなし。" />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-metadata-editor.png" />
+    <meta name="twitter:image:alt" content="SunoDown メタデータエディター — ブラウザーで MP3・WAV のタグを編集" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "メタデータエディター",
+      "url": "https://suno-down.com/ja/tools/metadata-editor",
+      "description": "MP3(ID3v2.3)と WAV(RIFF INFO)のメタデータをブラウザー上でまとめて確認・編集し、パターンでファイル名を変更、変更前後をプレビューできるツールです。ファイルはローカルで処理され、アップロードされません。",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ツール",
+          "item": "https://suno-down.com/ja/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "メタデータエディター",
+          "item": "https://suno-down.com/ja/tools/metadata-editor"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+    
+      .wrap { max-width: 1100px; }
+      .prose { max-width: 820px; }
+      th { text-align: left; }
+      .nowrap { white-space: nowrap; }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="サイトメニュー"><a href="/ja/tools" aria-current="true">ツール</a><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+            <nav class="lang-switch" aria-label="言語選択">
+              <a href="/tools/metadata-editor" hreflang="en">EN</a>
+              <a href="/ko/tools/metadata-editor" hreflang="ko">한국어</a>
+              <a href="/ja/tools/metadata-editor" class="current" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <div class="prose">
+            <h1>MP3・WAV メタデータエディター</h1>
+            <p class="lede">MP3 または WAV ファイルを複数追加すると、含まれているタグが表で表示されます。1 つの画面で修正し、パターンでファイル名を変え、変更前後を確認してから編集後のコピーをダウンロードできます。処理はすべてこのブラウザータブ内で行われ、音声ファイルはアップロードされません。</p>
+            <p class="meta">更新: 2026-12-07 · 対応形式: MP3(ID3v2.3)、WAV(RIFF INFO) · 無料・アカウント不要</p>
+          </div>
+
+          <div id="me-root"></div>
+          <noscript><p class="note">このツールには JavaScript が必要です。処理はすべてブラウザー内で行われ、ファイルはアップロードされません。</p></noscript>
+
+          <div class="prose">
+          <h2 id="how">使い方</h2>
+          <ol>
+            <li><strong>ファイルを追加。</strong>上のボックスに MP3 または WAV ファイルをドロップするか、クリックして選択します。ファイルごとに、読み取ったタグとともに 1 行で表示されます。有効な MP3/WAV でないファイルはメッセージ付きで拒否され、残りは引き続き読み込まれます。</li>
+            <li><strong>編集。</strong>セルを直接書き換えます。<em>すべてのファイルに一括適用</em>パネルでは、1 つの値(アーティスト、アルバム、アルバムアーティスト、年、ジャンル、コメント)やカバー画像を全ファイルにコピーできます。<em>一覧の順に番号を付ける</em>は現在の並び順でトラック番号を入れるので、先に矢印ボタンで順序を整えてください。</li>
+            <li><strong>名前の変更(任意)。</strong><code>{nn} - {artist} - {title}</code> のようなファイル名パターンを入力すると、全ファイルの元の名前と新しい名前が表で表示されます。名前をそのままにするなら <code>{orig}</code> のままにします。</li>
+            <li><strong>プレビューを確認。</strong><em>変更前 / 変更後のプレビュー</em>には、ファイルごとに変わる項目だけが表示され、引き継げないタグフレームなどの警告も出ます。</li>
+            <li><strong>ダウンロード。</strong>ファイルごとのボタンで 1 つずつ、またはまとめて ZIP 1 つで保存できます。元のファイルには手を加えません。Web ページはディスク上のファイルを変更できないため、エディターは常に新しいコピーを作ります。</li>
+          </ol>
+
+          <h2 id="tags">ID3v2 と RIFF INFO タグとは</h2>
+          <p>音声ファイルには、音そのものと、それを説明する小さなテキストや画像のブロックが入っています。この説明情報をメタデータ、またはタグと呼び、保存方法はファイル形式によって異なります。</p>
+          <h3>MP3: ID3v2</h3>
+          <p>MP3 ファイルはオーディオフレームの連なりです。タグは最初のオーディオフレームの前に置かれる <strong>ID3v2</strong> ブロックに保存されます。ブロックはフレームのリストで、各フレームに 4 文字の ID があります(タイトルは <code>TIT2</code>、アーティストは <code>TPE1</code>、添付画像は <code>APIC</code> など)。古いファイルでは、末尾に固定長 128 バイトの <strong>ID3v1</strong> ブロックがある場合があり、フィールドが短くカバー画像は入りません。ID3v2 にはバージョン 2.2、2.3、2.4 があり、文字エンコーディングや日付の保存方法などが異なります。</p>
+          <h3>WAV: RIFF INFO</h3>
+          <p>WAV ファイルはチャンクで構成された RIFF コンテナーです。音声は <code>data</code> チャンクに、形式情報は <code>fmt </code> チャンクに入っています。テキストタグは通常、<code>INFO</code> タイプの <code>LIST</code> チャンクに、<code>INAM</code>(タイトル)や <code>IART</code>(アーティスト)といった 4 文字のフィールドとして保存されます。INFO には画像やアルバムアーティストの標準フィールドがなく、INFO を無視するプログラムもあります。</p>
+
+          <h2 id="fields">対応している項目</h2>
+          <div class="compare-wrap">
+            <table class="compare" style="min-width:620px">
+              <thead><tr><th>項目</th><th>MP3(ID3v2.3 フレーム)</th><th>WAV(INFO フィールド)</th><th>備考</th></tr></thead>
+              <tbody>
+                <tr><td>タイトル</td><td><code>TIT2</code></td><td><code>INAM</code></td><td></td></tr>
+                <tr><td>アーティスト</td><td><code>TPE1</code></td><td><code>IART</code></td><td></td></tr>
+                <tr><td>アルバム</td><td><code>TALB</code></td><td><code>IPRD</code></td><td></td></tr>
+                <tr><td>アルバムアーティスト</td><td><code>TPE2</code></td><td>非対応</td><td>WAV INFO に標準フィールドがありません</td></tr>
+                <tr><td>年 / 日付</td><td><code>TYER</code>、完全な日付は <code>TDAT</code> を追加</td><td><code>ICRD</code></td><td><code>YYYY</code> または <code>YYYY-MM-DD</code> で入力。時刻は書き込みません</td></tr>
+                <tr><td>ジャンル</td><td><code>TCON</code></td><td><code>IGNR</code></td><td>自由テキストとして書き込み</td></tr>
+                <tr><td>トラック</td><td><code>TRCK</code></td><td><code>ITRK</code></td><td><code>N</code> または <code>N/合計</code></td></tr>
+                <tr><td>コメント</td><td><code>COMM</code>(言語コードはページの言語に応じて eng、kor、jpn)</td><td><code>ICMT</code></td><td></td></tr>
+                <tr><td>カバー画像</td><td><code>APIC</code>、タイプ 3(フロントカバー)、JPEG または PNG</td><td>非対応</td><td>下記の制限事項を参照</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>純粋な ASCII のテキストは ISO-8859-1 で、それ以外の文字(韓国語、日本語、アクセント付き文字、記号)は ID3v2.3 が Unicode 用に定めている BOM 付き UTF-16 で保存します。WAV のテキストは UTF-8 で書き込み、NUL で終端します。WAV INFO の仕様は ASCII を前提としているため、WAV の非 ASCII テキストは、プログラムによって最も文字化けしやすい部分です。</p>
+
+          <h2 id="players">タグが表示される場所</h2>
+          <p>多くのデスクトップ音楽プレーヤー、ライブラリ管理ソフト、スマートフォンの音楽アプリは、MP3 の ID3v2.3 テキストフレームとフロントカバー画像を読み取るため、編集したファイルをライブラリに追加すると、通常はタイトル・アーティスト・アルバム・カバーが表示されます。これは一般的な動作であって保証ではありません。プログラムによって異なり、最初に読んだ内容をキャッシュするものや、編集したブロックとは別のタグブロックを優先するものもあります。プレーヤーが古い値を表示し続ける場合は、ライブラリからファイルを削除して追加し直すか、別のプレーヤーでファイル自体が正しいか確認してください。</p>
+          <p>WAV のタグ対応ははるかにまちまちです。INFO フィールドを表示する音声編集ソフトやファイルマネージャーもありますが、多くのプレーヤーは無視し、<code>id3 </code> チャンクを代わりに読むものもあります。WAV のタグは、すべてのプレーヤーに表示される情報というより、アーカイブや編集ソフト向けと考えてください。WAV にすでに <code>id3 </code> チャンクがある場合、エディターはそれを変更せず残し、その旨を表示します。</p>
+
+          <h2 id="rename">ファイル名パターン</h2>
+          <p>パターンは、波かっこのトークンを含むプレーンテキストです。各トークンは、編集後の各ファイルの値に置き換えられます。</p>
+          <div class="compare-wrap">
+            <table class="compare" style="min-width:520px">
+              <thead><tr><th>トークン</th><th>置き換わる内容</th></tr></thead>
+              <tbody>
+                <tr><td><code>{n}</code></td><td>一覧での位置(1 から)</td></tr>
+                <tr><td><code>{nn}</code></td><td>2 桁以上にゼロ埋めした位置(01、02、&hellip;)</td></tr>
+                <tr><td><code>{title}</code>、<code>{artist}</code>、<code>{album}</code>、<code>{year}</code></td><td>その列の値</td></tr>
+                <tr><td><code>{orig}</code></td><td>拡張子を除いた元のファイル名</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>例: アーティストが <em>Nova</em>、タイトルが <em>Night Drive</em> の 3 番目のファイルに <code>{nn} - {artist} - {title}</code> を使うと、<code>03 - Nova - Night Drive.mp3</code> になります。拡張子(.mp3 または .wav)は元のファイルのものが維持されます。</p>
+          <ul>
+            <li>一般的な環境でファイル名に使えない文字(<code>\ / : * ? " &lt; &gt; |</code> と制御文字)は <code>_</code> に置き換えられます。前後の空白と末尾のピリオドは取り除かれ、<code>CON</code> などの Windows の予約名には先頭にアンダースコアが付きます。</li>
+            <li>2 つのファイルの新しい名前が同じになる場合(大文字小文字を区別せず比較)、後のほうに <code>(2)</code>、<code>(3)</code> などが付き、プレビューで示されます。</li>
+            <li><code>{genre}</code> のような未知のトークンは文字のまま残り、警告が表示されます。値が空のトークンは空文字に置き換わり、警告が表示されます。名前全体が空になる場合は元の名前を使います。</li>
+          </ul>
+
+          <h2 id="safe">エディターがファイルに行うこと</h2>
+          <h3>MP3</h3>
+          <ul>
+            <li>オーディオの前に新しい ID3v2.3 タグを書き込みます。その後ろのオーディオフレームはバイト単位でそのままコピーされ、再エンコードは行いません。</li>
+            <li>既存の ID3v2 タグ(2.2、2.3、2.4、2.4 のフッターを含む)は置き換えられ、末尾の ID3v1 タグは削除されます。APE タグなど、その他の末尾データには手を触れません。</li>
+            <li>エディターが扱わないフレームは保持されます。ID3v2.3 のファイルではそのままコピーし、2.4 や 2.2 のファイルではテキスト・コメント・URL・画像のフレームを 2.3 形式に変換し、一部のバイナリフレームはそのままコピーします。安全に変換できないフレーム(例: <code>TSOP</code> のソート名、<code>RVA2</code>、圧縮または暗号化されたフレーム)は削除され、保存前にプレビューでその ID が表示されます。</li>
+            <li>複数の値(例: 2.4 タグの 2 人のアーティスト)は、ID3v2.3 が使う区切り文字 <code>/</code> でつなぎます。</li>
+          </ul>
+          <h3>WAV</h3>
+          <ul>
+            <li><code>LIST</code>/<code>INFO</code> チャンクを新規に書き込むか置き換えます。エディターが扱わない INFO フィールド(例: <code>ICOP</code>)は保持されます。他のチャンクはバイト単位でそのまま残し、RIFF サイズのみ更新し、音声データには触れません。</li>
+            <li>すでに INFO チャンクがある場合はその位置で置き換え、ない場合は既存のチャンクの後ろに追加します。</li>
+            <li>カバー画像は書き込みません。WAV には広くサポートされた画像の保存場所がありません。WAV の中に ID3 ブロックを入れるツールもありますが対応がまちまちなため、エディターは追加しません。</li>
+          </ul>
+          <p>開発中に、編集した MP3・WAV のテストファイルをエディター自身のパーサーと <code>ffprobe</code> で読み直し、出力ファイルをデコードした音声が入力と一致することを比較しました。すべてのプレーヤー、カーオーディオ、タグ編集ソフトで試したわけではないため、ライブラリ全体を編集する前に、まず 1 ファイルを普段使っているプレーヤーで確認してください。</p>
+
+          <h2 id="limits">制限事項</h2>
+          <ul>
+            <li>対応は MP3 と PCM WAV のみです。FLAC、M4A/AAC、OGG などは拒否されます。RF64/BW64 の WAV には対応していません。</li>
+            <li>古いソフトウェアや機器との互換性のため、MP3 のタグは常に 2.4 ではなく ID3v2.3 で書き込みます。</li>
+            <li>WAV: アルバムアーティストとカバー画像は扱えません。WAV のテキストは UTF-8 で、プログラムによっては正しく表示されない場合があります。</li>
+            <li>カバー画像は JPEG または PNG ファイルのみで、他の画像形式は拒否されます。編集するのはフロントカバーのみで、他の埋め込み画像は保持されます。</li>
+            <li>ファイルはメモリー上で処理されるため、1 ファイル 300 MB までに制限されます。非常に大きなバッチや ZIP は、メモリーの少ない端末では遅くなったり失敗したりすることがあります。音声は圧縮してもあまり小さくならないため、ZIP は無圧縮で保存します。</li>
+            <li>時刻を含む ID3 の日付(2.4 の <code>TDRC</code>)は日付までに縮められます。上記以外のタグは編集対象として表示されません。</li>
+          </ul>
+
+          <h2 id="privacy">プライバシー</h2>
+          <p>ファイルはブラウザーの File API で読み込まれ、このページの JavaScript で処理されます。SunoDown やその他のサーバーにはアップロードされず、ファイル名やタグも送信されません。アクセス解析が有効な場合、保存時に記録されるのは、ファイル数と形式(MP3、WAV、混在)の匿名の集計のみです。<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
+
+          <h2>よくある質問</h2>
+          <dl class="faq">
+            <dt>タグを編集すると音質や音は変わりますか?</dt>
+            <dd>いいえ。MP3 ではオーディオフレームをバイト単位でコピーし、WAV では <code>data</code> チャンクをそのままコピーします。変わるのはタグのデータと、WAV の場合はコンテナーのサイズ情報だけです。</dd>
+
+            <dt>プレーヤーに古いタイトルやカバーが表示され続けます。なぜですか?</dt>
+            <dd>プレーヤーやライブラリ管理ソフトはタグや画像をキャッシュすることが多く、同じ名前・同じ場所のファイルを再読み込みしないことがあります。ライブラリから古いファイルを削除して、編集後のコピーを追加し直してください。また、エディターは元のファイルを上書きしないので、編集後のコピーを再生しているかも確認してください。</dd>
+
+            <dt>WAV ファイルにカバー画像を入れられないのはなぜですか?</dt>
+            <dd>RIFF INFO には画像のフィールドがなく、WAV の中に ID3 ブロックを入れる回避策は一部のソフトウェアでしか対応していません。多くのプログラムが無視するデータを書き込むより、エディターは WAV のカバーを扱わない方針にしています。埋め込み画像が必要な場合は MP3 をお使いください。</dd>
+
+            <dt>なぜ ID3v2.4 ではなく 2.3 なのですか?</dt>
+            <dd>2.3 は非常に幅広いソフトウェアや機器で理解される一方、古いプログラムの中には 2.4 を正しく読めないものがあります。どちらも Unicode のテキストを保持できるため、この程度のタグには 2.3 のほうが安全です。</dd>
+
+            <dt>ディスク上のファイル名は変わりますか?</dt>
+            <dd>いいえ。ブラウザーはディスク上のファイルの名前を変更したり編集したりできません。新しい名前はダウンロードされるコピーにだけ使われ、元のファイルはそのままです。</dd>
+          </dl>
+
+          <h2>関連リンク</h2>
+          <ul>
+            <li><a href="/ja/tools/audio-analyzer">オーディオ分析 — 形式・ビットレート・サンプルレートを確認</a></li>
+            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — どちらの形式でダウンロードすべき?</a></li>
+            <li><a href="/ja/tools">SunoDown のツール一覧</a></li>
+            <li><a href="/">SunoDown — Suno プレイリストをダウンロード</a></li>
+          </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">ホーム</a> ·
+          <a href="/about">サイトについて</a> ·
+          <a href="/ja/contact">お問い合わせ</a> ·
+          <a href="/ja/faq">FAQ</a> ·
+          <a href="/ja/tools">ツール</a> ·
+          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
+          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
+          <a href="/privacy">プライバシー</a> ·
+          <a href="/terms">利用規約</a>
+        </p>
+        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+      </div>
+    </footer>
+    <script src="/tools/metadata-editor.js" defer></script>
+  </body>
+</html>

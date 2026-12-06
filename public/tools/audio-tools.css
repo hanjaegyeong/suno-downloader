@@ -1,0 +1,55 @@
+/* Audio Toolkit UI (loaded by /tools/audio-analyzer and /tools/audio-compare) */
+.at-tool { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 20px 0 8px; }
+.at-privacy { font-size: 13px; color: var(--text-mute); margin: 0 0 14px; }
+.at-privacy strong { color: var(--acc2); }
+.at-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.at-drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  border: 2px dashed var(--acc3); border-radius: 12px; padding: 28px 16px; cursor: pointer; position: relative;
+  background: rgba(139, 92, 246, 0.06); color: var(--text-soft); font-size: 14px;
+}
+.at-drop strong { color: #fff; font-size: 16px; }
+.at-drop:hover, .at-drop.is-over, .at-drop:focus-visible { border-color: var(--acc2); background: rgba(34, 211, 238, 0.08); outline: none; }
+.at-results { margin-top: 16px; display: grid; gap: 16px; }
+.at-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+.at-card.at-busy { color: var(--text-mute); font-size: 14px; }
+.at-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.at-card h3 { margin: 0; color: #fff; font-size: 1.05rem; word-break: break-all; }
+.at-card h4 { margin: 18px 0 6px; font-size: 0.95rem; color: var(--acc1); }
+.at-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-btn {
+  background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.at-btn:hover { border-color: var(--acc2); color: var(--acc2); }
+.at-btn-ghost { color: var(--text-mute); }
+.at-kv { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; margin: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.at-kv dt, .at-kv dd { margin: 0; padding: 7px 10px; font-size: 13px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.at-kv dt { color: var(--text-mute); background: var(--bg-card); }
+.at-kv dd { color: var(--text-soft); font-family: 'DM Mono', monospace; }
+.at-kv dt:last-of-type, .at-kv dd:last-of-type { border-bottom: 0; }
+@media (max-width: 560px) { .at-kv { grid-template-columns: 1fr; } .at-kv dt { border-bottom: 0; padding-bottom: 0; } }
+.at-canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+.at-cover { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; font-size: 13px; color: var(--text-mute); }
+.at-cover img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+.at-note { font-size: 12.5px; color: var(--text-mute); margin: 8px 0 0; }
+.at-err { color: #f87171; font-size: 14px; }
+.at-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .at-slots { grid-template-columns: 1fr; } }
+.at-slot h3 { margin: 0 0 8px; color: #fff; font-size: 1rem; }
+.at-slot-status { font-size: 13px; color: var(--text-mute); margin-top: 8px; overflow-wrap: anywhere; min-height: 1.4em; }
+.at-compare-out { margin-top: 18px; }
+.at-compare-out h4 { margin: 20px 0 8px; font-size: 0.95rem; color: var(--acc1); }
+.at-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+.at-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; background: var(--bg); }
+.at-table th, .at-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.at-table thead th { background: rgba(139, 92, 246, 0.08); color: #fff; }
+.at-table tbody th { color: var(--text-mute); font-weight: 600; width: 22%; }
+.at-table td { color: var(--text-soft); }
+.at-table tr:last-child th, .at-table tr:last-child td { border-bottom: 0; }
+.at-legend { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-soft); margin: 8px 0 4px; }
+.at-legend i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; margin-left: 8px; }
+.at-legend i:first-child { margin-left: 0; }
+.at-interp { margin-top: 18px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--acc2); border-radius: 10px; padding: 6px 18px 14px; }
+.at-interp ul { margin: 6px 0; line-height: 1.7; }
+.at-interp li { font-size: 14px; }

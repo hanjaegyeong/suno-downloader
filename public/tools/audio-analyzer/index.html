@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>Audio Analyzer: Check MP3 and WAV Bitrate, Sample Rate, Metadata and Spectrum | SunoDown</title>
+    <meta name="description" content="Free in-browser audio analyzer. Drop MP3 or WAV files to see bitrate, sample rate, bit depth, exact duration, ID3 tags, cover art, peak and RMS levels, waveform and spectrum. No upload." />
+    <link rel="canonical" href="https://suno-down.com/tools/audio-analyzer" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-analyzer" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/audio-analyzer" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/audio-analyzer" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/audio-analyzer" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Audio Analyzer: Bitrate, Sample Rate, Tags and Spectrum" />
+    <meta property="og:description" content="Analyze MP3, WAV, FLAC, OGG and M4A files in your browser. Nothing is uploaded." />
+    <meta property="og:url" content="https://suno-down.com/tools/audio-analyzer" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-audio-analyzer.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown Audio Analyzer: bitrate, sample rate, metadata, waveform and spectrum of your audio files" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Audio Analyzer: Bitrate, Sample Rate, Tags and Spectrum" />
+    <meta name="twitter:description" content="Analyze MP3, WAV, FLAC, OGG and M4A files in your browser. Nothing is uploaded." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-audio-analyzer.png" />
+    <meta name="twitter:image:alt" content="SunoDown Audio Analyzer: bitrate, sample rate, metadata, waveform and spectrum of your audio files" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SunoDown Audio Analyzer",
+  "description": "A free browser-based tool that reads audio file headers and tags and analyzes decoded audio: format, bitrate, sample rate, bit depth, duration, metadata, peak and RMS levels, waveform and spectrum. Files are processed locally and never uploaded.",
+  "url": "https://suno-down.com/tools/audio-analyzer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my audio uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is read and decoded by your own browser and the charts are drawn locally. No audio data is sent to SunoDown or any third party."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the analyzer tell if a WAV was made from an MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can show hints. If the spectrum has a sharp cutoff in the high frequencies, the audio may have passed through a lossy encoder at some point. It cannot prove it, because some recordings are naturally limited in high frequencies and some lossy encodes keep them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it say Not available for some fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool only shows values that the file actually states or that it can measure from the decoded audio. When a field is missing or the format is only read at a basic level, it says so instead of guessing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the MP3 duration marked as estimated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Without a Xing, Info or VBRI header there is no frame count, so the length is calculated from the file size and the bitrate of the first frame. That is accurate for constant-bitrate files and approximate for variable-bitrate ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit tags or rename files here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not at the moment. This page is a metadata viewer: it reads ID3 and WAV INFO tags and shows them, but it never changes your files."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://suno-down.com/tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Audio Analyzer",
+      "item": "https://suno-down.com/tools/audio-analyzer"
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
+      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
+      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
+      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      .tool-card h2 a { color: #fff; text-decoration: none; }
+      .tool-card h2 a:hover { color: var(--acc2); }
+      .tool-card p { margin: 0 0 10px; }
+      .tool-card .go { font-weight: 700; font-size: 14px; }
+      .related li { line-height: 1.6; }
+    </style>
+    <link rel="stylesheet" href="/tools/audio-tools.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="Site"><a href="/tools" aria-current="true">Tools</a><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="lang-switch" aria-label="Language">
+              <a href="/tools/audio-analyzer" class="current" hreflang="en">EN</a>
+              <a href="/ko/tools/audio-analyzer" hreflang="ko">한국어</a>
+              <a href="/ja/tools/audio-analyzer" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>Audio Analyzer</h1>
+          <p class="lede">Drop a music file and see what is actually inside it: container, bitrate, sample rate, bit depth, exact duration, embedded tags and cover art, loudness, clipping, waveform and an averaged spectrum. It is built for checking Suno downloads, but works with any audio file.</p>
+          <p class="meta">Updated: 2026-12-07</p>
+
+          <section class="at-tool" aria-label="Audio Analyzer">
+            <p class="at-privacy"><strong>Privacy:</strong> your audio files never leave your browser. Everything is analyzed locally on your device. Nothing is uploaded, stored or logged.</p>
+            <div id="at-app" data-mode="analyzer"></div>
+            <noscript><p class="at-err">This tool needs JavaScript. Please enable it and reload the page.</p></noscript>
+          </section>
+
+          <h2>How to use it</h2>
+          <ol>
+            <li>Drag one or more files onto the box above, or tap it to pick files. On a phone, choose them from your Files app or music library.</li>
+            <li>Each file gets its own result card. Header details such as format and tags appear first; the decoded analysis follows once the browser has finished decoding.</li>
+            <li>Scroll the card for the waveform and the spectrum. The dashed line on the spectrum, if present, marks the estimated high-frequency cutoff.</li>
+            <li>Use <em>Copy report</em> for a plain-text summary you can paste into a note or a bug report, or <em>Download JSON</em> to keep the full result.</li>
+          </ol>
+
+          <h2>What each value means</h2>
+          <h3>Container and format</h3>
+          <p>The container is detected from the first bytes of the file, not from its extension, so a renamed file is still identified correctly. WAV and MP3 are read in depth. FLAC, OGG and M4A show basic header information. Anything the file does not state is shown as &ldquo;Not available&rdquo; instead of being guessed.</p>
+          <h3>Sample rate and bit depth</h3>
+          <p>Sample rate is how many samples per second describe the sound; 44,100 Hz and 48,000 Hz are the most common. Bit depth is how finely each sample is stored and applies to PCM formats such as WAV: 16-bit gives a theoretical dynamic range of about 96 dB, 24-bit about 144 dB. An MP3 has no fixed bit depth because it stores compressed frequency data.</p>
+          <h3>Bitrate, CBR and VBR</h3>
+          <p>For MP3 the bitrate is the data rate of the compressed stream. CBR files use the same rate for every frame. VBR files change it from frame to frame, so the analyzer shows an average, taken from the Xing/Info or VBRI header when it exists. A WAV has a fixed data rate of sample rate &times; channels &times; bytes per sample, for example 1,411 kbps for 16-bit stereo at 44.1 kHz.</p>
+          <h3>Duration: exact or estimated</h3>
+          <p>WAV duration is exact: the size of the data chunk divided by the bytes per second. For MP3 the analyzer uses the frame count from a Xing/Info header when it is present and compensates for encoder delay and padding when the encoder wrote them. If there is no such header it estimates the length from file size and bitrate and labels it <em>estimated</em>, which is only accurate for constant-bitrate files.</p>
+          <h3>Peak, RMS, clipping and DC offset</h3>
+          <p>Peak is the highest absolute sample value in dBFS, where 0 dBFS is digital full scale. RMS is the average level and is closer to perceived loudness than peak. The clipping figure counts samples at or within about 0.01 dB of full scale; a large count can indicate clipping, though a single loud peak is not necessarily a problem. Decoded lossy audio can slightly overshoot 0 dBFS, so a small positive peak is possible. DC offset is the average sample value; a value far from zero wastes headroom.</p>
+          <h3>Waveform and spectrum</h3>
+          <p>The waveform shows the minimum and maximum of the channel mix for each pixel column, so you can spot silence, abrupt endings and heavy compression at a glance. The spectrum is an average of many short windows spread across the whole file (a 4096 or 8192 point FFT with a Hann window), drawn on a logarithmic frequency axis in dBFS.</p>
+          <h3>Estimated high-frequency cutoff</h3>
+          <p>Lossy encoders usually remove content above a certain frequency. The analyzer looks for a steep drop in the averaged spectrum above 8 kHz and reports where it happens. This is a heuristic estimate, not a measurement of how the file was made: some sources are naturally dark, and some encoders roll off gently, in which case the field says that no sharp cutoff was found.</p>
+
+          <h2>Reading the results</h2>
+          <ul>
+            <li><strong>A WAV that cuts off near 16 to 20 kHz</strong> may have been produced from a lossy file. Converting an MP3 to WAV makes a much larger file, but it cannot bring back the high frequencies the MP3 encoder discarded.</li>
+            <li><strong>A large file is not proof of quality.</strong> Uncompressed PCM is big by nature. What counts is where the audio came from.</li>
+            <li><strong>Same song, different peak or RMS</strong> between an MP3 and a WAV is normal, because lossy encoding changes sample values slightly.</li>
+            <li><strong>The decoding sample rate</strong> is shown on each card. Browsers resample audio to the rate of their audio context, so the tool creates the context at the file's own rate when it can. If the browser refuses, the card tells you which rate was used.</li>
+          </ul>
+
+          <h2>Metadata viewer</h2>
+          <p>The same card lists the tags stored in the file. For MP3 these are ID3v2 frames (version 2.3 and 2.4 with syncsafe sizes, and the text encodings ISO-8859-1, UTF-16 and UTF-8) such as title, artist, album, year, genre, comment, encoder settings, custom TXXX fields, web links and cover art, plus a legacy ID3v1 block at the end of the file if there is one. For WAV it lists the LIST/INFO entries such as title, artist, comment and software. This is a viewer only: it does not edit or write tags, and your original file is never modified.</p>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li>Files over about 250 MB are not decoded, to protect your browser's memory. The header and tag information is still shown.</li>
+            <li>Which codecs can be decoded depends on your browser. If decoding fails, the card still shows what could be read from the header.</li>
+            <li>For FLAC, OGG and M4A only basic header fields are read, and unknown fields stay marked as not available.</li>
+            <li>The cutoff estimate and the clipping count are indicators, not proof. They cannot tell you which encoder or source was used.</li>
+            <li>Corrupt or truncated files are reported with a warning where the structure is cut short; some may not be readable at all.</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Is my audio uploaded anywhere?</dt>
+            <dd>No. The file is read and decoded by your own browser and the charts are drawn locally. No audio data is sent to SunoDown or any third party.</dd>
+            <dt>Can the analyzer tell if a WAV was made from an MP3?</dt>
+            <dd>It can show hints. If the spectrum has a sharp cutoff in the high frequencies, the audio may have passed through a lossy encoder at some point. It cannot prove it, because some recordings are naturally limited in high frequencies and some lossy encodes keep them.</dd>
+            <dt>Why does it say Not available for some fields?</dt>
+            <dd>The tool only shows values that the file actually states or that it can measure from the decoded audio. When a field is missing or the format is only read at a basic level, it says so instead of guessing.</dd>
+            <dt>Why is the MP3 duration marked as estimated?</dt>
+            <dd>Without a Xing, Info or VBRI header there is no frame count, so the length is calculated from the file size and the bitrate of the first frame. That is accurate for constant-bitrate files and approximate for variable-bitrate ones.</dd>
+            <dt>Can I edit tags or rename files here?</dt>
+            <dd>Not at the moment. This page is a metadata viewer: it reads ID3 and WAV INFO tags and shows them, but it never changes your files.</dd>
+          </dl>
+
+          <h2>Related tools and guides</h2>
+          <ul class="related">
+            <li><a href="/tools/audio-compare">Audio Compare: put an MP3 and a WAV side by side</a></li>
+            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which format to download</a></li>
+            <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist</a></li>
+            <li><a href="/tools">All Audio Toolkit tools</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">Home</a> ·
+          <a href="/about">About</a> ·
+          <a href="/contact">Contact</a> ·
+          <a href="/faq">FAQ</a> ·
+          <a href="/tools">Tools</a> ·
+          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
+          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
+          <a href="/privacy">Privacy</a> ·
+          <a href="/terms">Terms</a>
+        </p>
+        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+      </div>
+    </footer>
+    <script src="/tools/audio-tools.js" defer></script>
+  </body>
+</html>
