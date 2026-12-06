@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>Suno 다운로드·음원 파일 문제 해결 — 플레이리스트·ZIP·WAV·태그 | SunoDown 가이드</title>
+    <meta name="description" content="Suno 다운로드 문제 해결: 플레이리스트가 안 불러와질 때, ZIP에서 곡이 빠질 때, WAV 변환이 느릴 때, Pro 세션 만료, ZIP이 안 열릴 때, 재생 시간 오류, 깨진 태그, WAV 커버 없음." />
+    <link rel="canonical" href="https://suno-down.com/ko/guide/audio-file-troubleshooting" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-file-troubleshooting" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/audio-file-troubleshooting" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/audio-file-troubleshooting" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/audio-file-troubleshooting" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Suno 다운로드·음원 파일 문제 해결" />
+    <meta property="og:description" content="플레이리스트 불러오기, ZIP, WAV, Pro 세션, 음원 파일 문제를 증상·원인·해결 순서로 정리했습니다." />
+    <meta property="og:url" content="https://suno-down.com/ko/guide/audio-file-troubleshooting" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/ko-guide-audio-file-troubleshooting.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Suno 다운로드·음원 파일 문제 해결 — 증상, 원인, 해결 순서" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Suno 다운로드·음원 파일 문제 해결" />
+    <meta name="twitter:description" content="플레이리스트 불러오기 실패, ZIP 오류, WAV 지연, Pro 세션 만료, 재생 시간 오류, 깨진 태그 — 증상·원인·해결." />
+    <meta name="twitter:image" content="https://suno-down.com/og/ko-guide-audio-file-troubleshooting.png" />
+    <meta name="twitter:image:alt" content="Suno 다운로드·음원 파일 문제 해결 — 증상, 원인, 해결 순서" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Suno 다운로드·음원 파일 문제 해결",
+      "description": "Suno 플레이리스트 불러오기 오류, ZIP에서 빠진 곡, WAV 변환 지연, Pro 세션 만료, ZIP 크기·메모리 한계, MP3 재생 시간 오류, 깨진 태그, WAV 커버 없음, 클리핑, 손실 원본 의문을 증상·원인·해결 순서로 정리.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://suno-down.com/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://suno-down.com/ko/guide/audio-file-troubleshooting"
+      },
+      "image": "https://suno-down.com/og/ko-guide-audio-file-troubleshooting.png",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Suno AI"
+        },
+        {
+          "@type": "Thing",
+          "name": "문제 해결"
+        },
+        {
+          "@type": "Thing",
+          "name": "MP3"
+        },
+        {
+          "@type": "Thing",
+          "name": "WAV"
+        },
+        {
+          "@type": "Thing",
+          "name": "ID3 태그"
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "SunoDown이 링크가 올바르지 않다고 하는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "붙여 넣은 텍스트에서 UUID 형태의 ID(8-4-4-4-12 자리 16진수)를 찾고, 없으면 Suno에 요청하기 전에 멈춥니다. 브라우저 주소창에서 플레이리스트의 전체 주소나 ID만 복사하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "곡 하나나 비공개 플레이리스트도 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "바로는 안 됩니다. SunoDown은 링크로 접근 가능한 공개 플레이리스트를 불러오며, Pro 쿠키는 WAV 변환에만 쓰입니다. 곡 하나는 플레이리스트에 추가해 그 링크를 쓰고, 비공개 플레이리스트는 Suno에서 공개 범위를 먼저 바꾸세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ZIP에서 왜 일부 곡이 빠지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "곡마다 따로 받아 오기 때문에, 실패한 곡은 건너뛰고 집계한 뒤 나머지로 ZIP을 만듭니다. 그래서 번호가 비어 보일 수 있습니다. 빠진 곡은 개별로 받고, 모든 곡이 적힌 CSV 내보내기와 비교하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WAV는 왜 이렇게 오래 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WAV는 Suno 쪽 변환 작업으로 만들어지고, SunoDown은 준비될 때까지 확인하며 Suno가 요청을 제한하면 최대 30초까지 간격을 늘립니다. MP3는 바로 가져오기 때문에 더 빠릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "폰에서 ZIP이 끝나지 않습니다. 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ZIP은 브라우저 메모리에서 만들어지므로 큰 플레이리스트(특히 WAV)는 폰이 허용하는 양을 넘을 수 있습니다. MP3를 고르거나, 곡을 한 곡씩 받거나, 컴퓨터를 쓰세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MP3는 재생되는데 길이가 틀립니다. 파일이 깨진 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "꼭 그렇지는 않습니다. Xing/Info/VBRI 헤더가 없는 MP3는 플레이어가 파일 크기로 길이를 추정하는데, 가변 비트레이트에서는 부정확합니다. 오디오 분석기로 파일을 확인하고, 필요하면 재인코딩 없이 리먹스하세요."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://suno-down.com/ko/guide/audio-file-troubleshooting"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 14px 0; }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; color: var(--acc1); text-decoration: none; }
+      .logo-dot { color: var(--acc2); }
+      .pill { background: var(--acc3); color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; vertical-align: 2px; margin-left: 4px; }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 12px; letter-spacing: -0.01em; }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14px; background: var(--bg-card); }
+      table.compare th, table.compare td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+      table.compare th { background: rgba(139, 92, 246, 0.08); color: #fff; font-weight: 700; font-size: 13px; position: sticky; top: 0; }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 10px; padding: 18px 22px; margin: 18px 0 24px; }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc2); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
+      .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools">도구</a><a href="/ko/guide" aria-current="true">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+            <nav class="lang-switch" aria-label="언어 선택">
+              <a href="/guide/audio-file-troubleshooting" hreflang="en">EN</a>
+              <a href="/ko/guide/audio-file-troubleshooting" class="current" hreflang="ko">한국어</a>
+              <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>Suno 다운로드·음원 파일 문제 해결</h1>
+          <p class="lede">문제는 대체로 세 가지입니다. 플레이리스트가 불러와지지 않거나, 다운로드·ZIP이 중간에 실패하거나, 받은 파일이 플레이어에서 이상하게 동작하는 경우입니다. 아래 항목은 증상, 있을 법한 원인, 해결 순서로 정리했으며, 원인은 추측이 아니라 SunoDown이 실제로 동작하는 방식에 근거했습니다. 가능성일 뿐인 원인은 가능성이라고 표시했습니다.</p>
+          <p class="meta">업데이트: 2026-12-07 · 읽는 데 약 10분 · 범위: SunoDown의 다운로드 동작과 흔한 음원 파일 문제. 이 가이드를 위해 별도 측정을 하지는 않았으며, 수치는 앱 설정이나 계산에서 나온 것이고 Suno 쪽 동작은 가능성으로만 설명합니다.</p>
+
+
+          <div class="verdict">
+            <h2>내 문제 찾기</h2>
+            <ul>
+              <li><strong>불러오기:</strong> <a href="#invalid-link">&ldquo;올바른 URL 또는 ID&rdquo; 메시지</a> &middot; <a href="#single-song">플레이리스트가 아닌 곡 링크</a> &middot; <a href="#private">비공개 플레이리스트</a> &middot; <a href="#rate-limit">서버 오류 HTTP 429 / 5xx</a></li>
+              <li><strong>다운로드:</strong> <a href="#zip-partial">ZIP에서 곡이 빠짐</a> &middot; <a href="#wav-slow">WAV가 느리거나 시간 초과</a> &middot; <a href="#session">Pro 세션 만료</a> &middot; <a href="#zip-open">ZIP이 안 열림·너무 큼·폰에서 꺼짐</a> &middot; <a href="#short-file">곡보다 짧은 파일</a></li>
+              <li><strong>파일:</strong> <a href="#wrong-duration">재생 시간 오류</a> &middot; <a href="#garbled">태그 깨짐</a> &middot; <a href="#wav-cover">WAV 커버 없음</a> &middot; <a href="#clipping">클리핑·음량</a> &middot; <a href="#wav-same">WAV가 MP3와 비슷하게 들림</a></li>
+            </ul>
+            <p>아래에서 쓰는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>와 <a href="/ko/tools/audio-compare">오디오 비교</a>는 브라우저 안에서 동작하며 파일을 업로드하지 않습니다.</p>
+          </div>
+
+          <h2>1부 &mdash; 플레이리스트가 불러와지지 않을 때</h2>
+
+          <h3 id="invalid-link">&ldquo;올바른 Suno 플레이리스트 URL 또는 ID를 입력해주세요&rdquo;</h3>
+          <p><strong>있을 법한 원인:</strong> SunoDown은 붙여 넣은 내용 어디에서든 UUID(8-4-4-4-12 형태의 16진수 ID)를 찾습니다. 없으면 Suno에 요청하기 전에 멈춥니다. 흔한 경우는 ID가 없는 단축 링크나 앱 공유 링크, 링크 대신 제목을 복사한 경우, 붙여 넣다가 잘린 경우입니다.</p>
+          <ol>
+            <li>브라우저에서 플레이리스트를 열고 주소창의 주소를 복사합니다. <code>fe85c062-&hellip;</code> 같은 ID가 들어 있어야 합니다.</li>
+            <li><a href="/">홈 화면</a>의 입력창에 전체 주소나 ID만 붙여 넣습니다.</li>
+            <li>모바일 앱의 공유 메뉴로 받은 링크라면 브라우저로 먼저 열어 보고, 열린 주소를 복사하세요.</li>
+          </ol>
+
+          <h3 id="single-song">곡 링크를 넣었더니 실패하거나 아무것도 안 나옵니다</h3>
+          <p><strong>있을 법한 원인:</strong> SunoDown이 받는 대상은 <em>플레이리스트</em>입니다. 곡 페이지 링크에도 UUID가 들어 있어 형식 검사는 통과하지만, 그 ID를 플레이리스트로 요청하면 Suno가 알아보지 못해 보통 &ldquo;서버 오류 HTTP 4xx&rdquo; 또는 &ldquo;플레이리스트에서 트랙을 찾지 못했습니다&rdquo;로 나타납니다. 단일 곡 링크는 지원하는 입력이 아닙니다.</p>
+          <ol>
+            <li>Suno에서 그 곡을 플레이리스트에 추가하고(곡 하나짜리 새 플레이리스트도 됩니다) 그 플레이리스트의 링크를 쓰세요.</li>
+            <li>복사한 링크에 <code>/song/</code>이 아니라 <code>/playlist/</code>가 들어 있는지 확인하세요.</li>
+          </ol>
+
+          <h3 id="private">내 플레이리스트인데 불러와지지 않습니다</h3>
+          <p><strong>있을 법한 원인:</strong> SunoDown은 내 Suno 로그인 없이 플레이리스트를 요청하므로, 링크만 있으면 누구에게나 Suno가 보여 주는 플레이리스트만 불러올 수 있습니다. 비공개 플레이리스트는 지원하지 않습니다. SunoDown에 연결하는 Pro 쿠키는 WAV 변환에만 쓰이며 플레이리스트 읽기에는 쓰이지 않습니다.</p>
+          <ol>
+            <li>시크릿(프라이빗) 창에서 같은 링크를 열어 보세요. 거기서도 Suno가 보여 주지 않는다면 SunoDown도 불러올 수 없습니다.</li>
+            <li>Suno에서 플레이리스트 공개 범위를 링크가 있는 누구나 볼 수 있는 설정으로 바꾼 뒤 다시 불러오세요. (옵션 이름은 Suno에서 바뀔 수 있으니 플레이리스트의 공유·공개 설정에서 찾아보세요.)</li>
+            <li>플레이리스트가 비어 있거나 곡이 삭제되지 않았는지 확인하세요.</li>
+          </ol>
+
+          <h3 id="rate-limit">&ldquo;불러오기 실패: 서버 오류 HTTP 429&rdquo; (또는 5xx)</h3>
+          <p><strong>있을 법한 원인:</strong> 숫자는 Suno(또는 SunoDown 서버)가 돌려준 응답의 상태 코드이며 그대로 전달됩니다. 429는 요청이 너무 많다는 뜻, 502는 SunoDown 서버가 Suno에 대한 요청을 끝내지 못했다는 뜻이고, 403/404는 대개 링크를 읽을 수 없는 경우입니다(위 항목 참고). 플레이리스트는 한 페이지에 20곡씩 가져오고 모든 페이지가 성공해야 목록이 표시되므로, 한 페이지라도 실패하면 일부만 보이는 것이 아니라 목록 전체가 나타나지 않습니다.</p>
+          <ol>
+            <li>몇 분 기다린 뒤 다시 불러오세요. 연타하지 마세요. 누를 때마다 모든 페이지를 다시 요청합니다.</li>
+            <li>다른 SunoDown 탭이나 같은 플레이리스트를 조회하는 다른 도구를 닫으세요.</li>
+            <li>5xx가 오래 계속되면 Suno 쪽이나 우리 쪽 문제일 수 있습니다. 나중에 다시 시도하고 <a href="/ko/faq">FAQ</a>나 문의 페이지를 확인하세요.</li>
+          </ol>
+
+          <h2>2부 &mdash; 다운로드와 ZIP</h2>
+
+          <h3 id="zip-partial">ZIP에서 일부 곡이 빠졌습니다</h3>
+          <p><strong>있을 법한 원인:</strong> ZIP 작업에서는 곡마다 따로 받아 옵니다(MP3는 동시에 최대 5곡, WAV는 최대 8곡). 실패한 곡은 집계되고 건너뛰며, 나머지로 ZIP을 만듭니다. 마지막 메시지는 &ldquo;N개 성공, M개 실패&rdquo; 형태입니다. 번호는 플레이리스트 내 위치를 따르므로 실패한 곡은 번호가 비게 됩니다(<code>07 - …</code> 없음). 한 곡이 실패하는 가능한 이유는 Suno 파일 서버가 그 곡에 오류를 돌려준 경우(예: 아직 오디오가 준비되지 않음), 네트워크 끊김, 요청 제한입니다. 모든 곡이 실패하면 &ldquo;다운로드된 트랙이 없어 ZIP을 생성할 수 없습니다.&rdquo;가 표시됩니다.</p>
+          <ol>
+            <li>빠진 번호를 확인하세요(모든 곡이 적힌 CSV 내보내기와 비교하면 편합니다).</li>
+            <li>각 행의 개별 다운로드 버튼으로 빠진 곡을 받으세요. 곡별 오류 메시지도 표시됩니다.</li>
+            <li>많은 곡이 한꺼번에 실패했다면 몇 분 뒤 다시 실행하세요. 동시 요청이 많은 큰 작업일수록 제한에 걸리기 쉽습니다.</li>
+            <li>특정 곡만 계속 실패한다면 Suno에서 그 곡이 재생되는지 확인하세요.</li>
+          </ol>
+
+          <h3 id="wav-slow">WAV가 느리거나 변환 시간 초과가 뜹니다</h3>
+          <p><strong>있을 법한 원인:</strong> WAV는 미리 만들어진 파일이 아닙니다. SunoDown이 Suno에 변환을 요청한 뒤, Suno가 파일을 제공할 때까지 몇 초마다 확인합니다(단일 곡은 4초, ZIP 안에서는 2초 간격 시작). Suno가 &ldquo;요청이 너무 많음&rdquo;(429)으로 답하면 대기 시간을 최대 30초까지 두 배씩 늘립니다. 확인이 15번 연속 실패하면 시간 초과 메시지와 함께 멈춥니다. 메시지에는 60초라고 적혀 있지만 코드는 경과 시간이 아니라 실패한 확인 횟수를 세므로, 실제로 메시지가 뜨기까지의 시간은 달라집니다. Suno가 단순히 &ldquo;아직 준비 안 됨&rdquo;이라고 답하는 경우는 실패로 세지 않기 때문에, 변환이 느리면 계속 기다릴 수 있습니다.</p>
+          <ol>
+            <li>그 곡만 다시 시도하세요. 다시 시도하면 새 변환 요청이 시작됩니다.</li>
+            <li>큰 플레이리스트는 한꺼번에 받지 말고 작은 묶음이나 한 곡씩 WAV로 받으세요.</li>
+            <li>&ldquo;WAV는 Suno Pro 플랜이 필요합니다&rdquo;가 보이면 계정에 Pro/Premier가 없는 것입니다. 다음 항목을 보세요.</li>
+            <li>곡이 길거나 Suno가 붐비면 취소하기 전에 조금 더 기다려 주세요. ZIP 작업은 진행 표시줄의 취소 링크로 중단할 수 있습니다.</li>
+          </ol>
+
+          <h3 id="session">&ldquo;Suno 쿠키가 만료되었습니다&rdquo; 또는 &ldquo;Pro 쿠키를 먼저 연결해주세요&rdquo;</h3>
+          <p><strong>있을 법한 원인:</strong> WAV에는 Pro/Premier 세션이 필요합니다. SunoDown은 짧게 유지되는 토큰을 자동으로 갱신해 세션을 유지하지만, 내가 넣어 준 <code>__client</code> 쿠키에 의존합니다. 해당 브라우저에서 Suno에 로그아웃했거나, Suno가 세션을 종료했거나, 쿠키를 잘못 복사했다면 Suno가 401로 답하고 SunoDown은 재연결 창을 엽니다. 403(&ldquo;WAV는 Suno Pro 플랜이 필요합니다&rdquo;)은 쿠키의 계정이 WAV를 허용하는 플랜이 아니라는 뜻입니다.</p>
+          <ol>
+            <li><a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키 설정 가이드</a>에 따라 새 <code>__client</code> 값을 복사해 창에 붙여 넣으세요.</li>
+            <li>단일 곡은 다시 연결하면 자동으로 이어서 다운로드합니다. ZIP은 쿠키가 만료되는 순간 작업이 멈추므로, 다시 연결한 뒤 ZIP을 처음부터 다시 시작하세요.</li>
+            <li>Suno에서 계정의 플랜에 WAV가 포함되어 있는지 확인하세요.</li>
+            <li>Suno 계정을 바꿨다면 SunoDown에서 먼저 연결을 해제하고 새 쿠키로 다시 연결하세요.</li>
+          </ol>
+
+          <h3 id="zip-open">ZIP이 열리지 않거나 너무 크거나, 폰이 꺼집니다</h3>
+          <p><strong>있을 법한 원인:</strong> ZIP은 내 브라우저 안에서 만들어집니다. 완료된 곡은 모두 메모리에 blob으로 보관된 뒤 압축 파일이 생성되므로, 최대 메모리 사용량은 대략 전체 곡 크기에 완성된 ZIP 크기를 더한 정도입니다. 코드는 압축을 켜지 않고, 오디오는 어차피 거의 압축되지 않으므로 ZIP 크기는 파일 크기와 비슷합니다. <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV 가이드</a>의 계산대로라면 3분짜리 20곡은 44.1kHz/16비트 WAV로 약 635MB, 128~320kbps MP3로는 약 58~144MB이므로, WAV ZIP은 폰 브라우저가 감당할 수 있는 양을 넘을 수 있습니다. 메모리가 부족하면 탭이 새로고침되거나 다운로드가 시작되지 않고, 파일은 만들어지지 않습니다.</p>
+          <ol>
+            <li>폰에서는 MP3를 고르거나, WAV는 한 곡씩 받으세요.</li>
+            <li>컴퓨터에서는 무거운 탭을 닫거나, 플레이리스트를 여러 개로 나누어 받으세요.</li>
+            <li>ZIP 파일은 있는데 풀리지 않는다면 다운로드가 끝나지 않았을 가능성이 큽니다. 지우고 다시 받으세요. 다른 압축 해제 도구(7-Zip, Keka, 운영체제 기본 기능)도 써 보세요.</li>
+            <li>압축을 푼 뒤 한글·일본어 같은 파일 이름이 깨져 보인다면, 오래된 압축 해제 도구가 이름을 레거시 코드 페이지로 해석하는 경우입니다. 최신 도구에서는 대체로 정상으로 보입니다.</li>
+          </ol>
+
+          <h3 id="short-file">받은 파일이 곡보다 짧거나 중간에 끊깁니다</h3>
+          <p><strong>가능성:</strong> 오디오는 파일당 10분 제한으로 SunoDown 서버를 거쳐 스트리밍됩니다. 전송이 시작된 뒤 연결이 끊기면 응답이 이미 시작된 상태라 오류 없이 더 짧은 파일을 받을 수 있습니다. 이는 가능성일 뿐 우리가 측정한 사실은 아닙니다.</p>
+          <ol>
+            <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 본 파일의 재생 시간을 CSV 내보내기의 <code>Duration</code> 열(또는 Suno에서 표시되는 길이)과 비교하세요.</li>
+            <li>눈에 띄게 다르면 그 곡만 다시 받으세요.</li>
+          </ol>
+
+          <h2>3부 &mdash; 재생은 되는데 뭔가 이상할 때</h2>
+
+          <h3 id="wrong-duration">플레이어의 재생 시간이 틀리거나 탐색이 이상합니다</h3>
+          <p><strong>있을 법한 원인:</strong> MP3에는 재생 시간 필드가 없습니다. 플레이어는 프레임 수가 담긴 Xing/Info(또는 VBRI) 헤더를 읽거나, 파일 크기와 첫 프레임의 비트레이트로 추정합니다. 고정 비트레이트(CBR)는 추정이 맞지만, 헤더가 없는 가변 비트레이트(VBR) 파일은 크게 틀릴 수 있고, 큰 내장 커버 같은 추가 데이터도 값을 어긋나게 합니다. 헤더가 없거나 손상된 경우가 흔한 설명일 뿐, Suno MP3에 헤더가 없다는 주장은 아닙니다.</p>
+          <ol>
+            <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 파일을 열어 Xing/Info/VBRI 헤더가 있는지, 재생 시간이 추정값으로 표시되는지, 경고가 있는지 보세요.</li>
+            <li>그 곡의 CSV <code>Duration</code> 값과 비교하세요.</li>
+            <li>재인코딩 없이 헤더를 다시 만들려면 <code>ffmpeg -i in.mp3 -c copy out.mp3</code> 같은 리먹스가 보통 새 헤더를 씁니다(결과는 분석기로 다시 확인). 원본은 보관하세요.</li>
+            <li>파일 자체가 불완전하다면 다시 받으세요.</li>
+          </ol>
+
+          <h3 id="garbled">제목이 깨져 보입니다 (모지바케)</h3>
+          <p><strong>있을 법한 원인:</strong> 태그는 한 인코딩으로 저장했는데 플레이어가 다른 인코딩으로 읽는 경우입니다. ID3v1은 인코딩 선언이 없고, ISO-8859-1로 선언된 ID3v2.3 텍스트는 한글·일본어를 제대로 담을 수 없으며, 오래된 플레이어는 ID3v2.4나 UTF-8을 잘못 읽을 수 있습니다. 형식은 <a href="/ko/guide/audio-metadata-guide">메타데이터 가이드</a>를 참고하세요.</p>
+          <ol>
+            <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 파일에 ID3v1, ID3v2.3, ID3v2.4 중 무엇이 있는지, 거기서는 제목이 정상으로 보이는지 확인하세요.</li>
+            <li>파일 안의 글자가 이미 틀렸다면 <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>에서 태그를 다시 입력하고 ID3v2.3 + UTF-16(모든 플레이어가 지원한다면 v2.4/UTF-8)으로 저장하세요.</li>
+            <li>태그는 맞는데 한 기기에서만 깨진다면 그 기기의 한계입니다. 그 기기용으로는 ID3v2.3/UTF-16을 쓰고, ID3v1을 대신 읽는다면 ID3v1은 지우세요.</li>
+            <li>다운로드 후 <em>파일 이름</em>이 깨졌다면 위의 ZIP 항목을 보세요. SunoDown은 이름에서 <code>/ \ ? % * : | " &lt; &gt;</code>만 바꾸고 나머지 문자는 그대로 둡니다.</li>
+          </ol>
+
+          <h3 id="wav-cover">WAV에 커버 아트가 없습니다</h3>
+          <p><strong>있을 법한 원인:</strong> WAV에는 그림을 넣는 표준 위치가 없습니다. 자세한 내용은 <a href="/ko/guide/audio-metadata-guide#wav-tags">메타데이터 가이드</a>를 보세요. SunoDown은 어느 형식에도 커버 아트를 삽입하지 않습니다.</p>
+          <ol>
+            <li>커버는 WAV 파일 옆에 별도 이미지로 두거나, 일상 재생용으로 태그가 들어간 MP3를 쓰세요.</li>
+            <li>사라졌다고 단정하기 전에 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>로 파일에 내장 이미지가 아예 있는지 확인하세요.</li>
+          </ol>
+
+          <h3 id="clipping">클리핑이 있나요? 음량은 어떤가요?</h3>
+          <p><a href="/ko/tools/audio-analyzer">오디오 분석기</a>는 파일을 로컬에서 디코딩해 피크 레벨, RMS 레벨, 풀스케일(&minus;0.01 dBFS 이상)에 닿았거나 근처인 샘플 수를 보여 줍니다. LUFS 단위의 통합 음량은 보여 주지 않으므로 플랫폼의 음량 기준 값은 알려 줄 수 없습니다.</p>
+          <ol>
+            <li>피크가 0 dBFS에 가깝고 풀스케일 샘플 수가 0이 아니라면 클리핑 가능성이 있습니다. 파형에서 윗부분이 평평한지 보세요. 손실 인코딩이 파형을 바꾸기 때문에 MP3를 디코딩하면 풀스케일을 약간 넘기도 합니다.</li>
+            <li>DAW에서 추가 작업을 하기 전에는 트랙 게인을 낮춰 여유(헤드룸)를 확보한 뒤 처리하고 리미터를 거세요.</li>
+            <li>많은 스트리밍·영상 플랫폼이 음량 정규화를 적용하므로, 단순히 더 큰 트랙이 거기서 더 좋게 들리는 것은 아닙니다. 고정된 수치를 여기서 가져오지 말고 플랫폼의 최신 안내를 확인하세요.</li>
+            <li>두 버전을 비교할 때는 먼저 레벨을 맞추세요. 더 큰 파일은 품질과 무관하게 더 좋게 들리는 경향이 있습니다.</li>
+          </ol>
+
+          <h3 id="wav-same">WAV가 MP3보다 나아 보이지 않습니다</h3>
+          <p><strong>가능한 원인:</strong> (1) WAV는 입력된 것만 담을 수 있습니다. 오디오가 이전 어느 시점에 손실 코덱을 거쳤다면 WAV는 그 손실을 더 큰 컨테이너에 담고 있는 것입니다. 특정 Suno 파일에 해당하는지는 가정하지 말고 확인할 일입니다. SunoDown은 변환하지 않으므로 받는 것은 Suno가 제공한 그대로입니다. (2) 내 재생 환경이 차이를 드러내지 못할 수 있습니다. (3) 레벨 차이나 플레이어 차이가 차이를 가리거나 만들어 낼 수 있습니다.</p>
+          <ol>
+            <li>WAV를 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>에 넣으세요. 스펙트럼에서 샘플레이트의 절반보다 한참 아래에 뚜렷하고 평평한 상한선이 있다면 파일 이력 어딘가에서 손실 압축이 있었다는 신호입니다. 표시되는 상한선은 휴리스틱 추정값입니다.</li>
+            <li>같은 곡을 MP3와 WAV로 받아 <a href="/ko/tools/audio-compare">오디오 비교</a>에 둘 다 넣고, 재생 시간이 같은지, 크기가 어떻게 다른지, WAV에 MP3의 상한선 위 성분이 있는지 보세요.</li>
+            <li>레벨을 맞추고, 좋은 헤드폰이나 모니터로, 같은 플레이어에서 번갈아 들어 보세요.</li>
+            <li>스펙트럼이 같다면 WAV는 귀에 들리는 추가 음질보다는 편집 여유 면에서 쓸모가 있습니다. <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV 가이드</a>를 참고하세요.</li>
+          </ol>
+
+
+          <div class="cta">
+            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">바로 다운로드해보세요</p>
+            <a href="/" class="cta-btn">SunoDown 열기 →</a>
+          </div>
+
+          <h2>자주 묻는 질문</h2>
+          <dl class="faq">
+            <dt>SunoDown이 링크가 올바르지 않다고 하는 이유는 무엇인가요?</dt>
+            <dd>붙여 넣은 텍스트에서 UUID 형태의 ID(8-4-4-4-12 자리 16진수)를 찾고, 없으면 Suno에 요청하기 전에 멈춥니다. 브라우저 주소창에서 플레이리스트의 전체 주소나 ID만 복사하세요.</dd>
+
+            <dt>곡 하나나 비공개 플레이리스트도 받을 수 있나요?</dt>
+            <dd>바로는 안 됩니다. SunoDown은 링크로 접근 가능한 공개 플레이리스트를 불러오며, Pro 쿠키는 WAV 변환에만 쓰입니다. 곡 하나는 플레이리스트에 추가해 그 링크를 쓰고, 비공개 플레이리스트는 Suno에서 공개 범위를 먼저 바꾸세요.</dd>
+
+            <dt>ZIP에서 왜 일부 곡이 빠지나요?</dt>
+            <dd>곡마다 따로 받아 오기 때문에, 실패한 곡은 건너뛰고 집계한 뒤 나머지로 ZIP을 만듭니다. 그래서 번호가 비어 보일 수 있습니다. 빠진 곡은 개별로 받고, 모든 곡이 적힌 CSV 내보내기와 비교하세요.</dd>
+
+            <dt>WAV는 왜 이렇게 오래 걸리나요?</dt>
+            <dd>WAV는 Suno 쪽 변환 작업으로 만들어지고, SunoDown은 준비될 때까지 확인하며 Suno가 요청을 제한하면 최대 30초까지 간격을 늘립니다. MP3는 바로 가져오기 때문에 더 빠릅니다.</dd>
+
+            <dt>폰에서 ZIP이 끝나지 않습니다. 어떻게 하나요?</dt>
+            <dd>ZIP은 브라우저 메모리에서 만들어지므로 큰 플레이리스트(특히 WAV)는 폰이 허용하는 양을 넘을 수 있습니다. MP3를 고르거나, 곡을 한 곡씩 받거나, 컴퓨터를 쓰세요.</dd>
+
+            <dt>MP3는 재생되는데 길이가 틀립니다. 파일이 깨진 건가요?</dt>
+            <dd>꼭 그렇지는 않습니다. Xing/Info/VBRI 헤더가 없는 MP3는 플레이어가 파일 크기로 길이를 추정하는데, 가변 비트레이트에서는 부정확합니다. 오디오 분석기로 파일을 확인하고, 필요하면 재인코딩 없이 리먹스하세요.</dd>
+          </dl>
+
+          <h2>관련 링크</h2>
+          <ul>
+            <li><a href="/ko/guide/audio-metadata-guide">Suno 음원 메타데이터 — 태그·커버 아트·파일 이름</a></li>
+            <li><a href="/ko/guide/how-to-download-suno-playlist">Suno 플레이리스트 다운로드 방법(5단계 가이드)</a></li>
+            <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — 어느 형식으로 받을까</a></li>
+            <li><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정 — 무손실 WAV 다운로드 켜기</a></li>
+            <li><a href="/ko/tools/audio-analyzer">오디오 분석기 — 브라우저에서 형식·재생 시간·태그·피크·스펙트럼 확인</a></li>
+            <li><a href="/ko/tools/audio-compare">오디오 비교 — 두 파일을 나란히 비교</a></li>
+            <li><a href="/ko/faq">FAQ</a></li>
+            <li><a href="/">SunoDown</a></li>
+            <li><a href="/guide/audio-file-troubleshooting" hreflang="en">English version</a> · <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語版</a></li>
+            <li><a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">홈</a> ·
+          <a href="/about">소개</a> ·
+          <a href="/ko/contact">문의</a> ·
+          <a href="/ko/faq">FAQ</a> ·
+          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
+          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
+          <a href="/privacy">개인정보</a> ·
+          <a href="/terms">이용약관</a>
+        </p>
+        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>

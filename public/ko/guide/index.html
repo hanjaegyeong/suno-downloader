@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>가이드·지식 베이스 — Suno 다운로드, 오디오 형식, 문제 해결 | SunoDown</title>
+    <meta name="description" content="SunoDown 지식 베이스: Suno 플레이리스트 다운로드, MP3 vs WAV, Pro 쿠키 설정, 오디오 메타데이터와 파일 문제 해결 가이드. 오디오 도구와 블로그 글도 한곳에 모았습니다." />
+    <link rel="canonical" href="https://suno-down.com/ko/guide" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/guide" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SunoDown 가이드·지식 베이스" />
+    <meta property="og:description" content="Suno 플레이리스트 다운로드, 오디오 형식, 메타데이터, 문제 해결 가이드. SunoDown의 실제 동작에 맞춰 검증합니다." />
+    <meta property="og:url" content="https://suno-down.com/ko/guide" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/guide.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown 가이드·지식 베이스" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SunoDown 가이드·지식 베이스" />
+    <meta name="twitter:description" content="다운로드 가이드, MP3 vs WAV, 메타데이터, 문제 해결 — 무료 오디오 도구까지." />
+    <meta name="twitter:image" content="https://suno-down.com/og/guide.png" />
+    <meta name="twitter:image:alt" content="SunoDown 가이드·지식 베이스" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "SunoDown 가이드·지식 베이스",
+      "description": "SunoDown 지식 베이스: Suno 플레이리스트 다운로드, MP3 vs WAV, Pro 쿠키 설정, 오디오 메타데이터와 파일 문제 해결 가이드. 오디오 도구와 블로그 글도 한곳에 모았습니다.",
+      "url": "https://suno-down.com/ko/guide",
+      "inLanguage": "ko",
+      "dateModified": "2026-12-07",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://suno-down.com/favicon.svg"
+        }
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 18,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://suno-down.com/ko/guide/how-to-download-suno-playlist",
+            "name": "Suno 플레이리스트 다운로드 방법 (5단계)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://suno-down.com/ko/guide/suno-pro-cookie-setup",
+            "name": "WAV 다운로드를 위한 Suno Pro 쿠키 설정"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://suno-down.com/ko/guide/suno-mp3-vs-wav",
+            "name": "Suno MP3 vs WAV — 어느 형식으로 받을까"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://suno-down.com/ko/guide/audio-metadata-guide",
+            "name": "오디오 메타데이터 가이드: 태그·커버 아트·파일 이름"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://suno-down.com/ko/guide/audio-file-troubleshooting",
+            "name": "오디오 파일 문제 해결: 다운로드·재생 오류"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://suno-down.com/ko/tools/audio-analyzer",
+            "name": "오디오 분석기"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://suno-down.com/ko/tools/metadata-editor",
+            "name": "메타데이터 편집기"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://suno-down.com/ko/tools/playlist-exporter",
+            "name": "플레이리스트 내보내기"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://suno-down.com/ko/tools/audio-compare",
+            "name": "오디오 비교"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://suno-down.com/ko/tools",
+            "name": "오디오 툴킷 허브"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://suno-down.com/ko/blog/youtube-content-with-ai-music",
+            "name": "유튜브에 Suno AI 음악 활용하기: 수익화·메타데이터·저작권 안전 가이드"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://suno-down.com/ko/blog/daw-post-processing",
+            "name": "Suno 곡을 DAW에서 후처리하기: EQ·컴프레서·매스터링 체크리스트"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://suno-down.com/ko/blog/suno-pro-value-analysis",
+            "name": "Suno Pro 구독은 본전을 뽑을까: 무손실 WAV·다운로드·우선 처리의 가치 분석"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://suno-down.com/ko/blog/suno-vs-udio-comparison",
+            "name": "Suno vs Udio 비교 2026: 어떤 AI 음악 서비스를 골라야 하나"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://suno-down.com/ko/blog/ai-music-copyright-guide",
+            "name": "AI 음악 저작권 가이드: Suno로 만든 곡, 어디까지 내 것인가"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "url": "https://suno-down.com/ko/blog/ai-music-genre-catalog",
+            "name": "AI 음악 장르 카탈로그: Suno에서 잘 작동하는 87개 스타일 디스크립터"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "url": "https://suno-down.com/ko/blog/suno-lyrics-prompt-tips",
+            "name": "Suno AI 가사 프롬프트 작성법: 자연스러운 보컬을 만드는 9가지 규칙"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "url": "https://suno-down.com/ko/faq",
+            "name": "자주 묻는 질문"
+          }
+        ]
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://suno-down.com/ko/guide"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .intro { background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08)); border: 1px solid var(--acc3); border-radius: 14px; padding: 8px 24px 12px; margin: 20px 0 8px; }
+      .intro h2 { margin-top: 16px; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 12px; padding: 16px 20px; }
+      .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+      .card h3 a { color: #fff; text-decoration: none; }
+      .card h3 a:hover { color: var(--acc2); }
+      .card p { margin: 0 0 8px; font-size: 14px; }
+      .card .date { color: var(--text-mute); font-size: 12px; margin: 0; }
+      .card .lang { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: rgba(34, 211, 238, 0.15); color: var(--acc2); margin-left: 6px; vertical-align: 2px; }
+      .more { margin: 14px 0 0; font-size: 14px; }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="사이트 메뉴"><a href="/ko/tools">도구</a><a href="/ko/guide" aria-current="page">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+            <nav class="lang-switch" aria-label="언어 선택">
+              <a href="/guide" hreflang="en">EN</a>
+              <a href="/ko/guide" class="current" hreflang="ko">한국어</a>
+              <a href="/ja/guide" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>가이드·지식 베이스</h1>
+          <p class="lede">Suno AI로 만든 음악을 내려받고, 확인하고, 정리하는 실전 가이드 모음입니다. 모든 글은 <a href="/">SunoDown</a>과 무료 <a href="/ko/tools">오디오 툴킷</a>을 기준으로 씁니다.</p>
+          <p class="meta">업데이트: 2026-12-07 · 가이드 5개 · 도구 4개 · 블로그 글 7개</p>
+
+          <div class="intro">
+            <h2>이 지식 베이스에서 다루는 내용</h2>
+            <p>Suno 플레이리스트 <strong>다운로드</strong>, <strong>오디오 형식과 파일</strong>(MP3 vs WAV, 메타데이터, 문제 해결), 내 파일을 브라우저에서 직접 확인하는 <strong>도구</strong>, 그리고 AI 음악 활용에 관한 <strong>블로그 글</strong>을 다룹니다.</p>
+            <h2>편집 원칙</h2>
+            <ul>
+              <li>가이드는 SunoDown이 실제로 어떻게 동작하는지, 그리고 무엇을 하지 않는지까지 확인한 뒤 씁니다. 실측이 아니라 계산한 수치는 그렇다고 밝힙니다.</li>
+              <li>카드에 표시된 날짜는 해당 페이지의 마지막 실질 업데이트 일자이며, 단순 표현 수정은 반영하지 않습니다.</li>
+              <li>Suno의 요금제·가격·약관에 관한 내용은 Suno가 정한 것이라 바뀔 수 있습니다. 언급할 때는 Suno 공식 페이지(<a href="https://suno.com/terms" rel="noopener" target="_blank">이용약관</a>, <a href="https://suno.com/pricing" rel="noopener" target="_blank">요금제</a>)를 링크하니, 결정 전에 공식 내용을 확인하세요.</li>
+            </ul>
+          </div>
+
+          <h2>다운로드</h2>
+          <p>Pro 계정이 있든 없든 Suno 플레이리스트를 통째로 내려받는 방법.</p>
+          <div class="cards">
+            <div class="card"><h3><a href="/ko/guide/how-to-download-suno-playlist">Suno 플레이리스트 다운로드 방법 (5단계)</a></h3><p>플레이리스트 URL을 붙여넣으면 모든 곡을 MP3 또는 WAV로, ZIP 일괄이나 개별로 받을 수 있습니다. 지원 URL과 단계별 실패 대처법을 담았습니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/guide/suno-pro-cookie-setup">WAV 다운로드를 위한 Suno Pro 쿠키 설정</a></h3><p>브라우저에서 <code>__client</code> 쿠키를 찾아 SunoDown에 연동하고 세션 만료에 대응하는 방법. 보안 모델과 문제 해결도 포함합니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+          </div>
+
+          <h2>오디오 형식·파일</h2>
+          <p>받은 파일을 이해하고, 태그를 정리하고, 문제가 생기면 고치는 방법.</p>
+          <div class="cards">
+            <div class="card"><h3><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — 어느 형식으로 받을까</a></h3><p>음질·용량·Pro 필요 여부·편집 여유를 비교하고, 계산한 플레이리스트 용량과 내 파일을 직접 확인하는 방법을 안내합니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/guide/audio-metadata-guide">오디오 메타데이터 가이드: 태그·커버 아트·파일 이름</a></h3><p>ID3 태그와 내장 커버 아트가 무엇인지, 읽고 수정하는 방법, 내려받은 라이브러리를 정리하는 파일 이름 규칙을 설명합니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/guide/audio-file-troubleshooting">오디오 파일 문제 해결: 다운로드·재생 오류</a></h3><p>다운로드가 실패하거나 재생이 안 되거나 용량·길이가 이상할 때 확인할 항목을, 오디오 분석기로 파일을 살피는 방법과 함께 정리했습니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+          </div>
+
+          <h2>도구</h2>
+          <p>브라우저에서 쓰는 무료 오디오 도구. 파일은 내 기기에서만 분석되며 업로드되지 않습니다.</p>
+          <div class="cards">
+            <div class="card"><h3><a href="/ko/tools/audio-analyzer">오디오 분석기</a></h3><p>MP3·WAV 파일의 형식, 길이, 샘플레이트, 채널, 비트레이트를 브라우저에서 확인합니다.</p></div>
+            <div class="card"><h3><a href="/ko/tools/metadata-editor">메타데이터 편집기</a></h3><p>내 파일의 제목·아티스트·앨범·커버 아트 태그를 보고 수정합니다.</p></div>
+            <div class="card"><h3><a href="/ko/tools/playlist-exporter">플레이리스트 내보내기</a></h3><p>Suno 플레이리스트의 곡 정보를 CSV 파일로 내보냅니다.</p></div>
+            <div class="card"><h3><a href="/ko/tools/audio-compare">오디오 비교</a></h3><p>같은 곡의 MP3와 WAV처럼 두 오디오 파일을 나란히 비교합니다.</p></div>
+            <div class="card"><h3><a href="/ko/tools">오디오 툴킷 허브</a></h3><p>모든 도구와 각 도구의 역할을 한눈에 봅니다.</p></div>
+          </div>
+
+          <h2>블로그 글</h2>
+          <p>Suno 활용, 저작권, 후반 작업에 관한 긴 글. 블로그는 한국어와 영어로 제공됩니다.</p>
+          <div class="cards">
+            <div class="card"><h3><a href="/ko/blog/youtube-content-with-ai-music">유튜브에 Suno AI 음악 활용하기: 수익화·메타데이터·저작권 안전 가이드</a></h3><p>유튜브 BGM·인트로·전체 음악 채널까지 — Suno로 만든 곡을 안전하게 쓰는 방법. 수익화 조건·콘텐츠 ID·메타데이터·노란딱지 대응을 2026년 5월 기준으로 정리했습니다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/daw-post-processing">Suno 곡을 DAW에서 후처리하기: EQ·컴프레서·매스터링 체크리스트</a></h3><p>Suno에서 받은 WAV를 DAW에 올린 뒤 무엇을 해야 듣기 좋아질까. EQ·컴프·리버브·라우드니스 매칭까지 단계별 체크리스트와 4개 DAW 첫 세팅을 정리했습니다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/suno-pro-value-analysis">Suno Pro 구독은 본전을 뽑을까: 무손실 WAV·다운로드·우선 처리의 가치 분석</a></h3><p>Suno Pro의 핵심 권리는 무손실 WAV·라이선스 명확화·우선 처리입니다. 월 $8과 $24 플랜을 시나리오별로 분석하고 본전 손익분기점을 계산합니다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/suno-vs-udio-comparison">Suno vs Udio 비교 2026: 어떤 AI 음악 서비스를 골라야 하나</a></h3><p>Suno와 Udio는 비슷해 보이지만 보컬·믹스·길이·가격·저작권 정책이 다릅니다. 6개 축으로 두 서비스를 비교하고 사용 시나리오별 추천을 제시합니다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/ai-music-copyright-guide">AI 음악 저작권 가이드: Suno로 만든 곡, 어디까지 내 것인가</a></h3><p>Suno로 만든 곡을 상업적으로 써도 되는지, 누구에게 권리가 있는지, Pro와 무료가 어떻게 다른지 — 약관·법·실무를 한자리에 정리했다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/ai-music-genre-catalog">AI 음악 장르 카탈로그: Suno에서 잘 작동하는 87개 스타일 디스크립터</a></h3><p>장르 이름을 정확히 적는 것이 톤을 결정한다. Suno에서 실제로 잘 잡히는 장르·서브장르·악기·무드 디스크립터 87개를 카탈로그로 정리했다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/suno-lyrics-prompt-tips">Suno AI 가사 프롬프트 작성법: 자연스러운 보컬을 만드는 9가지 규칙</a></h3><p>Suno에서 가사 입력란을 어떻게 쓰느냐에 따라 곡 품질이 크게 갈립니다. 메타태그·운율·발음 함정·한국어 처리까지 실전 규칙 9가지를 정리했습니다.</p><p class="date">업데이트: 2026-06-07</p></div>
+          </div>
+          <p class="meta" style="margin:12px 0 0">글은 편집 순서대로 나열했으며, 날짜는 마지막 업데이트입니다.</p>
+
+          <h2>FAQ</h2>
+          <div class="cards" style="grid-template-columns:1fr">
+            <div class="card"><h3><a href="/ko/faq">자주 묻는 질문</a></h3><p>지원 URL·형식·Pro 쿠키·개인정보에 대한 빠른 답변</p></div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">홈</a> ·
+          <a href="/about">소개</a> ·
+          <a href="/ko/contact">문의</a> ·
+          <a href="/ko/faq">FAQ</a> ·
+          <a href="/ko/guide">가이드</a> ·
+          <a href="/ko/tools">도구</a> ·
+          <a href="/privacy">개인정보</a> ·
+          <a href="/terms">이용약관</a>
+        </p>
+        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>

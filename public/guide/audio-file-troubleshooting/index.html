@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>Suno Download &amp; Audio File Troubleshooting: Playlist, ZIP, WAV, Tags | SunoDown</title>
+    <meta name="description" content="Fix Suno download problems: playlist will not load, tracks missing from the ZIP, WAV conversion slow, Pro session expired, ZIP will not open, wrong duration, garbled tags, no WAV cover art." />
+    <link rel="canonical" href="https://suno-down.com/guide/audio-file-troubleshooting" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-file-troubleshooting" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/audio-file-troubleshooting" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/audio-file-troubleshooting" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/audio-file-troubleshooting" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Suno Download &amp; Audio File Troubleshooting" />
+    <meta property="og:description" content="Symptom, likely cause and steps for playlist loading, ZIP, WAV, Pro session and audio file problems." />
+    <meta property="og:url" content="https://suno-down.com/guide/audio-file-troubleshooting" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/guide-audio-file-troubleshooting.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Suno download and audio file troubleshooting — symptom, cause, steps" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Suno Download &amp; Audio File Troubleshooting" />
+    <meta name="twitter:description" content="Playlist will not load, ZIP failures, slow WAV, expired Pro session, wrong duration, garbled tags — symptom, cause, steps." />
+    <meta name="twitter:image" content="https://suno-down.com/og/guide-audio-file-troubleshooting.png" />
+    <meta name="twitter:image:alt" content="Suno download and audio file troubleshooting — symptom, cause, steps" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Suno Download & Audio File Troubleshooting",
+      "description": "Symptom, likely cause and steps for Suno playlist loading errors, failed ZIP tracks, WAV conversion delays, expired Pro sessions, ZIP size and memory limits, wrong MP3 duration, garbled tags, missing WAV cover art, clipping and lossy-source questions.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://suno-down.com/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://suno-down.com/guide/audio-file-troubleshooting"
+      },
+      "image": "https://suno-down.com/og/guide-audio-file-troubleshooting.png",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Suno AI"
+        },
+        {
+          "@type": "Thing",
+          "name": "Troubleshooting"
+        },
+        {
+          "@type": "Thing",
+          "name": "MP3"
+        },
+        {
+          "@type": "Thing",
+          "name": "WAV"
+        },
+        {
+          "@type": "Thing",
+          "name": "ID3 tags"
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does SunoDown say my link is invalid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It searches the pasted text for a UUID-style ID (8-4-4-4-12 hexadecimal characters). If none is found it stops before contacting Suno. Copy the full address of the playlist from your browser’s address bar, or just the ID."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download a single song or a private playlist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly. SunoDown loads public, link-accessible playlists, and the Pro cookie is used only for WAV conversion. For one song, add it to a playlist and use that playlist’s link; for a private playlist, change its visibility in Suno first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are some tracks missing from my ZIP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each track is fetched on its own. A track that fails is skipped and counted, and the ZIP is built from the rest, so numbering can have gaps. Download the missing ones individually; the CSV export lists every track so you can compare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does WAV take so long?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WAV is produced by a conversion job on Suno’s side, and SunoDown polls until it is ready, backing off up to 30 seconds when Suno rate-limits. MP3 is fetched directly, which is why it is faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The ZIP never finishes on my phone. What can I do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ZIP is built in the browser’s memory, so a large playlist (especially WAV) can exceed what a phone allows. Choose MP3, download tracks one by one, or use a computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The MP3 plays but shows the wrong length. Is the file broken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. An MP3 without a Xing/Info/VBRI header makes players estimate the duration from file size, which is inaccurate for variable bitrate. Check the file in the Audio Analyzer and, if needed, remux it without re-encoding."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guide",
+          "item": "https://suno-down.com/guide/audio-file-troubleshooting"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .logo {
+        font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em;
+        color: var(--acc1); text-decoration: none;
+      }
+      .logo-dot { color: var(--acc2); }
+      .pill {
+        background: var(--acc3); color: #fff; padding: 2px 8px;
+        border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+        vertical-align: 2px; margin-left: 4px;
+      }
+      .header-right { display: flex; align-items: center; gap: 14px; }
+      .lang-switch { display: flex; gap: 8px; font-size: 13px; }
+      .lang-switch a {
+        color: var(--text-mute); text-decoration: none;
+        padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      }
+      .lang-switch a:hover { color: var(--acc2); border-color: var(--border); }
+      .lang-switch a.current { color: var(--text); border-color: var(--border); background: var(--bg); }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+      .site-nav a { color: var(--text-mute); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+      .site-nav a:hover { color: var(--acc2); }
+      .site-nav a[aria-current] { color: var(--text); background: var(--bg); }
+      @media (max-width: 540px) { .header-inner { flex-wrap: wrap; row-gap: 8px; } .header-right { flex-wrap: wrap; gap: 8px; } }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      footer {
+        background: var(--bg); border-top: 1px solid var(--border);
+        padding: 24px 0 40px; color: var(--text-mute);
+        font-size: 12px; text-align: center; line-height: 1.9;
+      }
+      footer a { color: var(--text-mute); margin: 0 8px; }
+      footer a:hover { color: var(--acc2); }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a href="/" class="logo">SunoDown<span class="logo-dot">.</span><span class="pill">FREE</span></a>
+          <div class="header-right">
+            <nav class="site-nav" aria-label="Site"><a href="/tools">Tools</a><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+            <nav class="lang-switch" aria-label="Language">
+              <a href="/guide/audio-file-troubleshooting" class="current" hreflang="en">EN</a>
+              <a href="/ko/guide/audio-file-troubleshooting" hreflang="ko">한국어</a>
+              <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>Suno Download &amp; Audio File Troubleshooting</h1>
+          <p class="lede">Most problems fall into three groups: the playlist does not load, a download or ZIP fails part-way, or the file you got behaves strangely in a player. Each entry below gives the symptom, the likely cause and what to do, and the causes are taken from how SunoDown actually works (which you can verify in the behavior described) rather than guessed. Where a cause is only a possibility, it is labeled as one.</p>
+          <p class="meta">Updated: 2026-12-07 · Reading time ~10 min · Scope: SunoDown download behavior and common audio-file issues. No measurements were run for this guide; where a number appears it comes from the app&rsquo;s own settings or from arithmetic, and Suno-side behavior is described only as a possibility.</p>
+
+
+          <div class="verdict">
+            <h2>Find your problem</h2>
+            <ul>
+              <li><strong>Loading:</strong> <a href="#invalid-link">&ldquo;valid URL or ID&rdquo; message</a> &middot; <a href="#single-song">song link, not a playlist</a> &middot; <a href="#private">private playlist</a> &middot; <a href="#rate-limit">Server error HTTP 429 / 5xx</a></li>
+              <li><strong>Downloading:</strong> <a href="#zip-partial">some tracks missing from ZIP</a> &middot; <a href="#wav-slow">WAV slow or timed out</a> &middot; <a href="#session">Pro session expired</a> &middot; <a href="#zip-open">ZIP will not open, too big, phone crashes</a> &middot; <a href="#short-file">file shorter than the song</a></li>
+              <li><strong>Files:</strong> <a href="#wrong-duration">wrong duration</a> &middot; <a href="#garbled">garbled tags</a> &middot; <a href="#wav-cover">no cover in WAV</a> &middot; <a href="#clipping">clipping and loudness</a> &middot; <a href="#wav-same">WAV sounds like the MP3</a></li>
+            </ul>
+            <p>Tools used below run locally in your browser: the <a href="/tools/audio-analyzer">Audio Analyzer</a> and the <a href="/tools/audio-compare">Audio Compare</a> tool. Your files are not uploaded.</p>
+          </div>
+
+          <h2>Part 1 &mdash; The playlist will not load</h2>
+
+          <h3 id="invalid-link">&ldquo;Please enter a valid Suno playlist URL or ID&rdquo;</h3>
+          <p><strong>Likely cause:</strong> SunoDown looks for a UUID (the 8-4-4-4-12 hexadecimal ID) anywhere in what you pasted. If it finds none, it stops before contacting Suno. Typical reasons: a shortened or app-share link with no ID in it, a copied title instead of the link, or a truncated paste.</p>
+          <ol>
+            <li>Open the playlist in a browser and copy the address from the address bar. It should contain an ID like <code>fe85c062-&hellip;</code>.</li>
+            <li>Paste the full address, or just the ID, into the box on the <a href="/">home page</a>.</li>
+            <li>If the link came from a phone app&rsquo;s share sheet, open it in a browser first and copy the resulting address.</li>
+          </ol>
+
+          <h3 id="single-song">I pasted a song link and it fails or shows nothing</h3>
+          <p><strong>Likely cause:</strong> SunoDown downloads <em>playlists</em>. A song page link also contains a UUID, so it passes the format check, but that ID is then requested as a playlist and Suno does not recognize it, which usually surfaces as &ldquo;Server error HTTP 4xx&rdquo; or &ldquo;No tracks found in this playlist.&rdquo; Single-song links are not a supported input.</p>
+          <ol>
+            <li>In Suno, add the song to a playlist (a new one-song playlist is fine) and use that playlist&rsquo;s link.</li>
+            <li>Check that you copied a link containing <code>/playlist/</code> and not <code>/song/</code>.</li>
+          </ol>
+
+          <h3 id="private">The playlist is mine, but it will not load</h3>
+          <p><strong>Likely cause:</strong> SunoDown requests playlists without your Suno login, so only playlists that Suno serves to anyone with the link can be loaded. Private playlists are not supported. The Pro cookie in SunoDown is used only for WAV conversion, not for reading playlists.</p>
+          <ol>
+            <li>Open the link in a private/incognito browser window. If Suno does not show it there, SunoDown cannot load it either.</li>
+            <li>Change the playlist&rsquo;s visibility in Suno to one that works for anyone with the link, then load it again. (Suno&rsquo;s option names can change, so look in the playlist&rsquo;s share or visibility settings.)</li>
+            <li>Make sure the playlist is not empty and that the clips were not deleted.</li>
+          </ol>
+
+          <h3 id="rate-limit">&ldquo;Failed to load: Server error HTTP 429&rdquo; (or 5xx)</h3>
+          <p><strong>Likely cause:</strong> the number is the status code of Suno&rsquo;s (or SunoDown&rsquo;s own) response, passed through unchanged. 429 means too many requests; 502 means SunoDown&rsquo;s server could not complete the request to Suno; 403/404 usually mean the link is not readable (see above). Playlists are fetched 20 tracks per page and the list is shown only after every page succeeds, so one failed page means no list at all, not a partial one.</p>
+          <ol>
+            <li>Wait a few minutes and press Load again. Do not click repeatedly; each click re-requests every page.</li>
+            <li>Close other SunoDown tabs and any other tool that is hitting the same playlist.</li>
+            <li>If it is a 5xx and persists for a long time, the problem may be on Suno&rsquo;s side or ours; try again later and see <a href="/faq">the FAQ</a> or the contact page.</li>
+          </ol>
+
+          <h2>Part 2 &mdash; Downloads and ZIP</h2>
+
+          <h3 id="zip-partial">Some tracks are missing from the ZIP</h3>
+          <p><strong>Likely cause:</strong> in a ZIP run each track is fetched separately (up to 5 at a time for MP3, 8 at a time for WAV). A track that fails is counted and skipped, and the ZIP is still built from the rest. The final message reads like &ldquo;N succeeded, M failed&rdquo;. Because numbering follows the track&rsquo;s position in the playlist, a failed track leaves a gap (no <code>07 - &hellip;</code>). Possible reasons for a single failure: Suno&rsquo;s file server returned an error for that clip (for example the audio is not available yet), a network interruption, or a throttled request. If every track fails you get &ldquo;No tracks downloaded &mdash; cannot create ZIP.&rdquo;</p>
+          <ol>
+            <li>Note which numbers are missing (compare with the CSV export, which lists every track).</li>
+            <li>Download the missing tracks with the single-track button on each row; this also shows a per-track error message.</li>
+            <li>If many fail at once, wait a few minutes and re-run; large concurrent runs are more likely to hit limits than a short one.</li>
+            <li>If one specific song always fails, open it on Suno and check that it plays there.</li>
+          </ol>
+
+          <h3 id="wav-slow">WAV is slow or says the conversion timed out</h3>
+          <p><strong>Likely cause:</strong> WAV is not a ready file. SunoDown asks Suno to convert the clip, then checks every few seconds (first 4 s for a single track, 2 s inside a ZIP) until Suno provides the file. If Suno answers &ldquo;too many requests&rdquo; (429), SunoDown doubles the wait up to 30 s. After 15 failed checks in a row it stops with a timeout message. That message mentions 60 seconds, but the code counts failed checks, not elapsed time, so the real time before it appears varies. A track that Suno simply reports as &ldquo;not ready yet&rdquo; is not counted as a failure, so a slow conversion can keep waiting.</p>
+          <ol>
+            <li>Try the single track again; a retry starts a fresh conversion request.</li>
+            <li>For a big playlist, download WAV in smaller batches or one by one rather than all at once.</li>
+            <li>If you see &ldquo;WAV requires Suno Pro plan&rdquo;, your account does not have Pro/Premier; see the next item.</li>
+            <li>If the tracks are long or Suno is busy, give it more time before cancelling; in a ZIP run you can stop with the cancel link on the progress bar.</li>
+          </ol>
+
+          <h3 id="session">&ldquo;Suno cookie has expired&rdquo; or &ldquo;Please connect your Pro cookie first&rdquo;</h3>
+          <p><strong>Likely cause:</strong> WAV needs a Pro/Premier session. SunoDown keeps the session alive by refreshing a short-lived token automatically, but it relies on the <code>__client</code> cookie you gave it. If you signed out of Suno in that browser, Suno ended the session, or the cookie was copied incorrectly, Suno answers 401 and SunoDown opens the reconnect dialog. A 403 (&ldquo;WAV requires Suno Pro plan&rdquo;) means the account behind the cookie is not on a plan that allows WAV.</p>
+          <ol>
+            <li>Follow the <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a> to copy a fresh <code>__client</code> value and paste it in the dialog.</li>
+            <li>For a single track, the download retries automatically once you reconnect. For a ZIP, the run stops when the cookie expires: reconnect, then start the ZIP again.</li>
+            <li>Confirm on Suno that the account is on a plan that includes WAV.</li>
+            <li>If you changed Suno accounts, disconnect in SunoDown first and connect again with the new cookie.</li>
+          </ol>
+
+          <h3 id="zip-open">The ZIP will not open, is huge, or my phone crashes</h3>
+          <p><strong>Likely cause:</strong> the ZIP is built inside your browser. Every finished track is kept in memory as a blob, then the archive is generated, so peak memory use is roughly the size of all tracks plus the finished ZIP. The code does not turn compression on, and audio barely compresses anyway, so the ZIP is about as large as the files. By the arithmetic in the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV guide</a>, 20 three-minute tracks are about 635 MB as 44.1 kHz/16-bit WAV versus roughly 58&ndash;144 MB as MP3 at 128&ndash;320 kbps, so a WAV ZIP can exceed what a phone browser can hold. When it runs out of memory the tab may reload or the download may never start, and no file is produced.</p>
+          <ol>
+            <li>On a phone, choose MP3, or download WAV tracks one by one.</li>
+            <li>On a computer, close other heavy tabs, or split the work: download in several smaller playlists.</li>
+            <li>If a ZIP exists but will not extract, the download probably did not finish; delete it and download again. Try a different extractor (7-Zip, Keka, or the OS built-in one).</li>
+            <li>If extracted names with Korean, Japanese or other non-Latin characters look garbled, that is an old extractor decoding the names in a legacy code page; a current extractor usually shows them correctly.</li>
+          </ol>
+
+          <h3 id="short-file">A downloaded file is shorter than the song or cuts off</h3>
+          <p><strong>Possibility:</strong> audio is streamed through SunoDown&rsquo;s server with a 10-minute limit per file. If the connection drops after the transfer has started, the browser can receive a shorter file without an error, because the response had already begun. This is a possibility, not something we have measured.</p>
+          <ol>
+            <li>Compare the file&rsquo;s duration in the <a href="/tools/audio-analyzer">Audio Analyzer</a> with the <code>Duration</code> column in the CSV export (or the length on Suno).</li>
+            <li>If they differ clearly, download that track again on its own.</li>
+          </ol>
+
+          <h2>Part 3 &mdash; The file plays, but something is off</h2>
+
+          <h3 id="wrong-duration">The player shows the wrong duration or seeking is off</h3>
+          <p><strong>Likely cause:</strong> an MP3 has no duration field. Players either read a Xing/Info (or VBRI) header, which stores the frame count, or guess from the file size and the bitrate of the first frame. The guess is right for constant bitrate (CBR) but can be far off for variable bitrate (VBR) files that lack the header; extra data such as a large embedded cover also shifts it. A header missing or damaged is the usual explanation; it is not a claim that Suno MP3s lack it.</p>
+          <ol>
+            <li>Open the file in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. Check whether it reports a Xing/Info/VBRI header, whether the duration is marked as estimated, and any warning.</li>
+            <li>Compare with the CSV <code>Duration</code> value for that track.</li>
+            <li>To rebuild the header without re-encoding, a remux such as <code>ffmpeg -i in.mp3 -c copy out.mp3</code> usually writes a fresh header (verify the result in the analyzer afterwards). Keep the original.</li>
+            <li>If the file itself is incomplete, download it again.</li>
+          </ol>
+
+          <h3 id="garbled">Titles show as garbled characters (mojibake)</h3>
+          <p><strong>Likely cause:</strong> a tag stores text in one encoding and the player reads it in another. ID3v1 has no encoding declaration; ID3v2.3 text declared as ISO-8859-1 cannot hold Korean or Japanese properly; and older players may mis-read ID3v2.4 or UTF-8. See the <a href="/guide/audio-metadata-guide">metadata guide</a> for the formats.</p>
+          <ol>
+            <li>In the <a href="/tools/audio-analyzer">Audio Analyzer</a>, check whether the file has ID3v1, ID3v2.3 or ID3v2.4 and whether the title looks right there.</li>
+            <li>If the text is wrong in the file, retype the tags in the <a href="/tools/metadata-editor">Metadata Editor</a> and save as ID3v2.3 with UTF-16 (or v2.4/UTF-8 if all your players support it).</li>
+            <li>If the tags are right but one device shows garbage, that device is the limitation; keep ID3v2.3/UTF-16 for it, and remove ID3v1 if it reads that instead.</li>
+            <li>For garbled <em>file names</em> after downloading, see the ZIP entry above. SunoDown replaces only <code>/ \ ? % * : | " &lt; &gt;</code> in names and keeps other characters.</li>
+          </ol>
+
+          <h3 id="wav-cover">The WAV has no cover art</h3>
+          <p><strong>Likely cause:</strong> WAV has no standard place for a picture. See the <a href="/guide/audio-metadata-guide#wav-tags">metadata guide</a> for the details. SunoDown does not embed cover art in either format.</p>
+          <ol>
+            <li>Keep the cover as a separate image next to the WAV files, or use a tagged MP3 for everyday playback.</li>
+            <li>Check in the <a href="/tools/audio-analyzer">Audio Analyzer</a> whether the file contains any embedded picture at all before assuming it was lost.</li>
+          </ol>
+
+          <h3 id="clipping">Is my track clipping? What about loudness?</h3>
+          <p>The <a href="/tools/audio-analyzer">Audio Analyzer</a> decodes the file locally and reports the peak level, the RMS level and how many samples are at or near full scale (at or above &minus;0.01 dBFS). It does not report integrated loudness in LUFS, so it cannot tell you a platform loudness value.</p>
+          <ol>
+            <li>Peak close to 0 dBFS with a non-zero count of samples at full scale suggests possible clipping; look at the waveform for flat tops. MP3 decoding can also overshoot full scale slightly because lossy encoding changes the waveform.</li>
+            <li>Before further processing in a DAW, lower the track gain so there is headroom, then process and limit.</li>
+            <li>Many streaming and video platforms apply loudness normalization, so a track that is simply louder does not necessarily sound better there. Check the platform&rsquo;s current guidance rather than relying on a fixed number from here.</li>
+            <li>When comparing two versions, match their levels first; a louder file tends to sound better regardless of quality.</li>
+          </ol>
+
+          <h3 id="wav-same">The WAV sounds no better than the MP3</h3>
+          <p><strong>Possible causes:</strong> (1) A WAV can only hold what was fed into it. If the audio had been through a lossy codec earlier in its history, the WAV carries that loss in a bigger container; whether that applies to a given Suno file is something to check, not assume. SunoDown does not transcode, so what you get is what Suno served. (2) Your playback chain may not reveal the difference. (3) Level differences or a different player can mask or fake a difference.</p>
+          <ol>
+            <li>Load the WAV in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. A sharp, flat ceiling in the spectrum well below half the sample rate suggests lossy compression somewhere in the file&rsquo;s history. The cutoff shown is a heuristic estimate.</li>
+            <li>Download the same track as MP3 and WAV, load both into <a href="/tools/audio-compare">Audio Compare</a>, and check the durations match, how the sizes relate, and whether the WAV shows content above the MP3&rsquo;s cutoff.</li>
+            <li>Listen with the levels matched, on good headphones or monitors, switching between them in the same player.</li>
+            <li>If the spectra are the same, the WAV is mainly useful for editing headroom, not for extra audible quality. See the <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV guide</a>.</li>
+          </ol>
+
+
+          <div class="cta">
+            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">Ready to download your playlist?</p>
+            <a href="/" class="cta-btn">Open SunoDown →</a>
+          </div>
+
+          <h2>Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Why does SunoDown say my link is invalid?</dt>
+            <dd>It searches the pasted text for a UUID-style ID (8-4-4-4-12 hexadecimal characters). If none is found it stops before contacting Suno. Copy the full address of the playlist from your browser&rsquo;s address bar, or just the ID.</dd>
+
+            <dt>Can I download a single song or a private playlist?</dt>
+            <dd>Not directly. SunoDown loads public, link-accessible playlists, and the Pro cookie is used only for WAV conversion. For one song, add it to a playlist and use that playlist&rsquo;s link; for a private playlist, change its visibility in Suno first.</dd>
+
+            <dt>Why are some tracks missing from my ZIP?</dt>
+            <dd>Each track is fetched on its own. A track that fails is skipped and counted, and the ZIP is built from the rest, so numbering can have gaps. Download the missing ones individually; the CSV export lists every track so you can compare.</dd>
+
+            <dt>Why does WAV take so long?</dt>
+            <dd>WAV is produced by a conversion job on Suno&rsquo;s side, and SunoDown polls until it is ready, backing off up to 30 seconds when Suno rate-limits. MP3 is fetched directly, which is why it is faster.</dd>
+
+            <dt>The ZIP never finishes on my phone. What can I do?</dt>
+            <dd>The ZIP is built in the browser&rsquo;s memory, so a large playlist (especially WAV) can exceed what a phone allows. Choose MP3, download tracks one by one, or use a computer.</dd>
+
+            <dt>The MP3 plays but shows the wrong length. Is the file broken?</dt>
+            <dd>Not necessarily. An MP3 without a Xing/Info/VBRI header makes players estimate the duration from file size, which is inaccurate for variable bitrate. Check the file in the Audio Analyzer and, if needed, remux it without re-encoding.</dd>
+          </dl>
+
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/guide/audio-metadata-guide">Suno audio file metadata &mdash; tags, cover art and file naming</a></li>
+            <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist (5-step guide)</a></li>
+            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV &mdash; which format to download</a></li>
+            <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup &mdash; unlock lossless WAV downloads</a></li>
+            <li><a href="/tools/audio-analyzer">Audio Analyzer &mdash; format, duration, tags, peaks and spectrum in your browser</a></li>
+            <li><a href="/tools/audio-compare">Audio Compare &mdash; compare two files side by side</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/">SunoDown</a></li>
+            <li><a href="/ko/guide/audio-file-troubleshooting" hreflang="ko">한국어 버전 보기</a> · <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語版を見る</a></li>
+            <li><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of service</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="/">Home</a> ·
+          <a href="/about">About</a> ·
+          <a href="/contact">Contact</a> ·
+          <a href="/faq">FAQ</a> ·
+          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
+          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
+          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
+          <a href="/privacy">Privacy</a> ·
+          <a href="/terms">Terms</a>
+        </p>
+        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+      </div>
+    </footer>
+  </body>
+</html>
