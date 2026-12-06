@@ -1,37 +1,38 @@
-## Why Post-Processing Matters — The Limits of AI Mastering
+> Updated 2026-12-07: removed unverified figures ("most Suno exports land between -16 and -19 LUFS"), untested first-person claims, and time-spent claims. EQ and compression numbers are now labeled as starting values, and platform LUFS figures are marked as needing a check against official pages. Added a before/after (A/B) procedure.
 
-Drop a fresh Suno WAV straight into YouTube or Spotify and it'll usually sound quieter and a bit muffled next to commercially mastered tracks. The reason is simple. Suno's automatic mastering aims for a generic middle ground, but it doesn't target the loudness, EQ balance, or dynamic shape that each streaming platform actually normalizes to. Most Suno exports land between -16 and -19 LUFS, so on a -14 LUFS reference like Spotify or YouTube your song lands a step below the neighbors.
+## Why Post-Processing Matters: Loudness and Balance Vary by Track
 
-In my own workflow this plays out exactly as described. When I drop an untouched Suno WAV into a playlist next to other tracks, it lands a step quieter and a little muffled every single time. Pull up a LUFS meter and the export really is sitting below -14, so I keep arriving at the same conclusion: shipping it without a post-processing pass just isn't an option.
+A track straight out of Suno can sound quieter or a bit muffled next to other tracks. Output loudness and frequency balance vary from track to track, and they may not match what streaming platforms normalize to. Many streaming services are commonly said to normalize around -14 LUFS, but where your track sits varies. Don't guess: measure it with a meter (see the tool link below).
 
-Post-processing comes down to three goals. First, clean up the frequency clash between vocals and instrumentation. Second, tighten the dynamics so the average loudness can lift without distortion. Third, hit the platform's loudness target on the master bus. Get those three right and the same song feels almost twice as present.
+The EQ, compression, and limiter numbers in this guide are starting values from general mixing practice. They are not values every Suno track needs, so adjust by ear.
+
+Post-processing comes down to three goals. First, clean up the frequency clash between vocals and instrumentation. Second, even out the dynamics so there is headroom to raise average loudness. Third, hit the platform's loudness target on the master bus.
 
 This guide walks through what to do once that WAV is on the timeline, in the order it actually happens: import, optional stem separation, EQ, compression, reverb, loudness matching, common problems, a free-plugin workflow, and a first-setup checklist for four DAWs. Ableton Live 12, Logic Pro 11, FL Studio 21, and REAPER 7 get equal time — the menu paths differ but the signal chain is the same.
 
-<!-- TODO SCREENSHOT: Ableton Live 12 timeline with a Suno WAV loaded — waveform and track header visible -->
 ## Importing the WAV and Stem Separation Options
 
-Start with WAV, not MP3. Suno's MP3 export is already lossy, so when you push EQ or compression you start hearing the encoder artifacts. The lossless WAV download requires Suno Pro, and we cover the audible difference in the [MP3 vs WAV guide](/guide/suno-mp3-vs-wav).
+Start with WAV, not MP3. Suno's MP3 export is already lossy, so when you push EQ or compression you start hearing the encoder artifacts. WAV download is generally described as a paid-plan feature, and conditions can change, so check Suno's official pricing page (as of December 2026). We cover the audible difference in the [MP3 vs WAV guide](/guide/suno-mp3-vs-wav).
 
-Match your session sample rate to the file. Suno typically exports at 44.1 kHz, 16-bit, so set the DAW project to the same value. If you import at a different rate, the DAW silently resamples and you can pick up subtle tonal smearing in the highs.
+Match your session sample rate to the file. Export sample rate and bit depth can vary by model, plan, and date, so check the specs of the file you actually downloaded (for example with the [audio analyzer](/tools/audio-analyzer)) and set the DAW project to match. If you import at a different rate, the DAW silently resamples and you can pick up subtle tonal smearing in the highs.
 
-Stem separation decides how much creative control you'll have. Suno is rolling out native stem extraction gradually, and outside that you've got three popular options:
+Stem separation gives you more room to work. Suno's own stems feature and external tools are both common, and availability can change:
 
-- **Suno's native Stems** — Splits a track into vocals, drums, bass, and other elements. Pro tier recommended.
+- **Suno's native Stems** — Splits a track into vocals and instruments. Check Suno's official info for plan availability.
 - **Spleeter (open source)** — Python-based, free. Supports 2-stem (vocal/accompaniment), 4-stem, and 5-stem splits.
-- **LALAL.AI** — Web-based, pay-per-track. Generally the cleanest separation quality of the three.
+- **LALAL.AI** — Web-based service. Check the service page for pricing.
 
-If you only need a quick mastering pass, a single stereo WAV on one track is fine. The moment you want to EQ the vocal differently from the band, or push more compression onto the drums alone, stem separation becomes essential. After splitting, each stem lives on its own track, all routed to one submix bus where you'll place the master chain.
+If you only need a quick mastering pass, a single stereo WAV on one track is fine. If you want to EQ the vocal differently from the band, or push more compression onto the drums alone, you need stem separation. Separated stems can carry artifacts, so sum them back and compare against the original. After splitting, each stem lives on its own track, all routed to one submix bus where you place the master chain.
 
 ## EQ — Cleaning Low End, Boxy Mids, and Harsh Highs
 
-EQ is the first move. Three problems show up repeatedly in Suno tracks, and each has a predictable fix.
+EQ is the first move. The three problems below are common in AI and non-AI audio alike, not specific to Suno. The numbers are starting values; adjust by ear.
 
 **Low-end cleanup.** Anything below 30 Hz adds no musical content and eats up headroom. Set a high-pass filter at 30–40 Hz with a 12 dB/oct slope. Channel EQ in Logic Pro, EQ Eight in Ableton, Fruity Parametric EQ 2 in FL Studio, and ReaEQ in REAPER all behave the same way here. On an isolated vocal stem you can push the high-pass up to 100–120 Hz without losing body.
 
-**Boxy mids.** The 200–400 Hz region tends to pile up and make the mix feel stuffy. Pull that range down by 2–3 dB with a tight Q (1.5–2.0). This shows up most often on R&B and rock Suno generations. Don't go past -3 dB or the song starts to sound hollow.
+**Boxy mids.** The 200–400 Hz region can pile up and make a mix feel stuffy. Pull that range down by 2–3 dB with a tight Q (1.5–2.0). Don't go past -3 dB or the song starts to sound hollow.
 
-**Harsh highs.** A digital-synthesis edge often sits between 6 and 9 kHz. Drop that band by 1.5–2.5 dB, then add a gentle +1 dB Air shelf above 12 kHz to bring back the openness without restoring the harshness. A dedicated de-esser on the vocal stem cleans it up further.
+**Harsh highs.** Some tracks sound harsh between 6 and 9 kHz. Drop that band by 1.5–2.5 dB, then add a gentle +1 dB Air shelf above 12 kHz to bring back the openness without restoring the harshness. A dedicated de-esser on the vocal stem cleans it up further.
 
 Keep master-bus EQ moves under 1.5 dB. Heavy EQ on the master pushes the whole tone into unnatural territory. Do the big cuts on the stems, and reserve the master EQ for tiny corrections.
 
@@ -69,10 +70,9 @@ Keep master-bus EQ moves under 1.5 dB. Heavy EQ on the master pushes the whole t
 <figcaption style="margin-top:12px;color:#6b6b80;font-size:13px;text-align:center;">Figure: Four EQ correction points — 30 Hz HPF, 300 Hz boxy cut, 7.5 kHz harsh tame, 12 kHz air shelf</figcaption>
 </figure>
 
-<!-- TODO SCREENSHOT: Channel EQ in Logic Pro — high-pass at 30 Hz, 300 Hz -2 dB bell, and a +1 dB Air shelf at 12 kHz -->
 ## Compression — Taming Vocal Dynamics
 
-Compression squashes the loud bits and lifts the quiet ones so the average loudness can climb. On a Suno track, the vocal is where this matters most. AI vocals tend to swing in level from line to line — the first note of a chorus jumps, the tail of a verse disappears.
+Compression squashes the loud bits and lifts the quiet ones so the average loudness can climb. On a Suno track, the vocal is where this matters most. Vocals can swing in level from line to line, so the first note of a chorus jumps or the tail of a verse disappears.
 
 Start vocal-stem compression with these values:
 
@@ -88,10 +88,9 @@ For the instrumental bus, use a lighter glue compressor. Ableton's Glue Compress
 
 On the master bus, keep it gentle — one glue compressor, threshold around -14 dB, ratio 1.5:1 to 2:1, gain reduction 1–2 dB max. Push the master compressor harder than that and you'll hear pumping artifacts.
 
-<!-- TODO SCREENSHOT: Glue Compressor in Ableton Live 12 — Threshold -18 dB, Ratio 2:1, Attack 10 ms -->
 ## Reverb and Delay — Adding Space
 
-Suno tracks already include some baked-in reverb, so layering more on top tends to smear the mix. Apply post-processing reverb only on vocals or solo instruments, and keep it short.
+Tracks often already have some reverb baked in, so layering more on top can smear the mix. Listen to the original first and decide. Apply post-processing reverb only on vocals or solo instruments, and keep it short.
 
 For vocals, a plate or short hall does the job:
 
@@ -106,24 +105,20 @@ Use delay sparingly. A short ping-pong (dotted eighth) on the last word of a cho
 
 ## Loudness Matching — Platform LUFS Targets
 
-Each streaming platform runs its own loudness normalization. If your master is louder than the platform target, it gets turned down automatically — and you only lose dynamics in the process. If it's quieter, it just sits below the neighboring tracks.
+Many streaming platforms run their own loudness normalization. If your master is louder than the target, it may be turned down automatically; if it is quieter, it sits below neighboring tracks. Exact numbers and behavior (whether normalization is on, user settings) differ by platform and change over time, so check each platform's official guidance before uploading. The values below are widely cited as of December 2026, not figures I verified against official documentation.
 
-Current normalization targets:
+- **Spotify** — about -14 LUFS integrated
+- **YouTube** — commonly cited as about -14 LUFS
+- **Apple Music** — widely reported as about -16 LUFS, but not a figure Apple has published
+- **Tidal** — commonly cited as about -14 LUFS
+- **Broadcast (EBU R128)** — -23 LUFS (broadcast standard)
 
-- **Spotify** — -14 LUFS integrated.
-- **Apple Music** — -16 LUFS (Sound Check reference).
-- **YouTube** — -14 LUFS.
-- **Tidal** — -14 LUFS.
-- **Broadcast (EBU R128)** — -23 LUFS.
-- **Instagram / TikTok short form** — around -14 LUFS.
+Many people use around -14 LUFS as a starting point. If you need an Apple Music version, you can export a second file at a different target. Short-form platforms (Instagram, TikTok, and similar) don't clearly publish a target, so upload and listen.
 
--14 LUFS is the most useful default. Master a Suno track to that value and it'll sit at a similar loudness on Spotify, YouTube, and TikTok. If you specifically need an Apple Music master, export a separate -16 LUFS version.
-
-Free meters get you all the way there. Youlean Loudness Meter 2 (free tier), TBProAudio dpMeter5 (free), and Waves WLM Plus (paid) all show integrated LUFS and true peak. Land integrated LUFS at -14 ± 0.5 and true peak at -1.0 dBTP or lower and you're safe.
+Free meters get you all the way there. Youlean Loudness Meter 2 (free tier), TBProAudio dpMeter5 (free), and Waves WLM Plus (paid) all show integrated LUFS and true peak. Integrated LUFS near your target (for example -14 ± 0.5) with true peak at -1.0 dBTP or lower is a reasonable starting point.
 
 Drop a limiter on the master output. Set the ceiling to -1.0 dBTP, threshold around -10 to -8 dB, and adjust input gain so average gain reduction stays under 3 dB. Adaptive Limiter in Logic Pro, Limiter in Ableton, Fruity Limiter in FL Studio, and ReaLimit in REAPER are all capable here. A dedicated suite like iZotope Ozone 11 (paid) makes automatic LUFS matching easier if you process a lot of tracks.
 
-<!-- TODO SCREENSHOT: Youlean Loudness Meter 2 reading -14.0 integrated LUFS and -1.0 dBTP true peak -->
 ## Common Problems — Phase, Clipping, and Sidechain Pumping
 
 Three issues come up over and over during post-processing. Here's how to handle each.
@@ -134,9 +129,9 @@ Three issues come up over and over during post-processing. Here's how to handle 
 
 **Sidechain pumping.** If your master compressor's release is too short, the whole track breathes with every kick. Push release past 100 ms or switch to auto release. Reserve short releases (30–50 ms) for moments when you actually want that pumping effect.
 
-## Light Workflow — 90% of the Result From Free Plugins
+## Light Workflow — Starting With Free Plugins
 
-You can hit 90% of a polished mix using free plugins alone. Recommended picks by category:
+You can do basic post-processing without paid plugins. Examples of free plugins by category are below. Availability and pricing change, so check each vendor's page.
 
 - **EQ** — TDR Nova, ReaPlugs ReaEQ, MEqualizer.
 - **Compressor** — TDR Kotelnikov GE (free), Klanghelm MJUC jr, ReaComp.
@@ -146,7 +141,21 @@ You can hit 90% of a polished mix using free plugins alone. Recommended picks by
 - **De-esser** — TDR Nova used as a dynamic multiband.
 - **Analysis meters** — Youlean Loudness Meter 2 (free), SPAN.
 
-Those six or seven tools cover the full chain: vocal EQ → compression → reverb → master EQ → glue compression → limiter → LUFS metering. Once you've put in some miles, you can graduate to paid options like FabFilter Pro-Q 4, Pro-C 2, or iZotope Ozone 11. The Suno Pro subscription value side of this is covered in [Is Suno Pro Worth It?](/blog/suno-pro-value-analysis).
+Those six or seven tools cover the full chain: vocal EQ → compression → reverb → master EQ → glue compression → limiter → LUFS metering. If you later feel the need, you can move to paid options like FabFilter Pro-Q 4, Pro-C 2, or iZotope Ozone 11. The Suno Pro subscription value side of this is covered in [Is Suno Pro Worth It?](/blog/suno-pro-value-analysis).
+
+## Before/After (A/B) Comparison: Check the Work Actually Helped
+
+Post-processing can make a track worse. This procedure filters out the "louder sounds better" illusion.
+
+1. Match the original and the processed version to the same loudness (equal level reduces the illusion that louder is better)
+2. Loop the same section (for example the first 8 bars of the chorus) and switch back and forth
+3. Compare vocal clarity, low-end tightness, then high-end harshness, in that order
+4. If the processed version is worse, bypass the most recently added processor first and work backward
+5. If it works, save the chain as a preset for the next track
+
+You can inspect file specs before and after with the [audio analyzer](/tools/audio-analyzer), and compare two files with the [audio compare tool](/tools/audio-compare).
+
+Illustrative example (made up): if a vocal stem jumps in the chorus, lower the compressor threshold gradually until gain reduction sits around 3 dB, then A/B against the original to check it doesn't sound unnatural. This scenario shows the order of work, not a measured result.
 
 ## First Setup by DAW — Ableton, Logic, FL Studio, REAPER
 
@@ -194,7 +203,6 @@ The work is the same; the menu paths aren't. Here's a starter setup for each.
 
 All four DAWs implement the same signal chain. To start, you really only need to remember three dB values: threshold -16, threshold -14, ceiling -1.0. Once that's automatic, move on to stem separation and send-bus reverb.
 
-<!-- TODO SCREENSHOT: REAPER 7 master track FX chain — ReaEQ → ReaComp → ReaLimit → Loudness Meter, in order -->
 ## Quick Post-Processing Checklist
 
 Nine things to scan before you call a mix done.
@@ -205,12 +213,12 @@ Nine things to scan before you call a mix done.
 4. Is the vocal compressor averaging 3–5 dB of gain reduction?
 5. Is the master glue compressor sitting at 1–2 dB of gain reduction?
 6. Is the reverb wet level buried at -20 to -16 dB?
-7. Is integrated LUFS at -14 ± 0.5 (or -16 for Apple Music)?
+7. Is integrated LUFS near your chosen target (for example -14 ± 0.5)?
 8. Is true peak at -1.0 dBTP or lower?
 9. Does your export format match the platform spec (24-bit or 16-bit WAV)?
 
-Running through those nine each time tightens the consistency from song to song. Most tracks take 30 minutes to an hour to post-process at first, dropping to about 20 minutes once the chain is muscle memory. When a track lands, save the entire master chain as a preset — you can apply it to every other WAV you pull from [SunoDown](/) and stay consistent.
+Running through these checks each time reduces song-to-song variation. Save the chain as a preset and you can reuse the same starting point on other WAVs from [SunoDown](/).
 
-DAW post-processing is a legitimate workflow only for tracks you generated yourself. If the lyric and the descriptors came out of your own keyboard, running the result through EQ, compression, and a limiter to hit streaming spec is clearly within your rights. Suno Pro subscribers downloading their own lossless WAVs into a DAW is the assumed starting point of this guide, and that same right extends naturally to keeping backups and using the songs in your portfolio. Taking someone else's generation, slapping a new master chain on top, and redistributing or selling it is a different action that needs a separate agreement. The checklist exists to raise the quality of work you created, not to launder another creator's output without a license.
+This checklist is for polishing tracks you made yourself. What you may do with a generated track (personal listening, commercial use, platform uploads, backups) depends on your plan and Suno's terms of service, and this post is not legal advice. Do not use it to re-master someone else's track and redistribute or monetize it. Check Suno's official terms and pricing pages for current conditions.
 
-Post-processing isn't a one-shot skill. Finish one song, port the chain to the next, then tweak only what stands out. Use the checklist and the four-DAW first-setup as your baseline, and let the EQ curves and compression ratios drift toward whatever your genre actually needs.
+Post-processing isn't finished in one pass. Finish a song, port the chain to the next, and tweak only what stands out.

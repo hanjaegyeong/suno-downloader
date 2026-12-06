@@ -1,12 +1,14 @@
-## Lyrics prompting decides 70% of the result
+> Updated 2026-12-07: removed unsupported figures (such as "70% of the result") and untested first-person claims, marked the character limit and meta-tag behavior as not confirmed in official docs, and added a symptom table and an example.
 
-You can write the cleanest genre prompt in the world, and an awkward lyric will still ruin the track. Suno feeds the text in the Lyrics field straight into its vocal synth, and that synth is what controls the melodic phrasing, the rhythm of each bar, the vocal timbre, and the pronunciation. So no matter how carefully you tune style descriptors, if the lyric is too long, hard to pronounce, or rhythmically broken, the vocal will stumble in places you can hear.
+## The lyric has a big influence on how the vocal sounds
 
-In practice, roughly 70% of a Suno track's quality is decided by the lyric prompt. The other 30% is genre, instrumentation, and mood descriptors. The same rule holds whether you're on the free plan or paying for Pro — upgrading doesn't rescue a weak lyric.
+You can write a clean genre prompt and an awkward lyric can still drag the track down. Suno turns the text in the Lyrics field into a sung vocal, so lyric length, pronunciation difficulty, and rhythm all affect phrasing and how natural the vocal sounds. Lyrics that are too long, hard to pronounce, or rhythmically uneven often make the vocal stumble.
 
-In my own workflow, I keep confirming this the hard way: leaving the genre prompt untouched and only reworking the lyric still shifts the result dramatically. When I generate the same input several times and compare takes, the vocal that kept stumbling almost always turns out to be a lyric problem, not a style one. That's why I now check the lyric first before touching anything else.
+There is no measured statistic for how much the lyric matters versus the style prompt. What follows is the author's rule of thumb: when a vocal sounds off, check the lyric before rewriting the style description, because it usually saves trial and error. The same field rules apply on free and paid plans, and a higher plan does not fix a weak lyric.
 
-This guide collects the 9 failure patterns I keep running into, and the writing rules that avoid them. Meta tags, rhyme schemes, syllable counts, phonetic traps, Korean-specific quirks, chorus repetition, and the character limit are all covered in one place.
+This is not official Suno documentation. It collects usage experience and tips commonly shared by the community. Behavior can change between model versions, so treat the rules below as defaults to try first, not guarantees.
+
+This guide covers 9 common failure patterns and a writing rule for each: meta tags, rhyme, syllable counts, phonetic traps, Korean-specific quirks, chorus repetition, and the character limit.
 
 ![Suno Custom Mode (Advanced) Lyrics field — English lyrics with [Verse], [Pre-Chorus], and [Chorus] structure meta tags](/blog/images/suno-lyrics-prompt-tips/01-custom-mode-ui.png)
 ## The Lyrics field and the Style field do different jobs
@@ -20,10 +22,9 @@ The single most common mistake is dumping genre tags into the Lyrics field. If y
 
 Genre, instruments, and mood belong only in `Style of Music`. The Lyrics field takes lyrics and nothing else — and ideally only natural-language sentences a human could sing. Get this separation wrong and every other rule below stops mattering.
 
-<!-- TODO SCREENSHOT: Lyrics field misused with genre descriptors — comparison clip where the meta text gets sung -->
 ## Structure meta tags: how to use [Verse], [Chorus], [Bridge]
 
-Drop bracketed meta tags inside the lyric text and Suno picks up the song's structure. The tags that work consistently:
+Bracketed meta tags inside the lyric text tend to nudge Suno toward a song structure. Note that bracket tags are community-observed behavior, not a feature documented as a spec in Suno's help pages, so response can vary by model version. Commonly used tags:
 
 - `[Intro]` — opening, often vocal-free or a short hum
 - `[Verse]` or `[Verse 1]`, `[Verse 2]` — verses
@@ -34,16 +35,15 @@ Drop bracketed meta tags inside the lyric text and Suno picks up the song's stru
 - `[Instrumental]` — a vocal-less section
 - `[Hook]` — a short, repeatable catchy line
 
-Write the tags in English inside square brackets. Korean equivalents like `[후렴]` work inconsistently. Add a line break after each tag — it stabilizes the way Suno parses the boundary.
+Write the tags in English inside square brackets. Korean equivalents like `[후렴]` are reported to work inconsistently, so test them yourself. A line break after each tag is a common habit.
 
-You don't need a tag on every section. A structure like `[Verse 1]` → `[Chorus]` → `[Verse 2]` → `[Chorus]` → `[Bridge]` → `[Chorus]` covers most pop tracks, and adding `[Outro]` gives you a cleaner ending. Free-form tags like `[Instrumental break]` or `[Guitar solo]` also resolve some of the time and are useful when you want a specific short instrumental moment.
+You don't need a tag on every section. A structure like `[Verse 1]` → `[Chorus]` → `[Verse 2]` → `[Chorus]` → `[Bridge]` → `[Chorus]` covers most pop tracks, and adding `[Outro]` gives you a cleaner ending. Free-form tags like `[Instrumental break]` or `[Guitar solo]` are sometimes picked up and can be useful when you want a specific short instrumental moment.
 
-<!-- TODO SCREENSHOT: Actual lyric example with [Verse]/[Chorus] meta tags + generated waveform showing the section split -->
 ## Syllable count and rhyme decide the melody
 
-Suno builds melodic phrasing on top of syllable counts and rhyme. Two lyrics with identical meaning but different syllable counts produce different melodies — sometimes drastically.
+Syllable counts and rhyme appear to influence melodic phrasing. Two lyrics with identical meaning but different syllable counts can produce different melodies.
 
-Working syllable ranges for English:
+The ranges below are not an official spec. They are the author's rule-of-thumb defaults for English:
 
 - Verse line — 8 to 12 syllables
 - Chorus line — 6 to 10 syllables (slightly shorter for impact)
@@ -101,10 +101,9 @@ Syllables sit around 8/8/8/8, end words are out/street/doubt/sweet — straight 
 <figcaption style="margin-top:12px;color:#6b6b80;font-size:13px;text-align:center;">Figure: ABAB rhyme aligning melody contours — A lines share pitch shape, B lines share another</figcaption>
 </figure>
 
-<!-- TODO SCREENSHOT: Two versions with the same melody and genre but different rhyme — vocal naturalness comparison -->
 ## Word patterns Suno can't sing well
 
-Suno's vocal synth has known weak spots. The patterns I keep flagging in drafts:
+Some word patterns are commonly reported to be unreliable. The list below is anecdotal, and the same word may come out fine one run and wrong the next:
 
 - **Acronyms and initialisms** — `NASA`, `FBI` waver between letter-by-letter and word pronunciation
 - **Numbers and years** — `2026` is safer written as "two thousand twenty-six". As a raw numeral, it sometimes comes out as something else
@@ -116,10 +115,9 @@ Suno's vocal synth has known weak spots. The patterns I keep flagging in drafts:
 
 If a word feels risky, swap it for a shorter near-synonym. If you can't replace it, shorten the line it sits in so the bar has more breathing room for the awkward syllables.
 
-<!-- TODO SCREENSHOT: Suno mispronouncing acronyms or numbers — lyric vs what's actually sung -->
 ## Korean lyric considerations
 
-Suno accepts Korean lyrics, but vocal stability drops compared to English. A few rules help.
+Suno accepts Korean lyrics. Results are often described as more variable than English (this may differ by model version), so a few rules are worth applying first.
 
 - Keep syllable counts more uniform than you would in English — Korean has crisp syllable units, so uneven counts swing the rhythm harder
 - Avoid stacking final consonants on one line — a line like `깊은 밤 잠 못 들어` packs final consonants back to back and gets blurred
@@ -128,7 +126,7 @@ Suno accepts Korean lyrics, but vocal stability drops compared to English. A few
 - Open with an easy-to-pronounce word — if the very first line sounds off, the whole track does
 - Use punctuation sparingly — heavy commas and periods chop the rhythm
 
-There's another difference from English worth knowing. English uses stressed syllables that strongly shape the melody. Korean is a low-stress language, which means Suno has more freedom in pitch placement. The same Korean lyric can produce noticeably different melodies on each generation, so plan on running the same input 3 to 5 times until you get a take you like.
+There's another difference from English worth knowing. English uses stressed syllables that strongly shape the melody. Korean is a weaker-stress language, so the author suspects there is more freedom in pitch placement (an assumption, not a verified fact). In practice the same Korean lyric can produce noticeably different melodies on each generation, so generate several takes until one works.
 
 A quick comparison of clean vs messy Korean lines:
 
@@ -137,9 +135,8 @@ Clean line:   바람이 불어와 너에게 닿네     ← Few final consonants,
 Awkward line: 깊은 밤 잠 못 들었던 끝났던     ← 6 final consonants stacked, fuzzy word boundaries
 ```
 
-To carry the same meaning, the second line rewrites cleanly to `밤은 깊어 잠은 멀어졌어` — fewer stacked consonants, more even syllables. Running that pass across an entire lyric takes 5 to 10 minutes.
+To carry the same meaning, the second line rewrites cleanly to `밤은 깊어 잠은 멀어졌어` — fewer stacked consonants, more even syllables. Doing this pass across a whole lyric often cuts down on re-rolls.
 
-<!-- TODO SCREENSHOT: Korean lyric input + generated result showing pronunciation clarity difference between consonant-heavy and clean lines -->
 ## Balancing chorus repetition and variation
 
 The chorus is the song's identity. But if you write every chorus identically, Suno's output ends up flat. Swing the other way and vary each one and the chorus loses its hook.
@@ -150,27 +147,27 @@ The pattern that works:
 - Tweak one or two lines in the final chorus (usually right after the bridge) — this signals the ending
 - Within each chorus, keep one repeating key line as the anchor hook
 
-This nudges Suno to hold the chorus melody steady across repetitions, then add a subtle variation on the final hit. The track ends up neither monotonous nor scattered.
+This often keeps the chorus melody steady and adds a small variation on the final hit, though the model does not always respond that way, so listen and adjust.
 
 The bridge works best when it pushes against the chorus. If the chorus is bright, drop the bridge into something darker. If the chorus is fast, let the bridge breathe. That contrast is what makes the final chorus feel like a payoff.
 
 ## Working around Custom Mode's character limit
 
-Suno's Custom Mode lyric box has a character cap — roughly 3,000 characters on both free and Pro. Korean text hits a similar character count but tends to produce longer audio.
+The lyric box has a character limit, but the exact number depends on model version and changes over time. I could not confirm an official figure in Suno's help pages, and third-party guides disagree (some say 3,000 characters, others 5,000; as of December 2026). Spaces, line breaks, and tags like `[Verse]` may count toward it. Check the counter or warning in the Suno app for the current limit.
 
-When a single track can't hold the whole song, the options are:
+When the whole song doesn't fit in one track, the options are:
 
 - `Extend` — continue from the end of the existing track, with new lyrics
-- `Continue From` — branch from an arbitrary point (Pro recommended)
-- Split the song into two tracks and stitch in a DAW — the cleanest result
+- Split the song into two tracks and stitch them in a DAW — the author's preferred approach
+- Shorten the lyric — cut a verse or a chorus repeat
 
-For anything past 4 minutes, two 2-to-3-minute tracks joined in a DAW give a more stable result than a single `Extend` chain. Extend is convenient but the timbre often drifts slightly across the seam, and for anything you care about, splitting and editing is worth it.
+Extend is convenient, but the timbre is reported to drift at the seam in some cases. For a track you plan to polish, splitting and stitching is worth considering. Feature names such as `Continue From` and plan restrictions change often, so check the current app and Suno's official pages.
 
 ## Generate the same lyric multiple times and compare
 
-Suno produces a different result every run, even from identical lyrics and style prompts. After you've cleaned up the lyric, generate the same input 3 to 5 times and compare.
+Suno produces a different result every run, even from identical lyrics and style prompts. After you've cleaned up the lyric, generate the same input a few times and compare.
 
-Plan on roughly three generations to land one keeper. Even within the free plan's daily credits, that's enough to finish one full track. Pro gives you more attempts, which mostly means more chances at a great take rather than a different quality ceiling.
+How many generations it takes to get a keeper varies with the song and with luck. Credit costs and daily limits depend on your plan and change over time, so check the current numbers on Suno's official pricing page.
 
 Three things to listen for when comparing takes:
 
@@ -178,7 +175,34 @@ Three things to listen for when comparing takes:
 - Does the chorus melody land as something you'd hum back?
 - Does the last 30 seconds feel like an ending, not a fade-out cut?
 
-If all three check out, ship it. If not, tweak one line and run another batch. The cycle that holds up best is: revise lyric → generate 5 times → pick the best take.
+If all three check out, keep it. If not, tweak one line and run another batch.
+
+## Example: fixing one lyric line (illustrative)
+
+This is a made-up example to show how the rules apply. It is not a measured generation result.
+
+```
+Before: 2026 NASA launch, 나는 heart를 끝까지 던졌던 순간들
+After:  Twenty twenty-six, rockets rise tonight
+```
+
+- The year is spelled out, avoiding unreliable numeral reading
+- The acronym `NASA` is replaced with a plain word
+- The mixed Korean-English line becomes a single English line
+- The line is cut to around 8 syllables
+
+## Symptom-to-fix table
+
+A decision table for where to look first when a generation sounds off. These are the author's rules of thumb, not guaranteed causes.
+
+| What you hear | Check first |
+|---|---|
+| The genre description gets sung | Genre or BPM text mixed into the Lyrics field |
+| The vocal breaks up in places | Lines that are too long or uneven in syllable count |
+| One word is pronounced oddly | Acronyms, numerals, consonant clusters, mixed languages |
+| The chorus feels flat | A single repeating key line; line length matching the verse |
+| The structure is jumbled | Missing `[Verse]` / `[Chorus]` tags (English, in brackets) |
+| Every take differs a lot | Normal. Generate several takes and compare |
 
 ## Quick checklist
 
@@ -191,14 +215,13 @@ Nine things to verify before you hit generate:
 5. No acronyms, consonant clusters, or homographs in risky positions
 6. (Korean only) No line stacks heavy final consonants
 7. Chorus 1 and 2 are identical, with the final chorus tweaked by a line or two
-8. Total lyric length is under 3,000 characters
+8. Total lyric length is within the limit the app currently shows (check its counter)
 9. The first line opens with an easy-to-pronounce word
 
-<!-- TODO SCREENSHOT: Suno character-limit warning when the lyric exceeds the cap, with the counter visible -->
-Checking these nine before generating changes the output meaningfully even when the genre prompt is identical. Once the lyric is locked, the next quality lever is your style descriptors, and after that, DAW post-processing.
+Checking these nine before generating tends to cut down on wasted re-rolls. Once the lyric is locked, the next lever is your style descriptors, and after that, DAW post-processing.
 
-Suno does have a `Generate Lyrics` button. Auto-generated lyrics tend to break the 9 rules above — they're a starting point, not a finished input. Spend 5 minutes editing the AI draft and you'll save the hour you'd otherwise burn re-rolling generations.
+Suno also has a feature that drafts lyrics for you. Treat the auto-generated draft as a starting point and edit it against the rules above (the author's opinion).
 
-Every rule above assumes you're the person writing the prompt and the lyric. When the song was synthesized from your own words, personal listening, DAW post-processing, and using the track in your own portfolio are all legitimate uses. Suno Pro subscribers also have a clear right to back up their own creations as lossless WAVs. What this guide doesn't cover is grabbing someone else's track, swapping the lyric, and redistributing or monetizing it — that path requires a separate agreement and isn't justified by anything in this post. The point is to make your own work better, not to repurpose other people's.
+These rules are for polishing tracks you made yourself from your own lyric and prompts. What you may do with a generated track (personal listening, commercial use, backups) depends on your plan and Suno's terms of service, and this post is not legal advice. Do not use it to take someone else's track, swap the lyric, and redistribute or monetize it. Check Suno's official terms and pricing pages for current conditions.
 
-A separate guide covers [AI Music Copyright](/blog/ai-music-copyright-guide) for commercial use questions. Style descriptors that actually resolve well in Suno are catalogued in [AI Music Genre Catalog](/blog/ai-music-genre-catalog). When the song is done, [SunoDown](/) downloads the whole playlist in lossless WAV or MP3 in one click.
+For copyright and commercial-use questions, see [AI Music Copyright](/blog/ai-music-copyright-guide). Style descriptors are covered in [AI Music Genre Catalog](/blog/ai-music-genre-catalog). To keep your own tracks as MP3/WAV files, [SunoDown](/) can download a playlist in one go.

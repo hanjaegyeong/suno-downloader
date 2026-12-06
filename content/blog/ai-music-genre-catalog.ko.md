@@ -1,12 +1,12 @@
 ---
 schemaVersion: 1
 slug: ai-music-genre-catalog
-title: "AI 음악 장르 카탈로그: Suno에서 잘 작동하는 87개 스타일 디스크립터"
-title_en: "AI Music Genre Catalog: 87 Style Descriptors That Work in Suno"
-summary: "장르 이름을 정확히 적는 것이 톤을 결정한다. Suno에서 실제로 잘 잡히는 장르·서브장르·악기·무드 디스크립터 87개를 카탈로그로 정리했다."
-summary_en: "Naming the genre precisely shapes the tone. A catalog of 87 genre, sub-genre, instrument, and mood descriptors that actually resolve well in Suno."
+title: "AI 음악 장르 카탈로그: Suno 스타일 프롬프트용 장르·악기·무드 디스크립터 모음"
+title_en: "AI Music Genre Catalog: Genre, Instrument, and Mood Descriptors for Suno Style Prompts"
+summary: "Suno 스타일 입력란에 쓸 수 있는 장르·악기·무드·시대·지역 디스크립터를 카탈로그로 정리하고, 조합 규칙과 프롬프트 작성 순서를 더했습니다. 결과는 모델에 따라 달라질 수 있습니다."
+summary_en: "A catalog of genre, instrument, mood, era, and region descriptors for the Suno style field, with combination rules and a step-by-step way to build a prompt. Results vary by model."
 publishedAt: 2026-05-30
-updatedAt: 2026-06-07
+updatedAt: 2026-12-07
 order: 6
 ogSubtitle: "Genres · Sub-genres · Instruments · Moods"
 tags: [suno, genres, prompt]
@@ -16,20 +16,21 @@ internalLinks:
   - /ko/blog/daw-post-processing
 ---
 
-## 장르 이름이 톤·악기 편성·BPM을 한 번에 정한다
+> 2026-12-07 업데이트: "87개" 등 맞지 않던 개수 표기와 근거 없는 수치("30% 이상 다른 곡")·1인칭 테스트 서술을 제거했습니다. 디스크립터의 BPM·악기 설명은 장르의 일반적 특징이며 Suno 동작을 보장하지 않는다는 점을 명시하고, 프롬프트 작성 순서와 예시를 추가했습니다.
 
-Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향을 결정한다. "pop"이라고만 적은 결과와 "synthwave 80s retro"라고 적은 결과는 BPM·악기 편성·보컬 톤·믹스 색감이 모두 다르다. 같은 가사를 넣어도 장르 디스크립터 하나가 30% 이상 다른 곡을 만든다.
+## 장르 이름은 톤·악기 편성의 방향을 잡아 준다
 
-장르 디스크립터는 단순한 태그가 아니라 메타 명령이다. Suno 모델은 디스크립터에서 BPM 범위, 주력 악기, 보컬 처리, 믹스 톤을 동시에 추론한다. 예를 들어 `lo-fi hip hop`이라고 적으면 모델은 자동으로 BPM 70~85, 따뜻한 키 EP, 비닐 노이즈, 낮은 보컬 컴프레션을 함께 가져온다. 별도로 BPM이나 악기를 적지 않아도 결과가 일관된다.
+Suno의 `Style of Music` 입력란에 적는 단어는 곡의 방향에 큰 영향을 준다. "pop"만 적을 때와 "synthwave 80s retro"를 적을 때는 BPM·악기 편성·보컬 톤·믹스 색감이 달라지는 경향이 있다. 같은 가사라도 장르 디스크립터에 따라 전혀 다른 곡이 나올 수 있다.
 
-문제는 잘 잡히는 디스크립터와 그렇지 않은 디스크립터가 따로 있다는 점이다. "neoclassical darkwave" 같은 niche 합성어는 모델이 학습한 표본이 적어 결과가 들쭉날쭉하다. 반면 `synthwave`, `trap`, `bossa nova` 같은 표준 장르명은 거의 항상 일관된 톤을 낸다. 이 글은 Suno에서 안정적으로 잡히는 87개 디스크립터를 5개 카테고리로 정리한다.
+장르 디스크립터는 BPM 범위, 주력 악기, 보컬 처리, 믹스 톤을 한꺼번에 연상시키는 단어다. 예를 들어 `lo-fi hip hop`은 일반적으로 느린 템포, 따뜻한 건반, 비닐 노이즈 같은 요소와 연결되는 장르 이름이다. 이 글에 적은 BPM과 악기는 그 장르의 일반적인 특징이며, Suno가 그대로 따른다는 보장은 없다(공식 문서에서 확인한 동작이 아니다). BPM이나 악기를 직접 지정해야 한다면 스타일 입력란에 따로 적는다.
 
-내가 직접 디스크립터를 바꿔가며 써보면 이 차이가 그대로 드러난다. 합성 신조어를 적으면 같은 프롬프트로 생성할 때마다 톤이 크게 출렁여서 베스트 테이크를 고르기 어려운 반면, 표준 장르명 하나로 좁히면 결과가 한 방향으로 모이는 게 매번 반복된다. 그래서 나는 niche 합성어로 헛돌기보다 표준 장르에서 출발해 무드·악기로 좁히는 쪽을 먼저 시도하게 된다.
+잘 잡히는 디스크립터와 그렇지 않은 디스크립터가 있다는 것이 일반적인 사용 경험이다. `neoclassical darkwave` 같은 niche 합성어는 결과가 들쭉날쭉하다는 이야기가 많고, `synthwave`, `trap`, `bossa nova` 같은 표준 장르명은 비교적 일관된 편이다. 이 글은 장르·악기·무드·시대·지역 디스크립터를 5개 카테고리로 정리한다. 모델 버전이 바뀌면 반응도 달라질 수 있으므로 목록은 "시도해 볼 후보"로 읽는다.
 
-<!-- TODO SCREENSHOT: 같은 가사에 장르만 다르게 한 3개 버전 출력 — Style of Music 필드만 변경한 비교 -->
-## 5대 메인 장르 + 자주 쓰이는 서브장르
+디스크립터를 고르는 기본 전략은 이렇다. 표준 장르 하나에서 출발해 무드·악기 키워드로 좁히고, 마음에 들지 않으면 한 번에 하나씩만 바꿔 비교한다. 이는 작성자의 작업 방식일 뿐 공식 권장 사항이 아니다.
 
-먼저 가장 안정적인 메인 장르 5개와 그 안에서 자주 호출되는 서브장르를 정리한다. 메인 장르 하나만 적어도 결과가 잘 나오지만, 서브장르까지 명시하면 톤이 더 좁혀진다.
+## 5개 계열의 메인 장르와 서브장르
+
+먼저 표준적인 메인 장르 5개 계열과 그 안의 서브장르를 정리한다. 메인 장르만 적어도 방향은 잡히고, 서브장르를 더하면 톤이 좁혀지는 경향이 있다. 항목 옆의 BPM·악기 설명은 장르의 일반적 특징이다.
 
 **Pop 계열 (12개)**
 
@@ -101,12 +102,12 @@ Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향�
 - `indie folk` — 어쿠스틱 + 약간의 일렉
 - `country` — 컨트리 기타 + 페달 스틸
 
-여기까지 55개 디스크립터다. 메인 장르 5개를 알면 어떤 곡이든 출발점은 잡힌다. 자신이 만들려는 곡의 가장 가까운 메인 장르 하나, 서브장르 하나를 조합하는 것이 안전한 출발이다.
+여기까지 55개 디스크립터다. 만들려는 곡과 가장 가까운 메인 장르 하나와 서브장르 하나를 조합하는 것을 출발점으로 삼는다.
 
 ![Suno Custom Mode Styles 입력란 — `synthwave, nostalgic, dreamy, 110 bpm, female vocal, analog synths` 디스크립터 입력 예시](/blog/images/ai-music-genre-catalog/02-style-of-music-ui.png)
 ## 악기 디스크립터 — "live drums" vs "808 trap drums"
 
-장르 디스크립터만 적어도 악기 편성이 자동으로 따라오지만, 특정 악기를 강조하고 싶을 때는 별도 디스크립터를 추가한다. Suno에서 잘 잡히는 악기 키워드 14개를 정리한다.
+장르 디스크립터만 적어도 악기 편성이 자동으로 따라오지만, 특정 악기를 강조하고 싶을 때는 별도 디스크립터를 추가한다. 자주 쓰이는 악기 키워드 14개를 정리한다.
 
 - `live drums` — 어쿠스틱 드럼 킷, 자연스러운 룸 톤
 - `808 drums` 또는 `808 trap drums` — 강한 서브 베이스 킥
@@ -123,13 +124,13 @@ Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향�
 - `saxophone` — 색소폰 솔로
 - `vinyl noise` — 로우파이 노이즈, 빈티지 톤
 
-악기는 두 개 정도 조합이 가장 안정적이다. `synthwave with saxophone`처럼 장르 + 악기 1개 조합은 명확하게 잡힌다. 반대로 `synthwave with saxophone, electric guitar, piano, strings, choir`처럼 5개 이상 나열하면 모델이 우선순위를 잃고 결과가 들쭉날쭉해진다.
+악기는 한두 개로 제한하는 것이 무난하다(작성자의 경험칙). `synthwave with saxophone`처럼 장르 + 악기 1개 조합은 의도가 분명하다. `synthwave with saxophone, electric guitar, piano, strings, choir`처럼 많이 나열하면 일부가 무시되기 쉽다.
 
-악기 디스크립터는 가능하면 영어로 적는다. `색소폰`보다 `saxophone`이 인식률이 높다. Suno 학습 데이터의 메타데이터가 대부분 영어이기 때문이다.
+악기 디스크립터는 영어로 적는 편이 안전하다. `색소폰`보다 `saxophone`이 더 의도대로 반응한다는 이야기가 많다(공식 확인은 없다).
 
 ## 무드·에너지 키워드 — slow / uptempo / dreamy / aggressive
 
-무드 키워드는 BPM과 보컬 톤에 영향을 준다. 장르 + 무드 조합은 거의 항상 안정적이다.
+무드 키워드는 템포와 보컬 톤에 영향을 주는 경향이 있다. 아래 설명은 각 단어가 일반적으로 연상시키는 방향이며, 보장되는 동작은 아니다.
 
 - `slow` — BPM을 한 단계 낮춤 (예: pop 100 → slow pop 80)
 - `uptempo` — BPM을 한 단계 높임
@@ -146,7 +147,7 @@ Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향�
 - `dark` — 마이너 키, 어두운 신스, 낮은 EQ
 - `bright` — 메이저 키, 높은 EQ, 밝은 신스
 
-`synthwave nostalgic dreamy` 같은 조합은 톤을 정확히 잡아낸다. 무드는 2~3개까지 안전하다. 4개 이상 적으면 서로 충돌해 결과가 흐려진다.
+`synthwave nostalgic dreamy` 같은 조합이 대표적이다. 무드는 2~3개 정도로 제한하는 것이 무난하며, 많아지면 서로 충돌해 흐려지기 쉽다.
 
 <figure style="margin:28px 0;background:#111119;border:1px solid #242430;border-radius:10px;padding:22px 24px;">
 <svg width="100%" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mood and Energy matrix of Suno genres">
@@ -182,13 +183,12 @@ Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향�
 <circle cx="425" cy="350" r="5" fill="#c084fc"/><text x="345" y="370" class="gl" fill="#ededf5">techno</text>
 <circle cx="500" cy="380" r="5" fill="#c084fc"/><text x="510" y="384" class="gl" fill="#ededf5">synthwave</text>
 </svg>
-<figcaption style="margin-top:12px;color:#6b6b80;font-size:13px;text-align:center;">Figure: Mood × Energy 매트릭스 — 장르 디스크립터의 위치가 무드 키워드 선택을 안내한다</figcaption>
+<figcaption style="margin-top:12px;color:#6b6b80;font-size:13px;text-align:center;">Figure: Mood × Energy 매트릭스 (작성자의 주관적 배치이며 측정값이 아님)</figcaption>
 </figure>
 
-<!-- TODO SCREENSHOT: 같은 장르 디스크립터에 무드 키워드만 다르게 한 비교 — dreamy vs aggressive -->
 ## 시대·지역 디스크립터 — 80s synthwave, lo-fi Korean indie
 
-시대와 지역 디스크립터는 Suno에서 의외로 강력하다. 단순히 `synthwave`라고 적는 것과 `80s synthwave`라고 적는 것은 결과 톤이 다르다. 80s가 들어가면 게이트 리버브 스네어, DX7 신스 톤, 아날로그 코러스가 추가된다.
+시대와 지역 디스크립터도 톤을 좁히는 데 쓸 수 있다. `synthwave`와 `80s synthwave`는 다른 방향의 결과가 나오기 쉽다. 80s는 일반적으로 게이트 리버브 스네어, FM 신스 톤, 아날로그 코러스 같은 소리를 연상시키는 키워드다.
 
 시대 디스크립터 8개를 정리한다.
 
@@ -209,48 +209,65 @@ Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향�
 - `afrobeats` — 아프리카 BPM 100~115, 폴리리듬
 - `brazilian` — 보사노바·삼바 영향
 - `flamenco` — 플라멩코 기타
-- `celtic` — 켈틱 호른, 5/8 박자
+- `celtic` — 켈틱 선율과 악기
 - `arabic` — 마캄 스케일, 우드
 - `indian` 또는 `bollywood` — 인도 영화 음악 톤
 - `caribbean` — 레게·소카 영향
 - `country americana` — 미국 컨트리
 
-지역 디스크립터는 메인 장르와 조합할 때 가장 잘 잡힌다. `korean indie pop`은 `korean` 단독보다 안정적이고, `japanese city pop`은 80s 도쿄 톤을 거의 정확히 재현한다. `lo-fi korean indie`처럼 무드 + 지역 + 장르를 함께 적으면 톤이 매우 좁혀진다.
+지역 디스크립터는 메인 장르와 조합할 때 의도가 더 분명해지는 경향이 있다. `korean indie pop`은 `korean` 단독보다 방향이 분명하고, `japanese city pop`은 80s 일본 팝 분위기를 연상시킨다. `lo-fi korean indie`처럼 무드 + 지역 + 장르를 함께 적으면 톤이 좁혀지지만, 결과는 매번 다를 수 있다.
 
-<!-- TODO SCREENSHOT: 시대 디스크립터 비교 — 80s synthwave vs modern synthwave 결과 톤 차이 -->
 ## 잘 안 잡히는 장르 — "neoclassical darkwave" 같은 niche
 
-모든 장르가 잘 잡히는 것은 아니다. 다음 패턴은 Suno에서 결과가 들쭉날쭉한 경우가 많다.
+모든 장르가 의도대로 나오는 것은 아니다. 다음 패턴은 결과가 들쭉날쭉하다는 이야기가 많다(작성자 추정 포함, 공식 목록이 아님).
 
-- **합성 신조어** — `neoclassical darkwave`, `solarpunk`, `weirdcore` 같이 표본이 적은 장르
+- **합성 신조어** — `neoclassical darkwave`, `solarpunk`, `weirdcore` 같이 정의가 모호한 장르
 - **너무 좁은 마이크로 장르** — `seapunk`, `witch house`, `vaporgrunge` 같이 SoundCloud 시기 niche
 - **로컬 마이너 장르** — `enka`, `노라조` 같이 한국·일본 로컬 한정 장르
 - **클래식 세부 분류** — `baroque counterpoint`, `serialism` 같이 클래식 학술 용어
 - **메탈 세부 분류** — `melodic death metal`, `progressive black metal` 같이 너무 세분화된 메탈
 
-이런 niche 장르를 시도하려면 두 가지 전략이 있다. 첫째는 가장 가까운 표준 장르 + 세부 키워드를 조합하는 방법이다. 예를 들어 `darkwave`는 `synthwave dark cold 80s` 정도로 풀어 쓰면 비슷한 결과가 나온다. 둘째는 reference 곡의 키워드를 직접 가져오는 방법이다. Suno의 학습 데이터에 포함된 곡 메타데이터가 표준 장르 라벨을 사용하므로, Spotify·Apple Music의 공식 장르 라벨을 그대로 가져오는 게 안전하다.
+이런 niche 장르를 시도하려면 두 가지 방법이 있다. 첫째, 가장 가까운 표준 장르에 세부 키워드를 붙인다. 예를 들어 `darkwave`는 `synthwave dark cold 80s`처럼 풀어 쓴다. 둘째, 참고 곡의 공식 장르 라벨(Spotify·Apple Music 등에 표시되는 장르)을 출발 단어로 삼는다. 둘 다 작성자의 접근법이며 결과를 보장하지 않는다.
 
-마이너 장르에 대한 헛수고를 줄이려면, 한 번 생성해서 결과가 어색하면 빠르게 표준 장르로 복귀한다. 같은 디스크립터로 5회 이상 생성해도 결과가 좁혀지지 않으면 그 디스크립터는 모델이 모르는 것이다.
+결과가 어색하면 빠르게 표준 장르로 돌아간다. 같은 디스크립터로 여러 번 생성해도 방향이 모이지 않는다면, 그 단어는 지금 모델에서 의도대로 반응하지 않는 것일 수 있다.
 
-## 장르 조합 규칙 — 2개는 OK, 4개는 죽
+## 장르 조합 규칙 — 적게 쓸수록 의도가 분명하다
 
-장르를 여러 개 섞을 수 있지만 한계가 있다. Suno에서 안정적인 조합 규칙은 다음과 같다.
+장르를 여러 개 섞을 수 있지만 많아질수록 일부가 무시되기 쉽다. 아래는 작성자가 쓰는 경험칙이다.
 
-- **장르 1개** — 가장 안정적. 톤이 명확하게 잡힌다
+- **장르 1개** — 가장 단순. 방향이 분명하다
 - **장르 2개** — 두 장르가 서로 가깝거나(예: `synth pop electropop`), 명확한 fusion 의도(예: `jazz hip hop`)라면 OK
 - **장르 3개** — 한두 개는 무시될 가능성 ↑. 우선순위가 모호해진다
-- **장르 4개 이상** — 결과가 무작위에 가까워진다
+- **장르 4개 이상** — 결과가 흐려지기 쉽다
 
-장르 디스크립터 1개 + 서브장르 1개 + 무드 2개 + 시대 1개 + 악기 1개 정도가 안정적인 상한이다. 디스크립터 총 개수는 6~7개 이내로 유지하는 게 좋다.
+장르 1개 + 서브장르 1개 + 무드 2개 + 시대 1개 + 악기 1개 정도를 상한으로 삼고, 총 6~7개 이내로 유지하는 것을 권한다. 스타일 입력란에도 글자 수 제한이 있으며 모델 버전에 따라 다르므로 앱 화면에서 확인한다.
 
 조합할 때 가장 흔한 실수는 서로 충돌하는 장르를 함께 적는 경우다. `country techno`처럼 BPM·악기·문화가 너무 다른 조합은 모델이 하나를 무시한다. `country folk`, `techno house`처럼 서로 가까운 장르끼리 조합한다.
 
-자신이 만들려는 장르가 표준 라벨이 없는 fusion이라면, 가까운 표준 장르 1개를 메인으로 적고 무드·시대·악기 키워드로 좁히는 게 낫다. `synth pop nostalgic 80s with saxophone`은 `synthwave city pop 80s yacht rock`보다 안정적이다.
+자신이 만들려는 장르가 표준 라벨이 없는 fusion이라면, 가까운 표준 장르 1개를 메인으로 적고 무드·시대·악기 키워드로 좁히는 게 낫다. `synth pop nostalgic 80s with saxophone`처럼 구성하는 편이 `synthwave city pop 80s yacht rock`처럼 장르를 여러 개 나열하는 것보다 의도가 분명하다.
 
-<!-- TODO SCREENSHOT: 장르 조합 실패 사례 — 4개 이상 나열했을 때 스타일이 무시된 결과 -->
+## 디스크립터 고르는 순서 (예시)
+
+아래는 프롬프트를 만드는 한 가지 순서이며, 가상의 예시다. 실제 생성 결과를 측정한 것이 아니다.
+
+1. 메인 장르 하나를 고른다 — 예: `synth pop`
+2. 필요하면 시대나 지역을 붙인다 — 예: `80s`
+3. 무드를 1~2개 고른다 — 예: `nostalgic`, `dreamy`
+4. 강조할 악기가 있으면 하나만 더한다 — 예: `saxophone`
+5. 생성해 들어 보고, 마음에 들지 않는 요소 하나만 바꿔 다시 비교한다
+
+결과: `synth pop, 80s, nostalgic, dreamy, saxophone`
+
+| 들리는 문제 | 바꿔 볼 것 |
+|---|---|
+| 의도한 장르와 다르다 | 서브장르를 줄이고 메인 장르 하나로 단순화 |
+| 템포가 안 맞는다 | `slow`/`uptempo`를 쓰거나 BPM 숫자를 직접 적기 |
+| 악기가 묻힌다 | 나열한 악기를 1~2개로 줄이기 |
+| 분위기가 뒤섞인다 | 무드 키워드를 2개 이하로 줄이기 |
+
 ## 빠른 참고 카탈로그
 
-87개 디스크립터를 카테고리별로 한자리에 모은다. 메인 장르 55개, 악기 14개, 무드 14개, 시대 8개, 지역 11개 — 합계 102개지만, 중복·서브카테고리 제외한 핵심 87개를 기억해두면 거의 모든 곡에 대응할 수 있다.
+이 글에서 소개한 디스크립터 중 자주 쓰는 것을 카테고리별로 모았다(전체 목록이 아니라 시작용 요약이다).
 
 | 카테고리 | 안전한 디스크립터 |
 |---|---|
@@ -264,8 +281,8 @@ Suno의 `Style of Music` 입력란에 적는 한 단어가 곡 전체의 방향�
 | 시대 | 60s, 70s, 80s, 90s, 2000s, retro, modern |
 | 지역 | korean indie, japanese city pop, latin, afrobeats, brazilian, flamenco, celtic, americana |
 
-이 표를 한 번 보고 곡 만들기 시작하면 디스크립터 선정이 1분 안에 끝난다. 곡 컨셉이 "80년대 분위기의 잔잔한 K-pop"이라면 `k-pop 80s nostalgic dreamy`처럼 4개 키워드 조합으로 정리된다. 같은 가사로 3~5회 생성해 베스트 테이크를 뽑으면 된다.
+곡 컨셉이 "80년대 분위기의 잔잔한 K-pop"이라면 `k-pop 80s nostalgic dreamy`처럼 4개 키워드로 정리할 수 있다. 같은 가사로 몇 번 생성해 비교해 보자.
 
-장르 디스크립터 조합은 결국 본인이 직접 프롬프트를 입력해 곡을 만드는 작업이다. `k-pop 80s nostalgic dreamy`라는 4개 키워드를 본인 손으로 적어 합성한 결과물이라면, 그 곡에 대한 개인 청취·DAW 후처리·본인 포트폴리오 활용은 정당하다. Suno Pro 구독자라면 본인이 만든 곡을 무손실 WAV로 백업해 두는 것 역시 명백한 권리다. 반면 타인이 같은 디스크립터로 만든 결과물을 가져와 재배포하거나 상업적으로 활용하는 행위는 별도 합의가 있어야 한다. 카탈로그가 알려주는 것은 톤을 좁히는 방법이지, 다른 사람 작품을 가져다 쓰는 면허가 아니다.
+이 카탈로그는 본인이 직접 스타일 프롬프트를 설계하는 데 쓰라는 것이다. 생성한 곡을 어디까지 쓸 수 있는지(개인 청취, 상업적 이용, 백업 등)는 사용한 플랜과 Suno 이용약관에 따라 다르며, 이 글이 법적 판단을 대신하지 않는다. 타인이 만든 곡을 가져와 재배포하거나 수익화하는 용도로 쓰면 안 된다. 최신 조건은 Suno 공식 약관과 요금제 페이지에서 확인한다.
 
-가사 프롬프트 작성법은 [Suno AI 가사 프롬프트 작성법](/ko/blog/suno-lyrics-prompt-tips)에서 다룬다. 장르 디스크립터를 정했으면 다음 단계는 DAW에서 후처리다 — [Suno 곡을 DAW에서 후처리하기](/ko/blog/daw-post-processing)에 EQ·컴프레서·마스터링 체크리스트를 정리했다. 곡이 완성되면 [SunoDown](/)에서 무손실 WAV·MP3로 전곡 일괄 다운로드할 수 있다.
+가사 작성은 [Suno AI 가사 프롬프트 작성법](/ko/blog/suno-lyrics-prompt-tips)에서, 곡을 받은 뒤의 EQ·컴프·라우드니스 정리는 [Suno 곡을 DAW에서 후처리하기](/ko/blog/daw-post-processing)에서 다룬다. 만든 곡을 MP3/WAV로 보관하고 싶다면 [SunoDown](/)에서 플레이리스트 단위로 내려받을 수 있다.

@@ -1,17 +1,18 @@
-## A genre name sets tone, instrumentation, and BPM in one move
+> Updated 2026-12-07: removed the mismatched "87 descriptors" count, unsupported figures ("30% or more"), and untested first-person claims. BPM and instrument notes are typical traits of each genre, not guaranteed Suno behavior. Added a step-by-step prompt-building example.
 
-The single word you drop into Suno's `Style of Music` field decides the whole direction of the track. Type "pop" and the result is one thing; type "synthwave 80s retro" and BPM, instrumentation, vocal timbre, and mix color all shift. Same lyric, different descriptor, and the output can differ by 30% or more.
+## A genre name points the tone and instrumentation in a direction
 
-A genre descriptor isn't a tag — it's a meta-instruction. Suno's model infers BPM range, lead instruments, vocal treatment, and mix tone from that descriptor simultaneously. Write `lo-fi hip hop` and the model automatically pulls in BPM 70 to 85, warm electric piano, vinyl noise, and gentle vocal compression without you typing a single one of those details. The output stays consistent across generations because the descriptor already carries that bundle.
+The words you put in Suno's `Style of Music` field have a large influence on the direction of the track. Type "pop" and the result is one thing; type "synthwave 80s retro" and BPM, instrumentation, vocal timbre, and mix color tend to shift. The same lyric can come out very differently depending on the descriptor.
 
-The catch is that some descriptors resolve well and some don't. A niche compound like `neoclassical darkwave` rarely appears in the model's training data, so results swing wildly. Standard genre names like `synthwave`, `trap`, or `bossa nova` almost always produce a consistent tone. This guide catalogs 87 descriptors that resolve reliably in Suno, organized into five categories.
+A genre descriptor is a word that brings a bundle of associations: BPM range, lead instruments, vocal treatment, mix tone. For example, `lo-fi hip hop` is generally associated with a slow tempo, warm keys, and vinyl noise. The BPM and instrument notes in this guide are typical traits of each genre, and Suno is not guaranteed to follow them (this is not behavior confirmed in official documentation). If you need a specific BPM or instrument, write it into the style field explicitly.
 
-In my own workflow this gap is obvious the moment I start swapping descriptors. With a compound neologism the tone lurches around from one generation to the next on the same prompt, and picking a best take gets hard; narrow it to a single standard genre name and the outputs converge in one direction instead. So rather than spin my wheels on a niche compound, I now tend to start from a standard genre and tighten it with mood and instrument keywords.
+In everyday use, some descriptors resolve better than others. A niche compound like `neoclassical darkwave` is often reported to give inconsistent results, while standard genre names like `synthwave`, `trap`, or `bossa nova` tend to be more consistent. This guide organizes genre, instrument, mood, era, and region descriptors into five categories. Model versions change, so read the lists as candidates to try, not guarantees.
 
-<!-- TODO SCREENSHOT: Same lyric, three different style descriptors — comparison of how the Style of Music field alone changes the output -->
-## 5 main genres + their reliable sub-genres
+The basic strategy: start from one standard genre, narrow it with mood and instrument keywords, and if you don't like the result, change one thing at a time and compare. That is the author's working method, not an official recommendation.
 
-Start with the five most stable main genres and the sub-genres that consistently get pulled in alongside them. The main genre alone produces a usable result, but adding a sub-genre tightens the tone.
+## Five families of main genres and sub-genres
+
+Start with five standard main-genre families and their sub-genres. The main genre alone sets a direction, and adding a sub-genre tends to narrow the tone. The BPM and instrument notes next to each entry are typical traits of the genre.
 
 **Pop family (12)**
 
@@ -83,7 +84,7 @@ Start with the five most stable main genres and the sub-genres that consistently
 - `indie folk` — acoustic with a touch of electric
 - `country` — country guitar plus pedal steel
 
-That's 55 descriptors. Knowing the five main families is enough to find a starting point for almost any track. Pick the family closest to what you're after, add one sub-genre, and you've got a safe launch position.
+That's 55 descriptors. Pick the family closest to the track you want, add one sub-genre, and use that as your starting point.
 
 ![Suno Custom Mode Styles field — entering the descriptor `synthwave, nostalgic, dreamy, 110 bpm, female vocal, analog synths`](/blog/images/ai-music-genre-catalog/02-style-of-music-ui.png)
 ## Instrument descriptors — "live drums" vs "808 trap drums"
@@ -105,13 +106,13 @@ A genre descriptor pulls instrumentation along with it, but when you want to pus
 - `saxophone` — sax solo
 - `vinyl noise` — lo-fi noise floor, vintage tone
 
-Stick to about two instrument descriptors. `synthwave with saxophone` — genre plus one instrument — resolves cleanly. Stretch it to `synthwave with saxophone, electric guitar, piano, strings, choir` and the model loses priority, with results swinging unpredictably.
+Keep it to one or two instrument descriptors (the author's rule of thumb). `synthwave with saxophone` — genre plus one instrument — has a clear intent. A long list like `synthwave with saxophone, electric guitar, piano, strings, choir` makes it easy for some to be ignored.
 
-Write instrument names in English. `saxophone` resolves better than `색소폰`, because most of Suno's training metadata is in English.
+Write instrument names in English. Many users report `saxophone` responds more as intended than `색소폰` (not officially confirmed).
 
 ## Mood and energy keywords — slow / uptempo / dreamy / aggressive
 
-Mood keywords shift BPM and vocal treatment. Genre plus mood is one of the most reliable combinations in the entire system.
+Mood keywords tend to influence tempo and vocal treatment. The notes below describe the direction each word usually suggests, not guaranteed behavior.
 
 - `slow` — pulls BPM down one step (pop 100 → slow pop 80)
 - `uptempo` — pushes BPM up one step
@@ -128,7 +129,7 @@ Mood keywords shift BPM and vocal treatment. Genre plus mood is one of the most 
 - `dark` — minor key, dark synths, low-end weight
 - `bright` — major key, top-end emphasis, bright synths
 
-A combo like `synthwave nostalgic dreamy` nails the tone. Stop at two or three mood keywords. Past four, they start contradicting each other and the result blurs.
+A combo like `synthwave nostalgic dreamy` is typical. Keeping to two or three mood keywords is a sensible limit; past that they tend to contradict each other and blur.
 
 <figure style="margin:28px 0;background:#111119;border:1px solid #242430;border-radius:10px;padding:22px 24px;">
 <svg width="100%" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mood and Energy matrix of Suno genres">
@@ -164,13 +165,12 @@ A combo like `synthwave nostalgic dreamy` nails the tone. Stop at two or three m
 <circle cx="425" cy="350" r="5" fill="#c084fc"/><text x="345" y="370" class="gl" fill="#ededf5">techno</text>
 <circle cx="500" cy="380" r="5" fill="#c084fc"/><text x="510" y="384" class="gl" fill="#ededf5">synthwave</text>
 </svg>
-<figcaption style="margin-top:12px;color:#6b6b80;font-size:13px;text-align:center;">Figure: Mood × Energy matrix — descriptor placement guides which mood keyword to pick</figcaption>
+<figcaption style="margin-top:12px;color:#6b6b80;font-size:13px;text-align:center;">Figure: Mood × Energy matrix (the author's subjective placement, not measured data)</figcaption>
 </figure>
 
-<!-- TODO SCREENSHOT: Same genre descriptor with only the mood keyword swapped — dreamy vs aggressive comparison -->
 ## Era and region descriptors — 80s synthwave, lo-fi Korean indie
 
-Era and region descriptors are surprisingly strong in Suno. Writing `synthwave` produces one tone; writing `80s synthwave` adds gated reverb snare, DX7 synth timbre, and analog chorus on top.
+Era and region descriptors can also narrow the tone. `synthwave` and `80s synthwave` tend to go in different directions. 80s generally suggests gated reverb snare, FM synth tones, and analog chorus.
 
 Eight era descriptors:
 
@@ -191,48 +191,65 @@ Eleven region descriptors that also resolve well:
 - `afrobeats` — African BPM 100 to 115, polyrhythm
 - `brazilian` — bossa nova and samba influence
 - `flamenco` — flamenco guitar
-- `celtic` — Celtic horns, 5/8 meter
+- `celtic` — Celtic melodies and instruments
 - `arabic` — maqam scales, oud
 - `indian` or `bollywood` — Indian film music tone
 - `caribbean` — reggae and soca influence
 - `country americana` — American country
 
-Region descriptors resolve best when stacked with a main genre. `korean indie pop` is more stable than `korean` alone, and `japanese city pop` reproduces the 80s Tokyo tone almost exactly. Stack mood plus region plus genre — like `lo-fi korean indie` — and the tone narrows dramatically.
+Region descriptors tend to be clearer when stacked with a main genre. `korean indie pop` has a clearer direction than `korean` alone, and `japanese city pop` suggests an 80s Japanese pop feel. Stack mood plus region plus genre, like `lo-fi korean indie`, to narrow the tone further, though results still vary run to run.
 
-<!-- TODO SCREENSHOT: Era descriptor comparison — 80s synthwave vs modern synthwave, tone difference visible in the result -->
 ## Genres that don't resolve well — "neoclassical darkwave" and other niches
 
-Not every label works. These patterns produce inconsistent results:
+Not every label works as intended. These patterns are often reported to be inconsistent (partly the author's guess, not an official list):
 
-- **Compound neologisms** — `neoclassical darkwave`, `solarpunk`, `weirdcore` — too few training samples
+- **Compound neologisms** — `neoclassical darkwave`, `solarpunk`, `weirdcore` — loosely defined
 - **Hyper-narrow micro-genres** — `seapunk`, `witch house`, `vaporgrunge` — SoundCloud-era niches
 - **Regional minor genres** — `enka` or `노라조`, locked to Korea or Japan
 - **Classical sub-classifications** — `baroque counterpoint`, `serialism` — academic terms
 - **Over-specific metal sub-genres** — `melodic death metal`, `progressive black metal`
 
-Two strategies if you need a niche sound. First, decompose it into a nearby standard genre plus modifier keywords. `darkwave` becomes `synthwave dark cold 80s` and lands fairly close. Second, lift the keywords directly from a reference track. Suno's training data uses standard Spotify and Apple Music genre labels, so the official label of a reference track is usually the safest starting word.
+Two approaches if you need a niche sound. First, decompose it into a nearby standard genre plus modifier keywords: `darkwave` becomes `synthwave dark cold 80s`. Second, use the official genre label shown for a reference track (on Spotify, Apple Music, and similar) as your starting word. Both are the author's approaches and carry no guarantee.
 
-To avoid burning credits on a label the model doesn't know, generate once. If the result feels random, fall back to a standard genre. If you've run the same niche descriptor five times and the output still doesn't converge, the model doesn't have a clear concept for that word.
+If the result feels off, fall back to a standard genre quickly. If the same niche descriptor still doesn't converge after several runs, that word may not be responding as intended in the current model.
 
-## Combination rules — 2 is fine, 4 is dead
+## Combination rules — fewer descriptors, clearer intent
 
-You can stack genres, but only so far. The pattern that holds:
+You can stack genres, but the more you add, the easier it is for some to be ignored. These are the author's rules of thumb:
 
-- **1 genre** — most stable. Tone resolves cleanly
+- **1 genre** — simplest. Direction is clear
 - **2 genres** — fine if they're close (`synth pop electropop`) or an established fusion (`jazz hip hop`)
 - **3 genres** — one or two get ignored. Priority becomes murky
-- **4+ genres** — output approaches random
+- **4+ genres** — output tends to blur
 
-A safe upper bound: 1 genre + 1 sub-genre + 2 moods + 1 era + 1 instrument. Keep the total under 7 descriptors.
+A reasonable upper bound: 1 genre + 1 sub-genre + 2 moods + 1 era + 1 instrument, under 7 descriptors total. The style field also has a character limit that varies by model version, so check the app.
 
 The most common mistake when combining is pairing genres that fight each other. `country techno` mixes incompatible BPMs, instrumentation, and culture — the model picks one and drops the other. Stack genres that already live near each other: `country folk`, `techno house`.
 
-When the sound you want is a fusion without a standard label, anchor on the nearest standard genre and let mood, era, and instrument descriptors do the narrowing. `synth pop nostalgic 80s with saxophone` resolves far more reliably than `synthwave city pop 80s yacht rock`.
+When the sound you want is a fusion without a standard label, anchor on the nearest standard genre and let mood, era, and instrument descriptors do the narrowing. something like `synth pop nostalgic 80s with saxophone` has a clearer intent than listing many genres, as in `synthwave city pop 80s yacht rock`.
 
-<!-- TODO SCREENSHOT: Failed genre stacking — 4+ genres listed, style descriptors ignored in the result -->
+## A step-by-step way to pick descriptors (illustrative)
+
+One way to build a prompt, shown as a made-up example. It is not a measured generation result.
+
+1. Pick one main genre, for example `synth pop`
+2. Add an era or region if needed, for example `80s`
+3. Pick one or two moods, for example `nostalgic`, `dreamy`
+4. Add at most one instrument to emphasize, for example `saxophone`
+5. Generate and listen, then change only one element you dislike and compare again
+
+Result: `synth pop, 80s, nostalgic, dreamy, saxophone`
+
+| Problem you hear | What to change |
+|---|---|
+| Not the genre you wanted | Drop sub-genres; simplify to one main genre |
+| Tempo is off | Use `slow` / `uptempo`, or write a BPM number |
+| Instrument gets buried | Cut the instrument list to one or two |
+| Mood feels muddled | Reduce mood keywords to two or fewer |
+
 ## Quick reference catalog
 
-All 87 descriptors collected by category. Main genres 55, instruments 14, moods 14, eras 8, regions 11 — that's 102 raw entries, but stripping duplicates and sub-categories leaves the 87 core descriptors that cover almost any track.
+A quick summary of descriptors used often in this guide (a starting point, not a complete list).
 
 | Category | Reliable descriptors |
 |---|---|
@@ -246,8 +263,8 @@ All 87 descriptors collected by category. Main genres 55, instruments 14, moods 
 | Eras | 60s, 70s, 80s, 90s, 2000s, retro, modern |
 | Regions | korean indie, japanese city pop, latin, afrobeats, brazilian, flamenco, celtic, americana |
 
-Scan this table once and descriptor selection drops to under a minute. "A mellow K-pop track with 80s vibes" becomes `k-pop 80s nostalgic dreamy` — four keywords, done. Generate that combination 3 to 5 times with the same lyric and pick the best take.
+If the concept is "a mellow K-pop track with 80s vibes", you can boil it down to four keywords: `k-pop 80s nostalgic dreamy`. Generate it a few times with the same lyric and compare.
 
-Combining descriptors only does its job when you're the one typing them. A track you synthesized from `k-pop 80s nostalgic dreamy` is your own prompted output, and using it for personal listening, DAW post-processing, or your portfolio is well within bounds. Suno Pro subscribers also have a clear right to keep lossless WAV backups of the songs they generate themselves. Pulling another creator's track, claiming the same descriptors got you there, and redistributing or commercializing it is a different conversation that needs a separate agreement. The catalog is a map for narrowing your own tone, not a license for someone else's work.
+This catalog is for designing your own style prompts. What you may do with a generated track (personal listening, commercial use, backups) depends on your plan and Suno's terms of service, and this post is not legal advice. Do not use it to redistribute or monetize someone else's track. Check Suno's official terms and pricing pages for current conditions.
 
-The full lyrics-prompting workflow lives in [Suno AI Lyrics Prompting](/blog/suno-lyrics-prompt-tips). Once the descriptors are locked, the next step is DAW post-processing — [Post-Processing Suno Tracks in a DAW](/blog/daw-post-processing) covers the EQ, compression, and mastering checklist. When the track is finished, [SunoDown](/) downloads the whole playlist in lossless WAV or MP3 in one click.
+Lyric writing is covered in [Suno AI Lyrics Prompting](/blog/suno-lyrics-prompt-tips), and EQ, compression, and loudness cleanup after you have the track are in [Post-Processing Suno Tracks in a DAW](/blog/daw-post-processing). To keep your own tracks as MP3/WAV files, [SunoDown](/) can download a playlist in one go.
