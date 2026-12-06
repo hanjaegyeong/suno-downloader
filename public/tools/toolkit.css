@@ -1,4 +1,4 @@
-/* SunoDown Toolkit shell — shared by the Audio Analyzer and Metadata Editor pages (all languages).
+/* SunoDown Toolkit shell — shared by the Audio Analyzer, Tag Editor and Audio Trimmer pages (all languages).
    Tool first, explanation second. Load AFTER the page's inline <style>. */
 
 :root {
@@ -154,8 +154,13 @@
   .tk { padding-top: 16px; }
   .tk-wrap { padding: 0 14px; }
   .tk-switcher { margin-bottom: 18px; }
-  .tk-switcher a { flex: 0 0 auto; padding: 8px 11px; font-size: 13px; }
+  .tk-switcher a { flex: 1 0 auto; padding: 8px 11px; font-size: 13px; }
   .tk-panel { padding: 14px; border-radius: 14px; }
   .tk-drop { min-height: 180px; }
   .tk-stat-value { font-size: 17px; }
+}
+/* 4 tabs no longer fit one row on phones: 2 × 2 grid instead of a hidden scroll */
+@media (max-width: 520px) {
+  .tk-switcher { display: grid; grid-template-columns: 1fr 1fr; }
+  .tk-switcher a { min-width: 0; padding: 8px 10px; }
 }

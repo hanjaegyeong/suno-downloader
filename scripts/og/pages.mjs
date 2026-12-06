@@ -255,6 +255,12 @@ export const pages = [
     badge: 'TOOLS',
   },
   {
+    slug: 'tools-audio-trimmer',
+    title: 'Audio Trimmer',
+    subtitle: 'Cut  ·  Fade In/Out  ·  Trim Silence  ·  WAV/MP3',
+    badge: 'TOOLS',
+  },
+  {
     slug: 'guide',
     title: 'SunoDown Guides',
     subtitle: 'Downloading  ·  Formats  ·  Metadata  ·  Troubleshooting',

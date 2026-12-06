@@ -379,7 +379,7 @@ main .wrap { max-width: 880px; }
 /* ─── TOOLKIT PROMO ─── */
 .toolkit-promo { margin: 24px 0 0; scroll-margin-top: 84px; }
 .toolkit-promo h2, .learn h2 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 10px; letter-spacing: -.01em; }
-.toolkit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .toolkit-card {
   display: flex; align-items: center; gap: 10px; padding: 12px; min-width: 0;
   background: var(--tk-panel); border: 1px solid var(--tk-line); border-radius: 12px; color: var(--text); text-decoration: none;
@@ -434,7 +434,9 @@ main .wrap { max-width: 880px; }
   .results { padding: 12px; }
   .s-num { display: none; }
   .tc-text span { display: none; }
-  .toolkit-card { padding: 10px; }
+  /* 3 cards in one row: icon over title */
+  .toolkit-card { flex-direction: column; gap: 6px; padding: 10px 6px; text-align: center; }
+  .tc-text b { font-size: 12.5px; overflow-wrap: anywhere; }
 }
 @media (max-width: 420px) {
   .chips li { padding: 4px 9px; font-size: 12px; }

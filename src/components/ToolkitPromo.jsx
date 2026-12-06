@@ -4,6 +4,7 @@ import { t } from '../i18n';
 const ICONS = {
   analyzer: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
   editor: <><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><circle cx="7" cy="7" r="1.5" /></>,
+  trimmer: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4 8.12 15.88" /><path d="M14.47 14.48 20 20" /><path d="M8.12 8.12 12 12" /></>,
 };
 
 export default function ToolkitPromo({ lang }) {
@@ -16,6 +17,7 @@ export default function ToolkitPromo({ lang }) {
   const cards = [
     { k: 'analyzer', href: t('toolAnalyzerUrl'), title: t('toolAnalyzerTitle'), desc: t('toolAnalyzerShort') },
     { k: 'editor', href: t('toolEditorUrl'), title: t('toolEditorTitle'), desc: t('toolEditorShort') },
+    { k: 'trimmer', href: t('toolTrimmerUrl'), title: t('toolTrimmerTitle'), desc: t('toolTrimmerShort') },
   ];
   return (
     <section id="tools" className="toolkit-promo" aria-labelledby="toolkit-title" data-lang={lang}>

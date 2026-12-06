@@ -1,0 +1,89 @@
+/* Audio Trimmer specifics. Shell/layout comes from /tools/toolkit.css (tk-*); load this after it. */
+.trm [hidden] { display: none !important; }
+.trm .tk-btn:focus-visible, .trm select:focus-visible, .trm input[type=range]:focus-visible { outline: 2px solid var(--acc2); outline-offset: 2px; }
+
+/* ── Dropzone extras (same as the analyzer's) ──────────────────── */
+.trm .tk-drop .tk-btn { margin-top: 4px; pointer-events: none; }
+.trm .tk-drop.is-compact { justify-content: flex-start; padding: 12px 16px; }
+.trm .tk-drop.is-compact .tk-drop-title { font-size: 15px; }
+.trm .tk-drop.is-compact .tk-btn { margin: 0 0 0 auto; }
+.trm-status:not(:empty) { margin-top: 12px; }
+
+/* ── Editor ────────────────────────────────────────────────────── */
+.trm-editor { display: grid; gap: 14px; margin-top: 16px; min-width: 0; }
+.trm-file { min-width: 0; }
+.trm-name { margin: 0; font-size: 16px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trm-meta { margin: 2px 0 0; font: 500 12.5px/1.5 'DM Mono', monospace; color: var(--text-mute); }
+
+/* Waveform + handles */
+.trm-wave { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.trm-canvas { display: block; width: 100%; height: 180px; border-radius: 10px; background: #0a0a12; box-shadow: inset 0 0 0 1px var(--tk-line); }
+.trm-handle { position: absolute; top: 0; bottom: 0; width: 24px; margin-left: -12px; cursor: ew-resize; touch-action: none; outline: none; z-index: 1; }
+.trm-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--acc2); }
+.trm-handle::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 30px; margin: -15px 0 0 -7px; border-radius: 6px;
+  background: var(--acc2) linear-gradient(90deg, transparent 4px, rgba(11, 11, 18, .45) 4px 5px, transparent 5px 9px, rgba(11, 11, 18, .45) 9px 10px, transparent 10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .55);
+}
+.trm-handle.is-end::before { background: var(--acc1); }
+.trm-handle.is-end::after { background-color: var(--acc1); }
+.trm-handle:focus-visible::after { box-shadow: 0 0 0 2px #0b0b12, 0 0 0 4px #fff; }
+
+/* Transport */
+.trm-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.trm-play { min-width: 170px; }
+.trm-loop[aria-pressed="true"] { color: var(--acc2); box-shadow: inset 0 0 0 1px var(--acc2); }
+.trm-pos { font: 500 14px 'DM Mono', monospace; color: var(--text-soft); font-variant-numeric: tabular-nums; padding: 0 4px; }
+.trm-spacer { flex: 1 1 auto; }
+
+/* Boxes */
+.trm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.trm-box {
+  display: grid; gap: 10px; align-content: start; min-width: 0; margin: 0; padding: 14px;
+  border: 1px solid var(--tk-line); border-radius: 12px; background: var(--tk-panel-2);
+}
+.trm-legend { float: left; width: 100%; margin: 0; padding: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--acc1); }
+.trm-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.trm-field { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.trm-field label, .trm-lbl, .trm-fade label, .trm-kbps label { font-size: 12.5px; font-weight: 600; color: var(--text-mute); }
+.trm .trm-field input[type=text] { width: 100%; padding: 9px 10px; font: 500 14px 'DM Mono', monospace; }
+.trm .trm-field input[aria-invalid="true"] { border-color: #f87171; }
+.trm-len { display: block; padding: 10px 0; font: 500 14px 'DM Mono', monospace; color: #fff; }
+.trm-fade { display: grid; grid-template-columns: 96px minmax(0, 1fr) 56px; align-items: center; gap: 10px; }
+.trm-fade select { grid-column: 2 / -1; padding: 8px 10px; }
+.trm-fade output { font: 500 13px 'DM Mono', monospace; color: var(--text-soft); text-align: right; }
+.trm input[type=range] { width: 100%; margin: 0; accent-color: var(--acc3); }
+.trm-hint { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-mute); }
+.trm-hint.is-warn { color: #fbbf24; }
+.trm-keys { margin: 0; font-size: 12px; color: var(--text-mute); }
+
+/* Export */
+.trm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.trm-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--tk-panel); border: 1px solid var(--tk-line-2); }
+.trm-seg label { position: relative; cursor: pointer; }
+.trm-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.trm-seg span { display: block; padding: 7px 14px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--text-mute); white-space: nowrap; }
+.trm-seg input:checked + span { color: #fff; background: var(--tk-panel-2); box-shadow: inset 0 0 0 1px var(--acc3); }
+.trm-seg input:focus-visible + span { outline: 2px solid var(--acc2); outline-offset: 1px; }
+.trm-kbps { display: inline-flex; align-items: center; gap: 8px; }
+.trm .trm-kbps select { padding: 8px 10px; }
+.trm-progress { width: 100%; height: 8px; border: 0; border-radius: 99px; background: var(--tk-panel); overflow: hidden; -webkit-appearance: none; appearance: none; }
+.trm-progress::-webkit-progress-bar { background: var(--tk-panel); border-radius: 99px; }
+.trm-progress::-webkit-progress-value { background: var(--tk-grad); border-radius: 99px; }
+.trm-progress::-moz-progress-bar { background: var(--tk-grad); border-radius: 99px; }
+
+@media (max-width: 760px) {
+  .trm-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .trm .tk-drop.is-compact { padding: 10px 12px; }
+  .trm-canvas { height: 140px; }
+  .trm-handle { width: 34px; margin-left: -17px; }
+  .trm-transport .trm-play { flex: 1 1 auto; min-width: 0; }
+  .trm-spacer { display: none; }
+  .trm-times { grid-template-columns: 1fr 1fr; }
+  .trm-len-field { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; }
+  .trm-len { padding: 0; }
+  .trm-fade { grid-template-columns: 84px minmax(0, 1fr) 48px; }
+  .trm-export-btn { flex: 1 1 auto; }
+}

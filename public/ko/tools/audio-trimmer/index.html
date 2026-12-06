@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>오디오 자르기 — 브라우저에서 MP3·WAV 자르기와 페이드 | SunoDown</title>
+    <meta name="description" content="브라우저에서 바로 쓰는 무료 오디오 자르기. MP3·WAV·M4A 파일에서 원하는 구간만 잘라 페이드 인·아웃과 무음 자르기를 적용하고 WAV나 MP3로 저장합니다. 업로드 없음." />
+    <link rel="canonical" href="https://suno-down.com/ko/tools/audio-trimmer" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-trimmer" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/audio-trimmer" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/audio-trimmer" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/audio-trimmer" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="오디오 자르기: 브라우저에서 MP3·WAV 자르기와 페이드" />
+    <meta property="og:description" content="오디오를 자르고 페이드를 넣어 WAV나 MP3로 저장합니다. 업로드하지 않습니다." />
+    <meta property="og:url" content="https://suno-down.com/ko/tools/audio-trimmer" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-audio-trimmer.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown 오디오 자르기: 오디오 파일 자르기, 페이드 적용, WAV·MP3 내보내기" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="오디오 자르기: 브라우저에서 MP3·WAV 자르기와 페이드" />
+    <meta name="twitter:description" content="오디오를 자르고 페이드를 넣어 WAV나 MP3로 저장합니다. 업로드하지 않습니다." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-audio-trimmer.png" />
+    <meta name="twitter:image:alt" content="SunoDown 오디오 자르기: 오디오 파일 자르기, 페이드 적용, WAV·MP3 내보내기" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SunoDown 오디오 자르기",
+  "description": "오디오 파일을 자르는 무료 브라우저 도구입니다. 파형에서 구간을 고르고 페이드 인·아웃과 앞뒤 무음 자르기를 적용해 16비트 WAV나 MP3로 내보냅니다. 파일은 로컬에서 처리되며 업로드되지 않습니다.",
+  "url": "https://suno-down.com/ko/tools/audio-trimmer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "inLanguage": "ko",
+  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "내 오디오가 어딘가로 업로드되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 디코딩, 자르기, 인코딩이 모두 내 브라우저 안에서 이뤄집니다. SunoDown이나 제3자에게 전송되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WAV와 MP3 중 무엇으로 내보내야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV는 디코딩한 오디오를 그대로 담지만 용량이 커서 44.1 kHz 스테레오 기준 1분에 약 10 MB입니다. MP3는 훨씬 작지만 다시 인코딩하면서 음질이 조금 떨어집니다. 나중에 다시 편집할 계획이라면 WAV를 쓰세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MP3를 자르면 음질이 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3로 내보내면 다시 인코딩하므로 조금 떨어집니다. WAV로 내보내면 손실 단계가 한 번 더 생기지는 않지만, 원본 MP3가 이미 잃은 음질을 되돌리지는 못합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "태그와 커버 이미지가 왜 사라졌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자르기 도구는 오디오만 담은 새 파일을 만듭니다. 태그 편집기에서 제목, 아티스트, 커버 이미지를 다시 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰에서도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 최신 모바일 브라우저에서 쓸 수 있습니다. 손가락으로 핸들을 끌거나 시작·끝 시간을 직접 입력하세요. 긴 파일은 메모리를 많이 써서 오래된 휴대폰에서는 느릴 수 있습니다."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "오디오 자르기",
+      "item": "https://suno-down.com/ko/tools/audio-trimmer"
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
+      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
+      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
+      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      .tool-card h2 a { color: #fff; text-decoration: none; }
+      .tool-card h2 a:hover { color: var(--acc2); }
+      .tool-card p { margin: 0 0 10px; }
+      .tool-card .go { font-weight: 700; font-size: 14px; }
+      .related li { line-height: 1.6; }
+    </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
+    <link rel="stylesheet" href="/tools/audio-trimmer.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="언어 선택"><a href="/ko/tools/audio-trimmer" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/tools/audio-trimmer" hreflang="en" lang="en" title="English">EN</a><a href="/ja/tools/audio-trimmer" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="도구"><a href="/ko/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>분석기</a><a href="/ko/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집기</a><a href="/ko/tools/audio-trimmer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>자르기</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>다운로더</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
+        <div class="tk-hero-text"><h1>오디오 자르기</h1><p class="tk-sub">원하는 구간만 잘라 페이드를 넣고 WAV나 MP3로 저장하세요.</p></div>
+        <ul class="tk-chips"><li>무료</li><li>업로드 없음</li><li>가입 불필요</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="오디오 자르기">
+        <div id="trm-app"></div>
+        <noscript><div class="tk-note is-error">이 도구는 JavaScript가 필요합니다.</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>사용법과 도움말</h2>
+        <ol class="tk-steps"><li><b>파일 추가</b>MP3, WAV 등 오디오 파일을 끌어다 놓거나 선택하세요.</li><li><b>구간 고르기</b>파형을 드래그하거나 핸들을 움직이고, 정확한 시간을 입력할 수도 있습니다. 필요하면 페이드를 넣으세요.</li><li><b>내보내기</b>WAV나 MP3를 골라 저장합니다. 새 파일은 브라우저 안에서 만들어집니다.</li></ol>
+        <details class="tk-acc"><summary>지원 형식</summary><div><ul>
+<li><b>입력:</b> 브라우저가 디코딩할 수 있는 형식입니다. MP3와 WAV는 어디서나 열리고, M4A/AAC·OGG·FLAC은 대부분의 최신 브라우저에서 열립니다. 250 MB를 넘는 파일은 열지 않습니다.</li>
+<li><b>WAV 내보내기:</b> 원본과 같은 채널 수의 16비트 PCM입니다. 파일에서 샘플레이트를 읽을 수 있으면(WAV, MP3, FLAC, OGG) 원래 샘플레이트를 유지하고, 그렇지 않으면 44.1 kHz를 씁니다.</li>
+<li><b>MP3 내보내기:</b> 128·192·320 kbps이며 원본에 따라 모노 또는 스테레오입니다. MP3는 32·44.1·48 kHz만 지원하므로 그 밖의 샘플레이트는 44.1 kHz로 변환합니다.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>페이드 동작 방식</summary><div><ul>
+<li>페이드 인은 설정한 시간 동안 무음에서 원래 볼륨까지 올리고, 페이드 아웃은 선택 구간 끝에서 반대로 줄입니다.</li>
+<li>각 페이드는 최대 10초이고 선택 구간의 절반을 넘지 않아서 둘이 겹치지 않습니다.</li>
+<li><b>부드럽게</b>는 조용한 쪽에서 조금 더 오래 머물러 귀에 고르게 들리는 곡선이고, <b>직선</b>은 일정한 속도로 볼륨을 바꿉니다.</li>
+<li>미리 듣기에도 내보낼 파일과 같은 곡선이 적용되며, 파형의 어두운 영역이 페이드 구간을 보여줍니다.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>한계</summary><div><ul>
+<li>디코딩은 브라우저가 하므로 열 수 있는 형식은 사용하는 브라우저에 따라 다릅니다.</li>
+<li>MP3로 내보내면 오디오를 다시 인코딩합니다. MP3는 손실 압축이라 320 kbps여도 원본보다 음질이 조금 떨어집니다.</li>
+<li>MP3를 WAV로 내보내도 MP3에서 잃은 음질은 돌아오지 않고 용량만 커집니다.</li>
+<li>태그와 커버 이미지는 옮겨지지 않습니다. <a href="/ko/tools/metadata-editor">태그 편집기</a>로 다시 넣으세요.</li>
+<li>내보낸 MP3는 맨 앞에 짧은 인코더 여백(약 25 ms)이 들어가므로 샘플 단위로 정확하게 잘리지 않습니다. WAV는 정확합니다.</li>
+<li>파일 전체를 먼저 메모리에 디코딩하므로 아주 긴 파일은 오래된 휴대폰에서 느릴 수 있습니다.</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>내 오디오가 어딘가로 업로드되나요?</summary><div><p>아니요. 디코딩, 자르기, 인코딩이 모두 내 브라우저 안에서 이뤄집니다. SunoDown이나 제3자에게 전송되지 않습니다.</p></div></details>
+    <details class="tk-acc"><summary>WAV와 MP3 중 무엇으로 내보내야 하나요?</summary><div><p>WAV는 디코딩한 오디오를 그대로 담지만 용량이 커서 44.1 kHz 스테레오 기준 1분에 약 10 MB입니다. MP3는 훨씬 작지만 다시 인코딩하면서 음질이 조금 떨어집니다. 나중에 다시 편집할 계획이라면 WAV를 쓰세요.</p></div></details>
+    <details class="tk-acc"><summary>MP3를 자르면 음질이 떨어지나요?</summary><div><p>MP3로 내보내면 다시 인코딩하므로 조금 떨어집니다. WAV로 내보내면 손실 단계가 한 번 더 생기지는 않지만, 원본 MP3가 이미 잃은 음질을 되돌리지는 못합니다.</p></div></details>
+    <details class="tk-acc"><summary>태그와 커버 이미지가 왜 사라졌나요?</summary><div><p>자르기 도구는 오디오만 담은 새 파일을 만듭니다. 태그 편집기에서 제목, 아티스트, 커버 이미지를 다시 넣으세요.</p></div></details>
+    <details class="tk-acc"><summary>휴대폰에서도 쓸 수 있나요?</summary><div><p>네, 최신 모바일 브라우저에서 쓸 수 있습니다. 손가락으로 핸들을 끌거나 시작·끝 시간을 직접 입력하세요. 긴 파일은 메모리를 많이 써서 오래된 휴대폰에서는 느릴 수 있습니다.</p></div></details>
+    <div class="tk-related"><a href="/ko/tools/metadata-editor">태그 편집기<span>자른 뒤 태그·커버 넣기</span></a><a href="/ko/tools/audio-analyzer">오디오 분석기<span>비트레이트·샘플레이트·음량 확인</span></a><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>어떤 포맷으로 받을까</span></a></div>
+        <p class="tk-updated">업데이트: 2026-12-07</p>
+      </section>
+    </div></main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
+      </div>
+    </footer>
+    <script src="/tools/audio-trimmer.js" defer></script>
+  </body>
+</html>

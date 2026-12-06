@@ -90,12 +90,12 @@ async function discoverGuideEntries() {
 }
 
 // ---------------------------------------------------------------------------
-// Audio Toolkit pages (2 tools, each in en/ko/ja — there is no /tools hub;
+// Audio Toolkit pages (3 tools, each in en/ko/ja — there is no /tools hub;
 // /tools 301-redirects to the home toolkit section /#tools)
 // ---------------------------------------------------------------------------
 
 const TOOLS_LASTMOD = '2026-12-07';
-const TOOL_PATHS = ['/audio-analyzer', '/metadata-editor'];
+const TOOL_PATHS = ['/audio-analyzer', '/metadata-editor', '/audio-trimmer'];
 
 function toolEntries() {
   const result = [];

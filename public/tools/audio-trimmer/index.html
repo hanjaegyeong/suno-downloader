@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>Audio Trimmer — Cut &amp; Fade MP3/WAV in Your Browser | SunoDown</title>
+    <meta name="description" content="Free in-browser audio trimmer. Cut MP3, WAV or M4A files, add fade-in and fade-out, trim silence and export WAV or MP3. Nothing is uploaded." />
+    <link rel="canonical" href="https://suno-down.com/tools/audio-trimmer" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-trimmer" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/tools/audio-trimmer" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/tools/audio-trimmer" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/audio-trimmer" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Audio Trimmer: Cut &amp; Fade MP3/WAV in Your Browser" />
+    <meta property="og:description" content="Trim audio, add fades and save as WAV or MP3 in your browser. Nothing is uploaded." />
+    <meta property="og:url" content="https://suno-down.com/tools/audio-trimmer" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/tools-audio-trimmer.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDown Audio Trimmer: cut audio files, add fades and export WAV or MP3" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Audio Trimmer: Cut &amp; Fade MP3/WAV in Your Browser" />
+    <meta name="twitter:description" content="Trim audio, add fades and save as WAV or MP3 in your browser. Nothing is uploaded." />
+    <meta name="twitter:image" content="https://suno-down.com/og/tools-audio-trimmer.png" />
+    <meta name="twitter:image:alt" content="SunoDown Audio Trimmer: cut audio files, add fades and export WAV or MP3" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SunoDown Audio Trimmer",
+  "description": "A free browser-based tool for cutting audio files: select a region on the waveform, add fade-in and fade-out, trim leading and trailing silence, and export 16-bit WAV or MP3. Files are processed locally and never uploaded.",
+  "url": "https://suno-down.com/tools/audio-trimmer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my audio uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is decoded, cut and encoded in your browser. Nothing is sent to SunoDown or anyone else."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I export WAV or MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV keeps the decoded audio exactly but is large, about 10 MB per minute for 44.1 kHz stereo. MP3 is much smaller, but re-encoding loses a little quality. If you plan to edit the clip again, use WAV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does trimming an MP3 lower its quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exporting to MP3 re-encodes it, so yes, slightly. Exporting to WAV avoids a second lossy step, but it cannot bring back what the original MP3 already lost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the tags and cover art gone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The trimmer writes a new file that contains audio only. Use the Tag Editor to add the title, artist and cover art back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in a current mobile browser. Drag the handles with your finger or type exact start and end times. Long files take more memory and may be slow on older phones."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Audio Trimmer",
+      "item": "https://suno-down.com/tools/audio-trimmer"
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
+      @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
+      .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
+      .tool-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      .tool-card h2 a { color: #fff; text-decoration: none; }
+      .tool-card h2 a:hover { color: var(--acc2); }
+      .tool-card p { margin: 0 0 10px; }
+      .tool-card .go { font-weight: 700; font-size: 14px; }
+      .related li { line-height: 1.6; }
+    </style>
+    <link rel="stylesheet" href="/tools/toolkit.css" />
+    <link rel="stylesheet" href="/tools/audio-trimmer.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/tools/audio-trimmer" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/tools/audio-trimmer" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/tools/audio-trimmer" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="tk"><div class="tk-wrap">
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a><a href="/tools/audio-trimmer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Trimmer</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <header class="tk-hero">
+        <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
+        <div class="tk-hero-text"><h1>Audio Trimmer</h1><p class="tk-sub">Cut a clip, fade it in and out, and save it as WAV or MP3.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>No upload</li><li>No sign-up</li></ul>
+      </header>
+      <section class="tk-panel" aria-label="Audio Trimmer">
+        <div id="trm-app"></div>
+        <noscript><div class="tk-note is-error">This tool needs JavaScript.</div></noscript>
+      </section>
+      <section class="tk-learn">
+        <h2>How it works</h2>
+        <ol class="tk-steps"><li><b>Add a file</b>Drop an MP3, WAV or other audio file, or choose one.</li><li><b>Pick the part</b>Drag across the waveform, move the handles or type exact times. Add fades if you like.</li><li><b>Export</b>Choose WAV or MP3 and save. The new file is made in your browser.</li></ol>
+        <details class="tk-acc"><summary>Supported formats</summary><div><ul>
+<li><b>Input:</b> whatever your browser can decode. MP3 and WAV open everywhere; M4A/AAC, OGG and FLAC open in most modern browsers. Files over 250 MB are not opened.</li>
+<li><b>WAV export:</b> 16-bit PCM with the same channels as the source. The original sample rate is kept when it can be read from the file (WAV, MP3, FLAC, OGG); otherwise 44.1 kHz is used.</li>
+<li><b>MP3 export:</b> 128, 192 or 320 kbps, mono or stereo like the source. MP3 needs 32, 44.1 or 48 kHz, so other sample rates are converted to 44.1 kHz.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>How fades work</summary><div><ul>
+<li>Fade in raises the volume from silence to full over the time you set; fade out does the reverse at the end of the selection.</li>
+<li>Each fade can be up to 10 seconds and at most half the selection, so the two never overlap.</li>
+<li><b>Smooth</b> stays quiet a little longer at the silent end, which most ears hear as an even fade. <b>Linear</b> changes the level at a constant rate.</li>
+<li>The preview uses the same curve as the exported file, and the shaded area on the waveform shows where each fade is.</li>
+</ul></div></details>
+    <details class="tk-acc"><summary>Limitations</summary><div><ul>
+<li>Decoding is done by your browser, so which formats open depends on the browser you use.</li>
+<li>MP3 export re-encodes the audio. MP3 is lossy, so the trimmed file is slightly lower in quality than the original, even at 320 kbps.</li>
+<li>Exporting an MP3 as WAV does not restore quality lost in the MP3. The file just gets bigger.</li>
+<li>Tags and cover art are not carried over. Add them back with the <a href="/tools/metadata-editor">Tag Editor</a>.</li>
+<li>An exported MP3 starts with a short stretch of encoder padding (about 25 ms), so MP3 cuts are not sample-exact. WAV cuts are.</li>
+<li>The whole file is decoded into memory first, so very long files can be slow on older phones.</li>
+</ul></div></details>
+    <h2 class="tk-learn-h">FAQ</h2>
+        <details class="tk-acc"><summary>Is my audio uploaded anywhere?</summary><div><p>No. The file is decoded, cut and encoded in your browser. Nothing is sent to SunoDown or anyone else.</p></div></details>
+    <details class="tk-acc"><summary>Should I export WAV or MP3?</summary><div><p>WAV keeps the decoded audio exactly but is large, about 10 MB per minute for 44.1 kHz stereo. MP3 is much smaller, but re-encoding loses a little quality. If you plan to edit the clip again, use WAV.</p></div></details>
+    <details class="tk-acc"><summary>Does trimming an MP3 lower its quality?</summary><div><p>Exporting to MP3 re-encodes it, so yes, slightly. Exporting to WAV avoids a second lossy step, but it cannot bring back what the original MP3 already lost.</p></div></details>
+    <details class="tk-acc"><summary>Why are the tags and cover art gone?</summary><div><p>The trimmer writes a new file that contains audio only. Use the Tag Editor to add the title, artist and cover art back.</p></div></details>
+    <details class="tk-acc"><summary>Does it work on a phone?</summary><div><p>Yes, in a current mobile browser. Drag the handles with your finger or type exact start and end times. Long files take more memory and may be slow on older phones.</p></div></details>
+    <div class="tk-related"><a href="/tools/metadata-editor">Tag Editor<span>Add tags and cover art after trimming</span></a><a href="/tools/audio-analyzer">Audio Analyzer<span>Check bitrate, sample rate and loudness</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-07</p>
+      </section>
+    </div></main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
+      </div>
+    </footer>
+    <script src="/tools/audio-trimmer.js" defer></script>
+  </body>
+</html>
