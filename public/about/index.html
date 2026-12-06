@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add('js')</script>
 
     <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
          consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
@@ -38,8 +39,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="About SunoDown — Mission, principles, and contact" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -148,8 +150,10 @@
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
-      .lang-block { display: none; }
-      .lang-block.active { display: block; }
+      /* No JS: English only. With JS (html.js), the script shows the active language. */
+      .lang-block:not([data-lang="en"]) { display: none; }
+      html.js .lang-block { display: none; }
+      html.js .lang-block.active { display: block; }
 
       .note {
         background: var(--bg-card);
@@ -160,18 +164,6 @@
         margin: 16px 0;
       }
       .note p { margin: 0; font-size: 14px; }
-
-      footer {
-        background: var(--bg);
-        border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
-        color: var(--text-mute);
-        font-size: 12px;
-        text-align: center;
-        line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -223,7 +215,7 @@
           </ul>
 
           <h2>오디오 툴킷</h2>
-          <p><a href="/#tools">오디오 툴킷</a>은 이미 가지고 있는 MP3·WAV 파일을 다루는 브라우저 도구 두 가지입니다. <a href="/ko/tools/audio-analyzer">오디오 분석기</a>는 파일의 형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼을 보여 주고, <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>는 MP3(ID3v2.3)·WAV(INFO) 태그와 커버 이미지를 편집하고 파일명을 일괄 변경합니다. 파일은 전부 브라우저에서 처리되며 서버로 업로드되지 않습니다.</p>
+          <p><a href="/#tools">오디오 툴킷</a>은 이미 가지고 있는 MP3·WAV 파일을 다루는 브라우저 도구 두 가지입니다. <a href="/ko/tools/audio-analyzer">오디오 분석기</a>는 파일의 형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼을 보여 주고, <a href="/ko/tools/metadata-editor">태그 편집기</a>는 MP3(ID3v2.3)·WAV(INFO) 태그와 커버 이미지를 편집하고 파일명을 일괄 변경합니다. 파일은 전부 브라우저에서 처리되며 서버로 업로드되지 않습니다.</p>
 
           <h2>운영 방식</h2>
           <p>SunoDown은 익명의 개인이 자비로 운영하는 무료 도구입니다. 가입·결제·계정 시스템이 없고, 데이터베이스도 없으며 오디오 파일을 저장하지 않습니다. 다만 호스팅 서버(Fly.io) 로그에는 요청된 플레이리스트·Suno 주소가 남을 수 있습니다. 호스팅 비용은 Google AdSense 광고 수익과 운영자 자비로 충당합니다. 서비스의 가용성은 보장하지 않으며, Suno 쪽 변경으로 기능이 일시적으로 동작하지 않을 수 있습니다.</p>
@@ -306,7 +298,7 @@
           </ul>
 
           <h2>Audio Toolkit</h2>
-          <p>The <a href="/#tools">Audio Toolkit</a> is two browser tools for MP3/WAV files you already have. The <a href="/tools/audio-analyzer">Audio Analyzer</a> shows a file&rsquo;s format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, and spectrum; the <a href="/tools/metadata-editor">Metadata Editor</a> edits MP3 (ID3v2.3) and WAV (INFO) tags and cover art, and batch-renames files. Files are processed entirely in your browser and are never uploaded.</p>
+          <p>The <a href="/#tools">Audio Toolkit</a> is two browser tools for MP3/WAV files you already have. The <a href="/tools/audio-analyzer">Audio Analyzer</a> shows a file&rsquo;s format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, and spectrum; the <a href="/tools/metadata-editor">Tag Editor</a> edits MP3 (ID3v2.3) and WAV (INFO) tags and cover art, and batch-renames files. Files are processed entirely in your browser and are never uploaded.</p>
 
           <h2>How it&rsquo;s operated</h2>
           <p>SunoDown is run anonymously, at personal expense, by an individual. There is no sign-up, payment, or account system, no database, and audio files are not stored. Our hosting logs (Fly.io) may record the playlist and Suno URLs that requests are made to. Hosting is funded by Google AdSense ad revenue and by the operator. Availability is not guaranteed, and changes on Suno&rsquo;s side may temporarily break features.</p>
@@ -389,7 +381,7 @@
           </ul>
 
           <h2>オーディオツールキット</h2>
-          <p><a href="/#tools">オーディオツールキット</a>は、お手元のMP3・WAVファイルを扱う2つのブラウザツールです。<a href="/ja/tools/audio-analyzer">オーディオ分析</a>ツールではファイルの形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラムを確認でき、<a href="/ja/tools/metadata-editor">メタデータエディター</a>ではMP3（ID3v2.3）・WAV（INFO）のタグやカバー画像の編集、ファイル名の一括変更ができます。ファイルはすべてブラウザ内で処理され、アップロードされることはありません。</p>
+          <p><a href="/#tools">オーディオツールキット</a>は、お手元のMP3・WAVファイルを扱う2つのブラウザツールです。<a href="/ja/tools/audio-analyzer">オーディオ分析</a>ツールではファイルの形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラムを確認でき、<a href="/ja/tools/metadata-editor">タグエディター</a>ではMP3（ID3v2.3）・WAV（INFO）のタグやカバー画像の編集、ファイル名の一括変更ができます。ファイルはすべてブラウザ内で処理され、アップロードされることはありません。</p>
 
           <h2>運営方法</h2>
           <p>SunoDownは、匿名の個人が自費で運営する無料ツールです。会員登録・決済・アカウントシステムはなく、データベースもなく、音声ファイルも保存しません。ただし、ホスティング（Fly.io）のログには、リクエストされたプレイリストやSunoのURLが記録されることがあります。ホスティング費用は、Google AdSense広告の収益と運営者の自己負担で賄っています。可用性は保証しておらず、Suno側の変更により機能が一時的に動作しなくなることがあります。</p>
@@ -440,31 +432,24 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a>
-        </p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。 (Independent service, not affiliated with Suno AI.)</p>
+    <footer class="site-footer">
+      <div class="sf-inner lang-block" data-lang="ko" lang="ko">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
+      </div>
+      <div class="sf-inner lang-block" data-lang="en" lang="en">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
+      </div>
+      <div class="sf-inner lang-block" data-lang="ja" lang="ja">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
 
     <script>
       (function () {
         var STORAGE_KEY = 'sunodown-lang';
-        var NAV = {
-          ko: { blog: ['/ko/blog', '블로그'], guide: ['/ko/guide/how-to-download-suno-playlist', '가이드'], faq: ['/ko/faq', 'FAQ'], about: ['/about', '소개'] },
-          en: { blog: ['/blog', 'Blog'], guide: ['/guide/how-to-download-suno-playlist', 'Guides'], faq: ['/faq', 'FAQ'], about: ['/about', 'About'] },
-          ja: { blog: ['/blog', 'ブログ'], guide: ['/ja/guide/how-to-download-suno-playlist', 'ガイド'], faq: ['/ja/faq', 'FAQ'], about: ['/about', '概要'] },
-        };
         var TITLE = {
           ko: 'SunoDown 소개 – 미션 · 운영 원칙',
           en: 'About SunoDown — Mission, Principles & Contact',
@@ -487,12 +472,6 @@
           }
           document.documentElement.lang = code;
           document.title = TITLE[code];
-          var navLinks = document.querySelectorAll('[data-nav]');
-          for (var j = 0; j < navLinks.length; j++) {
-            var item = NAV[code][navLinks[j].dataset.nav];
-            navLinks[j].href = item[0];
-            navLinks[j].textContent = item[1];
-          }
           for (var k = 0; k < langBtns.length; k++) {
             langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
           }

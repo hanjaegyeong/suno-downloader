@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -101,7 +102,7 @@
         {
           "@type": "Question",
           "name": "What is the Audio Toolkit, and are my files uploaded?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Audio Toolkit has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and a Metadata Editor (MP3 ID3v2.3 and WAV INFO tags, cover art, batch rename). Everything runs in your browser: your files are never uploaded to our server." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The Audio Toolkit has an Audio Analyzer (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and a Tag Editor (MP3 ID3v2.3 and WAV INFO tags, cover art, batch rename). Everything runs in your browser: your files are never uploaded to our server." }
         },
         {
           "@type": "Question",
@@ -215,10 +216,6 @@
 
       .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
       .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -240,7 +237,7 @@
           <p class="meta">Updated: 2026-12-07 · Reading time ~5 min · 17 questions across 5 sections</p>
 
           <p style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--acc2);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--text-soft);margin:18px 0 8px">
-            Step-by-step questions (how to copy the URL, where the cookie is, MP3 vs WAV) are answered in the three guides — links at the bottom. This page covers the broader service, account, legal and error questions.
+            Step-by-step questions (how to copy the URL, where the cookie is, MP3 vs WAV) are answered in the five guides — links at the bottom. This page covers the broader service, account, legal and error questions.
           </p>
 
           <h2>Service &amp; Pricing</h2>
@@ -268,7 +265,7 @@
             <dt>Which browsers are supported?</dt>
             <dd>All modern Chromium browsers (Chrome, Edge, Brave, Arc, Opera), Firefox, and Safari. The only browser-specific step is finding the <code>__client</code> cookie for WAV — the <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a> covers all four cases.</dd>
             <dt>What is the Audio Toolkit, and are my files uploaded?</dt>
-            <dd>The <a href="/#tools">Audio Toolkit</a> has an <a href="/tools/audio-analyzer">Audio Analyzer</a> (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and a <a href="/tools/metadata-editor">Metadata Editor</a> (MP3 ID3v2.3 and WAV INFO tags, cover art, batch rename). Everything runs in your browser: your files are never uploaded to our server.</dd>
+            <dd>The <a href="/#tools">Audio Toolkit</a> has an <a href="/tools/audio-analyzer">Audio Analyzer</a> (format, bitrate, sample rate, channels, duration, ID3/RIFF tags, peak/RMS level, waveform, spectrum) and a <a href="/tools/metadata-editor">Tag Editor</a> (MP3 ID3v2.3 and WAV INFO tags, cover art, batch rename). Everything runs in your browser: your files are never uploaded to our server.</dd>
           </dl>
 
           <h2>Account &amp; Authentication</h2>
@@ -323,6 +320,8 @@
             <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist — 5-step guide</a></li>
             <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — which format should you choose?</a></li>
             <li><a href="/guide/suno-pro-cookie-setup">Suno Pro cookie setup — unlock WAV downloads</a></li>
+            <li><a href="/guide/audio-metadata-guide">Suno audio file metadata — tags, cover art &amp; file naming</a></li>
+            <li><a href="/guide/audio-file-troubleshooting">Suno download &amp; audio file troubleshooting</a></li>
             <li><a href="/blog/suno-vs-udio-comparison">From the blog — Suno vs Udio comparison</a></li>
             <li><a href="/blog/suno-pro-value-analysis">From the blog — Is Suno Pro worth it?</a></li>
             <li><a href="/blog/ai-music-copyright-guide">From the blog — AI music copyright &amp; ownership</a></li>
@@ -333,20 +332,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a>
-        </p>
-        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>
     </footer>
   </body>

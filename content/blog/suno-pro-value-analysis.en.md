@@ -1,5 +1,3 @@
-> Updated 2026-12-07: Rewritten against Suno's current pricing page, terms, and help center. It now reflects the monthly download caps (20 on Pro, 60 on Premier). Wait-time "measurements", royalty-free price comparisons, and the "attribution required" claim were removed or reframed because I could not verify them.
-
 ## Read This First: Sourced Facts vs. My Analysis
 
 Items marked as confirmed come from the official Suno pages below, checked in early December 2026. Everything else is analysis or a calculation framework, and the numbers in examples are illustrative. Suno changes plans, models, and limits often, so re-check before you pay.

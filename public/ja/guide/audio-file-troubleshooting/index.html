@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -278,10 +279,6 @@
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -311,7 +308,7 @@
               <li><strong>ダウンロード:</strong> <a href="#zip-partial">ZIPに曲が足りない</a> &middot; <a href="#wav-slow">WAVが遅い・タイムアウト</a> &middot; <a href="#session">Proセッション切れ</a> &middot; <a href="#zip-open">ZIPが開かない・大きすぎる・スマホが落ちる</a> &middot; <a href="#short-file">曲より短いファイル</a></li>
               <li><strong>ファイル:</strong> <a href="#wrong-duration">再生時間のずれ</a> &middot; <a href="#garbled">タグの文字化け</a> &middot; <a href="#wav-cover">WAVにジャケットがない</a> &middot; <a href="#clipping">クリッピングと音量</a> &middot; <a href="#wav-same">WAVがMP3と変わらない</a></li>
             </ul>
-            <p>以下で使う<a href="/ja/tools/audio-analyzer">オーディオ分析</a>と<a href="/ja/tools/metadata-editor">メタデータ編集</a>はブラウザ内で動作し、ファイルはアップロードされません。</p>
+            <p>以下で使う<a href="/ja/tools/audio-analyzer">オーディオ分析</a>と<a href="/ja/tools/metadata-editor">タグエディター</a>はブラウザ内で動作し、ファイルはアップロードされません。</p>
           </div>
 
           <h2>第1部 &mdash; プレイリストが読み込めない</h2>
@@ -407,7 +404,7 @@
           <p><strong>考えられる原因:</strong> タグがある文字コードで保存されているのに、プレーヤーが別の文字コードで読んでいる場合です。ID3v1には文字コードの宣言がなく、ISO-8859-1と宣言されたID3v2.3のテキストは日本語や韓国語を正しく保持できず、古いプレーヤーはID3v2.4やUTF-8を誤読することがあります。形式については<a href="/ja/guide/audio-metadata-guide">メタデータガイド</a>をご覧ください。</p>
           <ol>
             <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>で、ファイルにID3v1、ID3v2.3、ID3v2.4のどれがあるか、そこでタイトルが正しく表示されるかを確認します。</li>
-            <li>ファイルの中身の文字がすでに間違っているなら、<a href="/ja/tools/metadata-editor">メタデータ編集</a>でタグを入力し直し、ID3v2.3＋UTF-16（すべてのプレーヤーが対応しているならv2.4/UTF-8）で保存してください。</li>
+            <li>ファイルの中身の文字がすでに間違っているなら、<a href="/ja/tools/metadata-editor">タグエディター</a>でタグを入力し直し、ID3v2.3＋UTF-16（すべてのプレーヤーが対応しているならv2.4/UTF-8）で保存してください。</li>
             <li>タグは正しいのに特定の機器でだけ化けるなら、その機器の制約です。その機器向けにはID3v2.3/UTF-16を使い、ID3v1を代わりに読んでいるならID3v1は削除してください。</li>
             <li>ダウンロード後の<em>ファイル名</em>が化けている場合は、上のZIPの項目をご覧ください。SunoDownが名前の中で置き換えるのは<code>/ \ ? % * : | " &lt; &gt;</code>だけで、ほかの文字はそのまま残します。</li>
           </ol>
@@ -471,7 +468,7 @@
             <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — どちらの形式でダウンロードするか</a></li>
             <li><a href="/ja/guide/suno-pro-cookie-setup">Suno Pro クッキー設定 — ロスレスWAVダウンロードを有効化</a></li>
             <li><a href="/ja/tools/audio-analyzer">オーディオ分析 — ブラウザで形式・再生時間・タグ・ピーク・スペクトルを確認</a></li>
-            <li><a href="/ja/tools/metadata-editor">メタデータ編集 — ブラウザでタグ・カバーアート・ファイル名を整理</a></li>
+            <li><a href="/ja/tools/metadata-editor">タグエディター — ブラウザでタグ・カバーアート・ファイル名を整理</a></li>
             <li><a href="/ja/faq">FAQ</a></li>
             <li><a href="/">SunoDown</a></li>
             <li><a href="/guide/audio-file-troubleshooting" hreflang="en">English version</a> · <a href="/ko/guide/audio-file-troubleshooting" hreflang="ko">한국어 버전</a></li>
@@ -481,21 +478,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">ホーム</a> ·
-          <a href="/about">サイトについて</a> ·
-          <a href="/ja/contact">お問い合わせ</a> ·
-          <a href="/ja/faq">FAQ</a> ·
-          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
-          <a href="/privacy">プライバシー</a> ·
-          <a href="/terms">利用規約</a>
-        </p>
-        <p>Blog (EN): <a href="/blog/suno-pro-value-analysis">Is Suno Pro worth it</a> · <a href="/blog/daw-post-processing">DAW post-processing</a></p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
   </body>

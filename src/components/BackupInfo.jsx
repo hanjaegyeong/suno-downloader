@@ -3,8 +3,8 @@ const COPY = {
     sectionTitle: '왜 Suno 라이브러리를 직접 백업해야 할까?',
     intro: (
       <>
-        내가 생성한 곡은 결국 Suno 서버에 보관됩니다. 창작물의 진짜 소유권은 <b>내 컴퓨터·외장 하드·개인 클라우드</b>에
-        파일이 있을 때 비로소 확보됩니다.
+        내가 생성한 곡은 Suno 서버에 보관됩니다. <b>내 컴퓨터·외장 하드·개인 클라우드</b>에 둔 로컬 사본은 계정·요금제·정책
+        변경으로부터 라이브러리를 지켜 줍니다.
       </>
     ),
     blocks: [
@@ -24,14 +24,11 @@ const COPY = {
         h: '2. Suno Pro 구독자의 무손실 WAV',
         body: (
           <>
-            Suno Pro·Premier 구독자는 자신이 생성한 곡의 <b>무손실 WAV</b>를 받을 수 있으며, 공식 인터페이스도 곡별 WAV
+            Suno Pro·Premier 구독자는 자신이 생성한 곡의 <b>무손실 WAV</b>를 받을 수 있으며, 공식 인터페이스에서도 WAV
             다운로드를 지원합니다. 구체적인 조건은 Suno의 현재 요금제와 약관에 따릅니다.
             <br /><br />
             WAV는 압축 손실이 없어 <b>DAW 후처리</b>(Logic Pro, FL Studio, Ableton, Studio One 등), <b>유튜브·SoundCloud 업로드</b>,
             <b> 영상 BGM</b>에서 음질이 보존됩니다. MP3를 다시 처리하면 손실이 누적되므로 후처리 가능성이 있다면 원본 WAV를 보관하는 편이 유리합니다.
-            <br /><br />
-            Suno 공식 사이트는 곡 단위로만 WAV를 제공해 수십 곡을 옮기려면 일일이 클릭해야 합니다. SunoDown은 본인 Pro/Premier
-            세션으로 Suno에 WAV 변환을 요청해 이를 일괄 처리하는 보조 도구이며, 변환할 트랙은 Suno가 정합니다.
           </>
         ),
       },
@@ -50,35 +47,15 @@ const COPY = {
           </>
         ),
       },
-      {
-        h: '저작권 및 이용 책임 안내',
-        body: (
-          <>
-            SunoDown은 <b>공개된</b> Suno 플레이리스트의 음악을 MP3·WAV로 백업하도록 돕는 보조 도구이며, <b>본인이 만들었거나 사용 허락을
-            받은 곡</b>에 쓰는 것을 전제로 합니다. 비공개 플레이리스트는 지원하지 않습니다. 본 서비스는 음원을 저장하지 않고 요청을 Suno로
-            중계할 뿐이며, 소유자를 기술적으로 확인할 수 없습니다. 타인의 저작물을 무단으로 다운로드·재배포하거나 상업적으로 이용하는
-            행위는 금지되며 법적 책임은 사용자 본인에게 있습니다. 저작권은 각 제작자에게 귀속되므로 권리를 가진 콘텐츠에 한해 개인
-            용도로만 사용해 주세요. 권리 침해가 의심되면 <a href="/ko/contact">문의 페이지</a>로 접수해 주세요.
-          </>
-        ),
-      },
     ],
-    footnote: (
-      <>
-        <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법 가이드</a> ·
-        <a href="/ko/guide/suno-mp3-vs-wav"> MP3 vs WAV 비교</a> ·
-        <a href="/ko/guide/suno-pro-cookie-setup"> Suno Pro 쿠키 설정</a> ·
-        <a href="/ko/blog"> 블로그</a>
-      </>
-    ),
   },
 
   en: {
     sectionTitle: 'Why back up your Suno library locally',
     intro: (
       <>
-        Every track you create lives on Suno's servers. True ownership of your creations only kicks in once the files are on
-        <b> your own computer, external drive, or personal cloud</b>.
+        Every track you create lives on Suno's servers. A local copy on <b>your own computer, external drive, or personal
+        cloud</b> protects your library from account, plan or policy changes.
       </>
     ),
     blocks: [
@@ -98,15 +75,12 @@ const COPY = {
         h: '2. Lossless WAV with Suno Pro',
         body: (
           <>
-            Suno Pro and Premier subscribers can download <b>lossless WAV</b> of their own tracks, and the official UI offers per-track WAV
+            Suno Pro and Premier subscribers can download <b>lossless WAV</b> of their own tracks, and the official UI offers WAV
             downloads. Exact terms depend on Suno's current plans and Terms of Service.
             <br /><br />
             WAV preserves the full signal, which matters for <b>DAW post-production</b> (Logic Pro, FL Studio, Ableton, Studio One),
             <b> YouTube or SoundCloud uploads</b>, and <b>video background music</b>. Re-encoding an MP3 adds cumulative loss, so keep the
             original WAV if you may process the audio further.
-            <br /><br />
-            Suno's site provides WAV one track at a time, so moving dozens of songs means dozens of clicks. SunoDown uses your own Pro/Premier
-            session to request the WAV conversions in bulk. Suno decides which tracks it will convert.
           </>
         ),
       },
@@ -125,35 +99,15 @@ const COPY = {
           </>
         ),
       },
-      {
-        h: 'Copyright & responsible use',
-        body: (
-          <>
-            SunoDown is a helper tool for backing up music from <b>public</b> Suno playlists as MP3 or WAV, intended for <b>songs you made or
-            have permission to use</b>. Private playlists are not supported. The service stores no audio — it only relays your requests to Suno —
-            and cannot verify who owns a track. Downloading, redistributing or commercially exploiting others' works without permission is
-            prohibited, and legal responsibility rests entirely with the user. Copyright belongs to each creator, so use only content you hold
-            rights to, for personal purposes. To report suspected infringement, use the <a href="/contact">contact page</a>.
-          </>
-        ),
-      },
     ],
-    footnote: (
-      <>
-        <a href="/guide/how-to-download-suno-playlist">Download guide</a> ·
-        <a href="/guide/suno-mp3-vs-wav"> MP3 vs WAV</a> ·
-        <a href="/guide/suno-pro-cookie-setup"> Pro cookie setup</a> ·
-        <a href="/blog"> Blog</a>
-      </>
-    ),
   },
 
   ja: {
     sectionTitle: 'なぜSunoライブラリをローカルにバックアップすべきか',
     intro: (
       <>
-        作成した曲は最終的にSunoのサーバー上に保管されます。創作物を本当に所有していると言えるのは、
-        <b>自分のPC・外付けドライブ・個人クラウド</b>にファイルがあるときだけです。
+        作成した曲はSunoのサーバー上に保管されます。<b>自分のPC・外付けドライブ・個人クラウド</b>にローカルコピーを置けば、
+        アカウント・プラン・ポリシーの変更からライブラリを守れます。
       </>
     ),
     blocks: [
@@ -173,15 +127,12 @@ const COPY = {
         h: '2. Suno Pro加入者の無損失WAV',
         body: (
           <>
-            Suno ProまたはPremierの加入者は、自分が生成した曲の<b>無損失WAV</b>を受け取ることができ、公式インターフェースも曲ごとのWAV
+            Suno ProまたはPremierの加入者は、自分が生成した曲の<b>無損失WAV</b>を受け取ることができ、公式インターフェースでもWAV
             ダウンロードを提供しています。具体的な条件はSunoの現在のプランと利用規約によります。
             <br /><br />
             WAVは圧縮による損失がないため、<b>DAWでの後処理</b>（Logic Pro、FL Studio、Ableton、Studio Oneなど）、
             <b>YouTube・SoundCloudへのアップロード</b>、<b>動画用BGM</b>で音質が維持されます。MP3を再処理すると劣化が累積するため、
             後処理の可能性があるなら原本のWAVを保管しておく方が有利です。
-            <br /><br />
-            Suno公式サイトのWAVダウンロードは曲単位のみで、数十曲を移すにはその分のクリックが必要です。SunoDownはご自身のPro/Premier
-            セッションでSunoにWAV変換を依頼し、これをまとめて処理する補助ツールです。変換するトラックはSunoが決めます。
           </>
         ),
       },
@@ -199,27 +150,7 @@ const COPY = {
           </>
         ),
       },
-      {
-        h: '著作権と利用責任について',
-        body: (
-          <>
-            SunoDownは、<b>公開されている</b>Sunoプレイリストの音楽をMP3・WAVでバックアップするための補助ツールで、<b>ご自身が作った曲、
-            または利用許諾を得た曲</b>への利用を前提としています。非公開プレイリストには対応していません。本サービスは音源を保存せず、
-            リクエストをSunoへ中継するのみで、所有者を技術的に確認できません。他者の著作物を無断でダウンロード・再配布・商用利用する行為は
-            禁止されており、法的責任は利用者本人にあります。著作権は各制作者に帰属するため、権利を持つコンテンツに限り個人用途でご利用ください。
-            権利侵害が疑われる場合は<a href="/ja/contact">お問い合わせページ</a>からご連絡ください。
-          </>
-        ),
-      },
     ],
-    footnote: (
-      <>
-        <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法ガイド</a> ·
-        <a href="/ja/guide/suno-mp3-vs-wav"> MP3 vs WAV 比較</a> ·
-        <a href="/ja/guide/suno-pro-cookie-setup"> Suno Pro クッキー設定</a> ·
-        <a href="/blog"> Blog (EN)</a>
-      </>
-    ),
   },
 };
 
@@ -236,7 +167,6 @@ export default function BackupInfo({ lang = 'en' }) {
           <div><p>{b.body}</p></div>
         </details>
       ))}
-      <p className="learn-links">{copy.footnote}</p>
     </section>
   );
 }

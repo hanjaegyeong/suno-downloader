@@ -21,7 +21,7 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>メタデータエディター — MP3 ID3・WAVタグ編集とファイル名一括変更 | SunoDown</title>
+    <title>タグエディター — MP3 ID3・WAVタグ編集とファイル名一括変更 | SunoDown</title>
     <meta name="description" content="MP3・WAVのタグをブラウザーで無料編集。複数ファイルのタイトル・アーティスト・アルバム・年・ジャンル・トラック・コメント・カバー画像をまとめて確認・修正し、パターンでファイル名を一括変更、変更前後をプレビューできます。ファイルはアップロードされません。" />
     <link rel="canonical" href="https://suno-down.com/ja/tools/metadata-editor" />
 
@@ -31,7 +31,7 @@
     <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/metadata-editor" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="メタデータエディター — MP3 ID3・WAVタグ編集、ファイル名一括変更" />
+    <meta property="og:title" content="タグエディター — MP3 ID3・WAVタグ編集、ファイル名一括変更" />
     <meta property="og:description" content="複数の MP3(ID3v2.3)・WAV(INFO)ファイルのタグをまとめて確認・編集し、ファイル名を一括変更。処理はすべてブラウザー内で行われます。" />
     <meta property="og:url" content="https://suno-down.com/ja/tools/metadata-editor" />
     <meta property="og:site_name" content="SunoDown" />
@@ -39,16 +39,16 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SunoDown メタデータエディター — ブラウザーで MP3・WAV のタグを編集" />
+    <meta property="og:image:alt" content="SunoDown タグエディター — ブラウザーで MP3・WAV のタグを編集" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="メタデータエディター — MP3 ID3・WAVタグ編集、ファイル名一括変更" />
+    <meta name="twitter:title" content="タグエディター — MP3 ID3・WAVタグ編集、ファイル名一括変更" />
     <meta name="twitter:description" content="MP3・WAVのタグ編集とファイル名の一括変更。保存前にプレビュー、アップロードなし。" />
     <meta name="twitter:image" content="https://suno-down.com/og/tools-metadata-editor.png" />
-    <meta name="twitter:image:alt" content="SunoDown メタデータエディター — ブラウザーで MP3・WAV のタグを編集" />
+    <meta name="twitter:image:alt" content="SunoDown タグエディター — ブラウザーで MP3・WAV のタグを編集" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -59,12 +59,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "メタデータエディター",
+      "name": "タグエディター",
       "url": "https://suno-down.com/ja/tools/metadata-editor",
       "description": "MP3(ID3v2.3)と WAV(RIFF INFO)のメタデータをブラウザー上でまとめて確認・編集し、パターンでファイル名を変更、変更前後をプレビューできるツールです。ファイルはローカルで処理され、アップロードされません。",
       "applicationCategory": "MultimediaApplication",
@@ -99,7 +100,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "メタデータエディター",
+          "name": "タグエディター",
           "item": "https://suno-down.com/ja/tools/metadata-editor"
         }
       ]
@@ -231,14 +232,6 @@
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
 
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
-    
       .wrap { max-width: 1100px; }
       main { padding: 0; }
       .tk li { margin-bottom: 0; }
@@ -266,15 +259,15 @@
     <main class="tk"><div class="tk-wrap">
       <nav class="tk-switcher" aria-label="ツール">
           <a href="/ja/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a>
-          <a href="/ja/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグ編集</a>
+          <a href="/ja/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a>
           <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a>
       </nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
-        <div class="tk-hero-text"><h1>MP3・WAV メタデータエディター</h1><p class="tk-sub">複数ファイルのタグ・カバー・ファイル名をまとめて編集。</p></div>
+        <div class="tk-hero-text"><h1>タグエディター</h1><p class="tk-sub">複数ファイルのタグ・カバー・ファイル名をまとめて編集。</p></div>
         <ul class="tk-chips"><li>無料</li><li>アップロードなし</li><li>登録不要</li></ul>
       </header>
-      <section class="tk-panel" id="me-root" aria-label="メタデータエディター">
+      <section class="tk-panel" id="me-root" aria-label="タグエディター">
         <div class="tk-note is-warn">このツールには JavaScript が必要です。処理はすべてブラウザー内で行われ、ファイルはアップロードされません。</div>
       </section>
       <section class="tk-learn">
@@ -331,21 +324,10 @@
       </section>
     </div></main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">ホーム</a> ·
-          <a href="/about">サイトについて</a> ·
-          <a href="/ja/contact">お問い合わせ</a> ·
-          <a href="/ja/faq">FAQ</a> ·
-          <a href="/#tools">ツール</a> ·
-          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
-          <a href="/privacy">プライバシー</a> ·
-          <a href="/terms">利用規約</a>
-        </p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
     <script src="/tools/metadata-editor.js" defer></script>

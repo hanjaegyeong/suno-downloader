@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -216,10 +217,6 @@
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -360,21 +357,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">ホーム</a> ·
-          <a href="/about">サイトについて</a> ·
-          <a href="/ja/contact">お問い合わせ</a> ·
-          <a href="/ja/faq">FAQ</a> ·
-          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
-          <a href="/privacy">プライバシー</a> ·
-          <a href="/terms">利用規約</a>
-        </p>
-        <p>Blog (EN): <a href="/blog/suno-pro-value-analysis">Is Suno Pro worth it</a> · <a href="/blog/suno-vs-udio-comparison">Suno vs Udio</a></p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
   </body>

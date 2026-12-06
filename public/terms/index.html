@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add('js')</script>
 
     <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
          consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
@@ -21,7 +22,7 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>이용약관 – SunoDown | Terms of Service</title>
+    <title>Terms of Service · 이용약관 | SunoDown</title>
     <meta name="description" content="SunoDown(suno-down.com) 이용약관 및 면책 조항. 서비스 범위·허용 사용·금지 행위·저작권 책임·보증의 부인·책임의 제한·준거법·문의처. Suno AI와 무관한 독립 서비스입니다." />
     <link rel="canonical" href="https://suno-down.com/terms" />
 
@@ -29,7 +30,7 @@
          so there are no per-language URLs to declare. Canonical alone is correct. -->
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Terms of Service – SunoDown | 이용약관" />
+    <meta property="og:title" content="Terms of Service · 이용약관 | SunoDown" />
     <meta property="og:description" content="SunoDown terms of service. Scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability." />
     <meta property="og:url" content="https://suno-down.com/terms" />
     <meta property="og:site_name" content="SunoDown" />
@@ -38,12 +39,12 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="SunoDown Terms of Service — Permitted use, copyright, disclaimer" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Terms of Service – SunoDown" />
+    <meta name="twitter:title" content="Terms of Service | SunoDown" />
     <meta name="twitter:description" content="SunoDown terms of service — scope, permitted use, disclaimers, limitation of liability." />
     <meta name="twitter:image" content="https://suno-down.com/og/terms.png" />
     <meta name="twitter:image:alt" content="SunoDown Terms of Service — Scope, prohibited conduct, liability limits" />
@@ -57,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <style>
       :root {
@@ -122,8 +124,10 @@
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
-      .lang-block { display: none; }
-      .lang-block.active { display: block; }
+      /* No JS: English only. With JS (html.js), the script shows the active language. */
+      .lang-block:not([data-lang="en"]) { display: none; }
+      html.js .lang-block { display: none; }
+      html.js .lang-block.active { display: block; }
 
       .note {
         background: var(--bg-card);
@@ -134,18 +138,6 @@
         margin: 16px 0;
       }
       .note p { margin: 0; font-size: 14px; }
-
-      footer {
-        background: var(--bg);
-        border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
-        color: var(--text-mute);
-        font-size: 12px;
-        text-align: center;
-        line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -209,7 +201,7 @@
 
           <h2>7. 지적재산권</h2>
           <p>본 서비스를 통해 다운로드되는 모든 음원·이미지·텍스트 등 콘텐츠의 저작권 및 기타 지적재산권은 각 원저작자·권리자에게 귀속됩니다. 운영자는 해당 콘텐츠에 대해 어떠한 권리도 주장하지 않으며, 라이선스를 부여하지 않습니다. 본 서비스의 다운로드 기능은 이용자가 <strong>본인이 생성했거나 적법한 다운로드 권한을 가진 콘텐츠</strong>에 한해 사용하는 것을 전제로 제공됩니다. 본 서비스의 코드·UI·디자인·브랜드는 운영자에게 귀속됩니다.</p>
-          <p>제3자의 저작권 등 권리를 침해하는 콘텐츠가 본 서비스를 통해 이용되고 있다고 판단되는 경우, 권리자 또는 그 정당한 대리인은 <a href="/contact">문의 페이지</a>를 통해 침해 사실을 신고할 수 있습니다. 운영자는 정당한 신고를 확인하는 즉시 관련 접근 차단 등 합리적인 조치를 취합니다.</p>
+          <p>제3자의 저작권 등 권리를 침해하는 콘텐츠가 본 서비스를 통해 이용되고 있다고 판단되는 경우, 권리자 또는 그 정당한 대리인은 <a href="/ko/contact">문의 페이지</a>를 통해 침해 사실을 신고할 수 있습니다. 운영자는 정당한 신고를 확인하는 즉시 관련 접근 차단 등 합리적인 조치를 취합니다.</p>
 
           <h2>8. 제3자 서비스</h2>
           <p>본 서비스는 Suno AI(suno.com), Cloudflare, Fly.io, Google AdSense(광고 게재) 등 제3자 서비스에 의존합니다. 이들 서비스의 정책·약관·가용성·결함에 대해 운영자는 책임지지 않습니다. 제3자 서비스의 변경·중단·차단으로 본 서비스의 일부 또는 전부가 정상 작동하지 않을 수 있습니다.</p>
@@ -373,7 +365,7 @@
 
           <h2>7. 知的財産権</h2>
           <p>本サービスを通じてダウンロードされるすべての音源・画像・テキスト等のコンテンツの著作権その他の知的財産権は、各原著作者・権利者に帰属します。運営者は当該コンテンツについていかなる権利も主張せず、ライセンスも付与しません。本サービスのダウンロード機能は、利用者が自ら生成した、または適法にダウンロードする権限を有するコンテンツに限り利用することを前提として提供されます。本サービスのコード・UI・デザイン・ブランドは運営者に帰属します。</p>
-          <p>第三者の著作権その他の権利を侵害するコンテンツが本サービスを通じて利用されていると思われる場合、権利者またはその正当な代理人は<a href="/contact">お問い合わせページ</a>から侵害の事実を報告できます。運営者は正当な報告を確認し次第、当該アクセスの遮断など合理的な措置を講じます。</p>
+          <p>第三者の著作権その他の権利を侵害するコンテンツが本サービスを通じて利用されていると思われる場合、権利者またはその正当な代理人は<a href="/ja/contact">お問い合わせページ</a>から侵害の事実を報告できます。運営者は正当な報告を確認し次第、当該アクセスの遮断など合理的な措置を講じます。</p>
 
           <h2>8. 第三者サービス</h2>
           <p>本サービスはSuno AI（suno.com）、Cloudflare、Fly.io、Google AdSense（広告配信）などの第三者サービスに依存しています。これら第三者のポリシー・規約・可用性・不具合について運営者は責任を負いません。第三者サービスの変更・停止・遮断により、本サービスの一部または全部が正常に動作しなくなる可能性があります。</p>
@@ -411,35 +403,28 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a>
-        </p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。 (Independent service, not affiliated with Suno AI.)</p>
+    <footer class="site-footer">
+      <div class="sf-inner lang-block" data-lang="ko" lang="ko">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
+      </div>
+      <div class="sf-inner lang-block" data-lang="en" lang="en">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
+      </div>
+      <div class="sf-inner lang-block" data-lang="ja" lang="ja">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
 
     <script>
       (function () {
         var STORAGE_KEY = 'sunodown-lang';
-        var NAV = {
-          ko: { blog: ['/ko/blog', '블로그'], guide: ['/ko/guide/how-to-download-suno-playlist', '가이드'], faq: ['/ko/faq', 'FAQ'], about: ['/about', '소개'] },
-          en: { blog: ['/blog', 'Blog'], guide: ['/guide/how-to-download-suno-playlist', 'Guides'], faq: ['/faq', 'FAQ'], about: ['/about', 'About'] },
-          ja: { blog: ['/blog', 'ブログ'], guide: ['/ja/guide/how-to-download-suno-playlist', 'ガイド'], faq: ['/ja/faq', 'FAQ'], about: ['/about', '概要'] },
-        };
         var TITLE = {
-          ko: '이용약관 – SunoDown',
-          en: 'Terms of Service – SunoDown',
-          ja: '利用規約 – SunoDown',
+          ko: '이용약관 | SunoDown',
+          en: 'Terms of Service | SunoDown',
+          ja: '利用規約 | SunoDown',
         };
 
         function detect() {
@@ -458,12 +443,6 @@
           }
           document.documentElement.lang = code;
           document.title = TITLE[code];
-          var navLinks = document.querySelectorAll('[data-nav]');
-          for (var j = 0; j < navLinks.length; j++) {
-            var item = NAV[code][navLinks[j].dataset.nav];
-            navLinks[j].href = item[0];
-            navLinks[j].textContent = item[1];
-          }
           for (var k = 0; k < langBtns.length; k++) {
             langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
           }

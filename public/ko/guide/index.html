@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -127,7 +128,7 @@
             "@type": "ListItem",
             "position": 7,
             "url": "https://suno-down.com/ko/tools/metadata-editor",
-            "name": "메타데이터 편집기"
+            "name": "태그 편집기"
           },
           {
             "@type": "ListItem",
@@ -145,13 +146,13 @@
             "@type": "ListItem",
             "position": 10,
             "url": "https://suno-down.com/ko/blog/suno-pro-value-analysis",
-            "name": "Suno Pro 구독은 본전을 뽑을까: 무손실 WAV·다운로드·우선 처리의 가치 분석"
+            "name": "Suno Pro 구독, 본전 뽑을까? 다운로드 한도·상업 사용·크레딧 기준 점검"
           },
           {
             "@type": "ListItem",
             "position": 11,
             "url": "https://suno-down.com/ko/blog/suno-vs-udio-comparison",
-            "name": "Suno vs Udio 비교 2026: 어떤 AI 음악 서비스를 골라야 하나"
+            "name": "Suno vs Udio: 다운로드·상업 사용·저작권으로 보는 선택 기준"
           },
           {
             "@type": "ListItem",
@@ -163,7 +164,7 @@
             "@type": "ListItem",
             "position": 13,
             "url": "https://suno-down.com/ko/blog/ai-music-genre-catalog",
-            "name": "AI 음악 장르 카탈로그: Suno에서 잘 작동하는 87개 스타일 디스크립터"
+            "name": "AI 음악 장르 카탈로그: Suno 스타일 프롬프트용 장르·악기·무드 디스크립터 모음"
           },
           {
             "@type": "ListItem",
@@ -265,14 +266,6 @@
       .card .date { color: var(--text-mute); font-size: 12px; margin: 0; }
       .card .lang { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: rgba(34, 211, 238, 0.15); color: var(--acc2); margin-left: 6px; vertical-align: 2px; }
       .more { margin: 14px 0 0; font-size: 14px; }
-
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -324,19 +317,19 @@
           <p>브라우저에서 쓰는 무료 오디오 도구. 파일은 내 기기에서만 분석되며 업로드되지 않습니다.</p>
           <div class="cards">
             <div class="card"><h3><a href="/ko/tools/audio-analyzer">오디오 분석기</a></h3><p>MP3·WAV 파일의 형식, 길이, 샘플레이트, 채널, 비트레이트를 브라우저에서 확인합니다.</p></div>
-            <div class="card"><h3><a href="/ko/tools/metadata-editor">메타데이터 편집기</a></h3><p>내 파일의 제목·아티스트·앨범·커버 아트 태그를 보고 수정합니다.</p></div>
+            <div class="card"><h3><a href="/ko/tools/metadata-editor">태그 편집기</a></h3><p>내 파일의 제목·아티스트·앨범·커버 아트 태그를 보고 수정합니다.</p></div>
           </div>
 
           <h2>블로그 글</h2>
           <p>Suno 활용, 저작권, 후반 작업에 관한 긴 글. 블로그는 한국어와 영어로 제공됩니다.</p>
           <div class="cards">
-            <div class="card"><h3><a href="/ko/blog/youtube-content-with-ai-music">유튜브에 Suno AI 음악 활용하기: 수익화·메타데이터·저작권 안전 가이드</a></h3><p>유튜브 BGM·인트로·전체 음악 채널까지 — Suno로 만든 곡을 안전하게 쓰는 방법. 수익화 조건·콘텐츠 ID·메타데이터·노란딱지 대응을 2026년 5월 기준으로 정리했습니다.</p><p class="date">업데이트: 2026-06-07</p></div>
-            <div class="card"><h3><a href="/ko/blog/daw-post-processing">Suno 곡을 DAW에서 후처리하기: EQ·컴프레서·매스터링 체크리스트</a></h3><p>Suno에서 받은 WAV를 DAW에 올린 뒤 무엇을 해야 듣기 좋아질까. EQ·컴프·리버브·라우드니스 매칭까지 단계별 체크리스트와 4개 DAW 첫 세팅을 정리했습니다.</p><p class="date">업데이트: 2026-06-07</p></div>
-            <div class="card"><h3><a href="/ko/blog/suno-pro-value-analysis">Suno Pro 구독은 본전을 뽑을까: 무손실 WAV·다운로드·우선 처리의 가치 분석</a></h3><p>Suno Pro의 핵심 권리는 무손실 WAV·라이선스 명확화·우선 처리입니다. 월 $8과 $24 플랜을 시나리오별로 분석하고 본전 손익분기점을 계산합니다.</p><p class="date">업데이트: 2026-06-07</p></div>
-            <div class="card"><h3><a href="/ko/blog/suno-vs-udio-comparison">Suno vs Udio 비교 2026: 어떤 AI 음악 서비스를 골라야 하나</a></h3><p>Suno와 Udio는 비슷해 보이지만 보컬·믹스·길이·가격·저작권 정책이 다릅니다. 6개 축으로 두 서비스를 비교하고 사용 시나리오별 추천을 제시합니다.</p><p class="date">업데이트: 2026-06-07</p></div>
-            <div class="card"><h3><a href="/ko/blog/ai-music-copyright-guide">AI 음악 저작권 가이드: Suno로 만든 곡, 어디까지 내 것인가</a></h3><p>Suno로 만든 곡을 상업적으로 써도 되는지, 누구에게 권리가 있는지, Pro와 무료가 어떻게 다른지 — 약관·법·실무를 한자리에 정리했다.</p><p class="date">업데이트: 2026-06-07</p></div>
-            <div class="card"><h3><a href="/ko/blog/ai-music-genre-catalog">AI 음악 장르 카탈로그: Suno에서 잘 작동하는 87개 스타일 디스크립터</a></h3><p>장르 이름을 정확히 적는 것이 톤을 결정한다. Suno에서 실제로 잘 잡히는 장르·서브장르·악기·무드 디스크립터 87개를 카탈로그로 정리했다.</p><p class="date">업데이트: 2026-06-07</p></div>
-            <div class="card"><h3><a href="/ko/blog/suno-lyrics-prompt-tips">Suno AI 가사 프롬프트 작성법: 자연스러운 보컬을 만드는 9가지 규칙</a></h3><p>Suno에서 가사 입력란을 어떻게 쓰느냐에 따라 곡 품질이 크게 갈립니다. 메타태그·운율·발음 함정·한국어 처리까지 실전 규칙 9가지를 정리했습니다.</p><p class="date">업데이트: 2026-06-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/youtube-content-with-ai-music">유튜브에 Suno AI 음악 활용하기: 수익화·메타데이터·저작권 안전 가이드</a></h3><p>Suno로 만든 곡을 YouTube에 올릴 때 확인할 것: Suno 약관의 사용 범위, YouTube의 AI 공개·비정형 콘텐츠 수익화 정책, 업로드 전 점검표를 공식 출처 중심으로 정리했다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/daw-post-processing">Suno 곡을 DAW에서 후처리하기: EQ·컴프레서·매스터링 체크리스트</a></h3><p>Suno에서 받은 WAV를 DAW에 올린 뒤의 작업 순서를 정리했습니다. EQ·컴프·리버브·라우드니스 매칭 시작값과 4개 DAW 첫 세팅, 전후 비교 방법을 담았습니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/suno-pro-value-analysis">Suno Pro 구독, 본전 뽑을까? 다운로드 한도·상업 사용·크레딧 기준 점검</a></h3><p>Suno Pro·Premier가 무료와 달라지는 지점(상업 사용, 월 다운로드 한도, 크레딧, 우선 큐)을 공식 페이지 기준으로 정리하고, 본인 사용량으로 손익을 직접 계산하는 방법을 안내합니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/suno-vs-udio-comparison">Suno vs Udio: 다운로드·상업 사용·저작권으로 보는 선택 기준</a></h3><p>Suno와 Udio를 고를 때 가장 먼저 볼 것은 곡을 실제로 내려받을 수 있는지, 상업 사용 근거가 무엇인지입니다. 확인된 사실과 직접 비교하는 방법을 정리했습니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/ai-music-copyright-guide">AI 음악 저작권 가이드: Suno로 만든 곡, 어디까지 내 것인가</a></h3><p>Suno로 만든 곡을 상업적으로 써도 되는지, 약관상 사용 권리와 저작권법 보호가 어떻게 다른지, 업로드 전 점검 순서까지 공식 출처 중심으로 정리했다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/ai-music-genre-catalog">AI 음악 장르 카탈로그: Suno 스타일 프롬프트용 장르·악기·무드 디스크립터 모음</a></h3><p>Suno 스타일 입력란에 쓸 수 있는 장르·악기·무드·시대·지역 디스크립터를 카탈로그로 정리하고, 조합 규칙과 프롬프트 작성 순서를 더했습니다. 결과는 모델에 따라 달라질 수 있습니다.</p><p class="date">업데이트: 2026-12-07</p></div>
+            <div class="card"><h3><a href="/ko/blog/suno-lyrics-prompt-tips">Suno AI 가사 프롬프트 작성법: 자연스러운 보컬을 만드는 9가지 규칙</a></h3><p>Suno 가사 입력란을 어떻게 쓰느냐에 따라 보컬이 달라집니다. 메타태그·운율·발음 함정·한국어 처리까지, 경험칙 수준의 작성 규칙 9가지와 증상별 점검표를 정리했습니다.</p><p class="date">업데이트: 2026-12-07</p></div>
           </div>
           <p class="meta" style="margin:12px 0 0">글은 편집 순서대로 나열했으며, 날짜는 마지막 업데이트입니다.</p>
 
@@ -348,19 +341,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">홈</a> ·
-          <a href="/about">소개</a> ·
-          <a href="/ko/contact">문의</a> ·
-          <a href="/ko/faq">FAQ</a> ·
-          <a href="/ko/guide">가이드</a> ·
-          <a href="/#tools">도구</a> ·
-          <a href="/privacy">개인정보</a> ·
-          <a href="/terms">이용약관</a>
-        </p>
-        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
       </div>
     </footer>
   </body>

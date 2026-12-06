@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -303,14 +304,6 @@
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -444,12 +437,12 @@
 
           <p>The <code>NN</code> in a ZIP file name is the same number the track list on the <a href="/">home page</a> shows next to each track, so that list, in playlist order, is a handy reference for numbering and spelling when you rename and tag.</p>
 
-          <h2>Batch tagging and renaming with the Metadata Editor</h2>
-          <p>The <a href="/tools/metadata-editor">Metadata Editor</a> is the companion tool for this step: load several files, fill in shared fields such as artist, album and year once, set per-track title and number, and rename files to the pattern above. Its page lists exactly which formats and fields it writes, so check there before relying on a specific field (for example cover art in WAV, see above). A reasonable workflow:</p>
+          <h2>Batch tagging and renaming with the Tag Editor</h2>
+          <p>The <a href="/tools/metadata-editor">Tag Editor</a> is the companion tool for this step: load several files, fill in shared fields such as artist, album and year once, set per-track title and number, and rename files to the pattern above. Its page lists exactly which formats and fields it writes, so check there before relying on a specific field (for example cover art in WAV, see above). A reasonable workflow:</p>
           <ol>
             <li>Download the playlist from the home page (ZIP or individually).</li>
             <li>Unzip into one folder per playlist.</li>
-            <li>Open the files in the <a href="/tools/metadata-editor">Metadata Editor</a>. Set artist, album and year for all files, then check each title and track number against the playlist&rsquo;s track list.</li>
+            <li>Open the files in the <a href="/tools/metadata-editor">Tag Editor</a>. Set artist, album and year for all files, then check each title and track number against the playlist&rsquo;s track list.</li>
             <li>For MP3, choose ID3v2.3 with UTF-16 unless you have a reason not to. Add a square cover if you have one.</li>
             <li>Apply the <code>NN - Title</code> naming and save the new copies. Keep the originals until you have verified the results.</li>
             <li>Re-open one saved file in the <a href="/tools/audio-analyzer">Audio Analyzer</a> to confirm the tags and that the duration did not change.</li>
@@ -506,7 +499,7 @@
             <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV &mdash; which format to download</a></li>
             <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist (5-step guide)</a></li>
             <li><a href="/tools/audio-analyzer">Audio Analyzer &mdash; inspect tags, format, bitrate and peaks in your browser</a></li>
-            <li><a href="/tools/metadata-editor">Metadata Editor &mdash; batch tag and rename files</a></li>
+            <li><a href="/tools/metadata-editor">Tag Editor &mdash; batch tag and rename files</a></li>
             <li><a href="/faq">FAQ</a></li>
             <li><a href="/">SunoDown</a></li>
             <li><a href="/ko/guide/audio-metadata-guide" hreflang="ko">한국어 버전 보기</a> · <a href="/ja/guide/audio-metadata-guide" hreflang="ja">日本語版を見る</a></li>
@@ -516,20 +509,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a>
-        </p>
-        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>
     </footer>
   </body>

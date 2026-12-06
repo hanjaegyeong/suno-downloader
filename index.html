@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -146,8 +146,8 @@
   </head>
   <body>
     <div id="root">
-      <!-- Static fallback for SEO crawlers — replaced by React on mount -->
-      <!-- 헤더·히어로는 React 앱(App.jsx)과 동일한 클래스 구조 — 마운트 시 레이아웃 시프트(CLS) 방지 -->
+      <!-- Static fallback for crawlers and first paint — replaced by React on mount.
+           Header/hero/footer use the same markup and classes as App.jsx (English copy) to avoid layout shift (CLS). -->
       <header class="site-header">
         <div class="sh-inner">
           <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
@@ -161,306 +161,35 @@
 
       <main>
         <div class="wrap">
+          <section class="hero">
+            <h1>Suno Downloader<br><em>Free Playlist MP3 · WAV Download</em></h1>
+            <p class="hero-sub">Paste a playlist URL and grab every track at once.</p>
+            <ul class="chips"><li>Free</li><li>No sign-up</li><li>MP3 · WAV</li><li>Bulk ZIP</li></ul>
+          </section>
 
-        <!-- Hero — App.jsx <section class="hero"> 와 동일 -->
-        <section class="hero">
-          <h1>
-            Suno 다운로더<br><em>플레이리스트 MP3·WAV 무료 다운로드</em>
-          </h1>
-          <p class="hero-sub">플레이리스트 URL만 붙여넣으면 전곡을 한 번에 받습니다.</p>
-          <ul class="chips"><li>무료</li><li>가입 불필요</li><li>MP3 · WAV</li><li>ZIP 일괄</li></ul>
-        </section>
-
-        <!-- About / 소개 -->
-        <section style="margin-bottom:36px">
-          <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:12px;color:#fff">SunoDown — Suno 다운로더 | Suno AI 플레이리스트·라이브러리 MP3·WAV 다운로드</h3>
-          <p style="line-height:1.8;color:#c0c0d0;font-size:15px">
-            <strong>SunoDown</strong>은 <strong>Suno AI</strong>에서 생성한 음악을 <strong>MP3</strong> 또는 <strong>WAV</strong> 형식으로 안전하게 백업하고, Suno 활용 가이드·FAQ·MP3 vs WAV 비교까지 모아둔 허브입니다.
-            공개 플레이리스트 URL을 붙여넣으면 전곡을 ZIP 파일 하나로 받을 수 있고(비공개 플레이리스트는 미지원), Suno Pro 또는 Premier 구독자라면 본인 세션으로 <strong>WAV</strong>도 받을 수 있습니다. 본인이 만들었거나 사용 허락을 받은 곡에만 사용하세요.
-            회원가입이나 소프트웨어 설치 없이 웹 브라우저에서 바로 사용 가능합니다.
-          </p>
-        </section>
-
-        <!-- Why Backup — 정보성 본문 -->
-        <section style="margin-bottom:36px">
-          <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:14px;color:#fff">왜 Suno 라이브러리를 직접 백업해야 할까?</h3>
-          <p style="line-height:1.85;color:#c0c0d0;font-size:14.5px;margin-bottom:22px">
-            Suno AI는 누구나 텍스트 프롬프트만으로 음악을 만들 수 있게 한 강력한 도구이지만, 내가 생성한 곡은 결국 Suno 서버에 보관됩니다.
-            클라우드 의존에는 분명한 한계가 있고, 본인이 만든 창작물에 대한 진짜 소유권은 <strong style="color:#c084fc">내 컴퓨터·외장 하드·개인 클라우드</strong>에 파일이 있을 때 비로소 확보됩니다.
-          </p>
-
-          <article style="background:#08080f;border:1px solid #242430;border-radius:12px;padding:18px 20px;margin-bottom:14px">
-            <h4 style="font-size:15px;font-weight:700;color:#22d3ee;margin-bottom:10px">1. 클라우드 의존의 한계 — 내 곡이 사라질 수 있는 시나리오</h4>
-            <p style="line-height:1.85;color:#c0c0d0;font-size:14px">
-              AI 음악 플랫폼의 약관은 자주 바뀝니다. 무료 플랜이 축소되거나, 기존 곡 보관 기간이 줄어들거나, 특정 카테고리의 곡이 일괄 삭제될 가능성은 언제나 있습니다.
-              계정이 정책 위반으로 일시 정지되면 그 동안 만든 모든 곡에 접근할 수 없게 되고, 서비스 자체가 종료되거나 인수·합병으로 정책이 뒤집히는 사례도 드물지 않습니다.
-              가장 중요한 점은 <strong style="color:#c084fc">Suno의 생성 결과가 본질적으로 일회성</strong>이라는 사실입니다 —
-              같은 프롬프트를 다시 입력해도 동일한 곡이 다시 만들어지지 않습니다. 마음에 든 한 곡을 잃어버리면 복구가 불가능합니다.
-              이 비가역성 때문에 로컬 백업은 단순한 편의 기능이 아니라 창작자의 기본 위생 수칙에 가깝습니다.
-            </p>
-          </article>
-
-          <article style="background:#08080f;border:1px solid #242430;border-radius:12px;padding:18px 20px;margin-bottom:14px">
-            <h4 style="font-size:15px;font-weight:700;color:#22d3ee;margin-bottom:10px">2. Suno Pro 구독자의 무손실 WAV 권리</h4>
-            <p style="line-height:1.85;color:#c0c0d0;font-size:14px">
-              월 정액으로 Suno Pro 또는 Premier에 가입한 구독자는 자신이 생성한 곡의 <strong style="color:#c084fc">무손실 WAV 파일을 받을 권리</strong>를 명시적으로 가지고 있습니다.
-              이는 부가 혜택이 아니라 구독료에 포함된 핵심 가치이며, 공식 인터페이스도 곡별 WAV 다운로드를 제공합니다.
-              WAV는 MP3와 달리 압축 손실이 없어 <strong>DAW에서의 후처리</strong>(Logic Pro, FL Studio, Ableton 등에서의 마스터링·믹싱),
-              <strong>유튜브·SoundCloud 업로드</strong>, <strong>영상 편집 BGM</strong>으로 사용할 때 음질이 보존됩니다.
-              다만 Suno 공식 사이트는 곡 단위 WAV 다운로드만 지원하고 플레이리스트 일괄 처리는 없어, 수십 곡짜리 라이브러리를 옮기려면 일일이 클릭해야 합니다.
-              SunoDown은 이 일괄 처리를 돕는 비공식 보조 도구이며 Suno의 공식 다운로드 채널이 아닙니다. 상업적 이용이 목적이라면 Suno에서 직접 다운로드하세요(<a href="https://suno.com/terms" rel="noopener">Suno 약관</a>).
-            </p>
-          </article>
-
-          <article style="background:#08080f;border:1px solid #242430;border-radius:12px;padding:18px 20px">
-            <h4 style="font-size:15px;font-weight:700;color:#22d3ee;margin-bottom:10px">3. 개인 청취·창작 자료로의 활용</h4>
-            <p style="line-height:1.85;color:#c0c0d0;font-size:14px">
-              로컬에 저장된 음원은 인터넷이 없는 상황에서도 들을 수 있습니다. 비행기, 지하철, 캠핑장, 데이터를 아끼고 싶은 상황 — 일상 청취의 상당 부분은 여전히 오프라인입니다.
-              운동 플레이리스트, 집중·작업용 BGM, 드라이브 음악, 잠들기 전 사이드 노이즈로 활용하는 데에도 로컬 파일이 가장 편리합니다.
-              창작자에게는 단순한 청취 이상의 의미가 있습니다. AI 음악은 <strong style="color:#c084fc">본인의 창작 포트폴리오</strong>이자
-              영상 콘텐츠의 BGM 자료, 게임·앱의 사운드 트랙 후보, 새로운 곡을 만들 때 참조하는 레퍼런스 라이브러리로 기능합니다.
-              물론 이 모든 활용은 <strong>본인이 생성한 곡</strong>에 한해 정당합니다.
-              타인이 공개한 플레이리스트의 곡은 해당 제작자의 저작권에 속하며, 상업적 사용이나 재배포는 별도의 동의가 필요합니다.
-              SunoDown은 도구를 제공할 뿐, 어떤 곡을 어떻게 사용할지에 대한 책임은 사용자에게 있습니다.
-            </p>
-          </article>
-        </section>
-
-        <!-- 사용법 (How to Use) -->
-        <section style="background:#111119;border:1px solid #242430;border-radius:16px;padding:28px;margin-bottom:36px">
-          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:18px;color:#fff">사용 방법</h3>
-          <ol style="line-height:2.2;color:#c0c0d0;font-size:14.5px;padding-left:20px">
-            <li><strong style="color:#22d3ee">플레이리스트 URL 복사</strong> — Suno 웹사이트에서 다운로드할 플레이리스트를 열고 주소창의 URL을 복사합니다. (예: suno.com/playlist/fe85c062-…)</li>
-            <li><strong style="color:#22d3ee">URL 붙여넣기</strong> — SunoDown 입력란에 복사한 URL을 붙여넣고 "불러오기" 버튼을 클릭합니다. 플레이리스트 ID만 입력해도 됩니다.</li>
-            <li><strong style="color:#22d3ee">형식 선택</strong> — MP3(무료) 또는 WAV(본인의 Suno Pro·Premier 계정 필요) 중 원하는 형식을 선택합니다.</li>
-            <li><strong style="color:#22d3ee">다운로드</strong> — 개별 곡을 하나씩 다운로드하거나 "전체 ZIP 다운로드"로 여러 곡을 ZIP 파일 하나에 묶어 받습니다.</li>
-          </ol>
-        </section>
-
-        <!-- 주요 기능 (Features) -->
-        <section style="margin-bottom:36px">
-          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:16px;color:#fff">주요 기능</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
-            <div style="background:#111119;border:1px solid #242430;border-radius:12px;padding:18px">
-              <h4 style="font-size:14px;font-weight:700;color:#c084fc;margin-bottom:6px">MP3 무료 다운로드</h4>
-              <p style="font-size:13px;color:#6b6b80;line-height:1.6">직접 만든 Suno AI 곡을 MP3 형식으로 무료 다운로드. 회원가입 없이 바로 사용 가능합니다.</p>
-            </div>
-            <div style="background:#111119;border:1px solid #242430;border-radius:12px;padding:18px">
-              <h4 style="font-size:14px;font-weight:700;color:#c084fc;margin-bottom:6px">WAV 고음질 다운로드</h4>
-              <p style="font-size:13px;color:#6b6b80;line-height:1.6">본인의 Suno Pro 또는 Premier 계정을 연동하면 무손실 WAV 형식으로 다운로드할 수 있습니다.</p>
-            </div>
-            <div style="background:#111119;border:1px solid #242430;border-radius:12px;padding:18px">
-              <h4 style="font-size:14px;font-weight:700;color:#c084fc;margin-bottom:6px">ZIP으로 백업</h4>
-              <p style="font-size:13px;color:#6b6b80;line-height:1.6">본인 라이브러리의 곡을 ZIP 파일 하나로 묶어 편리하게 백업할 수 있습니다.</p>
-            </div>
-            <div style="background:#111119;border:1px solid #242430;border-radius:12px;padding:18px">
-              <h4 style="font-size:14px;font-weight:700;color:#c084fc;margin-bottom:6px">다국어 지원</h4>
-              <p style="font-size:13px;color:#6b6b80;line-height:1.6">한국어, English, 日本語 3개 국어를 지원합니다. 브라우저 언어에 따라 자동 감지됩니다.</p>
-            </div>
+          <div class="card">
+            <p class="fallback-text">Paste the URL or ID of a public Suno playlist to save its tracks as MP3 (free, no login) or, with your own connected Suno Pro/Premier session, as WAV — one by one or all together in a ZIP built in your browser. Private playlists and single-song links are not supported.</p>
+            <p class="legal-line">Unofficial tool, not a Suno download channel. Suno's Terms only allow copies made through Suno's own downloads — using SunoDown may conflict with them. (<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno's Terms</a> · <a href="/faq">FAQ</a>)</p>
           </div>
-        </section>
-
-        <!-- FAQ 한국어 -->
-        <section style="margin-bottom:36px">
-          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:16px;color:#fff">자주 묻는 질문 (FAQ)</h3>
-          <dl style="line-height:1.8;color:#c0c0d0;font-size:14.5px">
-            <dt style="font-weight:700;color:#fff;margin-bottom:4px">Q. SunoDown은 무료인가요?</dt>
-            <dd style="margin:0 0 16px 0;padding-left:16px;border-left:2px solid #8b5cf6">네, MP3 다운로드는 완전 무료이며 회원가입도 필요 없습니다. WAV 고음질 다운로드는 본인의 Suno Pro 또는 Premier 계정 쿠키를 연동하면 사용할 수 있습니다. SunoDown 서비스 자체에 비용은 없습니다.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:4px">Q. 회원가입이 필요한가요?</dt>
-            <dd style="margin:0 0 16px 0;padding-left:16px;border-left:2px solid #8b5cf6">아닙니다. MP3 다운로드에는 어떠한 계정이나 회원가입도 필요 없습니다. 플레이리스트 URL만 붙여넣으면 바로 다운로드할 수 있습니다.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:4px">Q. 어떤 파일 형식을 지원하나요?</dt>
-            <dd style="margin:0 0 16px 0;padding-left:16px;border-left:2px solid #8b5cf6">MP3와 WAV 두 가지 형식을 지원합니다. MP3는 계정 없이 무료로 다운로드할 수 있고, WAV는 본인의 Suno Pro·Premier 계정 연동 후 사용할 수 있습니다. 여러 곡을 ZIP 파일 하나로 묶어 받는 기능도 제공합니다.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:4px">Q. 다른 사람의 곡도 다운로드할 수 있나요?</dt>
-            <dd style="margin:0 0 16px 0;padding-left:16px;border-left:2px solid #8b5cf6">SunoDown은 본인의 Suno 계정으로 생성했거나 적법한 다운로드 권한을 가진 음악을 백업하기 위한 보조 도구입니다. 타인의 저작물을 무단으로 다운로드·재배포하거나 상업적으로 이용하는 행위는 금지되며, 그 책임은 사용자 본인에게 있습니다. 권리 침해가 의심되는 콘텐츠는 <a href="/ko/contact" style="color:#22d3ee;font-weight:600;text-decoration:none">문의 페이지</a>로 신고해 주세요.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:4px">Q. WAV 다운로드는 어떻게 하나요?</dt>
-            <dd style="margin:0 0 16px 0;padding-left:16px;border-left:2px solid #8b5cf6">WAV 다운로드에는 본인의 Suno Pro 또는 Premier 계정이 필요합니다. 헤더의 "WAV용 Pro 연결" 버튼을 클릭하고, suno.com에서 <code style="background:rgba(139,92,246,.15);padding:2px 6px;border-radius:4px;color:#22d3ee;font-size:12px">__client</code> 쿠키 값을 복사하여 붙여넣으면 됩니다.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:4px">Q. 안전한가요? 개인정보는 어떻게 처리되나요?</dt>
-            <dd style="margin:0 0 16px 0;padding-left:16px;border-left:2px solid #8b5cf6">SunoDown은 쿠키를 서버 메모리에만 임시 저장하며, 데이터베이스에 기록하지 않습니다. 서버 세션이 종료되면 모든 데이터가 자동으로 삭제됩니다. SunoDown은 회원 정보를 받지 않으며, 광고 제공을 위해 Google AdSense가 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="/privacy" style="color:#22d3ee;font-weight:600;text-decoration:none">개인정보 처리 방침</a>을 참고하세요.</dd>
-          </dl>
-          <p style="margin:18px 0 0;font-size:14px"><a href="/ko/faq" style="color:#22d3ee;font-weight:600;text-decoration:none">→ 전체 FAQ 15개 보기 (요금·모바일·약관·저작권·오류 해결)</a></p>
-        </section>
-
-        <!-- 저작권·이용 책임 안내 (Copyright / rights-holder notice) -->
-        <section style="margin-bottom:36px">
-          <div style="background:#08080f;border:1px solid #242430;border-left:3px solid #8b5cf6;border-radius:12px;padding:18px 20px">
-            <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:10px;color:#fff">저작권 및 이용 책임 안내</h3>
-            <p style="line-height:1.85;color:#c0c0d0;font-size:14px">
-              SunoDown은 사용자가 <strong>본인의 Suno 계정으로 생성했거나 적법한 다운로드 권한을 가진 음악</strong>을 MP3·WAV로 백업·보관하도록 돕는 보조 도구입니다.
-              본 서비스는 음원을 자체적으로 호스팅하지 않으며, 사용자의 요청을 Suno로 전달하는 기술적 프록시 역할만 합니다.
-              타인의 저작물을 무단으로 다운로드·재배포하거나 상업적으로 이용하는 행위는 금지되며, 그로 인한 법적 책임은 전적으로 사용자 본인에게 있습니다.
-              다운로드한 음악의 저작권은 각 제작자에게 귀속되므로, 반드시 본인이 권리를 가진 콘텐츠에 한해 개인 용도로만 사용해 주세요.
-              권리 침해가 의심되는 콘텐츠에 대한 신고나 문의는 <a href="/contact" style="color:#22d3ee;font-weight:600;text-decoration:none">문의 페이지</a>를 통해 접수해 주시면 신속히 조치하겠습니다.
-            </p>
-          </div>
-        </section>
-
-        <!-- English Section -->
-        <section style="margin-bottom:36px" lang="en">
-          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:12px;color:#fff">SunoDown — Suno Downloader | Free Suno AI Playlist &amp; Library MP3/WAV Download</h3>
-          <p style="line-height:1.8;color:#c0c0d0;font-size:15px;margin-bottom:14px">
-            <strong>SunoDown</strong> is a free web hub for backing up music you create with <strong>Suno AI</strong> as <strong>MP3</strong> or <strong>WAV</strong> files, alongside how-to guides, FAQ, and an MP3 vs WAV comparison.
-            Paste a playlist URL and your tracks bundle into a single ZIP; Suno Pro and Premier subscribers can pull <strong>lossless WAV</strong> copies of music they have already paid to own.
-            No sign-up, no software install — it runs in your browser.
-          </p>
-          <p style="line-height:1.8;color:#c0c0d0;font-size:14px;margin-bottom:16px">
-            <strong style="color:#c084fc">Why local backup matters:</strong> Suno generations are essentially one-shot — re-entering the same prompt does not return the same song.
-            Cloud-only storage exposes your library to policy changes, account suspensions, and platform pivots. Keeping local files turns AI music you've created into a personal portfolio,
-            reference library, and offline listening collection — all of which apply specifically to tracks you generated yourself. Public-playlist songs by others remain under their creators' copyright.
-          </p>
-
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:10px;color:#c084fc">How to Download Suno Playlists</h4>
-          <ol style="line-height:2;color:#c0c0d0;font-size:14px;padding-left:20px;margin-bottom:16px">
-            <li><strong>Copy the playlist URL</strong> from suno.com (e.g., suno.com/playlist/fe85c062-…)</li>
-            <li><strong>Paste the URL</strong> into SunoDown and click "Load"</li>
-            <li><strong>Choose your format</strong> — MP3 (free) or WAV (requires your own Suno Pro or Premier account)</li>
-            <li><strong>Download</strong> individual tracks, or save them together in a single ZIP file</li>
-          </ol>
-
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:10px;color:#c084fc">Key Features</h4>
-          <ul style="line-height:2;color:#c0c0d0;font-size:14px;padding-left:20px;margin-bottom:16px">
-            <li><strong>Free MP3 Downloads</strong> — Download tracks you made with Suno AI as MP3, free, with no account needed</li>
-            <li><strong>WAV Lossless Quality</strong> — High-quality WAV downloads with your own Suno Pro or Premier account</li>
-            <li><strong>ZIP Backup</strong> — Bundle tracks from your own library into a single ZIP file</li>
-            <li><strong>No Sign-up Required</strong> — Start downloading immediately, no registration</li>
-            <li><strong>Multi-language</strong> — Available in Korean, English, and Japanese</li>
-          </ul>
-
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:10px;color:#c084fc">Frequently Asked Questions</h4>
-          <dl style="line-height:1.8;color:#c0c0d0;font-size:14px">
-            <dt style="font-weight:700;color:#fff;margin-bottom:2px">Is SunoDown really free?</dt>
-            <dd style="margin:0 0 12px 0;padding-left:14px;border-left:2px solid #8b5cf6">Yes, MP3 downloads are completely free. WAV downloads require the cookie from your own Suno Pro or Premier account, but SunoDown itself charges nothing.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:2px">Can I download other people&rsquo;s songs?</dt>
-            <dd style="margin:0 0 12px 0;padding-left:14px;border-left:2px solid #8b5cf6">SunoDown is a helper tool for backing up music you generated with your own Suno account or otherwise have a lawful right to download. Downloading, redistributing, or commercially exploiting other people&rsquo;s work without permission is prohibited, and responsibility rests with the user. To report suspected infringement, use the <a href="/contact" style="color:#22d3ee;font-weight:600;text-decoration:none">contact page</a>.</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:2px">Is it safe to use?</dt>
-            <dd style="margin:0 0 12px 0;padding-left:14px;border-left:2px solid #8b5cf6">Yes. SunoDown stores cookies only in server memory (never in a database) and automatically deletes them when the session ends. SunoDown does not ask for account details; Google AdSense may use cookies to serve ads — see the <a href="/privacy" style="color:#22d3ee;font-weight:600;text-decoration:none">privacy policy</a>.</dd>
-          </dl>
-          <p style="margin:18px 0 0;font-size:14px"><a href="/faq" style="color:#22d3ee;font-weight:600;text-decoration:none">→ Read the full FAQ (15 questions on pricing, mobile, terms, copyright, troubleshooting)</a></p>
-        </section>
-
-        <!-- Japanese Section -->
-        <section style="margin-bottom:36px" lang="ja">
-          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:12px;color:#fff">SunoDown — Suno ダウンローダー | Suno AI プレイリスト・ライブラリ MP3·WAV ダウンロード</h3>
-          <p style="line-height:1.8;color:#c0c0d0;font-size:15px;margin-bottom:12px">
-            <strong>SunoDown</strong>は、<strong>Suno AI</strong>で生成した音楽を<strong>MP3</strong>または<strong>WAV</strong>形式で安全にバックアップし、使い方ガイド・FAQ・MP3 vs WAV比較もまとめたハブです。
-            ご自身のプレイリストURLを貼り付けるだけで、作成した曲をひとつのZIPファイルにバックアップでき、Suno ProまたはPremier加入者は<strong>無損失WAV</strong>で自分の創作物を保管できます。
-            会員登録不要、ソフトウェアのインストールも不要です。
-          </p>
-          <p style="line-height:1.8;color:#c0c0d0;font-size:14px;margin-bottom:14px">
-            <strong style="color:#c084fc">なぜローカルバックアップが重要か：</strong>Sunoの生成結果は基本的に一回限りで、同じプロンプトでも同じ曲は出てきません。
-            クラウドだけに頼ると、規約変更・アカウント一時停止・サービス方針の転換で自分の創作物にアクセスできなくなるリスクがあります。
-            ローカルファイルがあれば、AI音楽は個人ポートフォリオ・参照ライブラリ・オフライン鑑賞用コレクションとして活用できます。
-            これらの活用は自分が生成した曲に限り正当で、他者の公開プレイリストの曲は各制作者の著作権に属します。
-          </p>
-
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:8px;color:#c084fc">Sunoの曲をダウンロードする方法</h4>
-          <ol style="line-height:2.2;color:#c0c0d0;font-size:14px;padding-left:20px;margin-bottom:16px">
-            <li><strong style="color:#22d3ee">URLをコピー</strong> — suno.comでダウンロードしたいプレイリストを開き、URLをコピー</li>
-            <li><strong style="color:#22d3ee">URLを貼り付け</strong> — SunoDownの入力欄にURLを貼り付け、「読み込み」をクリック</li>
-            <li><strong style="color:#22d3ee">形式を選択</strong> — MP3（無料）またはWAV（ご自身のSuno Pro・Premierアカウントが必要）を選択</li>
-            <li><strong style="color:#22d3ee">ダウンロード</strong> — 個別ダウンロード、または「全曲ZIPダウンロード」でひとつのZIPファイルにまとめて保存</li>
-          </ol>
-
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:8px;color:#c084fc">主な機能</h4>
-          <ul style="line-height:2;color:#c0c0d0;font-size:14px;padding-left:20px;margin-bottom:16px">
-            <li><strong>MP3無料ダウンロード</strong> — Suno AIで作った曲をアカウント不要・無料でダウンロード</li>
-            <li><strong>WAV高音質ダウンロード</strong> — ロスレス音質でダウンロード（ご自身のSuno Pro・Premierアカウントが必要）</li>
-            <li><strong>ZIPでバックアップ</strong> — ご自身のライブラリの曲をひとつのZIPファイルにまとめて保存</li>
-            <li><strong>登録不要</strong> — URLを貼り付けるだけですぐ使える</li>
-            <li><strong>多言語対応</strong> — 日本語・韓国語・英語対応</li>
-          </ul>
-
-          <h4 style="font-size:1rem;font-weight:700;margin-bottom:10px;color:#c084fc">よくある質問（FAQ）</h4>
-          <dl style="line-height:1.8;color:#c0c0d0;font-size:14px">
-            <dt style="font-weight:700;color:#fff;margin-bottom:2px">SunoDownは無料ですか？</dt>
-            <dd style="margin:0 0 12px 0;padding-left:14px;border-left:2px solid #8b5cf6">はい、MP3ダウンロードは完全無料で、会員登録も不要です。WAV高音質ダウンロードにはご自身のSuno ProまたはPremierアカウントのクッキー連携が必要ですが、SunoDown自体に料金はかかりません。</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:2px">他の人の曲もダウンロードできますか？</dt>
-            <dd style="margin:0 0 12px 0;padding-left:14px;border-left:2px solid #8b5cf6">SunoDownは、ご自身のSunoアカウントで生成した、または適法なダウンロード権利を持つ音楽をバックアップするための補助ツールです。他者の著作物を無断でダウンロード・再配布・商用利用する行為は禁止されており、その責任は利用者本人にあります。権利侵害が疑われるコンテンツは<a href="/ja/contact" style="color:#22d3ee;font-weight:600;text-decoration:none">お問い合わせページ</a>からご報告ください。</dd>
-
-            <dt style="font-weight:700;color:#fff;margin-bottom:2px">アカウント登録は必要ですか？</dt>
-            <dd style="margin:0 0 12px 0;padding-left:14px;border-left:2px solid #8b5cf6">いいえ、MP3ダウンロードにはアカウントも登録も不要です。プレイリストURLを貼り付けるだけですぐにダウンロードできます。</dd>
-          </dl>
-          <p style="margin:18px 0 0;font-size:14px"><a href="/ja/faq" style="color:#22d3ee;font-weight:600;text-decoration:none">→ 全FAQ15問を読む(料金・モバイル・規約・著作権・トラブル対応)</a></p>
-        </section>
-
         </div>
       </main>
 
-      <footer style="text-align:center;padding:20px 18px;color:#6b6b80;font-size:0.75rem;background:#08080f;border-top:1px solid #242430;line-height:1.9">
-        <p>
-          <a href="/ko/faq" style="color:#22d3ee;text-decoration:none">자주 묻는 질문</a>
-          <span> · </span>
-          <a href="/faq" style="color:#22d3ee;text-decoration:none">FAQ</a>
-          <span> · </span>
-          <a href="/ja/faq" style="color:#22d3ee;text-decoration:none">よくある質問</a>
-        </p>
-        <p>
-          <a href="/ko/guide/how-to-download-suno-playlist" style="color:#22d3ee;text-decoration:none">다운로드 방법 가이드</a>
-          <span> · </span>
-          <a href="/guide/how-to-download-suno-playlist" style="color:#22d3ee;text-decoration:none">How-to Guide</a>
-          <span> · </span>
-          <a href="/ja/guide/how-to-download-suno-playlist" style="color:#22d3ee;text-decoration:none">ダウンロード方法</a>
-        </p>
-        <p>
-          <a href="/ko/guide/suno-mp3-vs-wav" style="color:#22d3ee;text-decoration:none">MP3 vs WAV 비교</a>
-          <span> · </span>
-          <a href="/guide/suno-mp3-vs-wav" style="color:#22d3ee;text-decoration:none">MP3 vs WAV Comparison</a>
-          <span> · </span>
-          <a href="/ja/guide/suno-mp3-vs-wav" style="color:#22d3ee;text-decoration:none">MP3 vs WAV 比較</a>
-        </p>
-        <p>
-          <a href="/ko/guide/suno-pro-cookie-setup" style="color:#22d3ee;text-decoration:none">Pro 쿠키 설정</a>
-          <span> · </span>
-          <a href="/guide/suno-pro-cookie-setup" style="color:#22d3ee;text-decoration:none">Pro Cookie Setup</a>
-          <span> · </span>
-          <a href="/ja/guide/suno-pro-cookie-setup" style="color:#22d3ee;text-decoration:none">Pro クッキー設定</a>
-        </p>
-        <p>
-          <a href="/ko/blog" style="color:#22d3ee;text-decoration:none">블로그</a>
-          <span> · </span>
-          <a href="/blog" style="color:#22d3ee;text-decoration:none">Blog</a>
-          <span> · </span>
-          <a href="/about" style="color:#22d3ee;text-decoration:none">소개 · About · サイトについて</a>
-        </p>
-        <p>
-          <a href="/ko/contact" style="color:#22d3ee;text-decoration:none">문의</a>
-          <span> · </span>
-          <a href="/contact" style="color:#22d3ee;text-decoration:none">Contact</a>
-          <span> · </span>
-          <a href="/ja/contact" style="color:#22d3ee;text-decoration:none">お問い合わせ</a>
-        </p>
-        <p><a href="/privacy" style="color:#22d3ee;text-decoration:none">개인정보 처리 방침 · Privacy Policy · プライバシーポリシー</a> · <a href="/terms" style="color:#22d3ee;text-decoration:none">이용약관 · Terms · 利用規約</a></p>
-        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다. (Independent service, not affiliated with Suno AI.)</p>
-        <p>음악 저작권은 각 제작자에게 있습니다. 개인 용도로만 사용하세요. (Music copyrights belong to their creators. For personal use only.)</p>
+      <footer>
+        <div class="wrap">
+          <p class="footer-links">
+            <a href="/#tools">Audio Tools</a><span aria-hidden="true"> · </span><a href="/faq">FAQ</a><span aria-hidden="true"> · </span><a href="/blog">Blog</a><span aria-hidden="true"> · </span><a href="/guide/how-to-download-suno-playlist">How-to Download Guide</a><span aria-hidden="true"> · </span><a href="/guide/suno-mp3-vs-wav">MP3 vs WAV Comparison</a><span aria-hidden="true"> · </span><a href="/guide/suno-pro-cookie-setup">Pro Cookie Setup</a><span aria-hidden="true"> · </span><a href="/about">About</a><span aria-hidden="true"> · </span><a href="/contact">Contact</a><span aria-hidden="true"> · </span><a href="/privacy">Privacy Policy</a><span aria-hidden="true"> · </span><a href="/terms">Terms of Service</a>
+          </p>
+          <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+          <p>Music copyrights belong to their creators; Suno's Terms apply to every track.</p>
+        </div>
       </footer>
     </div>
 
     <noscript>
       <div style="max-width:900px;margin:0 auto;padding:40px 18px;color:#ededf5;font-family:sans-serif;background:#08080f">
-        <h1 style="font-size:1.8rem;margin-bottom:12px">SunoDown – Suno 다운로더 | 직접 만든 Suno AI 곡 MP3 & WAV 백업</h1>
-        <p style="color:#c0c0d0;line-height:1.8;margin-bottom:20px">
-          SunoDown은 본인이 Suno AI로 만든 곡을 MP3, WAV로 백업할 수 있는 무료 웹 서비스입니다.
-          이 사이트는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 활성화해주세요.
-        </p>
-        <p style="color:#c0c0d0;line-height:1.8;margin-bottom:20px" lang="en">
-          SunoDown is a free web tool for backing up tracks you made with Suno AI as MP3 or WAV.
-          This site requires JavaScript. Please enable JavaScript in your browser.
-        </p>
-        <h2 style="font-size:1.2rem;margin-bottom:8px">Features / 주요 기능</h2>
-        <ul style="line-height:2;color:#c0c0d0;padding-left:20px">
-          <li>직접 만든 곡 무료 MP3 다운로드 (Free MP3 downloads of your own tracks)</li>
-          <li>본인 Suno Pro·Premier 계정으로 WAV 고음질 다운로드 (Lossless WAV with your own Suno Pro or Premier account)</li>
-          <li>ZIP 파일로 백업 (ZIP backup of your own library)</li>
-          <li>회원가입 불필요 (No sign-up required)</li>
-          <li>한국어, English, 日本語 지원 (Multi-language support)</li>
-        </ul>
+        <p style="color:#c0c0d0;line-height:1.8">SunoDown needs JavaScript to load playlists. Please enable JavaScript in your browser.</p>
+        <p style="color:#c0c0d0;line-height:1.8" lang="ko">이 사이트는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 활성화해 주세요.</p>
+        <p style="color:#c0c0d0;line-height:1.8" lang="ja">このサイトにはJavaScriptが必要です。ブラウザでJavaScriptを有効にしてください。</p>
       </div>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>

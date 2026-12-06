@@ -1,5 +1,3 @@
-> Updated 2026-12-07: The previous version leaned on impression-based comparisons from the Suno v4.5 / Udio v1.5 era (vocal and mix-tone scores, a radar chart, a Udio price table), and both services have changed a lot since. Unverifiable scores and the price table are gone; this version focuses on verified facts and how to compare the two yourself.
-
 ## Bottom Line: "Can You Download It?" Now Comes Before "How Does It Sound?"
 
 Both Suno and Udio turn a text prompt into a song with lyrics, vocals, and backing. Vocal tone and mix taste used to be the deciding factors, but there is now a practical question ahead of them: **can you get the track file onto your own computer?**

@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -101,7 +102,7 @@
         {
           "@type": "Question",
           "name": "오디오 툴킷은 무엇이며 파일이 업로드되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "오디오 툴킷에는 오디오 분석기(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 메타데이터 편집기(MP3 ID3v2.3·WAV INFO 태그, 커버 이미지, 파일명 일괄 변경)가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "오디오 툴킷에는 오디오 분석기(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 태그 편집기(MP3 ID3v2.3·WAV INFO 태그, 커버 이미지, 파일명 일괄 변경)가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다." }
         },
         {
           "@type": "Question",
@@ -215,10 +216,6 @@
 
       .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
       .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -240,7 +237,7 @@
           <p class="meta">업데이트: 2026-12-07 · 읽는 시간 ~5분 · 5개 섹션 17개 질문</p>
 
           <p style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--acc2);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--text-soft);margin:18px 0 8px">
-            단계별 절차(URL 복사·쿠키 위치·MP3 vs WAV)는 하단의 가이드 3종에서 다룹니다. 이 페이지는 서비스·계정·법적·오류 관련 폭넓은 질문을 다룹니다.
+            단계별 절차(URL 복사·쿠키 위치·MP3 vs WAV)는 하단의 가이드 5종에서 다룹니다. 이 페이지는 서비스·계정·법적·오류 관련 폭넓은 질문을 다룹니다.
           </p>
 
           <h2>서비스 &amp; 요금</h2>
@@ -268,7 +265,7 @@
             <dt>어떤 브라우저를 지원하나요?</dt>
             <dd>최신 Chromium 계열 브라우저(Chrome, Edge, Brave, Arc, Opera), Firefox, Safari 모두 지원합니다. 브라우저별로 다른 단계는 WAV용 <code>__client</code> 쿠키 위치 한 가지 뿐이며 — <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키 설정 가이드</a>가 네 가지 브라우저 케이스를 전부 다룹니다.</dd>
             <dt>오디오 툴킷은 무엇이며 파일이 업로드되나요?</dt>
-            <dd><a href="/#tools">오디오 툴킷</a>에는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>(MP3 ID3v2.3·WAV INFO 태그, 커버 이미지, 파일명 일괄 변경)가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다.</dd>
+            <dd><a href="/#tools">오디오 툴킷</a>에는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>(형식, 비트레이트, 샘플레이트, 채널, 길이, ID3/RIFF 태그, 피크/RMS 레벨, 파형, 스펙트럼)와 <a href="/ko/tools/metadata-editor">태그 편집기</a>(MP3 ID3v2.3·WAV INFO 태그, 커버 이미지, 파일명 일괄 변경)가 있습니다. 모든 처리는 브라우저에서 이루어지며 파일은 서버로 업로드되지 않습니다.</dd>
           </dl>
 
           <h2>계정 &amp; 인증</h2>
@@ -323,6 +320,8 @@
             <li><a href="/ko/guide/how-to-download-suno-playlist">Suno 플레이리스트 다운로드 방법 — 5단계 가이드</a></li>
             <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — 어떤 포맷을 선택해야 할까?</a></li>
             <li><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정 — WAV 다운로드 잠금 해제</a></li>
+            <li><a href="/ko/guide/audio-metadata-guide">Suno 음원 메타데이터 가이드 — 태그·커버 아트·파일 이름 정리</a></li>
+            <li><a href="/ko/guide/audio-file-troubleshooting">Suno 다운로드·음원 파일 문제 해결</a></li>
             <li><a href="/ko/blog/suno-vs-udio-comparison">블로그 — Suno vs Udio 비교</a></li>
             <li><a href="/ko/blog/suno-pro-value-analysis">블로그 — Suno Pro 가치 분석</a></li>
             <li><a href="/ko/blog/ai-music-copyright-guide">블로그 — AI 음악 저작권·소유권 가이드</a></li>
@@ -333,20 +332,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">홈</a> ·
-          <a href="/about">소개</a> ·
-          <a href="/ko/contact">문의</a> ·
-          <a href="/ko/faq">FAQ</a> ·
-          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
-          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
-          <a href="/privacy">개인정보</a> ·
-          <a href="/terms">이용약관</a>
-        </p>
-        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
       </div>
     </footer>
   </body>

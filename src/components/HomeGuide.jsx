@@ -5,19 +5,10 @@ const COPY = {
     steps: [
       { h: 'URL 복사', body: 'Suno에서 공개 플레이리스트를 열고 주소창의 URL을 복사합니다.' },
       { h: '붙여넣고 형식 선택', body: '입력란에 붙여넣고 MP3 또는 WAV(본인 Suno Pro·Premier 연동 필요)를 고른 뒤 "불러오기"를 누릅니다.' },
-      { h: '다운로드', body: '곡별로 받거나 "전체 ZIP"으로 한 번에 받습니다.' },
+      { h: '다운로드', body: '곡별로 받거나 "전체 다운로드 (ZIP)"로 한 번에 받습니다.' },
     ],
     guideLink: '단계별 상세 가이드 →',
     guideUrl: '/ko/guide/how-to-download-suno-playlist',
-
-    featuresTitle: '주요 기능',
-    features: [
-      { h: 'MP3 무료 다운로드', body: '공개 플레이리스트의 곡을 계정 없이 무료로 받습니다.' },
-      { h: 'WAV 고음질', body: '본인의 Suno Pro·Premier 계정을 연동하면 무손실 WAV로 받을 수 있습니다. 변환 가능한 트랙은 Suno가 정합니다.' },
-      { h: 'ZIP으로 백업', body: '플레이리스트의 곡을 브라우저에서 ZIP 하나로 묶어 보관합니다.' },
-      { h: '회원가입 불필요', body: '가입이나 설치 없이 브라우저에서 바로 사용합니다.' },
-      { h: '다국어 지원', body: '한국어·English·日本語를 지원하며 브라우저 언어에 따라 자동 선택됩니다. 오디오 툴킷도 브라우저 안에서 동작합니다.' },
-    ],
 
     faqTitle: '자주 묻는 질문',
     faqs: [
@@ -64,19 +55,10 @@ const COPY = {
     steps: [
       { h: 'Copy the URL', body: 'Open a public playlist on suno.com and copy the URL from the address bar.' },
       { h: 'Paste and pick a format', body: 'Paste it in the box, choose MP3 or WAV (needs your own Suno Pro or Premier account), then click "Load".' },
-      { h: 'Download', body: 'Save tracks one by one, or all at once with "All as ZIP".' },
+      { h: 'Download', body: 'Save tracks one by one, or all at once with "Download all (ZIP)".' },
     ],
     guideLink: 'Full step-by-step guide →',
     guideUrl: '/guide/how-to-download-suno-playlist',
-
-    featuresTitle: 'Key features',
-    features: [
-      { h: 'Free MP3 downloads', body: 'Download tracks from a public playlist as MP3, no account needed.' },
-      { h: 'Lossless WAV', body: 'Link your own Suno Pro or Premier account to download lossless WAV. Suno decides which tracks it will convert.' },
-      { h: 'ZIP backup', body: 'Bundle a playlist into a single ZIP, built in your browser.' },
-      { h: 'No sign-up', body: 'Works in your browser with no registration or install.' },
-      { h: 'Multi-language', body: 'Korean, English and Japanese, picked from your browser language. The audio toolkit also runs in your browser.' },
-    ],
 
     faqTitle: 'FAQ',
     faqs: [
@@ -123,19 +105,10 @@ const COPY = {
     steps: [
       { h: 'URLをコピー', body: 'suno.comで公開プレイリストを開き、アドレスバーのURLをコピーします。' },
       { h: '貼り付けて形式を選択', body: '入力欄に貼り付け、MP3またはWAV（ご自身のSuno Pro・Premier連携が必要）を選んで「読み込み」をクリックします。' },
-      { h: 'ダウンロード', body: '曲ごとに保存するか、「全曲ZIP」でまとめて保存します。' },
+      { h: 'ダウンロード', body: '曲ごとに保存するか、「全曲ダウンロード (ZIP)」でまとめて保存します。' },
     ],
     guideLink: '詳しいステップガイド →',
     guideUrl: '/ja/guide/how-to-download-suno-playlist',
-
-    featuresTitle: '主な機能',
-    features: [
-      { h: 'MP3無料ダウンロード', body: '公開プレイリストの曲をアカウント不要で保存できます。' },
-      { h: 'WAV高音質', body: 'ご自身のSuno ProまたはPremierアカウントを連携すると無損失WAVで保存できます。変換できるトラックはSunoが決めます。' },
-      { h: 'ZIPでバックアップ', body: 'プレイリストの曲をブラウザ内でひとつのZIPにまとめて保存します。' },
-      { h: '登録不要', body: '登録もインストールも不要で、ブラウザからすぐ使えます。' },
-      { h: '多言語対応', body: '日本語・韓国語・英語に対応し、ブラウザの言語設定で自動切り替えされます。オーディオツールキットもブラウザ内で動作します。' },
-    ],
 
     faqTitle: 'よくある質問',
     faqs: [
@@ -193,19 +166,6 @@ export default function HomeGuide({ lang = 'en' }) {
           ))}
         </ol>
         <p className="learn-note">{copy.howIntro} <a href={copy.guideUrl}>{copy.guideLink}</a></p>
-      </section>
-
-      <section className="learn-sec" aria-labelledby="home-features-title">
-        <details className="acc">
-          <summary id="home-features-title">{copy.featuresTitle}</summary>
-          <div>
-            <ul className="feat-list">
-              {copy.features.map((f, i) => (
-                <li key={i}><b>{f.h}</b> {f.body}</li>
-              ))}
-            </ul>
-          </div>
-        </details>
       </section>
 
       <section className="learn-sec" aria-labelledby="home-faq-title">

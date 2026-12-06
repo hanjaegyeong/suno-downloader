@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
 {
@@ -272,13 +273,6 @@
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
 
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
       .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
       @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
       .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
@@ -305,7 +299,7 @@
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <div class="tk-hero-text"><h1>Audio Analyzer</h1><p class="tk-sub">Bitrate, sample rate, tags, loudness and spectrum of any audio file.</p></div>
@@ -340,26 +334,15 @@
     <details class="tk-acc"><summary>Can it tell if a WAV was made from an MP3?</summary><div><p>It gives a clue. A sharp cutoff in the high frequencies suggests a lossy encoder was involved at some point. Some recordings simply have little high-frequency content, so it cannot prove anything.</p></div></details>
     <details class="tk-acc"><summary>Why do some values say &quot;Not available&quot;?</summary><div><p>Only values stored in the file or measurable from the decoded audio are shown. Nothing is guessed.</p></div></details>
     <details class="tk-acc"><summary>Why is the MP3 duration marked as estimated?</summary><div><p>Without a Xing, Info or VBRI header the frame count is unknown, so the length is computed from file size and the first frame bitrate. That is exact for CBR and approximate for VBR.</p></div></details>
-    <div class="tk-related"><a href="/tools/metadata-editor">Metadata Editor<span>Edit tags, cover art and file names</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/guide/audio-file-troubleshooting">Troubleshooting<span>Wrong duration, garbled tags and more</span></a></div>
+    <div class="tk-related"><a href="/tools/metadata-editor">Tag Editor<span>Edit tags, cover art and file names</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/guide/audio-file-troubleshooting">Troubleshooting<span>Wrong duration, garbled tags and more</span></a></div>
         <p class="tk-updated">Updated: 2026-12-07</p>
       </section>
     </div></main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/#tools">Tools</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a>
-        </p>
-        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>
     </footer>
     <script src="/tools/audio-tools.js" defer></script>

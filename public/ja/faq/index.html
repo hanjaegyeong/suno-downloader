@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -101,7 +102,7 @@
         {
           "@type": "Question",
           "name": "オーディオツールキットとは何ですか？ファイルはアップロードされますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "オーディオツールキットには、オーディオアナライザー（形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラム）と、メタデータエディター（MP3のID3v2.3・WAVのINFOタグ、カバー画像、ファイル名の一括変更）があります。処理はすべてブラウザ内で行われ、ファイルがサーバーにアップロードされることはありません。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "オーディオツールキットには、オーディオアナライザー（形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラム）と、タグエディター（MP3のID3v2.3・WAVのINFOタグ、カバー画像、ファイル名の一括変更）があります。処理はすべてブラウザ内で行われ、ファイルがサーバーにアップロードされることはありません。" }
         },
         {
           "@type": "Question",
@@ -215,10 +216,6 @@
 
       .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
       .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -240,7 +237,7 @@
           <p class="meta">更新: 2026-12-07 · 読了時間 約5分 · 5セクション 17質問</p>
 
           <p style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--acc2);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--text-soft);margin:18px 0 8px">
-            手順系の質問(URLのコピー方法・クッキーの場所・MP3とWAVの違い)はページ下部のガイド3本で扱います。このページはサービス・アカウント・法的・エラー関連の幅広い質問を扱います。
+            手順系の質問(URLのコピー方法・クッキーの場所・MP3とWAVの違い)はページ下部のガイド5本で扱います。このページはサービス・アカウント・法的・エラー関連の幅広い質問を扱います。
           </p>
 
           <h2>サービス &amp; 料金</h2>
@@ -268,7 +265,7 @@
             <dt>対応ブラウザは？</dt>
             <dd>最新のChromium系ブラウザ(Chrome、Edge、Brave、Arc、Opera)、Firefox、Safariの全てに対応します。ブラウザ別に違う手順はWAV用<code>__client</code>クッキーの場所だけで — <a href="/ja/guide/suno-pro-cookie-setup">Proクッキー設定ガイド</a>が4つのブラウザケースを全て網羅しています。</dd>
             <dt>オーディオツールキットとは何ですか？ファイルはアップロードされますか？</dt>
-            <dd><a href="/#tools">オーディオツールキット</a>には、<a href="/ja/tools/audio-analyzer">オーディオアナライザー</a>（形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラム）と、<a href="/ja/tools/metadata-editor">メタデータエディター</a>（MP3のID3v2.3・WAVのINFOタグ、カバー画像、ファイル名の一括変更）があります。処理はすべてブラウザ内で行われ、ファイルがサーバーにアップロードされることはありません。</dd>
+            <dd><a href="/#tools">オーディオツールキット</a>には、<a href="/ja/tools/audio-analyzer">オーディオアナライザー</a>（形式、ビットレート、サンプルレート、チャンネル、長さ、ID3/RIFFタグ、ピーク/RMSレベル、波形、スペクトラム）と、<a href="/ja/tools/metadata-editor">タグエディター</a>（MP3のID3v2.3・WAVのINFOタグ、カバー画像、ファイル名の一括変更）があります。処理はすべてブラウザ内で行われ、ファイルがサーバーにアップロードされることはありません。</dd>
           </dl>
 
           <h2>アカウント &amp; 認証</h2>
@@ -323,6 +320,8 @@
             <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoプレイリストダウンロード方法 — 5ステップガイド</a></li>
             <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — どちらのフォーマットを選ぶか？</a></li>
             <li><a href="/ja/guide/suno-pro-cookie-setup">Suno Proクッキー設定 — WAVダウンロードを解放</a></li>
+            <li><a href="/ja/guide/audio-metadata-guide">Suno音源のメタデータガイド — タグ・カバーアート・ファイル名の整え方</a></li>
+            <li><a href="/ja/guide/audio-file-troubleshooting">Sunoダウンロード・音声ファイルのトラブルシューティング</a></li>
             <li><a href="/faq" hreflang="en">English FAQ</a> · <a href="/ko/faq" hreflang="ko">한국어 FAQ</a></li>
             <li><a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></li>
           </ul>
@@ -330,21 +329,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">ホーム</a> ·
-          <a href="/about">サイトについて</a> ·
-          <a href="/ja/contact">お問い合わせ</a> ·
-          <a href="/ja/faq">FAQ</a> ·
-          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
-          <a href="/privacy">プライバシー</a> ·
-          <a href="/terms">利用規約</a>
-        </p>
-        <p>Blog (EN): <a href="/blog/suno-vs-udio-comparison">Suno vs Udio</a> · <a href="/blog/suno-pro-value-analysis">Is Suno Pro worth it</a> · <a href="/blog/ai-music-copyright-guide">AI music copyright</a></p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
   </body>

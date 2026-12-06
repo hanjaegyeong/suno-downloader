@@ -1229,14 +1229,6 @@
     function btn(id, icon, label, extra) {
       return '<button type="button" class="tk-btn tk-btn-sm tk-btn-ghost" id="' + id + '"' + (extra || '') + '>' + ic(icon) + '<span>' + esc(label) + '</span></button>';
     }
-    function ghostRow(w1, w2, n) {
-      return '<div class="me-grid me-rowi"><div class="me-ord"><span class="me-idx">' + n + '</span></div>' +
-        '<div class="me-cov"><span class="me-sk" style="width:100%;height:100%"></span></div>' +
-        '<div class="me-c-title"><span class="me-sk" style="width:' + w1 + '%"></span></div>' +
-        '<div class="me-c-artist"><span class="me-sk" style="width:' + w2 + '%"></span></div>' +
-        '<div class="me-meta"><div class="me-c-trk"><span class="me-sk" style="width:24px"></span></div><div class="me-c-st"><span class="me-chip">' + esc(S.stSame) + '</span></div></div>' +
-        '<div class="me-act"></div></div>';
-    }
     function headRow() {
       return '<div class="me-grid me-head" aria-hidden="true"><span class="h-ord">#</span><span class="h-cov"></span><span class="h-title">' + esc(S.cols.title) + '</span><span class="h-artist">' + esc(S.cols.artist) + '</span><span class="h-trk">' + esc(S.cols.track) + '</span><span class="h-st">' + esc(S.cols.status) + '</span><span class="h-act"></span></div>';
     }
@@ -1251,11 +1243,6 @@
       '<button type="button" class="tk-btn" tabindex="-1">' + esc(S.choose) + '</button></div>' +
       '<div id="me-errors" class="me-msgs"></div>' +
       '<div id="me-status" class="me-msgs" role="status" aria-live="polite"></div>' +
-      '<div class="me-ghost" id="me-ghost" aria-hidden="true">' +
-      '<div class="me-bar"><div class="me-bar-l">' +
-      ['plus:add', 'layers:applyAll', 'hash:autoNum', 'rename:rename', 'diff:changes'].map(function (p) { p = p.split(':'); return '<span class="tk-btn tk-btn-sm tk-btn-ghost">' + ic(p[0]) + '<span>' + esc(S[p[1]]) + '</span></span>'; }).join('') +
-      '</div><div class="me-bar-r"><span class="tk-btn tk-btn-sm">' + ic('zip') + '<span>' + esc(S.saveZip) + '</span></span></div></div>' +
-      '<div class="me-list">' + headRow() + ghostRow(52, 38, 1) + ghostRow(38, 46, 2) + ghostRow(64, 30, 3) + '</div></div>' +
       '<div id="me-app" hidden>' +
       '<div class="me-bar" id="me-bar"><div class="me-bar-l">' +
       btn('me-add', 'plus', S.add) +
@@ -1552,7 +1539,6 @@
     function renderAll() {
       var has = items.length > 0;
       $('me-app').hidden = !has;
-      $('me-ghost').hidden = has;
       dz.classList.toggle('is-compact', has);
       $('me-dzt').textContent = has ? S.dzMore : S.dzTitle;
       if (selId && !byId(selId)) selId = null;

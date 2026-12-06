@@ -197,9 +197,9 @@ export default function App() {
               )}
             </div>
 
-            {!proActive && (
-              <p className="cookie-note">{t('modalNote')}</p>
-            )}
+            <p className="cookie-note">
+              {t('modalNote')} <a href={t('footerGuide3Url')}>{t('modalGuideLink')}</a>
+            </p>
           </div>
         </div>
       )}
@@ -227,21 +227,9 @@ export default function App() {
             onFmt={handleFmtChange}
             hasToken={proActive}
             lang={lang}
+            status={status}
+            onOpenPro={() => setShowCookie(true)}
           />
-
-          {status.msg && (
-            <div id="status" className={status.type} role={status.type === 'error' ? 'alert' : 'status'}>
-              {status.type === 'loading' && <span className="spin" />}
-              {status.msg}
-            </div>
-          )}
-
-          {fmt === 'wav' && !proActive && (
-            <div className="wav-warn" role="status">
-              <span>{t('wavWarn')}</span>
-              <button onClick={() => setShowCookie(true)}>{t('wavWarnBtn')}</button>
-            </div>
-          )}
 
           {songs.length > 0 && (
             <SongList

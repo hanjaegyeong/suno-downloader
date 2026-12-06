@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -278,10 +279,6 @@
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -311,7 +308,7 @@
               <li><strong>다운로드:</strong> <a href="#zip-partial">ZIP에서 곡이 빠짐</a> &middot; <a href="#wav-slow">WAV가 느리거나 시간 초과</a> &middot; <a href="#session">Pro 세션 만료</a> &middot; <a href="#zip-open">ZIP이 안 열림·너무 큼·폰에서 꺼짐</a> &middot; <a href="#short-file">곡보다 짧은 파일</a></li>
               <li><strong>파일:</strong> <a href="#wrong-duration">재생 시간 오류</a> &middot; <a href="#garbled">태그 깨짐</a> &middot; <a href="#wav-cover">WAV 커버 없음</a> &middot; <a href="#clipping">클리핑·음량</a> &middot; <a href="#wav-same">WAV가 MP3와 비슷하게 들림</a></li>
             </ul>
-            <p>아래에서 쓰는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>와 <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>는 브라우저 안에서 동작하며 파일을 업로드하지 않습니다.</p>
+            <p>아래에서 쓰는 <a href="/ko/tools/audio-analyzer">오디오 분석기</a>와 <a href="/ko/tools/metadata-editor">태그 편집기</a>는 브라우저 안에서 동작하며 파일을 업로드하지 않습니다.</p>
           </div>
 
           <h2>1부 &mdash; 플레이리스트가 불러와지지 않을 때</h2>
@@ -407,7 +404,7 @@
           <p><strong>있을 법한 원인:</strong> 태그는 한 인코딩으로 저장했는데 플레이어가 다른 인코딩으로 읽는 경우입니다. ID3v1은 인코딩 선언이 없고, ISO-8859-1로 선언된 ID3v2.3 텍스트는 한글·일본어를 제대로 담을 수 없으며, 오래된 플레이어는 ID3v2.4나 UTF-8을 잘못 읽을 수 있습니다. 형식은 <a href="/ko/guide/audio-metadata-guide">메타데이터 가이드</a>를 참고하세요.</p>
           <ol>
             <li><a href="/ko/tools/audio-analyzer">오디오 분석기</a>에서 파일에 ID3v1, ID3v2.3, ID3v2.4 중 무엇이 있는지, 거기서는 제목이 정상으로 보이는지 확인하세요.</li>
-            <li>파일 안의 글자가 이미 틀렸다면 <a href="/ko/tools/metadata-editor">메타데이터 편집기</a>에서 태그를 다시 입력하고 ID3v2.3 + UTF-16(모든 플레이어가 지원한다면 v2.4/UTF-8)으로 저장하세요.</li>
+            <li>파일 안의 글자가 이미 틀렸다면 <a href="/ko/tools/metadata-editor">태그 편집기</a>에서 태그를 다시 입력하고 ID3v2.3 + UTF-16(모든 플레이어가 지원한다면 v2.4/UTF-8)으로 저장하세요.</li>
             <li>태그는 맞는데 한 기기에서만 깨진다면 그 기기의 한계입니다. 그 기기용으로는 ID3v2.3/UTF-16을 쓰고, ID3v1을 대신 읽는다면 ID3v1은 지우세요.</li>
             <li>다운로드 후 <em>파일 이름</em>이 깨졌다면 위의 ZIP 항목을 보세요. SunoDown은 이름에서 <code>/ \ ? % * : | " &lt; &gt;</code>만 바꾸고 나머지 문자는 그대로 둡니다.</li>
           </ol>
@@ -471,7 +468,7 @@
             <li><a href="/ko/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — 어느 형식으로 받을까</a></li>
             <li><a href="/ko/guide/suno-pro-cookie-setup">Suno Pro 쿠키 설정 — 무손실 WAV 다운로드 켜기</a></li>
             <li><a href="/ko/tools/audio-analyzer">오디오 분석기 — 브라우저에서 형식·재생 시간·태그·피크·스펙트럼 확인</a></li>
-            <li><a href="/ko/tools/metadata-editor">메타데이터 편집기 — 브라우저에서 태그·커버 아트·파일 이름 정리</a></li>
+            <li><a href="/ko/tools/metadata-editor">태그 편집기 — 브라우저에서 태그·커버 아트·파일 이름 정리</a></li>
             <li><a href="/ko/faq">FAQ</a></li>
             <li><a href="/">SunoDown</a></li>
             <li><a href="/guide/audio-file-troubleshooting" hreflang="en">English version</a> · <a href="/ja/guide/audio-file-troubleshooting" hreflang="ja">日本語版</a></li>
@@ -481,20 +478,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">홈</a> ·
-          <a href="/about">소개</a> ·
-          <a href="/ko/contact">문의</a> ·
-          <a href="/ko/faq">FAQ</a> ·
-          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
-          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
-          <a href="/privacy">개인정보</a> ·
-          <a href="/terms">이용약관</a>
-        </p>
-        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
       </div>
     </footer>
   </body>

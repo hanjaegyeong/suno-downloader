@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
 {
@@ -272,13 +273,6 @@
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
 
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
       .tool-cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 18px 0; }
       @media (max-width: 640px) { .tool-cards { grid-template-columns: 1fr; } }
       .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc1); border-radius: 12px; padding: 18px 20px; }
@@ -305,7 +299,7 @@
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグ編集</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a></nav>
+      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
         <div class="tk-hero-text"><h1>オーディオ分析</h1><p class="tk-sub">ビットレート・サンプルレート・タグ・音量・スペクトラムを一目で。</p></div>
@@ -340,26 +334,15 @@
     <details class="tk-acc"><summary>WAVがMP3から作られたかどうかわかりますか？</summary><div><p>手がかりは得られます。高域に急峻なカットオフがあれば、どこかで非可逆エンコーダーを通った可能性があります。ただし、もともと高域が少ない録音もあるため、証明はできません。</p></div></details>
     <details class="tk-acc"><summary>一部の項目が「取得不可」になるのはなぜですか？</summary><div><p>ファイルに実際に記録された値と、デコードした音声から測定できる値だけを表示し、推測はしないためです。</p></div></details>
     <details class="tk-acc"><summary>MP3の再生時間が「推定」になるのはなぜですか？</summary><div><p>Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRでは正確で、VBRでは近似値です。</p></div></details>
-    <div class="tk-related"><a href="/ja/tools/metadata-editor">メタデータエディター<span>タグ・カバー・ファイル名を編集</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>どちらの形式で保存する？</span></a><a href="/ja/guide/audio-file-troubleshooting">トラブルシューティング<span>再生時間のずれ・文字化けなど</span></a></div>
+    <div class="tk-related"><a href="/ja/tools/metadata-editor">タグエディター<span>タグ・カバー・ファイル名を編集</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>どちらの形式で保存する？</span></a><a href="/ja/guide/audio-file-troubleshooting">トラブルシューティング<span>再生時間のずれ・文字化けなど</span></a></div>
         <p class="tk-updated">更新: 2026-12-07</p>
       </section>
     </div></main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">ホーム</a> ·
-          <a href="/about">サイトについて</a> ·
-          <a href="/ja/contact">お問い合わせ</a> ·
-          <a href="/ja/faq">FAQ</a> ·
-          <a href="/#tools">ツール</a> ·
-          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
-          <a href="/privacy">プライバシー</a> ·
-          <a href="/terms">利用規約</a>
-        </p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
     <script src="/tools/audio-tools.js" defer></script>

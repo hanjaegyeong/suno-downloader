@@ -46,7 +46,15 @@ const PAGE_LINKS = {
   },
 };
 
-marked.use({ gfm: true });
+// Wide tables scroll inside their own box instead of widening the page on mobile.
+marked.use({
+  gfm: true,
+  renderer: {
+    table(token) {
+      return `<div class="table-wrap">${marked.Renderer.prototype.table.call(this, token)}</div>\n`;
+    },
+  },
+});
 
 // --- Frontmatter parser ---
 
@@ -288,6 +296,19 @@ function buildSiteHeaderHtml(lang, blogCurrent, enUrl, koUrl) {
     </header>`;
 }
 
+// Shared site footer (styled by /site-footer.css) — same markup as the static pages.
+function buildSiteFooterHtml(lang) {
+  const isKo = lang === 'ko';
+  const items = isKo
+    ? [['/', '홈'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개'], ['/ko/contact', '문의'], ['/privacy', '개인정보'], ['/terms', '이용약관']]
+    : [['/', 'Home'], ['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']];
+  const links = items.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+  const note = isKo
+    ? 'SunoDown은 Suno와 무관한 독립 서비스입니다.'
+    : 'SunoDown is an independent service, not affiliated with Suno.';
+  return `<footer class="site-footer"><div class="sf-inner"><nav class="sf-links" aria-label="${isKo ? '바닥글' : 'Footer'}">${links}</nav><p class="sf-note">${note}</p></div></footer>`;
+}
+
 function buildMetaLineHtml(fm, lang, wordCount) {
   const isKo = lang === 'ko';
   const time = date => `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>`;
@@ -363,21 +384,7 @@ async function generateArticle(template, fm, bodyHtml, lang, enUrl, koUrl, wordC
 
     INTERNAL_LINKS_HTML: buildInternalLinksHtml(internalLinks, lang),
 
-    FOOTER_HOME: isKo ? '홈' : 'Home',
-    FOOTER_ABOUT_URL: '/about',
-    FOOTER_ABOUT: isKo ? '소개' : 'About',
-    FOOTER_CONTACT_URL: isKo ? '/ko/contact' : '/contact',
-    FOOTER_CONTACT: isKo ? '문의' : 'Contact',
-    FOOTER_BLOG_URL: isKo ? '/ko/blog' : '/blog',
-    FOOTER_BLOG: isKo ? '블로그' : 'Blog',
-    FOOTER_FAQ_URL: isKo ? '/ko/faq' : '/faq',
-    FOOTER_GUIDE_URL: isKo ? '/ko/guide/how-to-download-suno-playlist' : '/guide/how-to-download-suno-playlist',
-    FOOTER_GUIDE: isKo ? '가이드' : 'Guide',
-    FOOTER_PRIVACY: isKo ? '개인정보' : 'Privacy',
-    FOOTER_TERMS: isKo ? '이용약관' : 'Terms',
-    FOOTER_COPY: isKo
-      ? 'SunoDown · Suno AI와 무관한 독립 서비스입니다.'
-      : 'SunoDown · Independent service, not affiliated with Suno AI.',
+    SITE_FOOTER_HTML: buildSiteFooterHtml(lang),
   };
 
   return substitute(template, tokens);
@@ -421,14 +428,6 @@ function buildIndexPage(articles, lang) {
   const subheading = isKo
     ? 'Suno AI 음악 제작 가이드, 장르 분석, 저작권 이슈까지.'
     : 'Guides, genre deep-dives, and practical tips for Suno AI music creators.';
-
-  const footerLinks = isKo
-    ? `<a href="/">홈</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/ko/guide/how-to-download-suno-playlist">가이드</a> · <a href="/privacy">개인정보</a> · <a href="/terms">이용약관</a>`
-    : `<a href="/">Home</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/guide/how-to-download-suno-playlist">Guide</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>`;
-
-  const footerCopy = isKo
-    ? 'SunoDown · Suno AI와 무관한 독립 서비스입니다.'
-    : 'SunoDown · Independent service, not affiliated with Suno AI.';
 
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
@@ -503,6 +502,7 @@ function buildIndexPage(articles, lang) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -593,18 +593,6 @@ function buildIndexPage(articles, lang) {
         text-align: center;
         padding: 48px 0;
       }
-
-      footer {
-        background: var(--bg);
-        border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
-        color: var(--text-mute);
-        font-size: 12px;
-        text-align: center;
-        line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -620,12 +608,7 @@ function buildIndexPage(articles, lang) {
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>${footerLinks}</p>
-        <p>${footerCopy}</p>
-      </div>
-    </footer>
+    ${buildSiteFooterHtml(lang)}
   </body>
 </html>`;
 }

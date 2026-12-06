@@ -21,7 +21,7 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>메타데이터 편집기 — MP3 ID3·WAV 태그 편집 및 파일명 일괄 변경 | SunoDown</title>
+    <title>태그 편집기 — MP3 ID3·WAV 태그 편집 및 파일명 일괄 변경 | SunoDown</title>
     <meta name="description" content="MP3·WAV 태그를 브라우저에서 무료로 편집하세요. 여러 파일의 제목·아티스트·앨범·연도·장르·트랙·코멘트·커버를 한 번에 확인하고 수정하고, 패턴으로 파일명을 일괄 변경하며 변경 전후를 미리 볼 수 있습니다. 파일은 업로드되지 않습니다." />
     <link rel="canonical" href="https://suno-down.com/ko/tools/metadata-editor" />
 
@@ -31,7 +31,7 @@
     <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/metadata-editor" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="메타데이터 편집기 — MP3 ID3·WAV 태그 편집, 파일명 일괄 변경" />
+    <meta property="og:title" content="태그 편집기 — MP3 ID3·WAV 태그 편집, 파일명 일괄 변경" />
     <meta property="og:description" content="여러 MP3(ID3v2.3)·WAV(INFO) 파일의 태그를 한 번에 확인·편집하고 파일명을 일괄 변경합니다. 모든 처리는 브라우저 안에서 이뤄집니다." />
     <meta property="og:url" content="https://suno-down.com/ko/tools/metadata-editor" />
     <meta property="og:site_name" content="SunoDown" />
@@ -39,16 +39,16 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SunoDown 메타데이터 편집기 — 브라우저에서 MP3·WAV 태그 편집" />
+    <meta property="og:image:alt" content="SunoDown 태그 편집기 — 브라우저에서 MP3·WAV 태그 편집" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="메타데이터 편집기 — MP3 ID3·WAV 태그 편집, 파일명 일괄 변경" />
+    <meta name="twitter:title" content="태그 편집기 — MP3 ID3·WAV 태그 편집, 파일명 일괄 변경" />
     <meta name="twitter:description" content="MP3·WAV 태그 편집과 파일명 일괄 변경. 저장 전 미리보기 제공, 업로드 없음." />
     <meta name="twitter:image" content="https://suno-down.com/og/tools-metadata-editor.png" />
-    <meta name="twitter:image:alt" content="SunoDown 메타데이터 편집기 — 브라우저에서 MP3·WAV 태그 편집" />
+    <meta name="twitter:image:alt" content="SunoDown 태그 편집기 — 브라우저에서 MP3·WAV 태그 편집" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -59,12 +59,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "메타데이터 편집기",
+      "name": "태그 편집기",
       "url": "https://suno-down.com/ko/tools/metadata-editor",
       "description": "MP3(ID3v2.3)와 WAV(RIFF INFO) 메타데이터를 브라우저에서 일괄 확인·편집하고, 패턴으로 파일명을 바꾸고, 변경 전후를 미리 보는 도구입니다. 파일은 로컬에서만 처리되며 업로드되지 않습니다.",
       "applicationCategory": "MultimediaApplication",
@@ -99,7 +100,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "메타데이터 편집기",
+          "name": "태그 편집기",
           "item": "https://suno-down.com/ko/tools/metadata-editor"
         }
       ]
@@ -231,14 +232,6 @@
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
 
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
-    
       .wrap { max-width: 1100px; }
       main { padding: 0; }
       .tk li { margin-bottom: 0; }
@@ -266,15 +259,15 @@
     <main class="tk"><div class="tk-wrap">
       <nav class="tk-switcher" aria-label="도구">
           <a href="/ko/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>분석기</a>
-          <a href="/ko/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집</a>
+          <a href="/ko/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집기</a>
           <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>다운로더</a>
       </nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
-        <div class="tk-hero-text"><h1>MP3·WAV 메타데이터 편집기</h1><p class="tk-sub">여러 파일의 태그·커버·파일명을 한 번에 고치세요.</p></div>
+        <div class="tk-hero-text"><h1>태그 편집기</h1><p class="tk-sub">여러 파일의 태그·커버·파일명을 한 번에 고치세요.</p></div>
         <ul class="tk-chips"><li>무료</li><li>업로드 없음</li><li>가입 불필요</li></ul>
       </header>
-      <section class="tk-panel" id="me-root" aria-label="메타데이터 편집기">
+      <section class="tk-panel" id="me-root" aria-label="태그 편집기">
         <div class="tk-note is-warn">이 도구는 JavaScript가 필요합니다. 모든 처리는 브라우저 안에서만 이뤄지며 파일은 업로드되지 않습니다.</div>
       </section>
       <section class="tk-learn">
@@ -331,21 +324,10 @@
       </section>
     </div></main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">홈</a> ·
-          <a href="/about">소개</a> ·
-          <a href="/ko/contact">문의</a> ·
-          <a href="/ko/faq">FAQ</a> ·
-          <a href="/#tools">도구</a> ·
-          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
-          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
-          <a href="/privacy">개인정보</a> ·
-          <a href="/terms">이용약관</a>
-        </p>
-        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
       </div>
     </footer>
     <script src="/tools/metadata-editor.js" defer></script>

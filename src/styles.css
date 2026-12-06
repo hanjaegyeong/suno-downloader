@@ -29,30 +29,10 @@ body {
 /* ─── LAYOUT ─── */
 .wrap { max-width: 900px; margin: 0 auto; padding: 0 18px; }
 
-/* ─── TOKEN BANNER ─── */
-.token-banner {
-  background: rgba(251, 113, 133, 0.1);
-  border-bottom: 1px solid var(--err);
-  color: var(--err);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 10px 18px;
-  text-align: center;
-}
-.token-banner button {
-  background: none;
-  border: 1px solid var(--err);
-  border-radius: 6px;
-  color: var(--err);
-  cursor: pointer;
-  font-family: 'Outfit', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  margin-left: 10px;
-  padding: 3px 10px;
-  transition: background .15s;
-}
-.token-banner button:hover { background: rgba(251,113,133,.15); }
+/* ─── CJK LINE BREAKING ─── */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+:lang(ja) { word-break: auto-phrase; }
+h1, h2, .hero-sub { text-wrap: balance; }
 
 /* Site header styles live in /site-header.css (shared with every static page). */
 
@@ -134,8 +114,8 @@ body {
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 16px;
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.9;
 }
@@ -146,7 +126,8 @@ body {
   background: rgba(139,92,246,.1);
   border-radius: 5px;
   color: var(--acc3);
-  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
   user-select: all;
 }
 .cookie-input-row { margin-bottom: 14px; }
@@ -191,26 +172,15 @@ body {
 }
 .token-clear:hover { background: rgba(251,113,133,.1); }
 .cookie-note {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 12px;
   line-height: 1.6;
   text-align: center;
 }
-
-/* ─── HOWTO NOTE ─── */
-.howto-note {
-  margin-top: 16px;
-  padding: 12px 14px;
-  background: var(--bg);
-  border-radius: 10px;
-  font-family: 'DM Mono', monospace;
-  font-size: 11.5px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-.howto-note b { color: var(--acc2); }
+.cookie-note a { color: var(--acc2); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cookie-note a:hover { text-decoration: underline; }
 
 /* ─── FOOTER ─── */
 footer {
@@ -222,8 +192,8 @@ footer {
   font-family: 'DM Mono', monospace;
   line-height: 1.9;
 }
-footer a { color: var(--acc2); text-decoration: none; }
-footer a:hover { color: var(--acc1); text-decoration: underline; }
+footer a { color: var(--acc2); text-decoration: none; white-space: nowrap; display: inline-block; padding: 6px 2px; }
+footer a:hover { color: var(--acc3); text-decoration: underline; }
 .footer-links { margin-bottom: 6px; }
 
 /* ─── SPINNER ─── */
@@ -330,6 +300,7 @@ main .wrap { max-width: 880px; }
 .dl-hint { font-size: 12.5px; color: var(--muted); }
 
 .legal-line { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.fallback-text { font-size: 14px; line-height: 1.7; color: #b4b4c6; } /* index.html static fallback only */
 .legal-line a, .info-acc a { color: var(--acc2); text-decoration: none; }
 .legal-line a:hover, .info-acc a:hover { text-decoration: underline; }
 .info-acc { margin-top: 8px; border-top: 1px solid var(--tk-line); padding-top: 8px; }
@@ -354,6 +325,7 @@ main .wrap { max-width: 880px; }
 #status.loading { background: rgba(139,92,246,.1); color: var(--acc2); border: 1px solid rgba(139,92,246,.4); }
 #status.error   { background: rgba(251,113,133,.08); color: var(--err);  border: 1px solid rgba(251,113,133,.35); }
 #status.ok      { background: rgba(52,211,153,.08);  color: var(--ok);   border: 1px solid rgba(52,211,153,.3); }
+.card #status, .card .wav-warn { margin: 12px 0 0; }
 .wav-warn {
   background: rgba(139,92,246,.08); border: 1px solid rgba(139,92,246,.35); border-radius: 10px;
   padding: 9px 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
@@ -441,10 +413,9 @@ main .wrap { max-width: 880px; }
 .steps3 li::before { content: counter(st); display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 8px; border-radius: 7px; font-weight: 800; font-size: 12px; color: #0b0b12; background: var(--tk-grad); }
 .steps3 b { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
 .learn-note { font-size: 12.5px; line-height: 1.7; color: var(--muted); margin-bottom: 10px; }
-.learn-note a, .learn-links a { color: var(--acc2); text-decoration: none; font-weight: 600; }
-.learn-note a:hover, .learn-links a:hover { text-decoration: underline; }
+.learn-note a { color: var(--acc2); text-decoration: none; font-weight: 600; }
+.learn-note a:hover { text-decoration: underline; }
 .learn-note b { color: var(--text); font-weight: 600; }
-.learn-links { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 .acc { border: 1px solid var(--tk-line); border-radius: 12px; background: var(--tk-panel); margin-bottom: 8px; }
 .acc > summary {
   list-style: none; cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 14px; color: #fff;
@@ -459,7 +430,6 @@ main .wrap { max-width: 880px; }
 .acc a { color: var(--acc3); font-weight: 600; text-decoration: none; }
 .acc a:hover { text-decoration: underline; }
 .acc code { padding: 2px 6px; background: rgba(139,92,246,.15); border-radius: 4px; color: var(--acc3); font-family: 'DM Mono', monospace; font-size: 12px; }
-.feat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 720px) {
@@ -468,7 +438,9 @@ main .wrap { max-width: 880px; }
 @media (max-width: 540px) {
   .hero { padding: 20px 0 16px; }
   .card { padding: 14px; border-radius: 14px; }
-  .btn-main { padding: 0 16px; }
+  .row { flex-direction: column; }
+  .row .url-input { flex: none; }
+  .btn-main { padding: 0 16px; width: 100%; justify-content: center; }
   .dl-hint { display: none; }
   .seg { display: flex; width: 100%; }
   .seg button { flex: 1; justify-content: center; }
@@ -477,7 +449,6 @@ main .wrap { max-width: 880px; }
   .tc-text span { display: none; }
   .toolkit-card { padding: 10px; }
 }
-@media (max-width: 380px) {
-  .row { flex-direction: column; }
-  .btn-main { justify-content: center; }
+@media (max-width: 420px) {
+  .chips li { padding: 4px 9px; font-size: 12px; }
 }

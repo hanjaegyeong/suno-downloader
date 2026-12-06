@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -266,10 +267,6 @@
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -403,12 +400,12 @@
 
           <p>ZIPのファイル名の<code>NN</code>は、<a href="/">ホーム画面</a>の曲一覧で各曲の横に表示される番号と同じです。プレイリスト順に並んだこの一覧は、リネームやタグ付けの際に番号と表記を照合する基準として便利です。</p>
 
-          <h2>メタデータ編集で一括タグ付け・リネーム</h2>
-          <p><a href="/ja/tools/metadata-editor">メタデータ編集</a>は、この工程のためのツールです。複数のファイルを読み込み、アーティスト・アルバム・年などの共通項目を一度に入力し、曲ごとのタイトルと番号を設定して、上記のルールでファイル名を変更します。対応する形式やフィールドはツールのページに記載されているので、特定の項目（たとえばWAVのカバーアート）に頼る前に確認してください。おすすめの流れは次のとおりです。</p>
+          <h2>タグエディターで一括タグ付け・リネーム</h2>
+          <p><a href="/ja/tools/metadata-editor">タグエディター</a>は、この工程のためのツールです。複数のファイルを読み込み、アーティスト・アルバム・年などの共通項目を一度に入力し、曲ごとのタイトルと番号を設定して、上記のルールでファイル名を変更します。対応する形式やフィールドはツールのページに記載されているので、特定の項目（たとえばWAVのカバーアート）に頼る前に確認してください。おすすめの流れは次のとおりです。</p>
           <ol>
             <li>ホーム画面でプレイリストをダウンロードします（ZIPまたは個別）。</li>
             <li>プレイリストごとに1フォルダへ展開します。</li>
-            <li><a href="/ja/tools/metadata-editor">メタデータ編集</a>でファイルを開き、アーティスト・アルバム・年を一括入力してから、曲ごとのタイトルとトラック番号をプレイリストの曲一覧と照合します。</li>
+            <li><a href="/ja/tools/metadata-editor">タグエディター</a>でファイルを開き、アーティスト・アルバム・年を一括入力してから、曲ごとのタイトルとトラック番号をプレイリストの曲一覧と照合します。</li>
             <li>MP3は特別な理由がなければID3v2.3＋UTF-16を選び、正方形のジャケットがあれば追加します。</li>
             <li><code>NN - タイトル</code>の命名を適用し、新しいコピーとして保存します。結果を確認するまで元のファイルは残しておきましょう。</li>
             <li>保存したファイルを1つ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れ直し、タグが正しいこと、再生時間が変わっていないことを確認します。</li>
@@ -465,7 +462,7 @@
             <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — どちらの形式でダウンロードするか</a></li>
             <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoプレイリストのダウンロード方法（5ステップガイド）</a></li>
             <li><a href="/ja/tools/audio-analyzer">オーディオ分析 — ブラウザでタグ・形式・ビットレート・ピークを確認</a></li>
-            <li><a href="/ja/tools/metadata-editor">メタデータ編集 — 一括タグ付け・リネーム</a></li>
+            <li><a href="/ja/tools/metadata-editor">タグエディター — 一括タグ付け・リネーム</a></li>
             <li><a href="/ja/faq">FAQ</a></li>
             <li><a href="/">SunoDown</a></li>
             <li><a href="/guide/audio-metadata-guide" hreflang="en">English version</a> · <a href="/ko/guide/audio-metadata-guide" hreflang="ko">한국어 버전</a></li>
@@ -475,21 +472,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">ホーム</a> ·
-          <a href="/about">サイトについて</a> ·
-          <a href="/ja/contact">お問い合わせ</a> ·
-          <a href="/ja/faq">FAQ</a> ·
-          <a href="/ja/guide/how-to-download-suno-playlist">ダウンロード方法</a> ·
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ja/guide/suno-pro-cookie-setup">Pro クッキー</a> ·
-          <a href="/privacy">プライバシー</a> ·
-          <a href="/terms">利用規約</a>
-        </p>
-        <p>Blog (EN): <a href="/blog/suno-pro-value-analysis">Is Suno Pro worth it</a> · <a href="/blog/daw-post-processing">DAW post-processing</a></p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
   </body>

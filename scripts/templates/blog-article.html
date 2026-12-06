@@ -57,6 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
 
@@ -180,10 +181,23 @@
         border-radius: 0 8px 8px 0;
       }
       blockquote p { margin: 0; }
+      article img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 20px auto;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 20px 0;
+      }
       table {
         width: 100%;
         border-collapse: collapse;
-        margin: 20px 0;
+        margin: 0;
         font-size: 14px;
       }
       th, td {
@@ -243,18 +257,6 @@
         margin: 0;
         padding-left: 20px;
       }
-
-      footer {
-        background: var(--bg);
-        border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
-        color: var(--text-mute);
-        font-size: 12px;
-        text-align: center;
-        line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -286,20 +288,6 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">{{FOOTER_HOME}}</a> ·
-          <a href="{{FOOTER_ABOUT_URL}}">{{FOOTER_ABOUT}}</a> ·
-          <a href="{{FOOTER_CONTACT_URL}}">{{FOOTER_CONTACT}}</a> ·
-          <a href="{{FOOTER_BLOG_URL}}">{{FOOTER_BLOG}}</a> ·
-          <a href="{{FOOTER_FAQ_URL}}">FAQ</a> ·
-          <a href="{{FOOTER_GUIDE_URL}}">{{FOOTER_GUIDE}}</a> ·
-          <a href="/privacy">{{FOOTER_PRIVACY}}</a> ·
-          <a href="/terms">{{FOOTER_TERMS}}</a>
-        </p>
-        <p>{{FOOTER_COPY}}</p>
-      </div>
-    </footer>
+    {{SITE_FOOTER_HTML}}
   </body>
 </html>

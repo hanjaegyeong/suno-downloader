@@ -1,5 +1,3 @@
-> Updated 2026-12-07: removed unverified figures ("most Suno exports land between -16 and -19 LUFS"), untested first-person claims, and time-spent claims. EQ and compression numbers are now labeled as starting values, and platform LUFS figures are marked as needing a check against official pages. Added a before/after (A/B) procedure.
-
 ## Why Post-Processing Matters: Loudness and Balance Vary by Track
 
 A track straight out of Suno can sound quieter or a bit muffled next to other tracks. Output loudness and frequency balance vary from track to track, and they may not match what streaming platforms normalize to. Many streaming services are commonly said to normalize around -14 LUFS, but where your track sits varies. Don't guess: measure it with a meter (see the tool link below).

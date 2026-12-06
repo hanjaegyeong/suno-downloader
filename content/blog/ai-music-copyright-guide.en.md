@@ -1,5 +1,3 @@
-> Updated 2026-12-07: Re-checked against the current Suno Terms (shown as revised August 10, 2026, effective September 3, 2026) and the official YouTube and U.S. Copyright Office pages. Removed unverified figures and examples, personal anecdotes, and the Free-vs-Pro comparison graphic that rested on unsourced claims. Added source links and a step-by-step pre-publish check.
-
 ## Short answer: usage rights under the Terms are not the same as copyright
 
 What you can do with a Suno song depends on three separate layers: (1) the usage rights Suno's Terms give you, (2) how each country's copyright law treats AI output, and (3) the rules of the platform you upload to. Below, sourced facts are separated from the author's interpretation. General information only, not legal advice.

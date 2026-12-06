@@ -1,5 +1,3 @@
-> Updated 2026-12-07: removed the mismatched "87 descriptors" count, unsupported figures ("30% or more"), and untested first-person claims. BPM and instrument notes are typical traits of each genre, not guaranteed Suno behavior. Added a step-by-step prompt-building example.
-
 ## A genre name points the tone and instrumentation in a direction
 
 The words you put in Suno's `Style of Music` field have a large influence on the direction of the track. Type "pop" and the result is one thing; type "synthwave 80s retro" and BPM, instrumentation, vocal timbre, and mix color tend to shift. The same lyric can come out very differently depending on the descriptor.

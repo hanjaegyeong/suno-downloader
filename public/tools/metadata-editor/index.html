@@ -21,7 +21,7 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Metadata Editor: Edit MP3 ID3 &amp; WAV Tags, Batch Rename | SunoDown</title>
+    <title>Tag Editor: Edit MP3 ID3 &amp; WAV Tags, Batch Rename | SunoDown</title>
     <meta name="description" content="Free in-browser tag editor for MP3 and WAV. View and edit title, artist, album, year, genre, track, comment and cover art for many files, batch rename by pattern, and preview before and after. Files never leave your browser." />
     <link rel="canonical" href="https://suno-down.com/tools/metadata-editor" />
 
@@ -31,7 +31,7 @@
     <link rel="alternate" hreflang="x-default" href="https://suno-down.com/tools/metadata-editor" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Metadata Editor: Edit MP3 ID3 &amp; WAV Tags, Batch Rename" />
+    <meta property="og:title" content="Tag Editor: Edit MP3 ID3 &amp; WAV Tags, Batch Rename" />
     <meta property="og:description" content="View and edit MP3 (ID3v2.3) and WAV (INFO) tags for many files at once, batch rename, preview the result. Runs entirely in your browser." />
     <meta property="og:url" content="https://suno-down.com/tools/metadata-editor" />
     <meta property="og:site_name" content="SunoDown" />
@@ -39,16 +39,16 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SunoDown Metadata Editor: edit MP3 and WAV tags in your browser" />
+    <meta property="og:image:alt" content="SunoDown Tag Editor: edit MP3 and WAV tags in your browser" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Metadata Editor: Edit MP3 ID3 &amp; WAV Tags, Batch Rename" />
+    <meta name="twitter:title" content="Tag Editor: Edit MP3 ID3 &amp; WAV Tags, Batch Rename" />
     <meta name="twitter:description" content="Edit tags and rename MP3 and WAV files in bulk. Preview before saving. Nothing is uploaded." />
     <meta name="twitter:image" content="https://suno-down.com/og/tools-metadata-editor.png" />
-    <meta name="twitter:image:alt" content="SunoDown Metadata Editor: edit MP3 and WAV tags in your browser" />
+    <meta name="twitter:image:alt" content="SunoDown Tag Editor: edit MP3 and WAV tags in your browser" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -59,12 +59,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Metadata Editor",
+      "name": "Tag Editor",
       "url": "https://suno-down.com/tools/metadata-editor",
       "description": "Browser-based editor for MP3 (ID3v2.3) and WAV (RIFF INFO) metadata: batch view, edit, rename by pattern, before/after preview. Files are processed locally and never uploaded.",
       "applicationCategory": "MultimediaApplication",
@@ -99,7 +100,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Metadata Editor",
+          "name": "Tag Editor",
           "item": "https://suno-down.com/tools/metadata-editor"
         }
       ]
@@ -231,14 +232,6 @@
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
 
-      footer {
-        background: var(--bg); border-top: 1px solid var(--border);
-        padding: 24px 0 40px; color: var(--text-mute);
-        font-size: 12px; text-align: center; line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
-    
       .wrap { max-width: 1100px; }
       main { padding: 0; }
       .tk li { margin-bottom: 0; }
@@ -266,15 +259,15 @@
     <main class="tk"><div class="tk-wrap">
       <nav class="tk-switcher" aria-label="Tools">
           <a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a>
-          <a href="/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag editor</a>
+          <a href="/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a>
           <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a>
       </nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
-        <div class="tk-hero-text"><h1>Metadata Editor</h1><p class="tk-sub">Edit tags, cover art and file names for many MP3 and WAV files at once.</p></div>
-        <ul class="tk-chips"><li>Free</li><li>Nothing uploaded</li><li>No sign-up</li></ul>
+        <div class="tk-hero-text"><h1>Tag Editor</h1><p class="tk-sub">Edit tags, cover art and file names for many MP3 and WAV files at once.</p></div>
+        <ul class="tk-chips"><li>Free</li><li>No upload</li><li>No sign-up</li></ul>
       </header>
-      <section class="tk-panel" id="me-root" aria-label="Metadata editor">
+      <section class="tk-panel" id="me-root" aria-label="Tag Editor">
         <div class="tk-note is-warn">This tool needs JavaScript. It runs entirely in your browser; no files are uploaded.</div>
       </section>
       <section class="tk-learn">
@@ -331,21 +324,10 @@
       </section>
     </div></main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/#tools">Tools</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a>
-        </p>
-        <p>SunoDown · Independent service, not affiliated with Suno AI.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>
     </footer>
     <script src="/tools/metadata-editor.js" defer></script>

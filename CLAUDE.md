@@ -33,9 +33,8 @@ Suno 플레이리스트 URL만 입력하면 **전곡 일괄 다운로드**(ZIP) 
 │   └── components/
 │       ├── Downloader.jsx     — 플레이리스트 URL 입력 & 페칭
 │       ├── SongList.jsx       — 트랙 목록 & 다운로드 UI
-│       ├── TokenSetup.jsx     — Suno Pro 인증 토큰 설정
-│       ├── HomeGuide.jsx      — 홈 사용법·주요 기능·FAQ 섹션 (ko/en/ja)
-│       ├── BackupInfo.jsx     — 홈 백업 필요성·저작권 안내 섹션 (ko/en/ja)
+│       ├── HomeGuide.jsx      — 홈 사용법·FAQ 섹션 (ko/en/ja)
+│       ├── BackupInfo.jsx     — 홈 백업 필요성 섹션 (ko/en/ja)
 │       └── ToolkitPromo.jsx   — 홈 오디오 툴킷 섹션 `#tools` (분석기·태그 편집기 카드 2개)
 │   ├── dlUtils.js             — 플레이리스트 입력 파서·HTTP 상태/오류 분류 (순수 함수)
 │   └── analytics.js           — GA4 이벤트 헬퍼 (gtag 있을 때만)

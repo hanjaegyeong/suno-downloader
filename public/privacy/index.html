@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add('js')</script>
 
     <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
          consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
@@ -21,7 +22,7 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>개인정보 처리 방침 – SunoDown | Privacy Policy</title>
+    <title>Privacy Policy · 개인정보 처리 방침 | SunoDown</title>
     <meta name="description" content="SunoDown(suno-down.com) 개인정보 처리 방침. 수집 항목·사용 목적·보관 기간·제3자 제공·쿠키·사용자 권리·문의처. Suno Pro 쿠키는 서버 메모리에만 임시 저장되며 DB에 기록되지 않습니다." />
     <link rel="canonical" href="https://suno-down.com/privacy" />
 
@@ -29,7 +30,7 @@
          so there are no per-language URLs to declare. Canonical alone is correct. -->
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Privacy Policy – SunoDown | 개인정보 처리 방침" />
+    <meta property="og:title" content="Privacy Policy · 개인정보 처리 방침 | SunoDown" />
     <meta property="og:description" content="SunoDown privacy policy. What we collect, how we use it, retention, third-party services, cookies, and your rights." />
     <meta property="og:url" content="https://suno-down.com/privacy" />
     <meta property="og:site_name" content="SunoDown" />
@@ -38,12 +39,12 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="SunoDown Privacy Policy — Cookie and data retention overview" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Privacy Policy – SunoDown" />
+    <meta name="twitter:title" content="Privacy Policy | SunoDown" />
     <meta name="twitter:description" content="SunoDown privacy policy — cookies, data retention, third-party services, user rights." />
     <meta name="twitter:image" content="https://suno-down.com/og/privacy.png" />
     <meta name="twitter:image:alt" content="SunoDown Privacy Policy — Cookies, data retention, third-party services" />
@@ -57,6 +58,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <style>
       :root {
@@ -122,8 +124,10 @@
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
-      .lang-block { display: none; }
-      .lang-block.active { display: block; }
+      /* No JS: English only. With JS (html.js), the script shows the active language. */
+      .lang-block:not([data-lang="en"]) { display: none; }
+      html.js .lang-block { display: none; }
+      html.js .lang-block.active { display: block; }
 
       .note {
         background: var(--bg-card);
@@ -134,18 +138,6 @@
         margin: 16px 0;
       }
       .note p { margin: 0; font-size: 14px; }
-
-      footer {
-        background: var(--bg);
-        border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
-        color: var(--text-mute);
-        font-size: 12px;
-        text-align: center;
-        line-height: 1.9;
-      }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -176,7 +168,7 @@
             <li><strong>플레이리스트 ID와 요청 대상 URL</strong>: 사용자가 입력한 플레이리스트 ID로 서버가 Suno에 요청하며, 서버는 이를 데이터베이스에 저장하지 않지만 서버 로그에는 요청 대상 URL(플레이리스트·오디오·WAV 변환 주소)이 출력될 수 있습니다.</li>
             <li><strong>접속·서버 로그</strong>: 호스팅 인프라(Fly.io) 기본 로그 — IP 주소, User-Agent, 요청 경로·시각 — 와 애플리케이션 로그(위의 요청 대상 URL 등). 쿠키 값은 로그에 기록하지 않도록 작성되어 있으며, 보안·디버깅 목적으로 호스팅 정책에 따라 보관됩니다.</li>
             <li><strong>브라우저 로컬 스토리지</strong>: 언어 설정, 그리고 WAV 연결 시 Suno 쿠키와 세션 ID(다음 방문 시 자동 재접속용). 사용자 브라우저에만 저장됩니다.</li>
-            <li><strong>오디오 툴킷의 로컬 파일</strong>: 오디오 분석기·메타데이터 편집기에서 선택한 MP3/WAV 파일은 전부 사용자의 브라우저에서 처리되며 서버로 업로드되지 않습니다. 메타데이터 편집기로 수정한 파일도 브라우저에서 만들어져 사용자 기기에 저장됩니다.</li>
+            <li><strong>오디오 툴킷의 로컬 파일</strong>: 오디오 분석기·태그 편집기에서 선택한 MP3/WAV 파일은 전부 사용자의 브라우저에서 처리되며 서버로 업로드되지 않습니다. 태그 편집기로 수정한 파일도 브라우저에서 만들어져 사용자 기기에 저장됩니다.</li>
             <li><strong>광고 관련 정보 (Google 수집)</strong>: Google AdSense가 광고 게재를 위해 쿠키·기기 식별자·IP 주소·방문 페이지 URL 등을 수집할 수 있습니다. 이 정보는 Google이 직접 처리하며, 운영자는 개별 사용자를 식별할 수 있는 정보를 Google로부터 제공받지 않습니다. 자세한 내용은 6항을 참고하세요.</li>
             <li><strong>이용 통계 (Google Analytics)</strong>: 방문 페이지, 유입 경로(검색어·참조 사이트), 기기·브라우저 종류, 대략적인 지역(국가·도시), 방문 횟수와 체류 시간. 쿠키로 브라우저를 구분하지만 이름·이메일 등 개인을 식별하는 정보는 수집하지 않습니다.</li>
           </ul>
@@ -269,7 +261,7 @@
             <li><strong>Playlist ID and request target URLs</strong>: The playlist ID you enter is used by our server to query Suno. We do not store it in a database, but server logs may print the target URLs (playlist, audio, and WAV-conversion addresses).</li>
             <li><strong>Access &amp; server logs</strong>: Default hosting-infrastructure (Fly.io) logs — IP address, User-Agent, request path and timestamp — plus application logs (such as the target URLs above). The code is written not to log cookie values. Logs are kept for security and debugging according to the hosting provider&rsquo;s policy.</li>
             <li><strong>Browser localStorage</strong>: Language preference and, when you connect WAV, your Suno cookie and session ID (used to reconnect on your next visit). Stored only in your browser.</li>
-            <li><strong>Local files in the Audio Toolkit</strong>: MP3/WAV files you select in the Audio Analyzer or Metadata Editor are processed entirely in your browser and are never uploaded to our server. Files you edit in the Metadata Editor are also built in your browser and saved to your device.</li>
+            <li><strong>Local files in the Audio Toolkit</strong>: MP3/WAV files you select in the Audio Analyzer or Tag Editor are processed entirely in your browser and are never uploaded to our server. Files you edit in the Tag Editor are also built in your browser and saved to your device.</li>
             <li><strong>Advertising data (collected by Google)</strong>: Google AdSense may collect cookies, device identifiers, IP address, and the URL of the page you visit in order to serve ads. Google processes this information directly; the operator does not receive information from Google that identifies individual users. See Section 6 for details.</li>
             <li><strong>Usage statistics (Google Analytics)</strong>: Pages visited, how you arrived (search terms, referring sites), device and browser type, approximate location (country/city), number of visits, and time on site. A cookie distinguishes browsers, but no name, email, or other directly identifying information is collected.</li>
           </ul>
@@ -362,7 +354,7 @@
             <li><strong>プレイリストIDとリクエスト先URL</strong>: 利用者が入力したプレイリストIDを使ってサーバーがSunoに問い合わせます。データベースには保存しませんが、サーバーログにはリクエスト先URL（プレイリスト・音源・WAV変換のアドレス）が出力されることがあります。</li>
             <li><strong>アクセス・サーバーログ</strong>: ホスティング基盤（Fly.io）の標準ログ — IPアドレス、User-Agent、リクエストパス・時刻 — と、アプリケーションログ（上記のリクエスト先URLなど）。クッキーの値はログに出力しない実装ですが、ログはセキュリティ・デバッグ目的でホスティング事業者のポリシーに従って保持されます。</li>
             <li><strong>ブラウザのlocalStorage</strong>: 言語設定、およびWAV接続時のSunoクッキーとセッションID（次回訪問時の自動再接続用）。利用者のブラウザにのみ保存されます。</li>
-            <li><strong>オーディオツールキットのローカルファイル</strong>: オーディオアナライザーやメタデータエディターで選択したMP3/WAVファイルは、すべて利用者のブラウザ内で処理され、サーバーにアップロードされることはありません。メタデータエディターで編集したファイルも、ブラウザ内で作成されて利用者の端末に保存されます。</li>
+            <li><strong>オーディオツールキットのローカルファイル</strong>: オーディオアナライザーやタグエディターで選択したMP3/WAVファイルは、すべて利用者のブラウザ内で処理され、サーバーにアップロードされることはありません。タグエディターで編集したファイルも、ブラウザ内で作成されて利用者の端末に保存されます。</li>
             <li><strong>広告関連情報（Googleが収集）</strong>: Google AdSenseが広告配信のため、クッキー・端末識別子・IPアドレス・閲覧ページのURLなどを収集する場合があります。これらの情報はGoogleが直接処理し、運営者が個々の利用者を特定できる情報をGoogleから受け取ることはありません。詳細は第6項をご覧ください。</li>
             <li><strong>利用統計（Google Analytics）</strong>: 閲覧ページ、流入経路（検索語・参照元サイト）、端末・ブラウザの種類、おおよその地域（国・都市）、訪問回数と滞在時間。クッキーでブラウザを区別しますが、氏名・メールアドレスなど個人を特定する情報は収集しません。</li>
           </ul>
@@ -444,35 +436,28 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">Home</a> ·
-          <a href="/about">About</a> ·
-          <a href="/contact">Contact</a> ·
-          <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a> ·
-          <a href="/faq">FAQ</a> ·
-          <a href="/guide/how-to-download-suno-playlist">How-to Guide</a> ·
-          <a href="/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/guide/suno-pro-cookie-setup">Pro Cookie</a>
-        </p>
-        <p>SunoDown · Suno AIとは無関係の独立サービスです。 (Independent service, not affiliated with Suno AI.)</p>
+    <footer class="site-footer">
+      <div class="sf-inner lang-block" data-lang="ko" lang="ko">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
+      </div>
+      <div class="sf-inner lang-block" data-lang="en" lang="en">
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
+      </div>
+      <div class="sf-inner lang-block" data-lang="ja" lang="ja">
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>
 
     <script>
       (function () {
         var STORAGE_KEY = 'sunodown-lang';
-        var NAV = {
-          ko: { blog: ['/ko/blog', '블로그'], guide: ['/ko/guide/how-to-download-suno-playlist', '가이드'], faq: ['/ko/faq', 'FAQ'], about: ['/about', '소개'] },
-          en: { blog: ['/blog', 'Blog'], guide: ['/guide/how-to-download-suno-playlist', 'Guides'], faq: ['/faq', 'FAQ'], about: ['/about', 'About'] },
-          ja: { blog: ['/blog', 'ブログ'], guide: ['/ja/guide/how-to-download-suno-playlist', 'ガイド'], faq: ['/ja/faq', 'FAQ'], about: ['/about', '概要'] },
-        };
         var TITLE = {
-          ko: '개인정보 처리 방침 – SunoDown',
-          en: 'Privacy Policy – SunoDown',
-          ja: 'プライバシーポリシー – SunoDown',
+          ko: '개인정보 처리 방침 | SunoDown',
+          en: 'Privacy Policy | SunoDown',
+          ja: 'プライバシーポリシー | SunoDown',
         };
 
         function detect() {
@@ -491,12 +476,6 @@
           }
           document.documentElement.lang = code;
           document.title = TITLE[code];
-          var navLinks = document.querySelectorAll('[data-nav]');
-          for (var j = 0; j < navLinks.length; j++) {
-            var item = NAV[code][navLinks[j].dataset.nav];
-            navLinks[j].href = item[0];
-            navLinks[j].textContent = item[1];
-          }
           for (var k = 0; k < langBtns.length; k++) {
             langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
           }

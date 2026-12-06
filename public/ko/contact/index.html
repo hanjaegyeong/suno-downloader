@@ -59,6 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
     {
@@ -154,10 +155,6 @@
 
       .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
       .note p { margin: 0; font-size: 14px; }
-
-      footer { background: var(--bg); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-mute); font-size: 12px; text-align: center; line-height: 1.9; }
-      footer a { color: var(--text-mute); margin: 0 8px; }
-      footer a:hover { color: var(--acc2); }
     </style>
   </head>
   <body>
@@ -208,7 +205,7 @@
             <li>해당 사용이 저작권자·대리인·법률에 의해 허가되지 않았다는 선의의 믿음에 관한 진술.</li>
             <li>통지 내용이 정확하며, 귀하가 권리자이거나 이를 대리할 권한이 있다는 진술.</li>
           </ol>
-          <p>이러한 요청은 진지하게 받아들이며 신속히 회신합니다. AI 생성 음악의 저작권 귀속 자체가 궁금하시다면 <a href="/blog/ai-music-copyright-guide">AI 음악 저작권 가이드</a>가 좋은 출발점입니다.</p>
+          <p>이러한 요청은 진지하게 받아들이며 신속히 회신합니다. AI 생성 음악의 저작권 귀속 자체가 궁금하시다면 <a href="/ko/blog/ai-music-copyright-guide">AI 음악 저작권 가이드</a>가 좋은 출발점입니다.</p>
 
           <div class="note">
             <p>허용되는 사용에 관한 법적 세부 사항은 <a href="/terms">이용약관</a>, 데이터 처리에 관한 사항은 <a href="/privacy">개인정보 처리 방침</a>에 있습니다. 서비스에 관한 소개는 <a href="/about">소개</a> 페이지를 참고하세요.</p>
@@ -217,20 +214,10 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <p>
-          <a href="/">홈</a> ·
-          <a href="/about">소개</a> ·
-          <a href="/ko/contact">문의</a> ·
-          <a href="/ko/faq">FAQ</a> ·
-          <a href="/ko/guide/how-to-download-suno-playlist">다운로드 방법</a> ·
-          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV</a> ·
-          <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키</a> ·
-          <a href="/privacy">개인정보</a> ·
-          <a href="/terms">이용약관</a>
-        </p>
-        <p>SunoDown · Suno AI와 무관한 독립 서비스입니다.</p>
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
       </div>
     </footer>
   </body>

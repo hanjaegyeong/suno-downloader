@@ -1,5 +1,3 @@
-> Updated 2026-12-07: removed unsupported figures (such as "70% of the result") and untested first-person claims, marked the character limit and meta-tag behavior as not confirmed in official docs, and added a symptom table and an example.
-
 ## The lyric has a big influence on how the vocal sounds
 
 You can write a clean genre prompt and an awkward lyric can still drag the track down. Suno turns the text in the Lyrics field into a sung vocal, so lyric length, pronunciation difficulty, and rhythm all affect phrasing and how natural the vocal sounds. Lyrics that are too long, hard to pronounce, or rhythmically uneven often make the vocal stumble.

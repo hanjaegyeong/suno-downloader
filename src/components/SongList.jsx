@@ -384,7 +384,7 @@ export default function SongList({ songs, fmt, onStatus, lang, onCookieExpired }
           </button>
         ) : (
           <button className="btn-all" onClick={dlAll}>
-            <Ico d="M21 8v13H3V8M1 3h22v5H1zM10 12h4" /> {t('btnZip')} {fmt.toUpperCase()}
+            <Ico d="M21 8v13H3V8M1 3h22v5H1zM10 12h4" /> {t('btnZip')}
           </button>
         )}
       </div>

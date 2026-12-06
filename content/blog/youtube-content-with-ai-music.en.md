@@ -1,5 +1,3 @@
-> Updated 2026-12-07: Re-checked against YouTube's official help pages (AI disclosure, monetization policies) and the current Suno Terms. Removed figures, operating anecdotes, personal claims, and Content ID specifics (dispute timelines, match lengths) that we could not source. Added source links and a pre-upload checklist.
-
 ## First: two separate rule sets
 
 Putting a Suno track on YouTube means following two independent rule sets: what Suno's Terms let you do, and YouTube's AI-disclosure and monetization policies. The Terms and copyright picture is in the [AI music copyright guide](/blog/ai-music-copyright-guide); this post covers the YouTube side. Below, facts confirmed from official documents are kept apart from the author's operating suggestions.

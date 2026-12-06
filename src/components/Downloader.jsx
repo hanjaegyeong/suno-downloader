@@ -23,7 +23,7 @@ function Icon({ d }) {
   );
 }
 
-export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, lang }) {
+export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, lang, status, onOpenPro }) {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -102,6 +102,13 @@ export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, la
           {loading ? <><span className="spin" /> {t('loading')}</> : <><Icon d={ICON_DL} /> {t('load')}</>}
         </button>
       </div>
+      {/* Status sits right under the input so errors stay in view (esp. on mobile). */}
+      {status?.msg && (
+        <div id="status" className={status.type} role={status.type === 'error' ? 'alert' : 'status'}>
+          {status.type === 'loading' && <span className="spin" />}
+          {status.msg}
+        </div>
+      )}
       <div className="dl-meta">
         <div className="seg" role="radiogroup" aria-label={t('fmtLabel')}>
           <button type="button" role="radio" aria-checked={fmt === 'mp3'} className={fmt === 'mp3' ? 'on' : ''} onClick={() => onFmt('mp3')}>MP3</button>
@@ -111,8 +118,15 @@ export default function Downloader({ onSongs, onStatus, fmt, onFmt, hasToken, la
         </div>
         <span className="dl-hint">{t('inputHint')}</span>
       </div>
+      {fmt === 'wav' && !hasToken && (
+        <div className="wav-warn" role="status">
+          <span>{t('wavWarn')}</span>
+          <button type="button" onClick={onOpenPro}>{t('wavWarnBtn')}</button>
+        </div>
+      )}
       <p className="legal-line">
-        {t('legalLine')} (<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">{t('legalLink')}</a>)
+        {t('legalLine')} (<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">{t('legalLink')}</a>
+        {' · '}<a href={t('navFaqUrl')}>{t('navFaq')}</a>)
       </p>
       <details className="info-acc">
         <summary><span aria-hidden="true">ⓘ</span> {t('moreInfo')}</summary>
