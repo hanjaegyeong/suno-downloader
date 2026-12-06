@@ -263,10 +263,11 @@ function buildLangSwitchHtml(lang, enUrl, koUrl) {
 // blogCurrent: "page" on the blog index itself, "true" on articles inside the blog.
 function buildSiteNavHtml(lang, blogCurrent) {
   const items = lang === 'ko'
-    ? [['/ko/blog', '블로그'], ['/ko/guide/how-to-download-suno-playlist', '가이드'], ['/ko/faq', 'FAQ'], ['/about', '소개']]
-    : [['/blog', 'Blog'], ['/guide/how-to-download-suno-playlist', 'Guides'], ['/faq', 'FAQ'], ['/about', 'About']];
+    ? [['/ko/tools', '도구'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개']]
+    : [['/tools', 'Tools'], ['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About']];
+  const BLOG_INDEX = 2;
   const links = items
-    .map(([href, label], i) => `<a href="${href}"${i === 0 ? ` aria-current="${blogCurrent}"` : ''}>${label}</a>`)
+    .map(([href, label], i) => `<a href="${href}"${i === BLOG_INDEX ? ` aria-current="${blogCurrent}"` : ''}>${label}</a>`)
     .join('');
   return `<nav class="site-nav" aria-label="${lang === 'ko' ? '사이트' : 'Site'}">${links}</nav>`;
 }

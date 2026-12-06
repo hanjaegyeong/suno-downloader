@@ -240,4 +240,78 @@ export const pages = [
     subtitle: 'Workflow  ·  Copyright  ·  Monetization',
     badge: 'KO  ·  BLOG',
   },
+
+  // Audio Toolkit — same image for all languages
+  {
+    slug: 'tools',
+    title: 'SunoDown Audio Toolkit',
+    subtitle: 'Analyze  ·  Compare  ·  100% In-Browser',
+    badge: 'TOOLS',
+  },
+  {
+    slug: 'tools-audio-analyzer',
+    title: 'Audio Analyzer',
+    subtitle: 'Format  ·  Bitrate  ·  Spectrum  ·  Metadata',
+    badge: 'TOOLS',
+  },
+  {
+    slug: 'tools-audio-compare',
+    title: 'Audio Compare',
+    subtitle: 'MP3 vs WAV  ·  Waveform  ·  Spectrum',
+    badge: 'TOOLS',
+  },
+  {
+    slug: 'tools-metadata-editor',
+    title: 'Metadata Editor',
+    subtitle: 'ID3 & WAV Tags  ·  Cover Art  ·  Batch Rename',
+    badge: 'TOOLS',
+  },
+  {
+    slug: 'tools-playlist-exporter',
+    title: 'Playlist Exporter',
+    subtitle: 'Suno Playlist to CSV  ·  TSV  ·  JSON',
+    badge: 'TOOLS',
+  },
+  {
+    slug: 'guide',
+    title: 'SunoDown Guides',
+    subtitle: 'Downloading  ·  Formats  ·  Metadata  ·  Troubleshooting',
+    badge: 'GUIDES',
+  },
+  {
+    slug: 'guide-audio-metadata-guide',
+    title: 'Suno Audio Metadata Guide',
+    subtitle: 'Tags  ·  Cover Art  ·  File Naming',
+    badge: 'EN  ·  GUIDE',
+  },
+  {
+    slug: 'ko-guide-audio-metadata-guide',
+    title: 'Suno Audio Metadata Guide',
+    subtitle: 'Tags  ·  Cover Art  ·  File Naming',
+    badge: 'KO  ·  GUIDE',
+  },
+  {
+    slug: 'ja-guide-audio-metadata-guide',
+    title: 'Suno Audio Metadata Guide',
+    subtitle: 'Tags  ·  Cover Art  ·  File Naming',
+    badge: 'JA  ·  GUIDE',
+  },
+  {
+    slug: 'guide-audio-file-troubleshooting',
+    title: 'Suno Download Troubleshooting',
+    subtitle: 'Playlist  ·  ZIP  ·  WAV  ·  Audio Files',
+    badge: 'EN  ·  GUIDE',
+  },
+  {
+    slug: 'ko-guide-audio-file-troubleshooting',
+    title: 'Suno Download Troubleshooting',
+    subtitle: 'Playlist  ·  ZIP  ·  WAV  ·  Audio Files',
+    badge: 'KO  ·  GUIDE',
+  },
+  {
+    slug: 'ja-guide-audio-file-troubleshooting',
+    title: 'Suno Download Troubleshooting',
+    subtitle: 'Playlist  ·  ZIP  ·  WAV  ·  Audio Files',
+    badge: 'JA  ·  GUIDE',
+  },
 ];

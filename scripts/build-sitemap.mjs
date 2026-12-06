@@ -29,9 +29,11 @@ const OUT_FILE = join(ROOT, 'public', 'sitemap.xml');
 // Dates are explicit on purpose: Docker builds have no .git, so they can't be
 // derived at build time. A guide without an entry here fails the build.
 const GUIDE_LASTMOD = {
-  'how-to-download-suno-playlist': '2026-10-08',
-  'suno-mp3-vs-wav':               '2026-05-25',
-  'suno-pro-cookie-setup':         '2026-05-26',
+  'how-to-download-suno-playlist': '2026-12-07',
+  'suno-mp3-vs-wav':               '2026-12-07',
+  'suno-pro-cookie-setup':         '2026-12-07',
+  'audio-metadata-guide':          '2026-12-07',
+  'audio-file-troubleshooting':    '2026-12-07',
 };
 
 // Explicit ordering: slugs listed here come first (in this order).
@@ -40,6 +42,8 @@ const GUIDE_ORDER = [
   'how-to-download-suno-playlist',
   'suno-mp3-vs-wav',
   'suno-pro-cookie-setup',
+  'audio-metadata-guide',
+  'audio-file-troubleshooting',
 ];
 
 const GUIDE_DIR = join(ROOT, 'public', 'guide');
@@ -86,6 +90,35 @@ async function discoverGuideEntries() {
 }
 
 // ---------------------------------------------------------------------------
+// Audio Toolkit pages (hub + 2 tools, each in en/ko/ja)
+// ---------------------------------------------------------------------------
+
+const TOOLS_LASTMOD = '2026-12-07';
+const TOOL_PATHS = ['', '/audio-analyzer', '/audio-compare', '/metadata-editor', '/playlist-exporter'];
+
+function toolEntries() {
+  const result = [];
+  for (const sub of TOOL_PATHS) {
+    const alts = [
+      { hreflang: 'en', href: `${BASE}/tools${sub}` },
+      { hreflang: 'ko', href: `${BASE}/ko/tools${sub}` },
+      { hreflang: 'ja', href: `${BASE}/ja/tools${sub}` },
+      { hreflang: 'x-default', href: `${BASE}/tools${sub}` },
+    ];
+    for (const prefix of ['', '/ko', '/ja']) {
+      result.push({
+        loc: `${BASE}${prefix}/tools${sub}`,
+        lastmod: TOOLS_LASTMOD,
+        changefreq: 'monthly',
+        priority: sub === '' ? '0.8' : '0.9',
+        alternates: alts,
+      });
+    }
+  }
+  return result;
+}
+
+// ---------------------------------------------------------------------------
 // Static page entries — home, faq, about, privacy, terms (no guides here)
 // ---------------------------------------------------------------------------
 
@@ -94,7 +127,7 @@ const STATIC_ENTRIES = [
   // alternates: there are no separate /ko/ or /ja/ home URLs to point at.
   {
     loc: `${BASE}/`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'weekly',
     priority: '1.0',
     alternates: [],
@@ -103,7 +136,7 @@ const STATIC_ENTRIES = [
   // FAQ (3 separate URL entries)
   {
     loc: `${BASE}/faq`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'monthly',
     priority: '0.8',
     alternates: [
@@ -115,7 +148,7 @@ const STATIC_ENTRIES = [
   },
   {
     loc: `${BASE}/ko/faq`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'monthly',
     priority: '0.8',
     alternates: [
@@ -127,7 +160,7 @@ const STATIC_ENTRIES = [
   },
   {
     loc: `${BASE}/ja/faq`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'monthly',
     priority: '0.8',
     alternates: [
@@ -141,7 +174,7 @@ const STATIC_ENTRIES = [
   // Contact (3 separate per-language URLs — same pattern as FAQ)
   {
     loc: `${BASE}/contact`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'yearly',
     priority: '0.5',
     alternates: [
@@ -153,7 +186,7 @@ const STATIC_ENTRIES = [
   },
   {
     loc: `${BASE}/ko/contact`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'yearly',
     priority: '0.5',
     alternates: [
@@ -165,7 +198,7 @@ const STATIC_ENTRIES = [
   },
   {
     loc: `${BASE}/ja/contact`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'yearly',
     priority: '0.5',
     alternates: [
@@ -176,10 +209,48 @@ const STATIC_ENTRIES = [
     ],
   },
 
+  // Guides hub / knowledge base (3 per-language URLs)
+  {
+    loc: `${BASE}/guide`,
+    lastmod: '2026-12-07',
+    changefreq: 'weekly',
+    priority: '0.8',
+    alternates: [
+      { hreflang: 'en', href: `${BASE}/guide` },
+      { hreflang: 'ko', href: `${BASE}/ko/guide` },
+      { hreflang: 'ja', href: `${BASE}/ja/guide` },
+      { hreflang: 'x-default', href: `${BASE}/guide` },
+    ],
+  },
+  {
+    loc: `${BASE}/ko/guide`,
+    lastmod: '2026-12-07',
+    changefreq: 'weekly',
+    priority: '0.8',
+    alternates: [
+      { hreflang: 'en', href: `${BASE}/guide` },
+      { hreflang: 'ko', href: `${BASE}/ko/guide` },
+      { hreflang: 'ja', href: `${BASE}/ja/guide` },
+      { hreflang: 'x-default', href: `${BASE}/guide` },
+    ],
+  },
+  {
+    loc: `${BASE}/ja/guide`,
+    lastmod: '2026-12-07',
+    changefreq: 'weekly',
+    priority: '0.8',
+    alternates: [
+      { hreflang: 'en', href: `${BASE}/guide` },
+      { hreflang: 'ko', href: `${BASE}/ko/guide` },
+      { hreflang: 'ja', href: `${BASE}/ja/guide` },
+      { hreflang: 'x-default', href: `${BASE}/guide` },
+    ],
+  },
+
   // About — single URL serving all 3 languages via client-side toggle. No hreflang.
   {
     loc: `${BASE}/about`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'monthly',
     priority: '0.5',
     alternates: [],
@@ -188,7 +259,7 @@ const STATIC_ENTRIES = [
   // Privacy — single URL serving all 3 languages via client-side toggle. No hreflang.
   {
     loc: `${BASE}/privacy`,
-    lastmod: '2026-10-25',
+    lastmod: '2026-12-07',
     changefreq: 'yearly',
     priority: '0.3',
     alternates: [],
@@ -197,7 +268,7 @@ const STATIC_ENTRIES = [
   // Terms — single URL serving all 3 languages via client-side toggle. No hreflang.
   {
     loc: `${BASE}/terms`,
-    lastmod: '2026-10-08',
+    lastmod: '2026-12-07',
     changefreq: 'yearly',
     priority: '0.3',
     alternates: [],
@@ -349,12 +420,14 @@ function renderSitemap(entries) {
 async function main() {
   const guideEntries = await discoverGuideEntries();
   const blogEntries = await discoverBlogEntries();
-  const allEntries = [...STATIC_ENTRIES.slice(0, 1), ...guideEntries, ...STATIC_ENTRIES.slice(1), ...blogEntries];
+  const tools = toolEntries();
+  const allEntries = [...STATIC_ENTRIES.slice(0, 1), ...tools, ...guideEntries, ...STATIC_ENTRIES.slice(1), ...blogEntries];
   const xml = renderSitemap(allEntries);
 
   await writeFile(OUT_FILE, xml, 'utf8');
 
   console.log(`static entries: ${STATIC_ENTRIES.length}`);
+  console.log(`tool entries:   ${tools.length}`);
   console.log(`guide entries:  ${guideEntries.length}`);
   console.log(`blog entries:   ${blogEntries.length}`);
   console.log(`total entries:  ${allEntries.length}`);
