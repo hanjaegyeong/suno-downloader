@@ -27,13 +27,12 @@ const COPY = {
         ),
       },
       {
-        h: '2. Suno Pro 구독자의 무손실 WAV 권리',
+        h: '2. Suno Pro 구독자의 무손실 WAV',
         body: (
           <>
-            월 정액으로 Suno Pro 또는 Premier에 가입한 구독자는 자신이 생성한 곡의
-            <b> 무손실 WAV 파일을 받을 권리</b>를 명시적으로 가지고 있습니다. 이는 부가 혜택이 아니라
-            구독료에 포함된 핵심 가치 중 하나이며, 공식 인터페이스에서도 곡별로 WAV
-            다운로드를 지원합니다.
+            Suno Pro 또는 Premier 구독자는 자신이 생성한 곡의
+            <b> 무손실 WAV 파일</b>을 받을 수 있으며, 공식 인터페이스에서도 곡별로 WAV
+            다운로드를 지원합니다. 구체적인 조건은 Suno의 현재 요금제와 약관에 따릅니다.
             <br /><br />
             WAV는 MP3와 달리 압축으로 인한 손실이 없어 <b>DAW에서의 후처리</b>(Logic Pro,
             FL Studio, Ableton, Studio One 등에서의 마스터링·믹싱), <b>유튜브·SoundCloud 업로드</b>,
@@ -43,8 +42,8 @@ const COPY = {
             <br /><br />
             다만 Suno 공식 사이트는 곡 단위로 WAV 다운로드를 제공할 뿐 플레이리스트 일괄 처리는
             지원하지 않아, 수십 곡짜리 라이브러리를 옮기려면 일일이 클릭해야 합니다.
-            SunoDown은 본인이 이미 구독료를 지불하고 권리를 가진 콘텐츠에 더 효율적으로 접근할 수
-            있게 해 주는 보조 도구로, 본인 라이브러리 일괄 백업을 돕는 데 초점이 맞춰져 있습니다.
+            SunoDown은 본인 Pro/Premier 세션으로 Suno에 WAV 변환을 요청하는 방식으로 이를
+            일괄 처리해 주는 보조 도구입니다. 어떤 트랙을 변환해 줄지는 Suno가 정합니다.
           </>
         ),
       },
@@ -62,10 +61,11 @@ const COPY = {
             레퍼런스 라이브러리로 기능합니다. 이런 활용을 위해서는 검색·정리·태깅이 가능한 형태로
             손 안에 있어야 합니다.
             <br /><br />
-            물론 이 모든 활용은 <b>본인이 생성한 곡</b>에 한해 정당합니다. 타인이 공개한
-            플레이리스트의 곡은 해당 제작자의 저작권에 속하며, 상업적 사용이나 재배포는 별도의
-            동의가 필요합니다. SunoDown은 도구를 제공할 뿐, 어떤 곡을 어떻게 사용할지에 대한
-            책임은 사용자에게 있습니다. 본인 창작물의 백업과 개인적 청취 — 이 두 가지가
+            물론 이 모든 활용은 <b>본인이 만들었거나 사용 허락을 받은 곡</b>에 한해 정당합니다.
+            SunoDown은 기술적으로 공개 플레이리스트라면 누구의 것이든 불러올 수 있지만, 타인이 공개한
+            플레이리스트의 곡은 해당 제작자의 권리에 속하며 상업적 사용이나 재배포는 별도의
+            동의가 필요합니다. 소유자는 확인할 수 없으므로 어떤 곡을 어떻게 사용할지에 대한
+            책임은 사용자에게 있고 Suno의 이용약관이 적용됩니다. 본인 창작물의 백업과 개인적 청취 — 이 두 가지가
             도구의 기본 사용 시나리오입니다.
           </>
         ),
@@ -74,10 +74,11 @@ const COPY = {
         h: '저작권 및 이용 책임 안내',
         body: (
           <>
-            SunoDown은 사용자가 <b>본인의 Suno 계정으로 생성했거나 적법한 다운로드 권한을 가진
-            음악</b>을 MP3·WAV로 백업·보관하도록 돕는 보조 도구입니다. 본 서비스는 음원을
-            자체적으로 호스팅하지 않으며, 사용자의 요청을 Suno로 전달하는 기술적 프록시 역할만
-            합니다. 타인의 저작물을 무단으로 다운로드·재배포하거나 상업적으로 이용하는 행위는
+            SunoDown은 <b>공개된</b> Suno 플레이리스트의 음악을 MP3·WAV로 백업·보관하도록 돕는
+            보조 도구이며, <b>본인이 만들었거나 사용 허락을 받은 곡</b>에 쓰는 것을 전제로 합니다.
+            비공개 플레이리스트는 지원하지 않습니다. 본 서비스는 음원을 저장하지 않고 사용자의
+            요청을 Suno로 중계할 뿐이며, 소유자를 기술적으로 확인할 수는 없습니다.
+            타인의 저작물을 무단으로 다운로드·재배포하거나 상업적으로 이용하는 행위는
             금지되며, 그로 인한 법적 책임은 전적으로 사용자 본인에게 있습니다.
             다운로드한 음악의 저작권은 각 제작자에게 귀속되므로, 반드시 본인이 권리를 가진
             콘텐츠에 한해 개인 용도로만 사용해 주세요. 권리 침해가 의심되는 콘텐츠에 대한
@@ -126,13 +127,13 @@ const COPY = {
         ),
       },
       {
-        h: '2. The lossless-WAV right that comes with Suno Pro',
+        h: '2. Lossless WAV with Suno Pro',
         body: (
           <>
-            Suno Pro and Premier subscribers explicitly have the right to download
-            <b> lossless WAV files</b> of their own generated tracks. This is not a bonus — it's
-            part of what the subscription pays for, and the official UI exposes WAV downloads
-            on a per-track basis.
+            Suno Pro and Premier subscribers can download
+            <b> lossless WAV files</b> of their own generated tracks, and the official UI exposes
+            WAV downloads on a per-track basis. The exact terms depend on Suno's current plans and
+            Terms of Service.
             <br /><br />
             Unlike MP3, WAV preserves the full signal, which matters when you take a track into
             a <b>DAW for post-production</b> (mastering or remixing in Logic Pro, FL Studio,
@@ -143,9 +144,8 @@ const COPY = {
             <br /><br />
             The catch: Suno's official site provides WAV downloads one track at a time,
             with no built-in playlist export. Moving a library of dozens of songs means dozens
-            of clicks. SunoDown exists to make it easier to access content you have already
-            paid for and have rights to — its core scope is helping subscribers bulk-back-up
-            their own library.
+            of clicks. SunoDown helps by using your own Pro/Premier session to ask Suno for the WAV
+            conversions in bulk. Suno decides which tracks it will convert.
           </>
         ),
       },
@@ -164,10 +164,11 @@ const COPY = {
             making new music. To use them like that, the files have to be searchable,
             organisable, and tagged — which means they have to be on your machine.
             <br /><br />
-            All of these scenarios apply specifically to <b>tracks you generated yourself</b>.
-            Songs from other people's public playlists belong to their creators; commercial use
-            or redistribution requires their permission. SunoDown only provides the tooling —
-            how it gets used is the user's responsibility. Backing up your own creations and
+            All of these scenarios apply to <b>tracks you made or have permission to use</b>.
+            SunoDown can technically load any public playlist, but songs from other people's
+            playlists belong to their creators; commercial use or redistribution requires their
+            permission. SunoDown cannot verify ownership, so how it gets used is the user's
+            responsibility, and Suno's Terms apply. Backing up your own creations and
             personal listening are the intended use cases.
           </>
         ),
@@ -176,12 +177,12 @@ const COPY = {
         h: 'Copyright & Responsible Use',
         body: (
           <>
-            SunoDown is a helper tool for backing up music <b>you generated with your own Suno
-            account or otherwise have a lawful right to download</b>, as MP3 or WAV. The service
-            hosts no audio itself — it acts only as a technical proxy that relays your request
-            to Suno. Downloading, redistributing, or commercially exploiting other people's
-            works without permission is prohibited, and any legal responsibility for doing so
-            rests entirely with the user. Copyright in downloaded music belongs to its
+            SunoDown is a helper tool for backing up music from <b>public</b> Suno playlists as
+            MP3 or WAV, intended for <b>songs you made or have permission to use</b>. Private
+            playlists are not supported. The service stores no audio itself — it only relays your
+            requests to Suno, and it cannot technically verify who owns a track. Downloading,
+            redistributing, or commercially exploiting other people's works without permission is
+            prohibited, and any legal responsibility for doing so rests entirely with the user. Copyright in downloaded music belongs to its
             creators, so please use the tool only for content you hold rights to, and only for
             personal purposes. To report suspected copyright infringement, please reach us via
             the <a href="/contact">contact page</a> and we will act promptly.
@@ -227,13 +228,13 @@ const COPY = {
         ),
       },
       {
-        h: '2. Suno Pro加入者の無損失WAVを受け取る権利',
+        h: '2. Suno Pro加入者の無損失WAV',
         body: (
           <>
-            月額プランでSuno ProまたはPremierに加入しているユーザーは、自分が生成した曲の
-            <b>無損失WAVファイルを受け取る権利</b>を明示的に持っています。
-            これは付加サービスではなく、サブスクリプション料金に含まれた中核的な価値であり、
+            Suno ProまたはPremierに加入しているユーザーは、自分が生成した曲の
+            <b>無損失WAVファイル</b>を受け取ることができ、
             公式インターフェースも曲ごとのWAVダウンロードを提供しています。
+            具体的な条件はSunoの現在のプランと利用規約によります。
             <br /><br />
             WAVはMP3と違って圧縮による損失がないため、<b>DAWでの後処理</b>
             （Logic Pro、FL Studio、Ableton、Studio Oneなどでのマスタリング・ミキシング）、
@@ -243,9 +244,9 @@ const COPY = {
             <br /><br />
             ただし、Suno公式サイトのWAVダウンロードは曲単位でしか提供されず、
             プレイリスト一括処理はサポートされていません。数十曲のライブラリを移すには
-            その分クリック作業が必要です。SunoDownは既に料金を支払って権利を持っているコンテンツに
-            より効率的にアクセスできるようにする補助ツールで、本人のライブラリ一括バックアップに
-            焦点を置いています。
+            その分クリック作業が必要です。SunoDownは、ご自身のPro/PremierセッションでSunoにWAV変換を
+            依頼することで、これをまとめて処理する補助ツールです。どのトラックを変換するかは
+            Sunoが決めます。
           </>
         ),
       },
@@ -264,10 +265,11 @@ const COPY = {
             あるいは新しい曲を作る際の参考用ライブラリとして機能します。こうした活用には
             検索・整理・タグ付けが可能な形で手元に置いておく必要があります。
             <br /><br />
-            もちろん、これら全ての活用は<b>自分が生成した曲</b>に限って正当です。
-            他人の公開プレイリストの曲は各制作者の著作権に属し、商用利用や再配布には別途の
-            許諾が必要です。SunoDownはツールを提供するだけで、どの曲をどう使うかの責任は
-            利用者にあります。自分の創作物のバックアップと個人鑑賞 — この2つが
+            もちろん、これら全ての活用は<b>自分が作った曲、または利用許諾を得た曲</b>に限って正当です。
+            SunoDownは技術的には公開プレイリストであれば誰のものでも読み込めますが、他人の
+            プレイリストの曲は各制作者の権利に属し、商用利用や再配布には別途の許諾が必要です。
+            所有者は確認できないため、どの曲をどう使うかの責任は利用者にあり、Sunoの利用規約が
+            適用されます。自分の創作物のバックアップと個人鑑賞 — この2つが
             ツールの想定使用シナリオです。
           </>
         ),
@@ -276,10 +278,11 @@ const COPY = {
         h: '著作権と利用責任について',
         body: (
           <>
-            SunoDownは、<b>ご自身のSunoアカウントで生成した、または適法なダウンロード権利を
-            持つ音楽</b>をMP3・WAVでバックアップ・保管するための補助ツールです。本サービスは
-            音源を自らホスティングせず、ユーザーのリクエストをSunoへ中継する技術的プロキシの
-            役割のみを担います。他者の著作物を無断でダウンロード・再配布・商用利用する行為は
+            SunoDownは、<b>公開されている</b>Sunoプレイリストの音楽をMP3・WAVでバックアップ・
+            保管するための補助ツールで、<b>ご自身が作った曲、または利用許諾を得た曲</b>への利用を
+            前提としています。非公開プレイリストには対応していません。本サービスは
+            音源を保存せず、ユーザーのリクエストをSunoへ中継するのみで、所有者を技術的に確認する
+            ことはできません。他者の著作物を無断でダウンロード・再配布・商用利用する行為は
             禁止されており、それに伴う法的責任はすべて利用者本人にあります。ダウンロードした
             音楽の著作権は各制作者に帰属しますので、必ずご自身が権利を持つコンテンツに限り、
             個人用途でのみご利用ください。権利侵害が疑われるコンテンツの報告・お問い合わせは

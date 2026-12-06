@@ -3,11 +3,21 @@ import Downloader from './components/Downloader';
 import SongList from './components/SongList';
 import HomeGuide from './components/HomeGuide';
 import BackupInfo from './components/BackupInfo';
+import ToolkitPromo from './components/ToolkitPromo';
 import { t, getLang, setLang, LANGS } from './i18n';
+
+// Send the previous session id so the server replaces it instead of leaving it in memory.
+function authHeaders() {
+  const prev = localStorage.getItem('suno_session_id');
+  return prev
+    ? { 'Content-Type': 'application/json', 'x-session-id': prev }
+    : { 'Content-Type': 'application/json' };
+}
 
 export default function App() {
   const [songs, setSongs] = useState([]);
   const [status, setStatus] = useState({ msg: '', type: '' });
+  const [playlistId, setPlaylistId] = useState('');
   const [fmt, setFmt] = useState('mp3');
   const [showCookie, setShowCookie] = useState(false);
   const [cookieInput, setCookieInput] = useState(() => localStorage.getItem('suno_clerk_cookie') || '');
@@ -21,7 +31,7 @@ export default function App() {
     if (saved) {
       fetch('/api/auth/cookie', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ cookie: saved }),
       })
         .then((r) => r.json())
@@ -48,7 +58,7 @@ export default function App() {
     try {
       const resp = await fetch('/api/auth/cookie', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ cookie: val }),
       });
       const data = await resp.json();
@@ -106,8 +116,9 @@ export default function App() {
               <span className="pill">FREE</span>
             </a>
             <nav className="site-nav" aria-label={t('navLabel')}>
-              <a href={t('navBlogUrl')}>{t('navBlog')}</a>
+              <a href={t('navToolsUrl')}>{t('navTools')}</a>
               <a href={t('navGuideUrl')}>{t('navGuide')}</a>
+              <a href={t('navBlogUrl')}>{t('navBlog')}</a>
               <a href={t('navFaqUrl')}>{t('navFaq')}</a>
               <a href="/about">{t('navAbout')}</a>
             </nav>
@@ -206,6 +217,7 @@ export default function App() {
 
           <Downloader
             onSongs={setSongs}
+            onPlaylistId={setPlaylistId}
             onStatus={setStatus}
             fmt={fmt}
             onFmt={handleFmtChange}
@@ -214,7 +226,7 @@ export default function App() {
           />
 
           {status.msg && (
-            <div id="status" className={status.type}>
+            <div id="status" className={status.type} role={status.type === 'error' ? 'alert' : 'status'}>
               {status.type === 'loading' && <span className="spin" />}
               {status.msg}
             </div>
@@ -233,9 +245,12 @@ export default function App() {
               fmt={fmt}
               onStatus={setStatus}
               lang={lang}
+              playlistId={playlistId}
               onCookieExpired={handleCookieExpired}
             />
           )}
+
+          <ToolkitPromo lang={lang} />
 
           <HomeGuide lang={lang} />
 
@@ -246,6 +261,8 @@ export default function App() {
       <footer>
         <div className="wrap">
           <p className="footer-links">
+            <a href={t('footerToolsUrl')}>{t('footerTools')}</a>
+            <span aria-hidden="true"> · </span>
             <a href={t('footerFaqUrl')}>{t('footerFaq')}</a>
             <span aria-hidden="true"> · </span>
             <a href={t('footerBlogUrl')}>{t('footerBlog')}</a>

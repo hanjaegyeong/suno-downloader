@@ -1,11 +1,11 @@
 const COPY = {
   ko: {
     howTitle: 'Suno 플레이리스트 다운로드 방법',
-    howIntro: '네 단계면 충분합니다. 본인이 만들었거나 적법한 다운로드 권한을 가진 곡에 한해 사용해 주세요.',
+    howIntro: '네 단계면 충분합니다. 공개 플레이리스트만 지원하며, 본인이 만들었거나 사용 허락을 받은 곡에 한해 사용해 주세요.',
     steps: [
       {
         h: '플레이리스트 URL 복사',
-        body: 'Suno 웹사이트에서 다운로드할 플레이리스트를 열고 주소창의 URL을 복사합니다. (예: suno.com/playlist/fe85c062-…)',
+        body: 'Suno 웹사이트에서 다운로드할 공개 플레이리스트를 열고 주소창의 URL을 복사합니다. (예: suno.com/playlist/fe85c062-…) 비공개 플레이리스트는 지원하지 않습니다.',
       },
       {
         h: 'URL 붙여넣기',
@@ -27,15 +27,15 @@ const COPY = {
     features: [
       {
         h: 'MP3 무료 다운로드',
-        body: '직접 만든 Suno AI 곡을 계정 없이 MP3 형식으로 무료 다운로드할 수 있습니다.',
+        body: '공개 Suno 플레이리스트의 곡을 계정 없이 MP3 형식으로 무료 다운로드할 수 있습니다.',
       },
       {
         h: 'WAV 고음질 다운로드',
-        body: '본인의 Suno Pro 또는 Premier 계정을 연동하면 무손실 WAV 형식으로 다운로드할 수 있습니다.',
+        body: '본인의 Suno Pro 또는 Premier 계정을 연동하면 무손실 WAV 형식으로 다운로드할 수 있습니다. 변환 가능한 트랙은 Suno가 정합니다.',
       },
       {
         h: 'ZIP으로 백업',
-        body: '본인 라이브러리의 곡을 ZIP 파일 하나로 묶어 편리하게 백업할 수 있습니다.',
+        body: '플레이리스트의 곡을 브라우저에서 ZIP 파일 하나로 묶어 편리하게 보관할 수 있습니다.',
       },
       {
         h: '회원가입 불필요',
@@ -43,7 +43,7 @@ const COPY = {
       },
       {
         h: '다국어 지원',
-        body: '한국어, English, 日本語 3개 국어를 지원하며, 브라우저 언어에 따라 자동으로 선택됩니다.',
+        body: '한국어, English, 日本語 3개 국어를 지원하며, 브라우저 언어에 따라 자동으로 선택됩니다. 오디오 툴킷과 CSV 내보내기도 브라우저 안에서 동작합니다.',
       },
     ],
 
@@ -62,12 +62,13 @@ const COPY = {
         a: <>MP3와 WAV 두 가지 형식을 지원합니다. MP3는 계정 없이 무료로 다운로드할 수 있고, WAV는 본인의 Suno Pro·Premier 계정 연동 후 사용할 수 있습니다. 여러 곡을 ZIP 파일 하나로 묶어 받는 기능도 제공합니다.</>,
       },
       {
-        q: '다른 사람의 곡도 다운로드할 수 있나요?',
+        q: '다른 사람의 공개 플레이리스트도 받을 수 있나요?',
         a: (
           <>
-            SunoDown은 본인의 Suno 계정으로 생성했거나 적법한 다운로드 권한을 가진 음악을 백업하기 위한
-            보조 도구입니다. 타인의 저작물을 무단으로 다운로드·재배포하거나 상업적으로 이용하는 행위는
-            금지되며, 그 책임은 사용자 본인에게 있습니다. 권리 침해가 의심되는 콘텐츠는{' '}
+            기술적으로는 공개된 플레이리스트라면 누구의 것이든 불러올 수 있습니다. 다만 SunoDown은 본인이 만들었거나
+            사용 허락을 받은 음악을 보관하기 위한 도구이며, 소유자를 기술적으로 확인할 수 없으므로 책임은 사용자 본인에게
+            있고 Suno의 이용약관이 적용됩니다. 타인의 저작물을 무단으로 재배포하거나 상업적으로 이용하는 행위는
+            금지됩니다. 비공개 플레이리스트는 지원하지 않습니다. 권리 침해가 의심되는 콘텐츠는{' '}
             <a href="/ko/contact">문의 페이지</a>로 신고해 주세요.
           </>
         ),
@@ -77,7 +78,7 @@ const COPY = {
         a: (
           <>
             WAV 다운로드에는 본인의 Suno Pro 또는 Premier 계정이 필요합니다. 상단의 "WAV용 Pro 연결"
-            버튼을 클릭하고, suno.com에서 <code>__client</code> 쿠키 값을 복사하여 붙여넣으면 됩니다.
+            버튼을 클릭하고, suno.com에서 <code>__client</code> 쿠키 값을 복사하여 붙여넣으면 됩니다. 어떤 트랙을 변환할지는 Suno가 정합니다.
             자세한 절차는 <a href="/ko/guide/suno-pro-cookie-setup">Pro 쿠키 설정 가이드</a>를 참고하세요.
           </>
         ),
@@ -86,9 +87,10 @@ const COPY = {
         q: '안전한가요? 개인정보는 어떻게 처리되나요?',
         a: (
           <>
-            SunoDown은 쿠키를 서버 메모리에만 임시 저장하며, 데이터베이스에 기록하지 않습니다.
-            서버 세션이 종료되면 모든 데이터가 자동으로 삭제됩니다. SunoDown은 회원 정보를 받지 않으며,
-            광고 제공을 위해 Google AdSense가 쿠키를 사용할 수 있습니다. 자세한 내용은{' '}
+            WAV를 쓸 때만 쿠키를 입력하며, 쿠키는 브라우저에 저장되고 서버에서는 메모리에만 보관됩니다(데이터베이스에 기록하지
+            않음). 오디오 파일은 서버에 저장되지 않고, 오디오 툴킷의 파일은 업로드되지 않습니다. 다만 호스팅 서버 로그에는
+            요청된 Suno 주소가 남을 수 있습니다. SunoDown은 회원 정보를 받지 않으며, 광고 제공을 위해 Google AdSense가
+            쿠키를 사용할 수 있습니다. 자세한 내용은{' '}
             <a href="/privacy">개인정보 처리 방침</a>을 참고하세요.
           </>
         ),
@@ -100,11 +102,11 @@ const COPY = {
 
   en: {
     howTitle: 'How to Download a Suno Playlist',
-    howIntro: 'It takes four steps. Please use SunoDown only for tracks you created with your own Suno account or are otherwise permitted to download.',
+    howIntro: 'It takes four steps. Only public playlists are supported; please use SunoDown for tracks you made or have permission to use.',
     steps: [
       {
         h: 'Copy the playlist URL',
-        body: "On suno.com, open the playlist you want to download and copy the URL from your browser's address bar (e.g. suno.com/playlist/fe85c062-…).",
+        body: "On suno.com, open the public playlist you want to download and copy the URL from your browser's address bar (e.g. suno.com/playlist/fe85c062-…). Private playlists are not supported.",
       },
       {
         h: 'Paste the URL',
@@ -126,15 +128,15 @@ const COPY = {
     features: [
       {
         h: 'Free MP3 downloads',
-        body: 'Download tracks you made with Suno AI as MP3 for free, with no account needed.',
+        body: 'Download tracks from a public Suno playlist as MP3 for free, with no account needed.',
       },
       {
         h: 'Lossless WAV quality',
-        body: 'Link your own Suno Pro or Premier account to download tracks as lossless WAV files.',
+        body: 'Link your own Suno Pro or Premier account to download tracks as lossless WAV files. Suno decides which tracks it will convert.',
       },
       {
         h: 'ZIP backup',
-        body: 'Bundle tracks from your own library into a single ZIP file for a convenient backup.',
+        body: 'Bundle the tracks of a playlist into a single ZIP file, built in your browser.',
       },
       {
         h: 'No sign-up required',
@@ -142,7 +144,7 @@ const COPY = {
       },
       {
         h: 'Multi-language',
-        body: 'Available in Korean, English, and Japanese, picked automatically from your browser language.',
+        body: 'Available in Korean, English, and Japanese, picked automatically from your browser language. The audio toolkit and CSV export also run in your browser.',
       },
     ],
 
@@ -161,13 +163,14 @@ const COPY = {
         a: <>Two formats: MP3 and WAV. MP3 is free, with no account needed; WAV is available after linking your own Suno Pro or Premier account. You can also save several tracks together in a single ZIP file.</>,
       },
       {
-        q: "Can I download other people's songs?",
+        q: "Can I download someone else's public playlist?",
         a: (
           <>
-            SunoDown is a helper tool for backing up music you generated with your own Suno account or
-            otherwise have a lawful right to download. Downloading, redistributing, or commercially
-            exploiting other people's work without permission is prohibited, and responsibility rests
-            with the user. To report suspected infringement, use the <a href="/contact">contact page</a>.
+            Technically, any public playlist can be loaded, whoever made it. But SunoDown is meant for
+            keeping music you made or have permission to use; it cannot verify ownership, so responsibility
+            rests with you and Suno's Terms apply. Redistributing or commercially exploiting other
+            people's work without permission is prohibited. Private playlists are not supported. To report
+            suspected infringement, use the <a href="/contact">contact page</a>.
           </>
         ),
       },
@@ -177,7 +180,7 @@ const COPY = {
           <>
             WAV downloads require your own Suno Pro or Premier account. Click the "Connect Pro for WAV"
             button at the top of the page, then copy the <code>__client</code> cookie value from suno.com
-            and paste it in. The <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a> walks
+            and paste it in. Suno decides which tracks it will convert. The <a href="/guide/suno-pro-cookie-setup">Pro cookie setup guide</a> walks
             through each step.
           </>
         ),
@@ -186,9 +189,10 @@ const COPY = {
         q: 'Is it safe? How is my data handled?',
         a: (
           <>
-            SunoDown keeps your cookie only in server memory and never writes it to a database. All data
-            is deleted automatically when the server session ends. SunoDown does not ask for account
-            details; Google AdSense may use cookies to serve ads — see the{' '}
+            You only enter a cookie for WAV; it is saved in your browser and held in server memory only
+            (never written to a database). Audio is not stored on the server, and files you open in the
+            audio toolkit are never uploaded. Server logs may record the Suno URLs requested. SunoDown does
+            not ask for account details; Google AdSense may use cookies to serve ads — see the{' '}
             <a href="/privacy">privacy policy</a>.
           </>
         ),
@@ -200,11 +204,11 @@ const COPY = {
 
   ja: {
     howTitle: 'Sunoプレイリストをダウンロードする方法',
-    howIntro: '使い方は4ステップです。ご自身で作成した曲、または適法にダウンロードする権利を持つ曲に限ってご利用ください。',
+    howIntro: '使い方は4ステップです。公開プレイリストのみ対応しています。ご自身が作った曲、または利用許諾を得た曲に限ってご利用ください。',
     steps: [
       {
         h: 'URLをコピー',
-        body: 'suno.comでダウンロードしたいプレイリストを開き、アドレスバーのURLをコピーします。（例: suno.com/playlist/fe85c062-…）',
+        body: 'suno.comでダウンロードしたい公開プレイリストを開き、アドレスバーのURLをコピーします。（例: suno.com/playlist/fe85c062-…）非公開プレイリストには対応していません。',
       },
       {
         h: 'URLを貼り付け',
@@ -226,15 +230,15 @@ const COPY = {
     features: [
       {
         h: 'MP3無料ダウンロード',
-        body: 'Suno AIで作った曲を、アカウント不要・無料でMP3ダウンロードできます。',
+        body: '公開Sunoプレイリストの曲を、アカウント不要・無料でMP3ダウンロードできます。',
       },
       {
         h: 'WAV高音質ダウンロード',
-        body: 'ご自身のSuno ProまたはPremierアカウントを連携すると、無損失のWAV形式でダウンロードできます。',
+        body: 'ご自身のSuno ProまたはPremierアカウントを連携すると、無損失のWAV形式でダウンロードできます。変換できるトラックはSunoが決めます。',
       },
       {
         h: 'ZIPでバックアップ',
-        body: 'ご自身のライブラリの曲をひとつのZIPファイルにまとめて、手軽にバックアップできます。',
+        body: 'プレイリストの曲をブラウザ内でひとつのZIPファイルにまとめて、手軽に保存できます。',
       },
       {
         h: '登録不要',
@@ -242,7 +246,7 @@ const COPY = {
       },
       {
         h: '多言語対応',
-        body: '日本語・韓国語・英語に対応し、ブラウザの言語設定に合わせて自動で切り替わります。',
+        body: '日本語・韓国語・英語に対応し、ブラウザの言語設定に合わせて自動で切り替わります。オーディオツールキットとCSVエクスポートもブラウザ内で動作します。',
       },
     ],
 
@@ -261,12 +265,13 @@ const COPY = {
         a: <>MP3とWAVの2形式に対応しています。MP3はアカウント不要・無料でダウンロードでき、WAVはご自身のSuno Pro・Premierアカウントを連携すると利用できます。複数の曲をひとつのZIPファイルにまとめて保存する機能もあります。</>,
       },
       {
-        q: '他の人の曲もダウンロードできますか？',
+        q: '他の人の公開プレイリストもダウンロードできますか？',
         a: (
           <>
-            SunoDownは、ご自身のSunoアカウントで生成した、または適法なダウンロード権利を持つ音楽を
-            バックアップするための補助ツールです。他者の著作物を無断でダウンロード・再配布・商用利用する行為は
-            禁止されており、その責任は利用者本人にあります。権利侵害が疑われるコンテンツは
+            技術的には、公開されているプレイリストであれば誰のものでも読み込めます。ただしSunoDownは、ご自身が作った曲や
+            利用許諾を得た曲を保存するためのツールであり、所有者を技術的に確認できないため、責任は利用者本人にあり、
+            Sunoの利用規約が適用されます。他者の著作物を無断で再配布・商用利用する行為は禁止されています。
+            非公開プレイリストには対応していません。権利侵害が疑われるコンテンツは
             <a href="/ja/contact">お問い合わせページ</a>からご報告ください。
           </>
         ),
@@ -276,7 +281,7 @@ const COPY = {
         a: (
           <>
             WAVダウンロードにはご自身のSuno ProまたはPremierアカウントが必要です。ページ上部の「WAV用 Pro 接続」
-            ボタンをクリックし、suno.comでコピーした<code>__client</code>クッキーの値を貼り付けてください。
+            ボタンをクリックし、suno.comでコピーした<code>__client</code>クッキーの値を貼り付けてください。どのトラックを変換するかはSunoが決めます。
             詳しい手順は<a href="/ja/guide/suno-pro-cookie-setup">Proクッキー設定ガイド</a>で確認できます。
           </>
         ),
@@ -285,9 +290,10 @@ const COPY = {
         q: '安全ですか？個人情報はどう扱われますか？',
         a: (
           <>
-            SunoDownはクッキーをサーバーメモリにのみ一時保存し、データベースには記録しません。
-            サーバーセッションが終了すると、すべてのデータは自動的に削除されます。SunoDownは会員情報を求めませんが、
-            広告配信のためにGoogle AdSenseがクッキーを使用する場合があります。詳しくは
+            クッキーを入力するのはWAVを使うときだけで、クッキーはブラウザに保存され、サーバーではメモリにのみ保持されます
+            （データベースには記録しません）。音声ファイルはサーバーに保存されず、オーディオツールキットのファイルも
+            アップロードされません。ただし、サーバーログにはリクエストされたSunoのURLが残ることがあります。SunoDownは
+            会員情報を求めませんが、広告配信のためにGoogle AdSenseがクッキーを使用する場合があります。詳しくは
             <a href="/privacy">プライバシーポリシー</a>をご覧ください。
           </>
         ),

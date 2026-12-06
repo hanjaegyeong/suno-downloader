@@ -710,3 +710,72 @@ footer a:hover { color: var(--acc1); text-decoration: underline; }
   .s-btns { width: 100%; justify-content: flex-end; }
   .token-panel { padding: 20px; }
 }
+
+/* ─── EXPORT BAR ─── */
+.export-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.btn-export {
+  background: transparent;
+  border: 1px solid var(--acc);
+  border-radius: 9px;
+  color: var(--acc2);
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  transition: background .2s;
+}
+.btn-export:hover { background: rgba(139,92,246,.12); }
+.export-opt { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); cursor: pointer; }
+.export-note { font-size: 12px; color: var(--muted); }
+
+/* ─── TOOLKIT PROMO ─── */
+.toolkit-promo { margin: 40px 0 8px; }
+.toolkit-promo h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+.toolkit-intro { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+.toolkit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.toolkit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s;
+}
+.toolkit-card:hover, .toolkit-card:focus-visible { border-color: var(--acc); }
+.toolkit-card b { font-size: 15px; color: var(--acc2); }
+.toolkit-card span { font-size: 13px; line-height: 1.6; color: var(--muted); }
+@media (max-width: 720px) {
+  .toolkit-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .export-bar { flex-direction: column; align-items: stretch; }
+  .btn-export { width: 100%; }
+}
+
+/* ─── INPUT GUIDE / FORMAT NOTE / TRACK STATE ─── */
+.input-guide, .fmt-note ul { margin: 10px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.fmt-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text); }
+.fmt-note b { color: var(--acc2); }
+.bulk-live { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text); }
+.bulk-live:not(:empty) { margin-bottom: 12px; }
+.s-state { margin-top: 3px; font-size: 11.5px; display: flex; align-items: center; gap: 5px; color: var(--muted); overflow-wrap: anywhere; }
+.s-state.done { color: #34d399; }
+.s-state.failed { color: #f87171; }
+@media (max-width: 540px) {
+  .bulk-live .btn-export { width: 100%; }
+}
