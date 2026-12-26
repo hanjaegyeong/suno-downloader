@@ -9,13 +9,17 @@
     "build:og": "node scripts/og/build-og.mjs",
     "build:dist": "node scripts/build-dist.mjs",
     "build": "npm run build:blog && npm run build:sitemap && npm run build:og && npm run build:dist",
-    "start": "NODE_ENV=production node server.js"
+    "start": "NODE_ENV=production node server.js",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && npm run deploy:only",
+    "deploy:only": "wrangler deploy && wrangler deploy -c wrangler.www.jsonc"
   },
   "dependencies": {
     "express": "^4.18.2"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "marked": "^18.0.4"
+    "marked": "^18.0.4",
+    "wrangler": "^4.177.0"
   }
 }

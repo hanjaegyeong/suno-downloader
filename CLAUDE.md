@@ -14,16 +14,19 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 ## 기술 스택
 
 - **프론트엔드**: 정적 HTML + 바닐라 JS (프레임워크·번들러 없음)
-- **백엔드**: Express 4 (Node.js 20) — 정적 파일 서빙, 301, 404만 담당
+- **서빙**: Cloudflare Workers 정적 파일 + 작은 Worker(410·404만). Express 4(`server.js`)는 로컬 개발과 Fly 예비 서버용
 - **빌드**: Node 스크립트 (블로그 Markdown → HTML, sitemap, OG 이미지, `public/` → `dist/` 복사)
-- **배포**: Fly.io (Docker, 도쿄 리전)
-- **CI/CD**: GitHub Actions → Fly.io 자동 배포 (master push)
+- **배포**: Cloudflare Workers (`wrangler.jsonc`, www 리다이렉트는 `wrangler.www.jsonc`). Fly.io(`suno-dl-kr`, 도쿄)는 예비 서버이자 fly.dev·kro.kr 옛 주소의 301 담당
+- **CI/CD**: `npm run deploy`로 수동 배포. GitHub 시크릿 `CLOUDFLARE_API_TOKEN`이 있으면 master push 때 Cloudflare 자동 배포 (Fly 예비 서버는 push마다 배포됨)
 - **도메인**: https://suno-down.com (Cloudflare Registrar, 만료일 2027-04-05)
 
 ## 프로젝트 구조
 
 ```
-├── server.js                  — Express (호스트 리다이렉트, 301, 클린 URL, 404, 캐시 헤더)
+├── wrangler.jsonc, wrangler.www.jsonc — Cloudflare 설정
+├── worker/                    — index.js(410·404), www.js(www → apex 301)
+├── redirects.cjs              — 301 목록 (server.js와 build-dist.mjs가 함께 사용)
+├── server.js                  — Express (로컬·Fly 예비용)
 ├── public/                    — 사이트 원본. 그대로 dist/로 복사됨
 │   ├── index.html, ko/, ja/   — 홈 3개 언어 (스타일 home.css)
 │   ├── site-header.css, site-footer.css — 전 페이지 공통 헤더·푸터
@@ -38,17 +41,20 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 ├── content/blog/              — 블로그 원고
 ├── scripts/                   — build-blog, build-sitemap, og/build-og, build-dist
 ├── docs/                      — 내부 문서
-├── Dockerfile, fly.toml, .github/workflows/fly-deploy.yml
+├── Dockerfile, fly.toml, .github/workflows/ (cloudflare-deploy.yml, fly-deploy.yml)
 ```
 
 ## 핵심 아키텍처 결정
 
 - **제거된 API**: `/api/*`는 410 JSON + noindex. robots.txt에서 막지 않음 (크롤러가 410을 볼 수 있어야 함)
 - **옛 쿠키 정리**: 홈 `<head>`의 인라인 스크립트가 localStorage의 `suno_clerk_cookie`·`suno_session_id`를 삭제. `sunodown-lang`은 유지 (영어 홈의 한국어·일본어 안내 링크가 사용)
-- **301**: server.js `REDIRECTS`에 모아 두고 콘텐츠 페이지보다 먼저 등록. 삭제한 페이지는 여기에 추가
+- **301**: `redirects.cjs`에 모아 둠. 빌드가 `dist/_redirects`로 변환. 삭제한 페이지는 여기에 추가
+- **Cloudflare DNS**: apex는 Custom Domain이 아니라 라우트(`suno-down.com/*`) + Proxied A/AAAA 레코드. 회색 구름(DNS only)으로 바꾸면 Fly로 되돌아감. HTTP → HTTPS는 대시보드의 Always Use HTTPS가 담당
+- **Worker 호출 최소화**: 정적 파일은 무료·무제한이지만 Worker 실행은 하루 10만 건 한도. `run_worker_first`를 넓히지 않음
 - **프로덕션 리다이렉트**: fly.dev, kro.kr, www → suno-down.com 301
 - **404 처리**: 미등록 경로와 `/404.html` 직접 요청은 404 + `X-Robots-Tag: noindex` (soft-404 금지)
-- **캐시**: 파일명에 해시가 없으므로 HTML·CSS·JS는 no-cache(ETag 재검증), 이미지 등은 7일
+- **robots.txt**: 원본 앞에 Cloudflare 관리형 규칙(AI 학습 봇·Baidu 차단)이 자동으로 붙음. 대시보드 설정이며 Googlebot·AdSense는 허용
+- **캐시**: 파일명에 해시가 없으므로 HTML·CSS·JS는 매번 ETag 재검증(Cloudflare 기본값), 이미지는 7일(`dist/_headers`)
 - **광고**: AdSense 자동 광고. 로더는 홈·블로그 글·가이드·도구·FAQ·about에만 (블로그 목록·개인정보·약관·문의·404 제외). 도구 영역에 수동 광고 슬롯 금지
 - **새 정적 페이지 추가 시**: `server.js` PER_LANGUAGE_PAGES, `scripts/build-sitemap.mjs`(가이드는 GUIDE_LASTMOD, 도구는 TOOL_PATHS, 그 외 STATIC_PAGES), `scripts/og/pages.mjs` 세 곳 모두 등록
 - **다국어**: 페이지마다 en(접두어 없음)/ko/ja 실제 URL + 상호 hreflang. 블로그만 ja 없음
@@ -71,6 +77,8 @@ npm install
 npm run dev       # 블로그 생성 후 public/을 :3000에서 바로 서빙
 npm run build     # 블로그·sitemap·OG 생성 후 dist/로 복사
 npm run start     # NODE_ENV=production, dist/ 서빙
+npm run preview   # 빌드 후 로컬 Cloudflare 환경에서 확인
+npm run deploy    # 빌드 후 Cloudflare에 배포 (wrangler login 필요)
 ```
 
 ---

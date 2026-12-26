@@ -43,18 +43,7 @@ app.use('/api', (_req, res) => {
 
 // ─── 301 redirects for removed pages ───
 // Registered before the content pages so leftover build output can never shadow them.
-const REDIRECTS = { '/privacy-policy': '/privacy' };
-for (const lang of ['', '/ko', '/ja']) {
-  REDIRECTS[`${lang}/tools`] = `${lang || '/'}#tools`;
-  REDIRECTS[`${lang}/tools/audio-compare`] = `${lang}/tools/audio-analyzer`;
-  REDIRECTS[`${lang}/tools/playlist-exporter`] = lang || '/';
-  REDIRECTS[`${lang}/guide/suno-pro-cookie-setup`] = `${lang}/guide/how-to-download-suno-playlist`;
-}
-for (const lang of ['', '/ko']) { // the blog has no Japanese edition
-  REDIRECTS[`${lang}/blog/suno-vs-udio-comparison`] = `${lang}/blog/suno-pro-value-analysis`;
-  REDIRECTS[`${lang}/blog/ai-music-copyright-guide`] = `${lang}/blog/youtube-content-with-ai-music`;
-  REDIRECTS[`${lang}/blog/ai-music-genre-catalog`] = `${lang}/blog/suno-lyrics-prompt-tips`;
-}
+const REDIRECTS = require('./redirects.cjs');
 for (const [from, to] of Object.entries(REDIRECTS)) {
   app.get(from, (_req, res) => res.redirect(301, to)); // also matches a trailing slash
 }
