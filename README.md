@@ -19,4 +19,4 @@ npm run build    # dist/ 생성
 npm run start    # 프로덕션 모드로 dist/ 서빙
 ```
 
-Cloudflare Workers(정적 파일)로 서비스하며 `npm run deploy`로 배포합니다. GitHub 시크릿 `CLOUDFLARE_API_TOKEN`이 있으면 `master` push 때 자동 배포됩니다. 구조와 규칙은 [CLAUDE.md](CLAUDE.md)를 참고하세요.
+Cloudflare Workers(정적 파일)로 서비스하며, 수동 배포는 `npm run deploy`입니다. `master`에 push하면 GitHub Actions가 자동 배포합니다. 구조와 규칙은 [CLAUDE.md](CLAUDE.md)를 참고하세요.
