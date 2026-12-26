@@ -14,10 +14,10 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 ## 기술 스택
 
 - **프론트엔드**: 정적 HTML + 바닐라 JS (프레임워크·번들러 없음)
-- **서빙**: Cloudflare Workers 정적 파일 + 작은 Worker(410·404만). Express 4(`server.js`)는 로컬 개발과 Fly 예비 서버용
+- **서빙**: Cloudflare Workers 정적 파일 + 작은 Worker(410·404만). Express 4(`server.js`)는 로컬 개발용
 - **빌드**: Node 스크립트 (블로그 Markdown → HTML, sitemap, OG 이미지, `public/` → `dist/` 복사)
-- **배포**: Cloudflare Workers (`wrangler.jsonc`, www 리다이렉트는 `wrangler.www.jsonc`). Fly.io(`suno-dl-kr`, 도쿄)는 예비 서버이자 fly.dev·kro.kr 옛 주소의 301 담당
-- **CI/CD**: master push 때 로컬 pre-push 훅(`scripts/deploy-on-push.sh`)이 그 커밋을 Cloudflare에 배포. 이 맥의 wrangler 로그인을 사용하며, 배포에 실패하면 push도 중단. 새 클론에서는 `ln -sf ../../scripts/deploy-on-push.sh .git/hooks/pre-push`로 설치. GitHub Actions의 Cloudflare 배포는 수동 실행용(유효한 API 토큰 필요), Fly 예비 서버는 push마다 배포됨
+- **배포**: Cloudflare Workers (`wrangler.jsonc`, www 리다이렉트는 `wrangler.www.jsonc`). Fly.io는 2026-12에 사용 종료 (`fly.toml`·`Dockerfile`은 배포에 쓰이지 않음)
+- **CI/CD**: master push 때 로컬 pre-push 훅(`scripts/deploy-on-push.sh`)이 그 커밋을 Cloudflare에 배포. 이 맥의 wrangler 로그인을 사용하며, 배포에 실패하면 push도 중단. 새 클론에서는 `ln -sf ../../scripts/deploy-on-push.sh .git/hooks/pre-push`로 설치. GitHub Actions의 Cloudflare 배포는 수동 실행용(유효한 API 토큰 필요)
 - **도메인**: https://suno-down.com (Cloudflare Registrar, 만료일 2027-04-05)
 
 ## 프로젝트 구조
@@ -26,7 +26,7 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 ├── wrangler.jsonc, wrangler.www.jsonc — Cloudflare 설정
 ├── worker/                    — index.js(410·404), www.js(www → apex 301)
 ├── redirects.cjs              — 301 목록 (server.js와 build-dist.mjs가 함께 사용)
-├── server.js                  — Express (로컬·Fly 예비용)
+├── server.js                  — Express (로컬 개발용)
 ├── public/                    — 사이트 원본. 그대로 dist/로 복사됨
 │   ├── index.html, ko/, ja/   — 홈 3개 언어 (스타일 home.css)
 │   ├── site-header.css, site-footer.css — 전 페이지 공통 헤더·푸터
@@ -41,7 +41,7 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 ├── content/blog/              — 블로그 원고
 ├── scripts/                   — build-blog, build-sitemap, og/build-og, build-dist
 ├── docs/                      — 내부 문서
-├── Dockerfile, fly.toml, .github/workflows/ (cloudflare-deploy.yml, fly-deploy.yml)
+├── .github/workflows/cloudflare-deploy.yml — 수동 실행용
 ```
 
 ## 핵심 아키텍처 결정
@@ -49,9 +49,9 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 - **제거된 API**: `/api/*`는 410 JSON + noindex. robots.txt에서 막지 않음 (크롤러가 410을 볼 수 있어야 함)
 - **옛 쿠키 정리**: 홈 `<head>`의 인라인 스크립트가 localStorage의 `suno_clerk_cookie`·`suno_session_id`를 삭제. `sunodown-lang`은 유지 (영어 홈의 한국어·일본어 안내 링크가 사용)
 - **301**: `redirects.cjs`에 모아 둠. 빌드가 `dist/_redirects`로 변환. 삭제한 페이지는 여기에 추가
-- **Cloudflare DNS**: apex는 Custom Domain이 아니라 라우트(`suno-down.com/*`) + Proxied A/AAAA 레코드. 회색 구름(DNS only)으로 바꾸면 Fly로 되돌아감. HTTP → HTTPS는 대시보드의 Always Use HTTPS가 담당
+- **Cloudflare DNS**: apex는 Custom Domain이 아니라 라우트(`suno-down.com/*`) + Proxied A/AAAA 레코드. 레코드의 IP(옛 Fly)는 쓰이지 않지만 라우트가 동작하려면 레코드와 주황색 구름이 필요하니 지우거나 회색으로 바꾸지 않음. HTTP → HTTPS는 대시보드의 Always Use HTTPS가 담당
 - **Worker 호출 최소화**: 정적 파일은 무료·무제한이지만 Worker 실행은 하루 10만 건 한도. `run_worker_first`를 넓히지 않음
-- **프로덕션 리다이렉트**: fly.dev, kro.kr, www → suno-down.com 301
+- **프로덕션 리다이렉트**: www → suno-down.com 301 (옛 fly.dev·kro.kr 주소는 Fly 종료로 닫힘)
 - **404 처리**: 미등록 경로와 `/404.html` 직접 요청은 404 + `X-Robots-Tag: noindex` (soft-404 금지)
 - **robots.txt**: 원본 앞에 Cloudflare 관리형 규칙(AI 학습 봇·Baidu 차단)이 자동으로 붙음. 대시보드 설정이며 Googlebot·AdSense는 허용
 - **캐시**: 파일명에 해시가 없으므로 HTML·CSS·JS는 매번 ETag 재검증(Cloudflare 기본값), 이미지는 7일(`dist/_headers`)
