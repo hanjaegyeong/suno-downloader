@@ -1,10 +1,9 @@
-# Production: Cloudflare Workers static assets. Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+# Manual only: pushes are deployed by the local pre-push hook (scripts/deploy-on-push.sh).
+# Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
 # repository secrets; without the token the job builds, prints a warning and does not deploy (use `npm run deploy` locally).
 name: Cloudflare Deploy
 on:
-  push:
-    branches:
-      - master
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency: cloudflare-deploy

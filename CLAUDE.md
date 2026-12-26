@@ -17,7 +17,7 @@ MP3·WAV를 브라우저 안에서 분석·자르기·태그 편집하는 정적
 - **서빙**: Cloudflare Workers 정적 파일 + 작은 Worker(410·404만). Express 4(`server.js`)는 로컬 개발과 Fly 예비 서버용
 - **빌드**: Node 스크립트 (블로그 Markdown → HTML, sitemap, OG 이미지, `public/` → `dist/` 복사)
 - **배포**: Cloudflare Workers (`wrangler.jsonc`, www 리다이렉트는 `wrangler.www.jsonc`). Fly.io(`suno-dl-kr`, 도쿄)는 예비 서버이자 fly.dev·kro.kr 옛 주소의 301 담당
-- **CI/CD**: GitHub 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`로 master push 때 Cloudflare 자동 배포, 수동은 `npm run deploy` (Fly 예비 서버는 push마다 배포됨)
+- **CI/CD**: master push 때 로컬 pre-push 훅(`scripts/deploy-on-push.sh`)이 그 커밋을 Cloudflare에 배포. 이 맥의 wrangler 로그인을 사용하며, 배포에 실패하면 push도 중단. 새 클론에서는 `ln -sf ../../scripts/deploy-on-push.sh .git/hooks/pre-push`로 설치. GitHub Actions의 Cloudflare 배포는 수동 실행용(유효한 API 토큰 필요), Fly 예비 서버는 push마다 배포됨
 - **도메인**: https://suno-down.com (Cloudflare Registrar, 만료일 2027-04-05)
 
 ## 프로젝트 구조
