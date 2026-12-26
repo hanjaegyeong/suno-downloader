@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>MP3ビットレート実測：カットオフ・偽WAV・再エンコード劣化 | SunoDown</title>
+    <meta name="description" content="LAMEで作った96〜320 kbpsのMP3を測定。高域が切れる位置、偽WAVの見分け、10回の再エンコード劣化、ピークの変化、当サイトの分析ツールが誤った例も公開します。" />
+    <link rel="canonical" href="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/mp3-bitrate-test" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/mp3-bitrate-test" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/mp3-bitrate-test" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="MP3ビットレート実測：カットオフ・偽WAV・再エンコード劣化" />
+    <meta property="og:description" content="LAMEで作った96〜320 kbpsのMP3を測定。高域が切れる位置、偽WAVの見分け、10回の再エンコード劣化、ピークの変化、当サイトの分析ツールが誤った例も公開します。" />
+    <meta property="og:url" content="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/ja-guide-mp3-bitrate-test.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MP3ビットレート実測：カットオフ・偽WAV・再エンコード劣化" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MP3ビットレート実測：カットオフ・偽WAV・再エンコード劣化" />
+    <meta name="twitter:description" content="LAMEで作った96〜320 kbpsのMP3を測定。高域が切れる位置、偽WAVの見分け、10回の再エンコード劣化、ピークの変化、当サイトの分析ツールが誤った例も公開します。" />
+    <meta name="twitter:image" content="https://suno-down.com/og/ja-guide-mp3-bitrate-test.png" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "MP3ビットレート実測：96〜320 kbpsで何が変わるか",
+      "description": "LAMEで作った96〜320 kbpsのMP3を測定。高域が切れる位置、偽WAVの見分け、10回の再エンコード劣化、ピークの変化、当サイトの分析ツールが誤った例も公開します。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://suno-down.com/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://suno-down.com/ja/guide/mp3-bitrate-test"
+      },
+      "image": "https://suno-down.com/og/ja-guide-mp3-bitrate-test.png"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/ja"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://suno-down.com/ja/guide"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MP3ビットレート実測：96〜320 kbpsで何が変わるか",
+          "item": "https://suno-down.com/ja/guide/mp3-bitrate-test"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 12px; letter-spacing: -0.01em; }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14px; background: var(--bg-card); }
+      table.compare th, table.compare td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+      table.compare th { background: rgba(139, 92, 246, 0.08); color: #fff; font-weight: 700; font-size: 13px; position: sticky; top: 0; }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 10px; padding: 18px 22px; margin: 18px 0 24px; }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc2); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
+      .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      .figure { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 18px 0 24px; }
+      .figure svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+      .figure figcaption { color: var(--text-soft); font-size: 13px; margin-top: 10px; }
+      .figure text { font-family: 'Outfit', sans-serif; font-size: 12px; fill: #c0c0d0; }
+      .figure .axis { font-size: 11px; fill: #9a9ab0; }
+      .figure .val { fill: #ededf5; font-weight: 600; }
+      table.compare.data { min-width: 0; }
+      table.compare.data th, table.compare.data td { padding: 10px 12px; }
+      table.compare.data td { color: var(--text-soft); }
+      table.compare.data th:first-child { width: auto; color: var(--text); font-weight: 600; min-width: 84px; }
+      table.compare.data tr:last-child th { border-bottom: 0; }
+      table.compare caption { text-align: left; color: var(--text-soft); font-size: 13px; padding: 12px 14px; }
+      pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+      pre code { background: none; padding: 0; color: var(--text); font-size: 13px; }
+      code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイト"><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="言語選択"><a href="/ko/guide/mp3-bitrate-test" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/mp3-bitrate-test" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/mp3-bitrate-test" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>MP3ビットレート実測：96〜320 kbpsで何が変わるか</h1>
+<p class="lede">LAMEの標準設定では、高域は128 kbpsで16.6 kHz、320 kbpsで20.2 kHzで途切れました。この跡はWAVに戻しても残るため、偽WAVを見つける手がかりになります。ただし証拠にはなりません。当サイトの分析ツールは、一度も圧縮していない9ファイルのうち4件でもカットオフを検出しました。</p>
+          <p class="meta">測定・公開: 2026-12-26 · テスト音源は合成音で、Sunoの曲ではありません · <a href="/guide/mp3-bitrate-test/results.json">測定結果の生データ（JSON）</a></p>
+
+          <div class="verdict">
+            <h2>結果のまとめ</h2>
+            <ul>
+              <li><strong>普通の偽WAVは見つけやすい。</strong>LAMEのMP3から作ったWAV14件すべてに、MP3の上限が残りました。</li>
+              <li><strong>難しいファイルはすり抜けます。</strong>カットオフ判定が苦手とする非可逆ファイルを4件選んだところ、すべて見逃しました。</li>
+              <li><strong>劣化の大半は最初のエンコードで起きます。</strong>128 kbpsの信号対誤差比は1回後が17.3 dB、10回後が15.0 dBでした。</li>
+              <li><strong>低ビットレートでは音量も下がりました。</strong>LAMEは128 kbpsで1回ごとに0.45 dB下げ、320 kbpsでは変えませんでした。</li>
+              <li><strong>−1 dBTPの余裕で足りましたが、ぎりぎりでした。</strong>0 dBTPを超えたMP3はありませんが、最も音量の大きいマスターは320 kbpsで−1.0から−0.3 dBTPまで上がりました。</li>
+            </ul>
+          </div>
+
+          <h2>ビットレートごとに高域が途切れる位置</h2>
+          <p>エンコーダーは低い帯域にビットを回すため、最も高い周波数を捨てます。高域の欠けがエンコーダーによるものだと断定できるよう、全帯域ノイズをエンコードしました。</p>
+          <figure class="figure">
+            <svg viewBox="0 0 360 226" role="img" aria-labelledby="c1t c1d">
+              <title id="c1t">MP3設定ごとの高域カットオフ</title>
+              <desc id="c1d">96 kbps CBR: 15.1 kHz, 128 kbps CBR: 16.6 kHz, 160 kbps CBR: 17.4 kHz, 192 kbps CBR: 18.7 kHz, 256 kbps CBR: 19.5 kHz, 320 kbps CBR: 20.2 kHz, VBR -V 2: 18.7 kHz</desc>
+              <line x1="92.0" x2="92.0" y1="8" y2="194" stroke="#242430"/><text class="axis" x="92.0" y="210" text-anchor="middle">14</text>
+              <line x1="154.1" x2="154.1" y1="8" y2="194" stroke="#242430"/><text class="axis" x="154.1" y="210" text-anchor="middle">16</text>
+              <line x1="216.2" x2="216.2" y1="8" y2="194" stroke="#242430"/><text class="axis" x="216.2" y="210" text-anchor="middle">18</text>
+              <line x1="278.3" x2="278.3" y1="8" y2="194" stroke="#242430"/><text class="axis" x="278.3" y="210" text-anchor="middle">20</text>
+              <line x1="340.4" x2="340.4" y1="8" y2="194" stroke="#242430"/><text class="axis" x="340.4" y="210" text-anchor="middle">22 kHz</text>
+              <text x="86" y="28" text-anchor="end">96 kbps</text><line x1="92.0" x2="126.2" y1="24" y2="24" stroke="#8b5cf6" stroke-width="2"/><circle cx="126.2" cy="24" r="5" fill="#22d3ee"/><text class="val" x="136.2" y="28">15.1</text>
+              <text x="86" y="54" text-anchor="end">128 kbps</text><line x1="92.0" x2="172.7" y1="50" y2="50" stroke="#8b5cf6" stroke-width="2"/><circle cx="172.7" cy="50" r="5" fill="#22d3ee"/><text class="val" x="182.7" y="54">16.6</text>
+              <text x="86" y="80" text-anchor="end">160 kbps</text><line x1="92.0" x2="197.6" y1="76" y2="76" stroke="#8b5cf6" stroke-width="2"/><circle cx="197.6" cy="76" r="5" fill="#22d3ee"/><text class="val" x="207.6" y="80">17.4</text>
+              <text x="86" y="106" text-anchor="end">192 kbps</text><line x1="92.0" x2="238.0" y1="102" y2="102" stroke="#8b5cf6" stroke-width="2"/><circle cx="238.0" cy="102" r="5" fill="#22d3ee"/><text class="val" x="248.0" y="106">18.7</text>
+              <text x="86" y="132" text-anchor="end">256 kbps</text><line x1="92.0" x2="262.8" y1="128" y2="128" stroke="#8b5cf6" stroke-width="2"/><circle cx="262.8" cy="128" r="5" fill="#22d3ee"/><text class="val" x="272.8" y="132">19.5</text>
+              <text x="86" y="158" text-anchor="end">320 kbps</text><line x1="92.0" x2="284.5" y1="154" y2="154" stroke="#8b5cf6" stroke-width="2"/><circle cx="284.5" cy="154" r="5" fill="#22d3ee"/><text class="val" x="294.5" y="158">20.2</text>
+              <text x="86" y="184" text-anchor="end">VBR -V 2</text><line x1="92.0" x2="238.0" y1="180" y2="180" stroke="#8b5cf6" stroke-width="2"/><circle cx="238.0" cy="180" r="5" fill="#22d3ee"/><text class="val" x="248.0" y="184">18.7</text>
+            </svg>
+            <figcaption>全帯域ノイズで、元の信号との差が20 dB以内に収まる最高周波数。横軸は14 kHzから始まります。</figcaption>
+          </figure>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="全帯域ノイズのカットオフ。「基準」は元の音との比較、「分析ツール」はMP3だけからの推定です。">
+            <table class="compare data">
+              <caption>全帯域ノイズのカットオフ。「基準」は元の音との比較、「分析ツール」はMP3だけからの推定です。</caption>
+              <thead><tr><th scope="col">設定</th><th scope="col">基準</th><th scope="col">分析ツール</th><th scope="col">12秒のサイズ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">96 kbps CBR</th><td>15.1 kHz</td><td>15.25 kHz</td><td>145 kB</td></tr>
+                <tr><th scope="row">128 kbps CBR</th><td>16.6 kHz</td><td>16.75 kHz</td><td>193 kB</td></tr>
+                <tr><th scope="row">160 kbps CBR</th><td>17.4 kHz</td><td>17.5 kHz</td><td>241 kB</td></tr>
+                <tr><th scope="row">192 kbps CBR</th><td>18.7 kHz</td><td>19.0 kHz</td><td>290 kB</td></tr>
+                <tr><th scope="row">256 kbps CBR</th><td>19.5 kHz</td><td>19.5 kHz</td><td>386 kB</td></tr>
+                <tr><th scope="row">320 kbps CBR</th><td>20.2 kHz</td><td>20.25 kHz</td><td>483 kB</td></tr>
+                <tr><th scope="row">VBR -V 2</th><td>18.7 kHz</td><td>19.0 kHz</td><td>271 kB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>96 kbpsでは、LAMEがサンプルレートも44.1 kHzから32 kHzに下げました。VBRの平均はノイズで181 kbps、曲で170 kbpsでしたが、上限は192 kbps CBRと同じでした。カットオフから推測できるのはプリセットまでで、正確なビットレートは分かりません。</p>
+
+          <h2>偽WAVは見分けられるか</h2>
+          <p>14件のMP3（7設定×ノイズ・曲）を16ビットWAVに変換しました。128 kbpsのファイルは193 kBから2,117 kBに膨らみ、形式も普通の非圧縮音源と表示されますが、上限は16.75 kHzのままでした。分析ツールは14件中14件を検出しました。</p>
+          <h3>分析ツールの誤り1：無圧縮なのに検出</h3>
+          <p>以下はどれも非可逆圧縮を一度も通していません。高い倍音のないシンセや、急峻なローパスをかけたミックスは、カットオフ判定ではMP3と区別がつきません。</p>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="非圧縮ファイル">
+            <table class="compare data">
+              <caption>非圧縮ファイル</caption>
+              <thead><tr><th scope="col">ファイル</th><th scope="col">分析結果</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">全帯域ノイズ</th><td>なし</td></tr>
+                <tr><th scope="row">ハイハット入りの合成曲</th><td>なし</td></tr>
+                <tr><th scope="row">4 kHzからなだらかに減衰するノイズ</th><td>なし</td></tr>
+                <tr><th scope="row">シンセパッド、最高倍音は約19.8 kHz</th><td>20.0 kHzにカットオフ</td></tr>
+                <tr><th scope="row">シンセパッド、10 kHzより上の倍音なし</th><td>10.25 kHzにカットオフ</td></tr>
+                <tr><th scope="row">16 kHzで急峻にカットした曲</th><td>16.25 kHzにカットオフ</td></tr>
+                <tr><th scope="row">44.1 → 32 → 44.1 kHzでリサンプリングした曲</th><td>なし</td></tr>
+                <tr><th scope="row">1.5 kHzからなだらかに減衰する暗いミックス</th><td>なし</td></tr>
+                <tr><th scope="row">20 kHzで急峻にカットした曲</th><td>20.25 kHzにカットオフ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>分析ツールの誤り2：非可逆ファイルの見逃し</h3>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="WAVに変換した非可逆ファイル">
+            <table class="compare data">
+              <caption>WAVに変換した非可逆ファイル</caption>
+              <thead><tr><th scope="col">音源とエンコーダー</th><th scope="col">分析結果</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ハイハット入りの合成曲: 320 kbps CBR, ローパス無効</th><td>なし</td></tr>
+                <tr><th scope="row">ハイハット入りの合成曲: AAC 256 kbps</th><td>なし</td></tr>
+                <tr><th scope="row">1.5 kHzからなだらかに減衰する暗いミックス: 128 kbps CBR</th><td>なし</td></tr>
+                <tr><th scope="row">1.5 kHzからなだらかに減衰する暗いミックス: 320 kbps CBR</th><td>なし</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>暗いミックスには切るべき高域がほとんどなく、256 kbpsのAACは高域を残し、LAMEのローパスはオプション1つで無効になります。「カットオフなし」は可逆という意味ではありません。</p>
+
+          <h2>再エンコードを繰り返すと</h2>
+          <p>合成曲をエンコードし、16ビットWAVに戻して次のエンコードに渡しました。毎回、元の曲と開始位置・音量を揃えてから差を測っています。</p>
+          <figure class="figure">
+            <svg viewBox="0 0 360 212" role="img" aria-labelledby="c2t c2d">
+              <title id="c2t">再エンコード回数ごとの信号対誤差比</title>
+              <desc id="c2d">128 kbps: 1× 17.3 dB, 2× 16.9 dB, 5× 15.9 dB, 10× 15.0 dB; 192 kbps: 1× 19.5 dB, 2× 19.2 dB, 5× 18.1 dB, 10× 17.0 dB; 320 kbps: 1× 22.5 dB, 2× 22.3 dB, 5× 22.0 dB, 10× 21.7 dB</desc>
+              <line x1="40" x2="290" y1="166" y2="166" stroke="#242430"/><text class="axis" x="34" y="170" text-anchor="end">14</text>
+              <line x1="40" x2="290" y1="136" y2="136" stroke="#242430"/><text class="axis" x="34" y="140" text-anchor="end">16</text>
+              <line x1="40" x2="290" y1="106" y2="106" stroke="#242430"/><text class="axis" x="34" y="110" text-anchor="end">18</text>
+              <line x1="40" x2="290" y1="76" y2="76" stroke="#242430"/><text class="axis" x="34" y="80" text-anchor="end">20</text>
+              <line x1="40" x2="290" y1="46" y2="46" stroke="#242430"/><text class="axis" x="34" y="50" text-anchor="end">22</text>
+              <line x1="40" x2="290" y1="16" y2="16" stroke="#242430"/><text class="axis" x="34" y="20" text-anchor="end">24</text>
+              <text class="axis" x="40.0" y="184" text-anchor="middle">1</text>
+              <text class="axis" x="67.8" y="184" text-anchor="middle">2</text>
+              <text class="axis" x="151.1" y="184" text-anchor="middle">5</text>
+              <text class="axis" x="290.0" y="184" text-anchor="middle">10</text>
+              <text class="axis" x="165" y="204" text-anchor="middle">MP3エンコード回数（縦軸: dB、14から開始）</text>
+              <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="40.0,117.3 67.8,121.8 151.1,136.9 290.0,151.2"/><circle cx="40.0" cy="117.3" r="4" fill="#f59e0b"/><circle cx="67.8" cy="121.8" r="4" fill="#f59e0b"/><circle cx="151.1" cy="136.9" r="4" fill="#f59e0b"/><circle cx="290.0" cy="151.2" r="4" fill="#f59e0b"/><text class="val" x="298" y="155.2">128 kbps</text>
+              <polyline fill="none" stroke="#22d3ee" stroke-width="2" points="40.0,82.9 67.8,88.6 151.1,104.1 290.0,121.3"/><circle cx="40.0" cy="82.9" r="4" fill="#22d3ee"/><circle cx="67.8" cy="88.6" r="4" fill="#22d3ee"/><circle cx="151.1" cy="104.1" r="4" fill="#22d3ee"/><circle cx="290.0" cy="121.3" r="4" fill="#22d3ee"/><text class="val" x="298" y="125.3">192 kbps</text>
+              <polyline fill="none" stroke="#c084fc" stroke-width="2" points="40.0,39.1 67.8,42.3 151.1,46.3 290.0,50.3"/><circle cx="40.0" cy="39.1" r="4" fill="#c084fc"/><circle cx="67.8" cy="42.3" r="4" fill="#c084fc"/><circle cx="151.1" cy="46.3" r="4" fill="#c084fc"/><circle cx="290.0" cy="50.3" r="4" fill="#c084fc"/><text class="val" x="298" y="54.3">320 kbps</text>
+            </svg>
+            <figcaption>高いほど元の音に近い値です。点が1・2・5・10回後の測定値で、線は点を結んだだけです。</figcaption>
+          </figure>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="信号対誤差比（括弧内は音量の変化）">
+            <table class="compare data">
+              <caption>信号対誤差比（括弧内は音量の変化）</caption>
+              <thead><tr><th scope="col">回数</th><th scope="col">128 kbps</th><th scope="col">192 kbps</th><th scope="col">320 kbps</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>17.3 dB (−0.57)</td><td>19.5 dB (−0.35)</td><td>22.5 dB (−0.04)</td></tr>
+                <tr><th scope="row">2</th><td>16.9 dB (−1.03)</td><td>19.2 dB (−0.61)</td><td>22.3 dB (−0.05)</td></tr>
+                <tr><th scope="row">5</th><td>15.9 dB (−2.44)</td><td>18.1 dB (−1.42)</td><td>22.0 dB (−0.05)</td></tr>
+                <tr><th scope="row">10</th><td>15.0 dB (−4.73)</td><td>17.0 dB (−2.75)</td><td>21.7 dB (−0.06)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>1回から10回に増やすと、128 kbpsで2.3 dB、320 kbpsで0.8 dB悪化しました。音量の低下は別の現象です。LAMEは一部のビットレートで入力を自ら下げ、FFmpegのlibmp3lameも同じでした。128 kbpsを10回通すと曲は4.7 dB小さくなります。<code>--scale</code>で同じだけ持ち上げると変化は消えました。</p>
+          <p>この数値は波形の誤差で、聴感上の悪さではありません。MP3は聞こえにくい部分に誤差を隠します。試聴テストは行っていません。</p>
+
+          <h2>先頭に加わる無音</h2>
+          <p>MP3は固定長のブロックで処理するため、エンコーダーが両端にサンプルを足します。44.1 kHzでエンコードした6件すべてで、ヘッダーには遅延576サンプル、パディング1,296サンプルと記録されていました。FFmpegにこのヘッダーを無視させると、音楽の開始が1,105サンプル（25.1 ms）遅れ、長さも1,872サンプル伸びました。ヘッダーに従えば、開始位置も長さも元と完全に一致しました。</p>
+          <p>ループ素材やステムの位置合わせ、音質比較で問題になります。位置を揃えないと、320 kbpsを1回かけただけの結果が22.5 dBではなく−15.5 dBになりました。</p>
+
+          <h2>ピークはどう変わるか</h2>
+          <p>同じ曲から密度の違うマスターを3種類作り、トゥルーピークをすべて−1 dBTPに揃えてエンコードしました。サンプルピークは最大4.4 dB上がりましたが、トゥルーピークは一度も0 dBTPを超えませんでした。サンプルピークはサンプル間の値を見落とすため、リミッターの設定にはトゥルーピーク（dBTP）を使ってください。</p>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="エンコード後のトゥルーピーク（元はすべて−1.0 dBTP）">
+            <table class="compare data">
+              <caption>エンコード後のトゥルーピーク（元はすべて−1.0 dBTP）</caption>
+              <thead><tr><th scope="col">マスター</th><th scope="col">ラウドネス</th><th scope="col">128 kbps</th><th scope="col">192 kbps</th><th scope="col">320 kbps</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">余裕のあるミックス</th><td>−16.9 LUFS</td><td>−2.0 dBTP</td><td>−1.8 dBTP</td><td>−1.0 dBTP</td></tr>
+                <tr><th scope="row">密度の高いミックス</th><td>−11.2 LUFS</td><td>−1.0 dBTP</td><td>−1.3 dBTP</td><td>−1.2 dBTP</td></tr>
+                <tr><th scope="row">極端に潰したミックス</th><td>−8.2 LUFS</td><td>−1.3 dBTP</td><td>−1.3 dBTP</td><td>−0.3 dBTP</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>128・192 kbpsで余裕が残ったのは、前述の音量低下も一因です。LAMEが音量を下げない320 kbpsで、最も潰したマスターが0に一番近づきました。</p>
+
+          <h2>測定方法</h2>
+          <p>使用したのはLAME 3.100、FFmpeg 8.1.1、Node.js 24.14.0（Apple M1搭載Mac）です。音源は固定の乱数シードから生成した12秒・44.1 kHz・16ビットのステレオファイルなので、再実行しても同じ音になります。</p>
+          <pre tabindex="0"><code># エンコード
+lame --cbr -b 128 in.wav out.mp3      # 96, 160, 192, 256, 320
+lame -V 2 in.wav out.mp3
+
+# WAVに戻す
+ffmpeg -i out.mp3 -c:a pcm_s16le back.wav
+
+# 遅延とパディングを残してデコード
+ffmpeg -flags2 +skip_manual -i out.mp3 -f f32le raw.pcm
+
+# ラウドネスとトゥルーピーク
+ffmpeg -i out.mp3 -af ebur128=peak=true -f null -
+
+# 難しいケース
+lame --cbr -b 320 --lowpass -1 in.wav out.mp3
+ffmpeg -i in.wav -c:a aac -b:a 256k out.m4a</code></pre>
+          <p><strong>先に測定法を検証しました。</strong>12・14・16・18・20 kHzで切ったノイズで2通りのカットオフ測定を試すと、基準値は毎回0.1 kHz、分析ツールは0.25 kHz高く読みました。誤差の測定には、−40 dBの誤差と0・1・1,105サンプルのずれを意図的に加えました。ずれはすべて正確に検出し、結果は39.9 dBでした。</p>
+          <p>判定には、オーディオ分析ページと同じコードを使っています。今回のデコードはFFmpeg、ページ上ではブラウザーが行います。</p>
+
+          <h2>この測定の限界</h2>
+          <ul>
+            <li>2種類の合成信号とその派生だけでは、実際の音楽全体を代表できません。誤差とピークの値は曲によって変わります。</li>
+            <li>MP3はLAMEだけを試しました。他のエンコーダーはローパスの位置が異なるため、出どころの分からないファイルのビットレートをこの表で断定しないでください。</li>
+            <li>Sunoのファイルは試していないため、SunoがMP3をどう作っているかはこの結果からは分かりません。</li>
+          </ul>
+
+          <h2 id="repeat">自分のファイルで試す</h2>
+          <ol>
+            <li>自分のDAWから書き出したものなど、信頼できるWAVを<a href="/ja/tools/audio-analyzer">オーディオ分析</a>で開き、「カットオフ(推定)」の値を控えます。</li>
+            <li>上のコマンドか普段のMP3書き出しで128 kbpsにエンコードし、そのMP3をWAVに戻します。</li>
+            <li>新しいWAVを開きます。最初のファイルになかったカットオフが現れたら、それが偽WAVに残る跡です。</li>
+            <li>疑わしいファイルは、同じ曲の別バージョンと比べてください。カットオフだけでは結論を出せません。</li>
+          </ol>
+
+          <h2>関連ページ</h2>
+          <ul>
+            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3とWAV：どちらを選ぶ？</a></li>
+            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a></li>
+            <li><a href="/ja/guide/audio-file-troubleshooting">音声ファイルのトラブル解決</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
+      </div>
+    </footer>
+  </body>
+</html>

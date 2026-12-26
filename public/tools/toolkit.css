@@ -159,8 +159,6 @@
   .tk-drop { min-height: 180px; }
   .tk-stat-value { font-size: 17px; }
 }
-/* 4 tabs no longer fit one row on phones: 2 × 2 grid instead of a hidden scroll */
-@media (max-width: 520px) {
-  .tk-switcher { display: grid; grid-template-columns: 1fr 1fr; }
-  .tk-switcher a { min-width: 0; padding: 8px 10px; }
+@media (max-width: 420px) {
+  .tk-switcher a { padding: 8px 6px; gap: 6px; }
 }

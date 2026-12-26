@@ -1,106 +1,77 @@
-## Read This First: Sourced Facts vs. My Analysis
+**Pro is worth paying for if you need commercial rights or a dependable number of downloads: $10 a month buys 20 songs you can keep and use commercially. If you only listen inside Suno, the free plan already does that.** Moving from Pro to Premier does not make each download cheaper. What you pay extra for is more credits and Suno Studio.
 
-Items marked as confirmed come from the official Suno pages below, checked in early December 2026. Everything else is analysis or a calculation framework, and the numbers in examples are illustrative. Suno changes plans, models, and limits often, so re-check before you pay.
+Plan facts below were checked on Suno's own pages on December 26, 2026. The calculations are ours.
 
-- [Suno pricing page](https://suno.com/pricing)
-- [Suno Terms of Service](https://suno.com/terms)
-- [Help: who owns songs on free vs. paid plans](https://help.suno.com/en/articles/2746945)
-- [Help: how downloads work](https://help.suno.com/en/articles/13876865)
+## Plans and prices
 
-## Plan Comparison, as Shown on the Official Page
+The [pricing page](https://suno.com/pricing) shows two prices for each paid plan. The lower one is the annual-billing rate, charged for the full year up front.
 
-Early December 2026, monthly-billing prices as displayed.
-
-| Plan | Monthly price | Song credits | Downloads / month | Commercial use | Queue |
+| Plan | Billed monthly | Billed annually | Song credits | Song downloads / month | Commercial use |
 |---|---|---|---|---|---|
-| Free | $0 | 50 per day | None (trial downloads only, depending on join date) | Not included | Shared |
-| Pro | $8 | 2,500 / mo | 20 | Included | Priority |
-| Premier | $24 | 10,000 / mo | 60 | Included | Priority |
-| Platinum | $100 | 15,000 / mo (plus visual credits) | 120 | Included | Priority |
+| Free | $0 | $0 | 50 per day | None | No |
+| Pro | $10 | $8 per month ($96 a year) | 2,500 per month | 20 | Yes |
+| Premier | $30 | $24 per month ($288 a year) | 10,000 per month | 60 | Yes |
+| Platinum | $120 | $100 per month ($1,200 a year) | 15,000 per month | 120 | Yes |
 
-The same page shows that advanced models (the v6 family), custom models, and stem separation start at Pro, while Suno Studio starts at Premier. The best free model is listed as v6-mini.
+Other differences on the same page:
 
-**Deliberately left out of this table:** the pricing page does not state WAV availability. Check your account and the help center for which formats you can download and whether WAV spends a monthly download. Credits-per-song also varies by model and feature, so I no longer convert "2,500 credits" into a song count.
+- **Queue:** Free runs 4 generations at once in a shared queue. Paid plans run 10 in a priority queue. Suno publishes no waiting times.
+- **Stems:** Pro has two separation types. Premier and Platinum add a third, Advanced split.
+- **Suno Studio:** Premier and Platinum only.
 
-## The Biggest Change From the Old Version: Download Caps
+## How downloads are counted
 
-Per [Suno's help article](https://help.suno.com/en/articles/13876865), Pro gets 20 download credits per month and Premier gets 60. It says workflows inside Suno Studio are not subject to these limits. Free accounts get either up to 7 trial downloads (with the option to buy more) or occasional trial downloads, depending on when they joined, and trial downloads are not eligible for commercial use. The article does not define what counts as a download or when the allowance resets.
+Generating a song and taking the file out are counted separately, so 2,500 credits do not mean hundreds of files. Suno's [download limits article](https://help.suno.com/en/articles/13926209) sets these rules:
 
-This breaks the old assumption of "upgrade, generate a lot, download everything." Generating (credits) and taking files out (downloads) are now counted separately, so your break-even math has to cover both.
+- The allowance resets on your **billing date**, not on the first of the month.
+- Unused downloads **do not carry over**.
+- Downloading the same song again does not use another download.
+- Taking one song in several formats counts as **one** download, and its stems are included.
+- A failed or interrupted download does not count.
+- You can buy more downloads when you run out. Work inside Suno Studio is not affected by the limit.
 
-## Commercial Use: What the Terms Actually Say
+So once you have spent a download on a song, take the WAV, the MP3 and any stems you may need. The extra files cost nothing from your allowance.
 
-This summarizes the [terms](https://suno.com/terms) and [help article](https://help.suno.com/en/articles/2746945). It is not legal advice; the originals take precedence.
+**Free accounts:** the same article describes 7 lifetime trial downloads for personal use. [Another Suno article](https://help.suno.com/en/articles/13876865) limits those seven to people who joined before September 3, 2026, and says later accounts may only occasionally receive trials. It also says free users can buy downloads. We found no Suno page giving a purchased download on the free plan commercial rights, so do not assume it has them. Your account screen is the final word.
 
-- **Free (Basic):** Output may be used for personal, non-commercial purposes only. The help article describes Suno as the owner of free-plan songs.
-- **Pro / Premier:** The terms assign Suno's rights in Output it owns to you, subject to the terms and any commercial-use restrictions, and state that Suno does not warrant that any copyright will vest in the Output.
-- **Download condition:** Paid users can commercially exploit Output where they obtained a "permitted download". Output you have not downloaded through an approved channel may not be commercially exploited. This ties the download cap directly to any commercial plan.
-- **After cancelling:** The terms describe commercial rights for downloads already obtained, and the assignment to Pro/Premier users, as not affected by expiry, cancellation, or downgrade.
-- **Attribution:** I did not find a sentence requiring you to credit Suno (Suno does reserve the right to publicly identify Output as generated via the service). The old "attribution required" claim was removed.
-- **Watermarks and metadata:** Removing or obscuring fingerprints, watermarks, or metadata Suno attaches is prohibited.
+## Who gets WAV
 
-**My interpretation (not official):** How a track made on Free and commercialized after a later upgrade is treated is hard to settle from the terms alone. If you plan to release or monetize a track, generating and downloading it while on a paid plan lowers the dispute risk. Ask Suno support or a professional if you need certainty.
+The pricing page does not mention WAV, but Suno's [formats article](https://help.suno.com/en/articles/13926081) does. MP3 is the format for every plan. **WAV is for Pro and Premier subscribers, on suno.com in a browser**; the mobile app defaults to MP3. MIDI export is Premier only and applies to songs made in Suno Studio. The article does not name Platinum, but Suno says [Platinum includes everything in Premier](https://help.suno.com/en/articles/14617153).
 
-Copyright registration is a separate question. Suno's help article says that in the US, music made entirely with AI would not qualify just because you wrote a prompt, while lyrics you wrote yourself can be owned and possibly registered, and the whole song may then qualify. The US Copyright Office's AI reports are at [copyright.gov/ai](https://www.copyright.gov/ai/) (Part 2: Copyrightability, January 2025). Other countries, including Korea, need separate checking.
+If you have not decided whether you need WAV, the [MP3 vs WAV guide](/guide/suno-mp3-vs-wav) answers that with measurements.
 
-## Priority Queue: No Official Numbers on How Much Faster
+## What one download costs
 
-The pricing page lists a priority queue for Pro and above and shows concurrent generations (Free 4, Pro and Premier 10). I found no official figure for wait times. The old per-plan "average wait" table had no reproducible basis, so it is gone.
+Divide the price by the allowance and the plans look different from the pricing table:
 
-A rule of thumb (my opinion):
+| Plan | Per download, monthly billing | Per download, annual billing | Credits per download |
+|---|---|---|---|
+| Pro | $0.50 | $0.40 | 125 |
+| Premier | $0.50 | $0.40 | about 167 |
+| Platinum | $1.00 | about $0.83 | 125 |
 
-- If you do other work while tracks generate, the priority queue is worth little.
-- If you chain several generations to compare takes, log how often the free-queue wait breaks your flow for a week. If it does, that is where the value is.
+These figures assume you use the whole allowance. If you keep 5 songs a month on monthly Pro, each one costs $2. That is the number to compare with a stock-music licence.
 
-## Break-Even Math With Your Own Numbers
+Two things follow:
 
-Whether Pro pays off depends on what you do with the tracks. This is a framework, and the example figures below are **hypothetical**, not market prices.
+1. **Premier is not a bulk discount on downloads.** It makes sense if you regularly need more than 20 finished songs, want Studio, or run out of credits.
+2. **Annual billing saves 20% on Pro and Premier, but only if you stay.** $96 up front equals 9.6 months of $10 payments. If you expect to stop before the tenth month, pay monthly.
 
-### Step 1: How many downloads do you need per month?
+## Commercial use depends on the download
 
-Pro gives 20 per month. Count the tracks you will actually use (releases, video BGM, client work). If you only download keepers, 20 may be plenty. If you archive every candidate, it may not be.
+Suno's [terms](https://suno.com/terms), effective September 3, 2026, tie commercial use to a "permitted download". A paid subscription alone is not enough: the song also has to be downloaded through an approved channel, within your allowance. The terms describe those rights as lasting after you cancel or change plans.
 
-### Step 2: Compare against what you would otherwise pay
+Free-plan songs are limited to personal, non-commercial use. The [YouTube rights guide](/blog/youtube-content-with-ai-music) covers what that means for a channel.
 
-> Example (hypothetical): You need BGM for 4 videos a month and currently pay some license fee X per track. If 4X exceeds $8 and Pro lets you use those 4 tracks commercially, Pro is cheaper. Plug in what you actually pay.
+## What about Udio?
 
-### Step 3: Time value
+If you need files, this is currently a short comparison. Udio's help center says [downloading audio, video and stems has been disabled](https://help.udio.com/en/articles/12683565) since its Universal Music Group partnership. The article is dated February 17, 2026, and on December 26 we found no Udio notice that downloads were back. Udio can still suit you if you want to create and listen inside the service. Check that article again before subscribing for any work that has to leave the platform.
 
-> Example (hypothetical): If waiting costs you N minutes a month and you value your time at H per hour, the priority queue saves roughly N / 60 x H. Use only an N you logged yourself. Treat this as a low-confidence bonus.
+## Pick a plan in four questions
 
-### Step 4: Credit burn rate
+1. **Will the song appear in anything that earns money?** If yes, you need a paid plan and a permitted download.
+2. **How many finished songs do you keep in a month?** Count last month's keepers, not every take. Up to 20 fits Pro.
+3. **Do you need Studio, or MIDI from Studio projects?** That is the clearest reason to choose Premier.
+4. **Do you run out of credits before your billing date?** If it happens two months in a row, compare Premier with buying extra. Once is not a pattern.
 
-Check actual credit consumption in your account to see whether 2,500 credits covers a month. If you run out before month-end for two or three months in a row, that is evidence to consider Premier (10,000 credits, 60 downloads). One early run-out is not enough.
-
-## Where Pro Likely Fits, and Where It Likely Does Not
-
-**Likely a fit**
-- You have at least one track a month for commercial use and need a clear basis (paid plan plus permitted download).
-- You take tracks into a DAW for post-processing. See the [MP3 vs WAV guide](/guide/suno-mp3-vs-wav) and [DAW post-processing](/blog/daw-post-processing).
-- You need paid features such as advanced models or stem separation.
-
-**Likely not a fit**
-- Listening and sharing with friends is all you do; the free plan may be enough.
-- You make a few tracks a month with no commercial plans.
-- If 20 downloads a month is already tight, compare Premier (60) or other approaches first.
-
-## Checklist Before You Pay
-
-1. How many tracks will you use commercially this month? (That is your download need.)
-2. Can you generate and download them while on the paid plan?
-3. Does your archiving habit fit within 20 (Pro) or 60 (Premier) downloads?
-4. Did you confirm in your account which formats (MP3/WAV) your plan actually provides?
-5. Have you logged credit burn for a month?
-6. If you plan to register copyright, does your own lyric or arrangement work appear in the track?
-7. Did you re-read the [pricing](https://suno.com/pricing) and [terms](https://suno.com/terms) right before paying?
-
-## Checking the Files You Download
-
-You can check the actual format and bitrate of a downloaded file with the [audio analyzer](/tools/audio-analyzer). A file named WAV may not contain what you expect, so a quick check right after downloading is worthwhile for important tracks. SunoDown's batch playlist download and auth setup are covered in the [Suno Pro cookie setup guide](/guide/suno-pro-cookie-setup). SunoDown is an independent service unaffiliated with Suno, and Suno's terms and caps still apply to your own account's tracks.
-
-## Limits of This Article
-
-- Prices, caps, and model names are as of early December 2026 official pages and may change.
-- I could not confirm from official pages which plans get WAV or whether WAV uses up a download.
-- Wait times and credit-to-song conversions are omitted because I found no official figures.
-- The terms summary is not legal advice. Read the originals and consult a professional before releases or contracts.
+If you are unsure, take one month of monthly-billed Pro. Write down how many downloads you used and how many credits were left on your billing date, then decide on annual billing.

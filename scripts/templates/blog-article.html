@@ -204,6 +204,8 @@
         border: 1px solid var(--border);
         padding: 10px 14px;
         text-align: left;
+        min-width: 88px;
+        word-break: keep-all; /* Korean cells would otherwise break after every character */
       }
       th {
         background: var(--bg-card);
@@ -267,7 +269,7 @@
         <article>
           <nav class="breadcrumb" aria-label="{{BREADCRUMB_LABEL}}">
             <ol>
-              <li><a href="/">{{BREADCRUMB_HOME}}</a></li>
+              <li><a href="{{HOME_URL}}">{{BREADCRUMB_HOME}}</a></li>
               <li><a href="{{BLOG_URL}}">{{BLOG_LABEL}}</a></li>
               <li aria-current="page">{{TITLE}}</li>
             </ol>
@@ -278,10 +280,7 @@
 
           {{BODY}}
 
-          <div class="cta">
-            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">{{CTA_TEXT}}</p>
-            <a href="/" class="cta-btn">{{CTA_BTN}}</a>
-          </div>
+          {{CTA_HTML}}
 
           {{INTERNAL_LINKS_HTML}}
         </article>

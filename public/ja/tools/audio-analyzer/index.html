@@ -66,12 +66,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "SunoDown オーディオ分析",
-  "description": "音声ファイルのヘッダーとタグを読み取り、デコードした音声を解析する無料のブラウザツール。形式、ビットレート、サンプルレート、ビット深度、再生時間、メタデータ、ピーク・RMS、波形、スペクトラムを表示します。ファイルはローカルで処理され、アップロードされません。",
+  "description": "音声ファイルのヘッダーとタグを読み取り、デコードした音声を分析する無料のブラウザツール。形式、ビットレート、サンプルレート、ビット深度、再生時間、メタデータ、ピーク・RMS、波形、スペクトラムを表示します。ファイルはローカルで処理され、アップロードされません。",
   "url": "https://suno-down.com/ja/tools/audio-analyzer",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Any (modern web browser)",
+  "operatingSystem": "最新のウェブブラウザが動くすべてのOS",
   "inLanguage": "ja",
-  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "browserRequirements": "JavaScriptとWeb Audio APIが必要",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -120,7 +120,7 @@
       "name": "MP3の再生時間が「推定」になるのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRでは正確で、VBRでは近似値です。"
+        "text": "Xing、Info、VBRIヘッダーがなく、ファイルの破損や余分なデータのためにフレームを最後まで数えられなかった場合です。このときは、ファイルサイズと最初のフレームのビットレートから長さを推定します。"
       }
     }
   ]
@@ -136,7 +136,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "SunoDown",
-      "item": "https://suno-down.com/"
+      "item": "https://suno-down.com/ja"
     },
     {
       "@type": "ListItem",
@@ -290,8 +290,8 @@
   <body>
     <header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
-        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
         <div class="sh-right">
           <nav class="sh-lang" aria-label="言語選択"><a href="/ko/tools/audio-analyzer" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/tools/audio-analyzer" hreflang="en" lang="en" title="English">EN</a><a href="/ja/tools/audio-analyzer" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
         </div>
@@ -299,10 +299,10 @@
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a><a href="/ja/tools/audio-trimmer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>カット</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a></nav>
+      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>分析</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a><a href="/ja/tools/audio-trimmer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>カット</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <div class="tk-hero-text"><h1>オーディオ分析</h1><p class="tk-sub">ビットレート・サンプルレート・タグ・音量・スペクトラムを一目で。</p></div>
+        <div class="tk-hero-text"><h1>オーディオ分析</h1><p class="tk-sub">MP3とWAVのビットレート・サンプルレート・タグ・ピークとRMS・スペクトラムを一目で。</p></div>
         <ul class="tk-chips"><li>無料</li><li>アップロードなし</li><li>登録不要</li></ul>
       </header>
       <section class="tk-panel" aria-label="オーディオ分析">
@@ -315,7 +315,7 @@
         <details class="tk-acc"><summary>項目の意味</summary><div><ul>
 <li><b>ビットレート:</b> CBRのMP3は固定値、VBRはXing/VBRIヘッダーから計算した平均です。WAVはサンプルレート × チャンネル × ビット深度で固定されます。</li>
 <li><b>ビット深度:</b> 16ビットは約96 dB、24ビットは約144 dBのダイナミックレンジです。MP3に固定のビット深度はありません。</li>
-<li><b>再生時間:</b> WAVとXing/Infoヘッダーのあるファイルは正確で、ない場合はファイルサイズから推定します（CBRのみ正確）。</li>
+<li><b>再生時間:</b> WAVとほとんどのMP3はヘッダーから読み取ります。長さのヘッダーがないMP3は全フレームを数え、数えられない場合は「推定」と表示します。</li>
 <li><b>ピーク・RMS:</b> dBFS単位（0 = デジタルフルスケール）。ピークは最大のサンプル、RMSは平均レベルです。クリップ数はフルスケールから0.01 dB以内のサンプル数です。</li>
 <li><b>カットオフ:</b> 8 kHz以上で平均スペクトラムが急に落ちる位置を探すヒューリスティックな推定です。ファイルの作られ方の証拠ではありません。</li>
 </ul></div></details>
@@ -326,22 +326,23 @@
 </ul></div></details>
     <details class="tk-acc"><summary>制限</summary><div><ul>
 <li>約250 MBを超えるファイルはデコードせず、ヘッダーとタグのみ表示します。</li>
-<li>デコードはブラウザが対応するコーデックに依存します。FLAC・OGG・M4Aは基本的なヘッダー情報のみです。</li>
+<li>デコードはブラウザが対応するコーデックに依存します。FLAC・OGG・M4Aはタグを読まず基本的なヘッダー情報のみで、レベルとグラフはブラウザがデコードできる場合に表示されます。</li>
 <li>表示専用です。タグは表示するだけで変更しません。</li>
 </ul></div></details>
     <h2 class="tk-learn-h">FAQ</h2>
         <details class="tk-acc"><summary>音声はどこかにアップロードされますか？</summary><div><p>いいえ。ファイルはお使いのブラウザが直接読み取ってデコードし、グラフもローカルで描画します。SunoDownや第三者に送信されることはありません。</p></div></details>
     <details class="tk-acc"><summary>WAVがMP3から作られたかどうかわかりますか？</summary><div><p>手がかりは得られます。高域に急峻なカットオフがあれば、どこかで非可逆エンコーダーを通った可能性があります。ただし、もともと高域が少ない録音もあるため、証明はできません。</p></div></details>
     <details class="tk-acc"><summary>一部の項目が「取得不可」になるのはなぜですか？</summary><div><p>ファイルに実際に記録された値と、デコードした音声から測定できる値だけを表示し、推測はしないためです。</p></div></details>
-    <details class="tk-acc"><summary>MP3の再生時間が「推定」になるのはなぜですか？</summary><div><p>Xing、Info、VBRIヘッダーがないとフレーム数がわからないため、ファイルサイズと最初のフレームのビットレートから長さを計算します。CBRでは正確で、VBRでは近似値です。</p></div></details>
-    <div class="tk-related"><a href="/ja/tools/metadata-editor">タグエディター<span>タグ・カバー・ファイル名を編集</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>どちらの形式で保存する？</span></a><a href="/ja/guide/audio-file-troubleshooting">トラブルシューティング<span>再生時間のずれ・文字化けなど</span></a></div>
-        <p class="tk-updated">更新: 2026-12-07</p>
+    <details class="tk-acc"><summary>MP3の再生時間が「推定」になるのはなぜですか？</summary><div><p>Xing、Info、VBRIヘッダーがなく、ファイルの破損や余分なデータのためにフレームを最後まで数えられなかった場合です。このときは、ファイルサイズと最初のフレームのビットレートから長さを推定します。</p></div></details>
+    <div class="tk-related"><a href="/ja/tools/metadata-editor">タグエディター<span>タグ・カバー・ファイル名を編集</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>それぞれ何が残り、何が失われるか</span></a><a href="/ja/guide/audio-file-troubleshooting">トラブルシューティング<span>再生時間のずれ・文字化けなど</span></a></div>
+        <p class="tk-updated">更新: 2026-12-26</p>
       </section>
     </div></main>
 
     <footer class="site-footer">
       <div class="sf-inner">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
         <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>

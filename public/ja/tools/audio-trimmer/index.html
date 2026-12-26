@@ -69,12 +69,12 @@
   "description": "音声ファイルをカットする無料のブラウザツールです。波形上で範囲を選び、フェードイン・フェードアウトと前後の無音カットを適用して、16ビットWAVまたはMP3で書き出します。ファイルはローカルで処理され、アップロードされません。",
   "url": "https://suno-down.com/ja/tools/audio-trimmer",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Any (modern web browser)",
+  "operatingSystem": "最新のウェブブラウザが動くすべてのOS",
   "inLanguage": "ja",
-  "browserRequirements": "Requires JavaScript and the Web Audio API",
+  "browserRequirements": "JavaScriptとWeb Audio APIが必要",
   "isAccessibleForFree": true,
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-26",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -106,7 +106,7 @@
       "name": "WAVとMP3のどちらで書き出すべきですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WAVはデコードした音声をそのまま保存しますが容量が大きく、44.1 kHzステレオで1分あたり約10 MBです。MP3はずっと小さくなりますが、再エンコードで音質が少し下がります。後で再編集する予定ならWAVを使ってください。"
+        "text": "WAVは非可逆圧縮を重ねずに済みますが、16ビットで保存するため、24ビットの音源ではビット深度が下がります。容量は44.1 kHzステレオで1分あたり約10 MBと大きめです。MP3はずっと小さくなりますが、再エンコードで音質が少し下がります。後で再編集する予定ならWAVを使ってください。"
       }
     },
     {
@@ -146,7 +146,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "SunoDown",
-      "item": "https://suno-down.com/"
+      "item": "https://suno-down.com/ja"
     },
     {
       "@type": "ListItem",
@@ -300,8 +300,8 @@
   <body>
     <header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
-        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
         <div class="sh-right">
           <nav class="sh-lang" aria-label="言語選択"><a href="/ko/tools/audio-trimmer" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/tools/audio-trimmer" hreflang="en" lang="en" title="English">EN</a><a href="/ja/tools/audio-trimmer" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
         </div>
@@ -309,7 +309,7 @@
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a><a href="/ja/tools/audio-trimmer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>カット</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a></nav>
+      <nav class="tk-switcher" aria-label="ツール"><a href="/ja/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>分析</a><a href="/ja/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a><a href="/ja/tools/audio-trimmer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>カット</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
         <div class="tk-hero-text"><h1>オーディオカット</h1><p class="tk-sub">必要な部分だけを切り出し、フェードを付けてWAVまたはMP3で保存。</p></div>
@@ -330,7 +330,7 @@
     <details class="tk-acc"><summary>フェードの仕組み</summary><div><ul>
 <li>フェードインは設定した時間で無音から元の音量まで上げ、フェードアウトは選択範囲の終わりで逆に下げます。</li>
 <li>それぞれ最大10秒、かつ選択範囲の半分までなので、2つが重なることはありません。</li>
-<li><b>なめらか</b>は静かな側に少し長くとどまり、耳には均一に聞こえやすいカーブです。<b>直線</b>は一定の速さで音量を変えます。</li>
+<li><b>「なめらか」</b>は静かな側に少し長くとどまり、耳には均一に聞こえやすいカーブです。<b>「直線」</b>は一定の速さで音量を変えます。</li>
 <li>プレビューにも書き出すファイルと同じカーブが適用され、波形の暗い部分がフェードの範囲を示します。</li>
 </ul></div></details>
     <details class="tk-acc"><summary>制限</summary><div><ul>
@@ -343,18 +343,19 @@
 </ul></div></details>
     <h2 class="tk-learn-h">FAQ</h2>
         <details class="tk-acc"><summary>音声はどこかにアップロードされますか？</summary><div><p>いいえ。デコード、カット、エンコードはすべてお使いのブラウザの中で行われます。SunoDownや第三者に送信されることはありません。</p></div></details>
-    <details class="tk-acc"><summary>WAVとMP3のどちらで書き出すべきですか？</summary><div><p>WAVはデコードした音声をそのまま保存しますが容量が大きく、44.1 kHzステレオで1分あたり約10 MBです。MP3はずっと小さくなりますが、再エンコードで音質が少し下がります。後で再編集する予定ならWAVを使ってください。</p></div></details>
+    <details class="tk-acc"><summary>WAVとMP3のどちらで書き出すべきですか？</summary><div><p>WAVは非可逆圧縮を重ねずに済みますが、16ビットで保存するため、24ビットの音源ではビット深度が下がります。容量は44.1 kHzステレオで1分あたり約10 MBと大きめです。MP3はずっと小さくなりますが、再エンコードで音質が少し下がります。後で再編集する予定ならWAVを使ってください。</p></div></details>
     <details class="tk-acc"><summary>MP3をカットすると音質は下がりますか？</summary><div><p>MP3で書き出すと再エンコードするため、わずかに下がります。WAVで書き出せば非可逆の工程は増えませんが、元のMP3ですでに失われた音質は戻りません。</p></div></details>
     <details class="tk-acc"><summary>タグやカバー画像が消えたのはなぜですか？</summary><div><p>このツールは音声だけを含む新しいファイルを作ります。タグエディターでタイトル、アーティスト、カバー画像を追加し直してください。</p></div></details>
     <details class="tk-acc"><summary>スマートフォンでも使えますか？</summary><div><p>はい、最新のモバイルブラウザで使えます。指でハンドルをドラッグするか、開始・終了時間を直接入力してください。長いファイルはメモリを多く使うため、古いスマートフォンでは遅くなることがあります。</p></div></details>
-    <div class="tk-related"><a href="/ja/tools/metadata-editor">タグエディター<span>カット後にタグ・カバーを追加</span></a><a href="/ja/tools/audio-analyzer">オーディオ分析<span>ビットレート・サンプルレート・音量を確認</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>どちらの形式で保存する？</span></a></div>
-        <p class="tk-updated">更新: 2026-12-07</p>
+    <div class="tk-related"><a href="/ja/tools/metadata-editor">タグエディター<span>カット後にタグ・カバーを追加</span></a><a href="/ja/tools/audio-analyzer">オーディオ分析<span>ビットレート・サンプルレート・ピークを確認</span></a><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>それぞれ何が残り、何が失われるか</span></a></div>
+        <p class="tk-updated">更新: 2026-12-26</p>
       </section>
     </div></main>
 
     <footer class="site-footer">
       <div class="sf-inner">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
         <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>

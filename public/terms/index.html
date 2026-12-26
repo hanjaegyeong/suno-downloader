@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>document.documentElement.classList.add('js')</script>
 
     <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
          consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
@@ -22,32 +21,34 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Terms of Service | SunoDown</title>
-    <meta name="description" content="SunoDown terms of service and disclaimer: scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability, governing law and contact. Independent service, not affiliated with Suno." />
+    <title>Terms of Service for the Audio Tools and Guides | SunoDown</title>
+    <meta name="description" content="Terms for using SunoDown: what the browser audio tools do, your responsibility for the files you open, copyright reports, disclaimers, liability and governing law." />
     <link rel="canonical" href="https://suno-down.com/terms" />
 
-    <!-- No hreflang: this single URL serves ko/en/ja via a client-side toggle,
-         so there are no per-language URLs to declare. Canonical alone is correct. -->
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/terms" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/terms" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/terms" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/terms" />
 
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="Terms of Service | SunoDown" />
-    <meta property="og:description" content="SunoDown terms of service. Scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Terms of Service for the Audio Tools and Guides" />
+    <meta property="og:description" content="Terms for using SunoDown: what the browser audio tools do, your responsibility for the files you open, copyright reports, disclaimers, liability and governing law." />
     <meta property="og:url" content="https://suno-down.com/terms" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/terms.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SunoDown Terms of Service — Permitted use, copyright, disclaimer" />
+    <meta property="og:image:alt" content="Terms of Service for the Audio Tools and Guides" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Terms of Service | SunoDown" />
-    <meta name="twitter:description" content="SunoDown terms of service — scope, permitted use, disclaimers, limitation of liability." />
+    <meta name="twitter:title" content="Terms of Service for the Audio Tools and Guides" />
+    <meta name="twitter:description" content="Terms for using SunoDown: what the browser audio tools do, your responsibility for the files you open, copyright reports, disclaimers, liability and governing law." />
     <meta name="twitter:image" content="https://suno-down.com/og/terms.png" />
-    <meta name="twitter:image:alt" content="SunoDown Terms of Service — Scope, prohibited conduct, liability limits" />
+    <meta name="twitter:image:alt" content="Terms of Service for the Audio Tools and Guides" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -59,6 +60,23 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
     <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms of Service",
+  "url": "https://suno-down.com/terms",
+  "inLanguage": "en",
+  "datePublished": "2026-05-18",
+  "dateModified": "2026-12-26",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/"
+  }
+}
+    </script>
 
     <style>
       :root {
@@ -76,8 +94,7 @@
       html, body { background: var(--bg); margin: 0; padding: 0; }
       body {
         font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        color: var(--text);
-        line-height: 1.65;
+        color: var(--text); line-height: 1.65;
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
@@ -86,58 +103,31 @@
 
       h1 {
         font-size: clamp(28px, 4.5vw, 40px);
-        font-weight: 900;
-        line-height: 1.15;
-        letter-spacing: -0.03em;
-        margin: 0 0 8px;
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
         background: linear-gradient(120deg, var(--acc1), var(--acc2));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         background-clip: text;
       }
-      .effective {
-        color: var(--text-mute);
-        font-size: 13px;
-        margin: 0 0 28px;
-      }
-      h2 {
-        font-size: 1.2rem;
-        font-weight: 800;
-        color: #fff;
-        margin: 32px 0 10px;
-        letter-spacing: -0.01em;
-      }
-      p, li {
-        color: var(--text-soft);
-        font-size: 15px;
-      }
-      ul { padding-left: 22px; line-height: 2; }
-      li { margin-bottom: 4px; }
-      code {
-        background: rgba(139, 92, 246, 0.15);
-        color: var(--acc2);
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-family: 'DM Mono', monospace;
-        font-size: 0.9em;
-      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 8px; letter-spacing: -0.01em; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
-      /* No JS: English only. With JS (html.js), the script shows the active language. */
-      .lang-block:not([data-lang="en"]) { display: none; }
-      html.js .lang-block { display: none; }
-      html.js .lang-block.active { display: block; }
+      .email-box { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 22px 24px; margin: 18px 0 8px; }
+      .email-box .label { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mute); margin: 0 0 6px; }
+      .email-box a { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 500; color: #fff; text-decoration: none; }
+      .email-box a:hover { color: var(--acc2); }
 
-      .note {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-left: 3px solid var(--acc3);
-        border-radius: 8px;
-        padding: 14px 18px;
-        margin: 16px 0;
-      }
+      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
       .note p { margin: 0; font-size: 14px; }
+      h2 { font-size: 1.2rem; margin: 32px 0 10px; }
+      h1, h2, p, li { overflow-wrap: anywhere; }
     </style>
   </head>
   <body>
@@ -146,324 +136,77 @@
         <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
         <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
         <div class="sh-right">
-          <div class="sh-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button><button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button><button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button></div>
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/terms" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/terms" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/terms" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
 
     <main>
       <div class="wrap">
-
-        <!-- ───────── 한국어 ───────── -->
-        <article class="lang-block" data-lang="ko" lang="ko">
-          <h1>이용약관</h1>
-          <p class="effective">시행일: 2026년 12월 7일 · suno-down.com</p>
-
-          <p>본 약관은 SunoDown(이하 "본 서비스")의 이용 조건과 본 서비스 운영자(이하 "운영자")와 이용자 간의 권리·의무를 정합니다. 본 서비스에 접속하거나 본 서비스를 사용함으로써 이용자는 본 약관에 동의한 것으로 간주됩니다. 동의하지 않을 경우 본 서비스를 이용하지 마십시오.</p>
-
-          <h2>1. 서비스 설명</h2>
-          <p>SunoDown은 이용자가 입력한 <strong>공개</strong> Suno AI 플레이리스트 URL(또는 ID)에서 메타데이터를 가져와 MP3·WAV 파일을 다운로드할 수 있도록 돕는 무료 웹 도구입니다. 비공개 플레이리스트는 지원하지 않습니다. MP3는 로그인 없이 이용할 수 있고, WAV는 이용자 본인의 Suno 계정 세션으로 Suno에 변환을 요청하는 방식이며 어떤 트랙을 변환할지는 Suno가 정합니다. 본 서비스는 이용자의 요청을 Suno로 전달하는 기술적 도구일 뿐, 음원·플레이리스트·이미지 등 콘텐츠 자체를 호스팅하거나 제공하지 않습니다. 또한 본 서비스에는 파일을 서버로 업로드하지 않고 이용자의 브라우저 안에서만 오디오 파일을 분석하고 태그를 편집하며 원하는 구간을 잘라 내는 오디오 툴킷이 포함되어 있습니다.</p>
-
-          <h2>2. Suno AI와의 무관성</h2>
-          <p>본 서비스는 Suno, Inc. 및 Suno AI와 어떠한 제휴·후원·승인 관계도 없는 독립 서비스입니다. "Suno", "Suno AI"는 각 권리자의 상표이며, 본 서비스는 단지 식별 목적으로만 해당 명칭을 사용합니다. 본 서비스는 비공식 도구이며, Suno가 제공하는 다운로드 채널이 아닙니다.</p>
-
-          <h2>3. 이용 자격</h2>
-          <ul>
-            <li>이용자는 만 13세(또는 거주 국가의 디지털 동의 연령) 이상이어야 합니다.</li>
-            <li>이용자는 본 약관, 본 서비스의 모든 안내, 그리고 거주지의 관련 법령을 준수하는 데 동의합니다.</li>
-            <li>WAV 다운로드 기능은 이용자 본인의 Suno Pro/Premier 계정 쿠키를 이용자가 직접 제공한 경우에만 사용할 수 있으며, 변환 가능 여부는 Suno가 결정합니다.</li>
-          </ul>
-
-          <h2>4. 허용되는 사용</h2>
-          <ul>
-            <li>이용자 본인이 적법한 권리를 가진 음원의 개인적·비영리적 다운로드</li>
-            <li>이용자 본인이 Suno에 업로드·생성하여 권리를 보유한 트랙의 다운로드</li>
-            <li>이용자 본인이 라이선스·구매·동의 등을 통해 다운로드 권한을 가진 트랙의 다운로드</li>
-          </ul>
-
-          <h2>5. 금지 행위</h2>
-          <ul>
-            <li>이용자가 권리를 가지지 않은 콘텐츠의 다운로드·재배포·상업적 이용</li>
-            <li>Suno AI의 기술적 보호조치나 요금제(Pro 등급 등)에 따른 권한을 우회하는 사용</li>
-            <li>대량 자동화(스크래핑·봇·과도한 요청), 우회·역분석, 본 서비스의 인프라·보안 메커니즘에 대한 공격</li>
-            <li>다른 이용자의 쿠키·세션·계정에 대한 부정 접근 시도</li>
-            <li>본 서비스를 통한 불법·악성·기만적·명예훼손적 행위</li>
-            <li>본 서비스의 코드·UI·브랜드를 무단으로 복제하여 동등하거나 유사한 서비스를 운영하는 행위</li>
-          </ul>
-
-          <h2>6. 이용자의 책임</h2>
-          <ul>
-            <li>이용자는 다운로드한 콘텐츠의 저작권·라이선스·이용 조건을 스스로 확인하고 준수할 책임이 있습니다.</li>
-            <li>이용자는 <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno 이용약관</a>을 스스로 확인하고 준수할 책임이 있습니다. SunoDown은 비공식 도구이며 Suno가 제공하는 다운로드 채널이 아닙니다. Suno의 현재 약관은 곡의 상업적 이용을 Suno가 제공하는 채널로 받은 다운로드에 연결하고, 그 밖의 방법으로 사본을 얻는 것을 금지합니다. 따라서 SunoDown으로 받은 파일의 상업적 이용·발매는 보장되지 않으며, 그런 용도라면 Suno에서 직접 다운로드하세요. SunoDown 파일은 개인 참고·백업 용도로 본인 책임하에 사용하세요.</li>
-            <li>이용자는 본인이 제공한 Suno Pro 쿠키 및 그 보안에 대한 책임을 집니다.</li>
-            <li>본 서비스를 통한 모든 행위에서 발생하는 법적 책임은 이용자에게 있습니다.</li>
-          </ul>
-
-          <h2>7. 지적재산권</h2>
-          <p>본 서비스를 통해 다운로드되는 모든 음원·이미지·텍스트 등 콘텐츠의 저작권 및 기타 지적재산권은 각 원저작자·권리자에게 귀속됩니다. 운영자는 해당 콘텐츠에 대해 어떠한 권리도 주장하지 않으며, 라이선스를 부여하지 않습니다. 본 서비스의 다운로드 기능은 이용자가 <strong>본인이 생성했거나 적법한 다운로드 권한을 가진 콘텐츠</strong>에 한해 사용하는 것을 전제로 제공됩니다. 본 서비스의 코드·UI·디자인·브랜드는 운영자에게 귀속됩니다.</p>
-          <p>제3자의 저작권 등 권리를 침해하는 콘텐츠가 본 서비스를 통해 이용되고 있다고 판단되는 경우, 권리자 또는 그 정당한 대리인은 <a href="/ko/contact">문의 페이지</a>를 통해 침해 사실을 신고할 수 있습니다. 운영자는 정당한 신고를 확인하는 즉시 관련 접근 차단 등 합리적인 조치를 취합니다.</p>
-
-          <h2>8. 제3자 서비스</h2>
-          <p>본 서비스는 Suno AI(suno.com), Cloudflare, Fly.io, Google AdSense(광고 게재) 등 제3자 서비스에 의존합니다. 이들 서비스의 정책·약관·가용성·결함에 대해 운영자는 책임지지 않습니다. 제3자 서비스의 변경·중단·차단으로 본 서비스의 일부 또는 전부가 정상 작동하지 않을 수 있습니다.</p>
-
-          <h2>9. 보증의 부인</h2>
-          <p>본 서비스는 "있는 그대로(AS-IS)" 및 "이용 가능한 상태(AS-AVAILABLE)"로 제공됩니다. 운영자는 본 서비스의 완전성, 정확성, 신뢰성, 적시성, 특정 목적에의 적합성, 비침해, 중단 없음, 오류 없음, 보안성에 대해 명시적·묵시적 어떠한 보증도 하지 않습니다. 다운로드 결과물의 품질·완전성·이용 가능성을 보장하지 않습니다.</p>
-
-          <h2>10. 책임의 제한</h2>
-          <p>법령이 허용하는 최대 범위 내에서, 운영자는 본 서비스 이용 또는 이용 불가로 인해 발생한 직접·간접·부수적·결과적·특별·징벌적 손해, 데이터 손실, 수익 손실, 평판 손해, 계정 정지, 법적 분쟁 등에 대해 책임지지 않습니다. 본 서비스는 무료로 제공되며, 운영자의 누적 책임 한도는 어떠한 경우에도 미화 0달러를 초과하지 않습니다.</p>
-
-          <h2>11. 면책 보장(Indemnification)</h2>
-          <p>이용자는 본인의 본 서비스 이용, 본 약관 위반, 또는 제3자 권리 침해로부터 발생하는 모든 청구·손해·비용(합리적 변호사 비용 포함)으로부터 운영자를 면책하고 방어하는 데 동의합니다.</p>
-
-          <h2>12. 서비스 변경·중단</h2>
-          <p>본 서비스가 특정 시점에 이용 가능하다는 점은 보장되지 않습니다. 운영자는 사전 통지 없이 본 서비스의 기능·범위·가용성을 변경하거나, 전부 또는 일부를 일시 또는 영구적으로 중단할 수 있습니다. 운영자는 이용자 또는 제3자에 대해 이로 인한 어떠한 책임도 지지 않습니다.</p>
-
-          <h2>13. 약관 변경</h2>
-          <p>본 약관은 수시로 변경될 수 있습니다. 변경 시 본 페이지 상단의 시행일이 갱신되며, 변경 후 본 서비스를 계속 이용하는 행위는 변경된 약관에 대한 동의로 간주됩니다.</p>
-          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 제7조(지적재산권)에 권리자 신고 절차 추가, 제8조 광고 서비스 표기 갱신 · 2026-12-07 제1조·제3조를 실제 지원 범위(공개 플레이리스트, 비공개 미지원, 본인 계정 기반 WAV, 오디오 툴킷)에 맞게 수정, 제12조에 서비스 가용성 비보장 명시, 제2조·제5조·제6조에 Suno 약관 준수 책임과 상업적 이용 관련 안내 추가</p>
-
-          <h2>14. 준거법 및 분쟁 해결</h2>
-          <p>본 약관은 대한민국 법률에 따라 해석·적용됩니다. 본 약관 또는 본 서비스와 관련하여 발생하는 분쟁은 운영자의 주소지를 관할하는 법원을 1심 전속관할 법원으로 합니다. 단, 강행법규에 의해 이용자의 거주지 법원이 관할권을 갖는 경우는 예외로 합니다.</p>
-
-          <h2>15. 개인정보</h2>
-          <p>본 서비스의 개인정보 처리에 관한 사항은 별도의 <a href="/privacy">개인정보 처리 방침</a>에 따릅니다.</p>
-
-          <h2>16. 문의</h2>
-          <p>본 약관에 관한 문의는 <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a>으로 연락 주십시오.</p>
-
-          <div class="note">
-            <p>본 서비스는 Suno AI의 공식 도구가 아니며, 이용자는 본 서비스를 사용하기 전에 Suno AI의 이용약관을 확인할 의무가 있습니다.</p>
-          </div>
-        </article>
-
-        <!-- ───────── English ───────── -->
-        <article class="lang-block" data-lang="en" lang="en">
+        <article>
           <h1>Terms of Service</h1>
-          <p class="effective">Effective: December 7, 2026 · suno-down.com</p>
-
+          <p class="meta">Effective: December 26, 2026 · suno-down.com</p>
           <p>These Terms govern your use of SunoDown ("the Service") and define the rights and obligations between the operator of the Service ("we", "us") and you. By accessing or using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
-
           <h2>1. The Service</h2>
-          <p>SunoDown is a free web tool that helps users fetch metadata for a <strong>public</strong> Suno AI playlist URL (or ID) they provide and download the associated MP3 or WAV files. Private playlists are not supported. MP3 needs no login; WAV works by asking Suno to convert tracks using the user&rsquo;s own Suno account session, and Suno decides which tracks it will convert. The Service acts only as a technical conduit for requests to Suno; it does not host or supply music, playlists, or images. The Service also includes an audio toolkit that analyzes audio files, edits their tags, and trims them entirely in your browser, without uploading them to our server.</p>
-
+          <p>SunoDown is a free website with three browser tools (Audio Analyzer, Tag Editor and Audio Trimmer), guides and a blog. The tools work on audio files you already have. Processing happens in your browser and the files are not uploaded to our server. SunoDown does not download, host or supply music. The Suno playlist downloader and the Suno cookie feature that earlier versions offered were retired in December 2026.</p>
           <h2>2. No Affiliation with Suno AI</h2>
-          <p>The Service is independent and is not affiliated with, sponsored by, or endorsed by Suno, Inc. or Suno AI in any way. "Suno" and "Suno AI" are trademarks of their respective owners and are used here for identification only. The Service is an unofficial tool and is not a download channel made available by Suno.</p>
-
+          <p>The Service is independent and is not affiliated with, sponsored by, or endorsed by Suno, Inc. or Suno AI in any way. "Suno" and "Suno AI" are trademarks of their respective owners and are used here for identification only. The Service is unofficial and does not provide access to Suno&rsquo;s service or songs.</p>
           <h2>3. Eligibility</h2>
           <ul>
-            <li>You must be at least 13 years old (or the digital consent age applicable in your country).</li>
-            <li>You agree to comply with these Terms, all in-product notices, and the laws of your jurisdiction.</li>
-            <li>The WAV download feature is available only if you personally provide your own Suno Pro/Premier account cookie, and whether a track can be converted is decided by Suno.</li>
+            <li>You must be at least 13 years old, or the digital consent age in your country.</li>
+            <li>You agree to follow these Terms and the laws that apply to you.</li>
           </ul>
-
           <h2>4. Permitted Use</h2>
           <ul>
-            <li>Personal, non-commercial download of audio you lawfully have rights to.</li>
-            <li>Download of tracks you generated or uploaded on Suno and own.</li>
-            <li>Download of tracks for which you hold a license, purchase, or other explicit permission.</li>
+            <li>Analyzing, tagging, renaming, cutting and converting audio files you made or have the right to use.</li>
+            <li>Reading, linking to and quoting short parts of the guides with attribution.</li>
           </ul>
-
           <h2>5. Prohibited Conduct</h2>
           <ul>
-            <li>Downloading, redistributing, or commercially exploiting content you do not have rights to.</li>
-            <li>Use that circumvents Suno AI&rsquo;s technical protection measures or paid-tier entitlements (e.g., Pro).</li>
-            <li>Bulk automation, scraping, bots, excessive requests, circumvention, reverse engineering, or attacks against the Service&rsquo;s infrastructure or security.</li>
-            <li>Attempts to access another user&rsquo;s cookie, session, or account without authorization.</li>
-            <li>Any illegal, malicious, deceptive, or defamatory activity through the Service.</li>
-            <li>Cloning the Service&rsquo;s code, UI, or brand to operate an equivalent or similar service without authorization.</li>
+            <li>Using the tools to infringe someone else&rsquo;s rights, or to present another person&rsquo;s work as your own.</li>
+            <li>Removing or changing provenance information, such as a watermark or metadata, to mislead others about where a file came from.</li>
+            <li>Attacking the site, overloading it or trying to get around its security.</li>
+            <li>Copying the site&rsquo;s code, design, text or brand to run an equivalent service without permission. Open-source components remain under their own licenses.</li>
           </ul>
-
           <h2>6. Your Responsibilities</h2>
           <ul>
-            <li>You are solely responsible for verifying the copyright, license, and usage terms of anything you download through the Service.</li>
-            <li>You are responsible for reading and complying with <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno&rsquo;s Terms</a>. SunoDown is unofficial and is not a download channel made available by Suno. Suno&rsquo;s current Terms tie commercial use of a track to downloads made through Suno&rsquo;s own channels and prohibit obtaining copies by other means, so commercial use or release of files obtained through SunoDown is not guaranteed; for that, download from Suno directly. Use SunoDown files for personal reference or backup, at your own risk.</li>
-            <li>You are responsible for the security and use of any Suno Pro cookie you provide.</li>
-            <li>You bear all legal responsibility for activity conducted through the Service.</li>
+            <li>Check that you have the rights you need before you edit, publish or sell a file.</li>
+            <li>Keep the original. The tools save new files, but you should check a result before you delete anything.</li>
+            <li>If a file came from Suno, <a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno&rsquo;s Terms</a> apply to it. SunoDown cannot tell you whether a particular use is allowed.</li>
           </ul>
-
           <h2>7. Intellectual Property</h2>
-          <p>All copyrights and other intellectual property rights in audio, images, and text downloaded through the Service belong to the respective creators and rights holders. We make no claim to and grant no license over such content. The Service&rsquo;s download features are provided on the condition that you use them only for content you created or are otherwise lawfully entitled to download. The Service&rsquo;s code, UI, design, and brand are owned by the operator.</p>
-          <p>If you believe content that infringes your copyright or other rights is being accessed through the Service, you or your authorized agent may report it via our <a href="/contact">contact page</a>. On confirming a valid report, we will take reasonable action, such as blocking the relevant access.</p>
-
+          <p>Files you open in the tools remain yours or their owners&rsquo;. We claim no rights in them and never receive them. The site&rsquo;s code, design, text and brand belong to the operator, except for open-source components.</p>
+          <p>If you believe something published on this site infringes your rights, you or your agent can report it through the <a href="/contact">contact page</a>. When we confirm a valid report we will correct or remove the material.</p>
           <h2>8. Third-Party Services</h2>
-          <p>The Service depends on third-party providers including Suno AI (suno.com), Cloudflare, Fly.io, and Google AdSense (advertising). We are not responsible for their policies, terms, availability, or defects. Changes, outages, or blocks by those providers may disable some or all functionality of the Service.</p>
-
+          <p>The site relies on Fly.io (hosting), Google (fonts, analytics and advertising) and Cloudflare (domain registration). We are not responsible for their terms, availability or faults. Links to other sites are provided for reference.</p>
           <h2>9. Disclaimer of Warranties</h2>
-          <p>The Service is provided "AS IS" and "AS AVAILABLE". To the maximum extent permitted by law, we disclaim all express and implied warranties, including merchantability, fitness for a particular purpose, non-infringement, accuracy, reliability, uninterrupted availability, error-free operation, and security. We do not warrant the quality, completeness, or availability of any downloaded output.</p>
-
+          <p>The Service is provided "AS IS" and "AS AVAILABLE". To the maximum extent permitted by law, we disclaim all express and implied warranties, including merchantability, fitness for a particular purpose, non-infringement, accuracy, reliability, uninterrupted availability, error-free operation, and security. We do not warrant that analysis results or edited files are accurate, complete or suitable for a particular purpose.</p>
           <h2>10. Limitation of Liability</h2>
-          <p>To the maximum extent permitted by law, in no event will we be liable for any direct, indirect, incidental, consequential, special, or punitive damages, lost data, lost profits, reputational harm, account suspension, or legal disputes arising from your use of or inability to use the Service. The Service is provided free of charge, and our aggregate liability shall not in any case exceed USD 0.</p>
-
+          <p>To the maximum extent permitted by law, in no event will we be liable for any direct, indirect, incidental, consequential, special, or punitive damages, lost data, lost profits, reputational harm, or legal disputes arising from your use of or inability to use the Service. The Service is provided free of charge, and our aggregate liability shall not in any case exceed USD 0.</p>
           <h2>11. Indemnification</h2>
           <p>You agree to indemnify and hold the operator harmless from any claims, damages, and costs (including reasonable attorneys&rsquo; fees) arising out of your use of the Service, your breach of these Terms, or your violation of any third party&rsquo;s rights.</p>
-
           <h2>12. Changes &amp; Termination of the Service</h2>
           <p>We do not guarantee that the Service will be available at any particular time. We may change, suspend, or discontinue the Service, in whole or in part, at any time without prior notice. We have no liability to you or any third party as a result.</p>
-
           <h2>13. Changes to the Terms</h2>
           <p>We may revise these Terms from time to time. When we do, the effective date at the top of this page will be updated. Continued use of the Service after a change constitutes acceptance of the revised Terms.</p>
-          <p>Revision history: 2026-05-18 initial version · 2026-10-08 rights-holder reporting procedure added to Section 7 (Intellectual Property); advertising wording in Section 8 updated · 2026-12-07 Sections 1 and 3 aligned with the actual scope (public playlists, no private playlists, WAV via your own account, Audio Toolkit); availability disclaimer clarified in Section 12; Sections 2, 5 and 6 updated on responsibility for complying with Suno&rsquo;s Terms and on commercial use</p>
-
+          <p>Revision history: 2026-05-18 initial version · 2026-10-08 rights-holder reporting procedure added to Section 7 (Intellectual Property); advertising wording in Section 8 updated · 2026-12-07 Sections 1 and 3 aligned with the actual scope (public playlists, no private playlists, WAV via your own account, Audio Toolkit); availability disclaimer clarified in Section 12; Sections 2, 5 and 6 updated on responsibility for complying with Suno&rsquo;s Terms and on commercial use · 2026-12-26 rewritten for the browser tools after the downloader and Suno cookie feature were retired (Sections 1 to 9)</p>
           <h2>14. Governing Law &amp; Disputes</h2>
           <p>These Terms are governed by and construed under the laws of the Republic of Korea. Disputes arising out of or relating to these Terms or the Service are subject to the exclusive jurisdiction of the court of competent jurisdiction at the operator&rsquo;s domicile, unless mandatory consumer-protection laws of your residence provide otherwise.</p>
-
           <h2>15. Privacy</h2>
           <p>Our handling of personal information is described separately in the <a href="/privacy">Privacy Policy</a>.</p>
-
           <h2>16. Contact</h2>
           <p>Questions about these Terms? Contact <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a>.</p>
-
-          <div class="note">
-            <p>This Service is not an official Suno AI tool. You are responsible for reviewing Suno AI&rsquo;s own terms before using the Service.</p>
-          </div>
+          <div class="note"><p>Questions about downloading songs, plans or rights on Suno should go to Suno. This site is not affiliated with it.</p></div>
         </article>
-
-        <!-- ───────── 日本語 ───────── -->
-        <article class="lang-block" data-lang="ja" lang="ja">
-          <h1>利用規約</h1>
-          <p class="effective">施行日: 2026年12月7日 · suno-down.com</p>
-
-          <p>本規約は、SunoDown（以下「本サービス」）の利用条件と、本サービスの運営者（以下「運営者」）と利用者との間の権利・義務を定めるものです。本サービスにアクセスし、または本サービスを利用することにより、利用者は本規約に同意したものとみなされます。同意できない場合は、本サービスを利用しないでください。</p>
-
-          <h2>1. サービス内容</h2>
-          <p>SunoDownは、利用者が入力した<strong>公開</strong>Suno AIプレイリストのURL（またはID）からメタデータを取得し、MP3・WAVファイルのダウンロードを支援する無料Webツールです。非公開プレイリストには対応していません。MP3はログイン不要で、WAVは利用者ご自身のSunoアカウントのセッションでSunoに変換を依頼する方式であり、どのトラックを変換するかはSunoが決定します。本サービスはSunoへのリクエストを技術的に中継するのみであり、音源・プレイリスト・画像などのコンテンツ自体をホスティング・提供することはありません。また、ファイルをサーバーにアップロードせず、ブラウザ内だけで音声ファイルの分析・タグ編集・カット（切り出し）を行うオーディオツールキットを含みます。</p>
-
-          <h2>2. Suno AIとの非関連性</h2>
-          <p>本サービスはSuno, Inc.およびSuno AIとは一切の提携・スポンサー・承認関係を持たない独立サービスです。「Suno」「Suno AI」は各権利者の商標であり、本サービスでは識別目的でのみ使用しています。本サービスは非公式ツールであり、Sunoが提供するダウンロード経路ではありません。</p>
-
-          <h2>3. 利用資格</h2>
-          <ul>
-            <li>利用者は13歳以上（または居住国のデジタル同意年齢以上）である必要があります。</li>
-            <li>利用者は本規約、本サービス内の各種案内、および居住地の関連法令を遵守することに同意します。</li>
-            <li>WAVダウンロード機能は、利用者本人がご自身のSuno Pro/Premierアカウントのクッキーを提供した場合にのみ利用でき、変換できるかどうかはSunoが決定します。</li>
-          </ul>
-
-          <h2>4. 許可される利用</h2>
-          <ul>
-            <li>利用者が正当な権利を有する音源の個人的・非営利目的でのダウンロード</li>
-            <li>利用者がSunoでアップロード・生成し、権利を保有するトラックのダウンロード</li>
-            <li>利用者がライセンス・購入・明示的許諾などによりダウンロード権限を有するトラックのダウンロード</li>
-          </ul>
-
-          <h2>5. 禁止行為</h2>
-          <ul>
-            <li>利用者が権利を有しないコンテンツのダウンロード・再配布・商用利用</li>
-            <li>Suno AIの技術的保護手段や有料プラン（Proなど）による権限を回避する利用</li>
-            <li>大量自動化（スクレイピング・ボット・過度なリクエスト）、回避・リバースエンジニアリング、本サービスのインフラ・セキュリティへの攻撃</li>
-            <li>他の利用者のクッキー・セッション・アカウントへの不正アクセス試行</li>
-            <li>本サービスを通じた違法・悪質・欺罔的・名誉毀損的な行為</li>
-            <li>本サービスのコード・UI・ブランドを無断で複製し、同等または類似のサービスを運営する行為</li>
-          </ul>
-
-          <h2>6. 利用者の責任</h2>
-          <ul>
-            <li>利用者は、本サービスを通じてダウンロードしたコンテンツの著作権・ライセンス・利用条件を自ら確認・遵守する責任を負います。</li>
-            <li>利用者は、<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Sunoの利用規約</a>を自ら確認・遵守する責任を負います。SunoDownは非公式ツールであり、Sunoが提供するダウンロード経路ではありません。Sunoの最新の規約は、楽曲の商用利用をSuno自身の経路で行ったダウンロードに結びつけ、それ以外の方法でコピーを入手することを禁止しています。そのため、SunoDownで取得したファイルの商用利用・リリースは保証されません。その場合はSunoから直接ダウンロードしてください。SunoDownのファイルは、個人の参考・バックアップ用として、ご自身の責任でご利用ください。</li>
-            <li>利用者は、自身が提供したSuno Proクッキーおよびその安全管理について責任を負います。</li>
-            <li>本サービスを通じたあらゆる行為に関する法的責任は利用者に帰属します。</li>
-          </ul>
-
-          <h2>7. 知的財産権</h2>
-          <p>本サービスを通じてダウンロードされるすべての音源・画像・テキスト等のコンテンツの著作権その他の知的財産権は、各原著作者・権利者に帰属します。運営者は当該コンテンツについていかなる権利も主張せず、ライセンスも付与しません。本サービスのダウンロード機能は、利用者が自ら生成した、または適法にダウンロードする権限を有するコンテンツに限り利用することを前提として提供されます。本サービスのコード・UI・デザイン・ブランドは運営者に帰属します。</p>
-          <p>第三者の著作権その他の権利を侵害するコンテンツが本サービスを通じて利用されていると思われる場合、権利者またはその正当な代理人は<a href="/ja/contact">お問い合わせページ</a>から侵害の事実を報告できます。運営者は正当な報告を確認し次第、当該アクセスの遮断など合理的な措置を講じます。</p>
-
-          <h2>8. 第三者サービス</h2>
-          <p>本サービスはSuno AI（suno.com）、Cloudflare、Fly.io、Google AdSense（広告配信）などの第三者サービスに依存しています。これら第三者のポリシー・規約・可用性・不具合について運営者は責任を負いません。第三者サービスの変更・停止・遮断により、本サービスの一部または全部が正常に動作しなくなる可能性があります。</p>
-
-          <h2>9. 保証の否認</h2>
-          <p>本サービスは「現状有姿（AS-IS）」「利用可能な範囲で（AS-AVAILABLE）」提供されます。法令で許容される最大限の範囲で、運営者は本サービスの完全性・正確性・信頼性・特定目的適合性・非侵害性・無中断性・無誤動作性・安全性について、明示・黙示を問わず一切の保証を行いません。ダウンロード結果の品質・完全性・利用可能性も保証しません。</p>
-
-          <h2>10. 責任の制限</h2>
-          <p>法令で許容される最大限の範囲で、運営者は本サービスの利用または利用不能に起因する直接・間接・付随的・結果的・特別・懲罰的損害、データ損失、収益損失、評判の毀損、アカウント停止、法的紛争などについて一切責任を負いません。本サービスは無料で提供されており、運営者の累積責任額はいかなる場合もUSD 0を超えません。</p>
-
-          <h2>11. 補償（Indemnification）</h2>
-          <p>利用者は、自身の本サービスの利用、本規約違反、または第三者の権利侵害に起因する一切の請求・損害・費用（合理的な弁護士費用を含む）から運営者を補償し防御することに同意します。</p>
-
-          <h2>12. サービスの変更・終了</h2>
-          <p>本サービスが特定の時点で利用可能であることは保証されません。運営者は事前の通知なく、本サービスの機能・範囲・可用性を変更し、または全部または一部を一時的・恒久的に停止することができます。これにより利用者または第三者に生じた損害について運営者は責任を負いません。</p>
-
-          <h2>13. 規約の変更</h2>
-          <p>本規約は随時変更される場合があります。変更時は本ページ上部の施行日が更新され、変更後も本サービスの利用を継続する行為は、変更後の規約への同意とみなされます。</p>
-          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 第7条（知的財産権）に権利者による報告手続を追加、第8条の広告サービスの記載を更新 · 2026-12-07 第1条・第3条を実際の対応範囲（公開プレイリスト、非公開は非対応、ご自身のアカウントによるWAV、オーディオツールキット）に合わせて修正、第12条に可用性の非保証を明記、第2条・第5条・第6条にSunoの規約の遵守責任と商用利用に関する案内を追加</p>
-
-          <h2>14. 準拠法および紛争解決</h2>
-          <p>本規約は大韓民国の法律に従って解釈・適用されます。本規約または本サービスに関連して生じる紛争は、運営者の住所地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。ただし、利用者の居住地の強行法規により別途の管轄が定められる場合はこの限りではありません。</p>
-
-          <h2>15. 個人情報</h2>
-          <p>本サービスにおける個人情報の取り扱いについては、別途<a href="/privacy">プライバシーポリシー</a>に従います。</p>
-
-          <h2>16. お問い合わせ</h2>
-          <p>本規約に関するお問い合わせは <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a> までご連絡ください。</p>
-
-          <div class="note">
-            <p>本サービスはSuno AIの公式ツールではありません。利用者は本サービスを利用する前にSuno AIの利用規約を自ら確認する必要があります。</p>
-          </div>
-        </article>
-
       </div>
     </main>
 
     <footer class="site-footer">
-      <div class="sf-inner lang-block" data-lang="ko" lang="ko">
-        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
-        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
-      </div>
-      <div class="sf-inner lang-block" data-lang="en" lang="en">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="Audio tools"><a href="/tools/audio-analyzer">Audio Analyzer</a> · <a href="/tools/metadata-editor">Tag Editor</a> · <a href="/tools/audio-trimmer">Audio Trimmer</a></nav>
         <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
         <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>
-      <div class="sf-inner lang-block" data-lang="ja" lang="ja">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
-        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
-      </div>
     </footer>
-
-    <script>
-      (function () {
-        var STORAGE_KEY = 'sunodown-lang';
-        var TITLE = {
-          ko: '이용약관 | SunoDown',
-          en: 'Terms of Service | SunoDown',
-          ja: '利用規約 | SunoDown',
-        };
-
-        var DESC = {"en": "SunoDown terms of service and disclaimer: scope, permitted use, prohibited conduct, copyright responsibility, warranty disclaimer, limitation of liability, governing law and contact. Independent service, not affiliated with Suno.", "ko": "SunoDown(suno-down.com) 이용약관 및 면책 조항. 서비스 범위·허용 사용·금지 행위·저작권 책임·보증의 부인·책임의 제한·준거법·문의처. Suno AI와 무관한 독립 서비스입니다.", "ja": "SunoDown の利用規約と免責事項。サービス範囲、許可される利用、禁止事項、著作権の責任、保証の否認、責任の制限、準拠法、お問い合わせ。Sunoとは無関係の独立サービスです。"};
-        var descEl = document.querySelector('meta[name="description"]');
-
-        function detect() {
-          try {
-            var saved = localStorage.getItem(STORAGE_KEY);
-            if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved;
-          } catch (e) {}
-          var b = (navigator.language || 'en').slice(0, 2);
-          return b === 'ko' || b === 'ja' ? b : 'en';
-        }
-
-        function apply(code) {
-          var blocks = document.querySelectorAll('.lang-block');
-          for (var i = 0; i < blocks.length; i++) {
-            blocks[i].classList.toggle('active', blocks[i].dataset.lang === code);
-          }
-          document.documentElement.lang = code;
-          document.title = TITLE[code];
-          if (descEl) descEl.setAttribute('content', DESC[code]);
-          for (var k = 0; k < langBtns.length; k++) {
-            langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
-          }
-        }
-
-        var langBtns = document.querySelectorAll('.sh-lang button[data-lang]');
-        var initial = detect();
-        apply(initial);
-
-        for (var b = 0; b < langBtns.length; b++) {
-          langBtns[b].addEventListener('click', function () {
-            var code = this.dataset.lang;
-            try { localStorage.setItem(STORAGE_KEY, code); } catch (err) {}
-            apply(code);
-          });
-        }
-      })();
-    </script>
   </body>
 </html>

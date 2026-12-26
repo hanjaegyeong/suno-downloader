@@ -3,13 +3,37 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://suno-down.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ko</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ja</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/" />
   </url>
   <url>
     <loc>https://suno-down.com/tools/audio-analyzer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-analyzer" />
@@ -19,7 +43,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/tools/audio-analyzer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-analyzer" />
@@ -29,7 +53,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/tools/audio-analyzer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-analyzer" />
@@ -39,7 +63,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/tools/metadata-editor</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/metadata-editor" />
@@ -49,7 +73,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/tools/metadata-editor</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/metadata-editor" />
@@ -59,7 +83,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/tools/metadata-editor</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/metadata-editor" />
@@ -69,7 +93,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/tools/audio-trimmer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-trimmer" />
@@ -79,7 +103,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/tools/audio-trimmer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-trimmer" />
@@ -89,7 +113,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/tools/audio-trimmer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/tools/audio-trimmer" />
@@ -99,7 +123,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/guide/how-to-download-suno-playlist</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/how-to-download-suno-playlist" />
@@ -109,7 +133,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/guide/how-to-download-suno-playlist</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/how-to-download-suno-playlist" />
@@ -119,7 +143,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/guide/how-to-download-suno-playlist</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/how-to-download-suno-playlist" />
@@ -128,8 +152,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/how-to-download-suno-playlist" />
   </url>
   <url>
+    <loc>https://suno-down.com/guide/mp3-bitrate-test</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/mp3-bitrate-test" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ko/guide/mp3-bitrate-test</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/mp3-bitrate-test" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ja/guide/mp3-bitrate-test</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/mp3-bitrate-test" />
+  </url>
+  <url>
     <loc>https://suno-down.com/guide/suno-mp3-vs-wav</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/suno-mp3-vs-wav" />
@@ -139,7 +193,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/guide/suno-mp3-vs-wav</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/suno-mp3-vs-wav" />
@@ -149,7 +203,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/guide/suno-mp3-vs-wav</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/suno-mp3-vs-wav" />
@@ -158,38 +212,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/suno-mp3-vs-wav" />
   </url>
   <url>
-    <loc>https://suno-down.com/guide/suno-pro-cookie-setup</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/suno-pro-cookie-setup" />
-  </url>
-  <url>
-    <loc>https://suno-down.com/ko/guide/suno-pro-cookie-setup</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/suno-pro-cookie-setup" />
-  </url>
-  <url>
-    <loc>https://suno-down.com/ja/guide/suno-pro-cookie-setup</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/suno-pro-cookie-setup" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/suno-pro-cookie-setup" />
-  </url>
-  <url>
     <loc>https://suno-down.com/guide/audio-metadata-guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-metadata-guide" />
@@ -199,7 +223,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/guide/audio-metadata-guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-metadata-guide" />
@@ -209,7 +233,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/guide/audio-metadata-guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-metadata-guide" />
@@ -219,7 +243,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/guide/audio-file-troubleshooting</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-file-troubleshooting" />
@@ -229,7 +253,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/guide/audio-file-troubleshooting</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-file-troubleshooting" />
@@ -239,7 +263,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/guide/audio-file-troubleshooting</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-file-troubleshooting" />
@@ -249,7 +273,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/faq</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/faq" />
@@ -259,7 +283,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/faq</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/faq" />
@@ -269,7 +293,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/faq</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/faq" />
@@ -279,7 +303,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/contact</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/contact" />
@@ -289,7 +313,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/contact</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/contact" />
@@ -299,7 +323,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/contact</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/contact" />
@@ -309,7 +333,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide" />
@@ -319,7 +343,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide" />
@@ -329,7 +353,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ja/guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/guide" />
@@ -339,25 +363,97 @@
   </url>
   <url>
     <loc>https://suno-down.com/about</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/about" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ko/about</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/about" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ja/about</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/about" />
   </url>
   <url>
     <loc>https://suno-down.com/privacy</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/privacy" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ko/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/privacy" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ja/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/privacy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/privacy" />
   </url>
   <url>
     <loc>https://suno-down.com/terms</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/terms" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/terms" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ko/terms</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/terms" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/terms" />
+  </url>
+  <url>
+    <loc>https://suno-down.com/ja/terms</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/terms" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/terms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/terms" />
   </url>
   <url>
     <loc>https://suno-down.com/blog</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog" />
@@ -366,7 +462,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/blog</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog" />
@@ -374,44 +470,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog" />
   </url>
   <url>
-    <loc>https://suno-down.com/blog/ai-music-copyright-guide</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/ai-music-copyright-guide" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/blog/ai-music-copyright-guide" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/ai-music-copyright-guide" />
-  </url>
-  <url>
-    <loc>https://suno-down.com/ko/blog/ai-music-copyright-guide</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/ai-music-copyright-guide" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/blog/ai-music-copyright-guide" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/ai-music-copyright-guide" />
-  </url>
-  <url>
-    <loc>https://suno-down.com/blog/ai-music-genre-catalog</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/ai-music-genre-catalog" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/blog/ai-music-genre-catalog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/ai-music-genre-catalog" />
-  </url>
-  <url>
-    <loc>https://suno-down.com/ko/blog/ai-music-genre-catalog</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/ai-music-genre-catalog" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/blog/ai-music-genre-catalog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/ai-music-genre-catalog" />
-  </url>
-  <url>
     <loc>https://suno-down.com/blog/daw-post-processing</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/daw-post-processing" />
@@ -420,7 +480,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/blog/daw-post-processing</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/daw-post-processing" />
@@ -429,7 +489,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/blog/suno-lyrics-prompt-tips</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/suno-lyrics-prompt-tips" />
@@ -438,7 +498,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/blog/suno-lyrics-prompt-tips</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/suno-lyrics-prompt-tips" />
@@ -447,7 +507,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/blog/suno-pro-value-analysis</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/suno-pro-value-analysis" />
@@ -456,7 +516,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/blog/suno-pro-value-analysis</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/suno-pro-value-analysis" />
@@ -464,26 +524,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/suno-pro-value-analysis" />
   </url>
   <url>
-    <loc>https://suno-down.com/blog/suno-vs-udio-comparison</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/suno-vs-udio-comparison" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/blog/suno-vs-udio-comparison" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/suno-vs-udio-comparison" />
-  </url>
-  <url>
-    <loc>https://suno-down.com/ko/blog/suno-vs-udio-comparison</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/suno-vs-udio-comparison" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/blog/suno-vs-udio-comparison" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://suno-down.com/blog/suno-vs-udio-comparison" />
-  </url>
-  <url>
     <loc>https://suno-down.com/blog/youtube-content-with-ai-music</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/youtube-content-with-ai-music" />
@@ -492,7 +534,7 @@
   </url>
   <url>
     <loc>https://suno-down.com/ko/blog/youtube-content-with-ai-music</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://suno-down.com/blog/youtube-content-with-ai-music" />

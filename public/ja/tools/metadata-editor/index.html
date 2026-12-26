@@ -69,8 +69,8 @@
       "url": "https://suno-down.com/ja/tools/metadata-editor",
       "description": "MP3(ID3v2.3)と WAV(RIFF INFO)のメタデータをブラウザー上でまとめて確認・編集し、パターンでファイル名を変更、変更前後をプレビューできるツールです。ファイルはローカルで処理され、アップロードされません。",
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Any (web browser)",
-      "browserRequirements": "Requires JavaScript",
+      "operatingSystem": "最新のウェブブラウザが動くすべてのOS",
+      "browserRequirements": "JavaScriptが必要",
       "inLanguage": "ja",
       "isAccessibleForFree": true,
       "offers": {
@@ -95,7 +95,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "SunoDown",
-          "item": "https://suno-down.com/"
+          "item": "https://suno-down.com/ja"
         },
         {
           "@type": "ListItem",
@@ -248,8 +248,8 @@
   <body>
     <header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
-        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
         <div class="sh-right">
           <nav class="sh-lang" aria-label="言語選択"><a href="/ko/tools/metadata-editor" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/tools/metadata-editor" hreflang="en" lang="en" title="English">EN</a><a href="/ja/tools/metadata-editor" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
         </div>
@@ -258,10 +258,9 @@
 
     <main class="tk"><div class="tk-wrap">
       <nav class="tk-switcher" aria-label="ツール">
-          <a href="/ja/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>解析</a>
+          <a href="/ja/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>分析</a>
           <a href="/ja/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>タグエディター</a>
           <a href="/ja/tools/audio-trimmer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>カット</a>
-          <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ダウンローダー</a>
       </nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
@@ -297,18 +296,18 @@
 <tr><td><code>{orig}</code></td><td>拡張子を除いた元の名前</td></tr>
 </tbody></table></div>
 <p><code>{nn} - {artist} - {title}</code> → <code>03 - Nova - Night Drive.mp3</code>。拡張子は維持されます。</p>
-<ul><li>ファイル名に使えない文字は <code>_</code> に置き換わり、Windows の予約名には接頭文字が付きます。</li><li>名前が重複すると <code>(2)</code>、<code>(3)</code>&hellip; が付き、表示されます。</li><li>不明または空のトークンは表示され、結果が空なら元の名前を使います。</li></ul></div></details>
+<ul><li>ファイル名に使えない文字は <code>_</code> に置き換わり、Windows の予約名には接頭文字が付きます。</li><li>名前が重複すると <code>(2)</code>、<code>(3)</code>&hellip; が付き、警告が表示されます。</li><li>不明なトークンや値が空のトークンには警告が表示され、結果が空なら元の名前を使います。</li></ul></div></details>
         <details class="tk-acc"><summary>ファイルへの処理内容</summary><div><ul>
 <li><strong>MP3:</strong> オーディオの前に新しい ID3v2.3 タグを書き込み、オーディオはバイト単位でそのままコピーします(再エンコードなし)。既存の ID3v2(2.2~2.4)と末尾の ID3v1 は置き換えられ、APE など他の末尾データは残ります。</li>
 <li>管理対象外のフレームは保持します。安全に変換できないフレーム(例: <code>TSOP</code>、<code>RVA2</code>、圧縮・暗号化フレーム)は削除され、保存前に変更内容に表示されます。</li>
 <li><strong>WAV:</strong> <code>LIST</code>/<code>INFO</code> チャンクを書き込みまたは置き換え、他の INFO フィールドとチャンクは保持し、オーディオには触れません。WAV には広く対応したカバーの置き場所がないため、カバーは書き込みません。</li>
-<li><strong>プライバシー:</strong> ファイルはこのページの JavaScript だけで処理され、アップロードされず、ファイル名やタグも送信されません。分析が有効な場合、保存時にファイル数と形式のみが匿名で記録されます。<a href="/privacy">プライバシーポリシー</a>を参照。</li>
+<li><strong>プライバシー:</strong> ファイルはこのページの JavaScript だけで処理され、アップロードされず、ファイル名やタグも送信されません。Google アナリティクスが有効な場合、保存時にファイル数と形式のみが匿名で記録されます。<a href="/ja/privacy">プライバシーポリシー</a>を参照。</li>
 <li>出力は、エディターのパーサーと <code>ffprobe</code> で読み戻し、デコードした音声を比較して確認しました。すべてのプレーヤーで試したわけではないため、ライブラリ全体を編集する前に 1 ファイルで確認してください。</li></ul></div></details>
         <details class="tk-acc"><summary>制限事項</summary><div><ul>
 <li>対応は MP3 と PCM WAV のみ。FLAC、M4A/AAC、OGG、RF64/BW64 WAV は拒否されます。</li>
 <li>MP3 のタグは常に ID3v2.3 です。WAV にはアルバムアーティストとカバーがありません。</li>
 <li>カバーは JPEG または PNG のみ。編集するのは表紙のみで、他の画像は保持されます。</li>
-<li>ファイルはメモリ上で処理され(1 ファイル最大 300 MB)、大きなバッチは遅くなることがあります。ZIP は無圧縮で保存されます。</li>
+<li>ファイルはメモリ上で処理され(1 ファイル最大 300 MB)、ファイル数が多いと遅くなることがあります。ZIP は無圧縮で保存されます。</li>
 <li>時刻付きの ID3 日付は日付に短縮されます。上記以外のタグは表示されません。</li></ul></div></details>
         <h2 class="tk-learn-h" style="margin-top:28px">FAQ</h2>
         <details class="tk-acc"><summary>タグを編集すると音質は変わりますか?</summary><div><p>いいえ。MP3 のオーディオフレームと WAV の data チャンクはそのままコピーされ、変わるのはタグデータ(と WAV のサイズフィールド)だけです。</p></div></details>
@@ -317,17 +316,18 @@
         <details class="tk-acc"><summary>なぜ ID3v2.4 ではなく 2.3 ですか?</summary><div><p>2.3 のほうがはるかに多くのソフトや機器で読め、Unicode テキストも保存できます。</p></div></details>
         <details class="tk-acc"><summary>ディスク上のファイル名は変わりますか?</summary><div><p>いいえ。Web ページはディスク上のファイルを変更できません。新しい名前はダウンロードするコピーにのみ適用されます。</p></div></details>
         <div class="tk-related">
-          <a href="/ja/tools/audio-analyzer">オーディオ解析<span>形式・ビットレート・サンプルレートを確認</span></a>
-          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV<span>どちらの形式でダウンロードすべき?</span></a>
-          <a href="/">ダウンローダー<span>Suno プレイリストをダウンロード</span></a>
+          <a href="/ja/tools/audio-analyzer">オーディオ分析<span>形式・ビットレート・サンプルレートを確認</span></a>
+          <a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAV<span>それぞれ何が残り、何が失われるか</span></a>
+          <a href="/ja/guide/audio-metadata-guide">メタデータガイド<span>タグ・カバー・ファイル名の仕組み</span></a>
         </div>
-        <p class="tk-updated">更新: 2026-12-07</p>
+        <p class="tk-updated">更新: 2026-12-26</p>
       </section>
     </div></main>
 
     <footer class="site-footer">
       <div class="sf-inner">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
         <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>

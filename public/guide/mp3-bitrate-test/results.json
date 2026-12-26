@@ -1,0 +1,817 @@
+{
+  "schema": 1,
+  "measuredOn": "2026-12-26",
+  "note": "Synthetic, seeded test audio. Not from Suno.",
+  "tools": {
+    "lame": "3.100",
+    "ffmpeg": "8.1.1",
+    "node": "v24.14.0",
+    "platform": "darwin-arm64"
+  },
+  "signal": {
+    "sampleRate": 44100,
+    "bitDepth": 16,
+    "channels": 2,
+    "seconds": 12,
+    "seed": 20261226
+  },
+  "methodCheck": {
+    "filters": [
+      {
+        "knownHz": 12000,
+        "referenceHz": 12100,
+        "flagged": true,
+        "analyzerHz": 12250,
+        "dropDb": 83.7
+      },
+      {
+        "knownHz": 14000,
+        "referenceHz": 14100,
+        "flagged": true,
+        "analyzerHz": 14250,
+        "dropDb": 83.3
+      },
+      {
+        "knownHz": 16000,
+        "referenceHz": 16100,
+        "flagged": true,
+        "analyzerHz": 16250,
+        "dropDb": 83.1
+      },
+      {
+        "knownHz": 18000,
+        "referenceHz": 18100,
+        "flagged": true,
+        "analyzerHz": 18250,
+        "dropDb": 82.8
+      },
+      {
+        "knownHz": 20000,
+        "referenceHz": 20100,
+        "flagged": true,
+        "analyzerHz": 20250,
+        "dropDb": 83.4
+      }
+    ],
+    "alignment": [
+      {
+        "knownLag": 0,
+        "foundLag": 0,
+        "knownSnrDb": 40,
+        "knownGainDb": -6.021,
+        "snrDb": 39.93,
+        "gainDb": -6.021
+      },
+      {
+        "knownLag": 1,
+        "foundLag": 1,
+        "knownSnrDb": 40,
+        "knownGainDb": -6.021,
+        "snrDb": 39.93,
+        "gainDb": -6.021
+      },
+      {
+        "knownLag": 1105,
+        "foundLag": 1105,
+        "knownSnrDb": 40,
+        "knownGainDb": -6.021,
+        "snrDb": 39.93,
+        "gainDb": -6.021
+      }
+    ]
+  },
+  "encodes": [
+    {
+      "id": "cbr96",
+      "setting": "96 kbps CBR",
+      "command": "lame --cbr -b 96 in.wav out.mp3",
+      "noise": {
+        "bytes": 145152,
+        "sampleRate": 32000,
+        "averageKbps": 96.8,
+        "headerLowpassHz": 15100,
+        "referenceHz": 15100,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 15250,
+          "dropDb": 70.5
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 32000,
+          "bytes": 1536078,
+          "flagged": true,
+          "analyzerHz": 15250,
+          "dropDb": 68.1
+        }
+      },
+      "song": {
+        "bytes": 145152,
+        "sampleRate": 32000,
+        "averageKbps": 96.8,
+        "headerLowpassHz": 15100,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 15250,
+          "dropDb": 64.6
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 32000,
+          "bytes": 1536078,
+          "flagged": true,
+          "analyzerHz": 15250,
+          "dropDb": 62
+        }
+      }
+    },
+    {
+      "id": "cbr128",
+      "setting": "128 kbps CBR",
+      "command": "lame --cbr -b 128 in.wav out.mp3",
+      "noise": {
+        "bytes": 193096,
+        "sampleRate": 44100,
+        "averageKbps": 128.7,
+        "headerLowpassHz": 17000,
+        "referenceHz": 16600,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 70.6
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 68.2
+        }
+      },
+      "song": {
+        "bytes": 193096,
+        "sampleRate": 44100,
+        "averageKbps": 128.7,
+        "headerLowpassHz": 17000,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 55.3
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 51.5
+        }
+      }
+    },
+    {
+      "id": "cbr160",
+      "setting": "160 kbps CBR",
+      "command": "lame --cbr -b 160 in.wav out.mp3",
+      "noise": {
+        "bytes": 241371,
+        "sampleRate": 44100,
+        "averageKbps": 160.9,
+        "headerLowpassHz": 17500,
+        "referenceHz": 17400,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 17500,
+          "dropDb": 69.9
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 17500,
+          "dropDb": 67.3
+        }
+      },
+      "song": {
+        "bytes": 241371,
+        "sampleRate": 44100,
+        "averageKbps": 160.9,
+        "headerLowpassHz": 17500,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 17500,
+          "dropDb": 54.7
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 17500,
+          "dropDb": 52
+        }
+      }
+    },
+    {
+      "id": "cbr192",
+      "setting": "192 kbps CBR",
+      "command": "lame --cbr -b 192 in.wav out.mp3",
+      "noise": {
+        "bytes": 289644,
+        "sampleRate": 44100,
+        "averageKbps": 193.1,
+        "headerLowpassHz": 18600,
+        "referenceHz": 18700,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 19000,
+          "dropDb": 70.1
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 19000,
+          "dropDb": 68.1
+        }
+      },
+      "song": {
+        "bytes": 289644,
+        "sampleRate": 44100,
+        "averageKbps": 193.1,
+        "headerLowpassHz": 18600,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 55.8
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 52.3
+        }
+      }
+    },
+    {
+      "id": "cbr256",
+      "setting": "256 kbps CBR",
+      "command": "lame --cbr -b 256 in.wav out.mp3",
+      "noise": {
+        "bytes": 386193,
+        "sampleRate": 44100,
+        "averageKbps": 257.5,
+        "headerLowpassHz": 19700,
+        "referenceHz": 19500,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 19500,
+          "dropDb": 71.7
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 19500,
+          "dropDb": 69.2
+        }
+      },
+      "song": {
+        "bytes": 386193,
+        "sampleRate": 44100,
+        "averageKbps": 257.5,
+        "headerLowpassHz": 19700,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 19500,
+          "dropDb": 54.8
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 19500,
+          "dropDb": 51
+        }
+      }
+    },
+    {
+      "id": "cbr320",
+      "setting": "320 kbps CBR",
+      "command": "lame --cbr -b 320 in.wav out.mp3",
+      "noise": {
+        "bytes": 482742,
+        "sampleRate": 44100,
+        "averageKbps": 321.8,
+        "headerLowpassHz": 20500,
+        "referenceHz": 20200,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 72.1
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 69.1
+        }
+      },
+      "song": {
+        "bytes": 482742,
+        "sampleRate": 44100,
+        "averageKbps": 321.8,
+        "headerLowpassHz": 20500,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 54.9
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 52.1
+        }
+      }
+    },
+    {
+      "id": "v2",
+      "setting": "VBR -V 2",
+      "command": "lame -V 2 in.wav out.mp3",
+      "noise": {
+        "bytes": 271014,
+        "sampleRate": 44100,
+        "averageKbps": 180.7,
+        "headerLowpassHz": 18500,
+        "referenceHz": 18700,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 19000,
+          "dropDb": 70.4
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 19000,
+          "dropDb": 68.3
+        }
+      },
+      "song": {
+        "bytes": 255065,
+        "sampleRate": 44100,
+        "averageKbps": 170,
+        "headerLowpassHz": 18500,
+        "mp3": {
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 56.6
+        },
+        "fakeWav": {
+          "container": "WAV",
+          "bitDepth": 16,
+          "sampleRate": 44100,
+          "bytes": 2116878,
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 53.2
+        }
+      }
+    }
+  ],
+  "uncompressed": [
+    {
+      "id": "noise",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 0.7
+    },
+    {
+      "id": "song",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 1
+    },
+    {
+      "id": "gentle",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 2
+    },
+    {
+      "id": "pad-no-drums",
+      "flagged": true,
+      "analyzerHz": 20000,
+      "dropDb": 46.3
+    },
+    {
+      "id": "pad-top-10k",
+      "flagged": true,
+      "analyzerHz": 10250,
+      "dropDb": 59.8
+    },
+    {
+      "id": "song-lowpass-16k",
+      "flagged": true,
+      "analyzerHz": 16250,
+      "dropDb": 51.7
+    },
+    {
+      "id": "song-from-32k",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 23.9
+    },
+    {
+      "id": "song-dark",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 2.8
+    },
+    {
+      "id": "song-lowpass-20k",
+      "flagged": true,
+      "analyzerHz": 20250,
+      "dropDb": 50.2
+    }
+  ],
+  "hardCases": [
+    {
+      "source": "song",
+      "setting": "320 kbps CBR, lowpass disabled",
+      "command": "lame --cbr -b 320 --lowpass -1",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 1
+    },
+    {
+      "source": "song",
+      "setting": "AAC 256 kbps",
+      "command": "ffmpeg -c:a aac -b:a 256k",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 1
+    },
+    {
+      "source": "song-dark",
+      "setting": "128 kbps CBR",
+      "command": "lame --cbr -b 128",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 3.8
+    },
+    {
+      "source": "song-dark",
+      "setting": "320 kbps CBR",
+      "command": "lame --cbr -b 320",
+      "flagged": false,
+      "analyzerHz": null,
+      "dropDb": 5.3
+    }
+  ],
+  "delays": [
+    {
+      "id": "cbr128",
+      "setting": "128 kbps CBR",
+      "headerDelay": 576,
+      "headerPadding": 1296,
+      "sourceSamples": 529200,
+      "untrimmedSamples": 531072,
+      "extraSamples": 1872,
+      "untrimmedLag": 1105,
+      "trimmedSamples": 529200,
+      "trimmedLag": 0
+    },
+    {
+      "id": "cbr160",
+      "setting": "160 kbps CBR",
+      "headerDelay": 576,
+      "headerPadding": 1296,
+      "sourceSamples": 529200,
+      "untrimmedSamples": 531072,
+      "extraSamples": 1872,
+      "untrimmedLag": 1105,
+      "trimmedSamples": 529200,
+      "trimmedLag": 0
+    },
+    {
+      "id": "cbr192",
+      "setting": "192 kbps CBR",
+      "headerDelay": 576,
+      "headerPadding": 1296,
+      "sourceSamples": 529200,
+      "untrimmedSamples": 531072,
+      "extraSamples": 1872,
+      "untrimmedLag": 1105,
+      "trimmedSamples": 529200,
+      "trimmedLag": 0
+    },
+    {
+      "id": "cbr256",
+      "setting": "256 kbps CBR",
+      "headerDelay": 576,
+      "headerPadding": 1296,
+      "sourceSamples": 529200,
+      "untrimmedSamples": 531072,
+      "extraSamples": 1872,
+      "untrimmedLag": 1105,
+      "trimmedSamples": 529200,
+      "trimmedLag": 0
+    },
+    {
+      "id": "cbr320",
+      "setting": "320 kbps CBR",
+      "headerDelay": 576,
+      "headerPadding": 1296,
+      "sourceSamples": 529200,
+      "untrimmedSamples": 531072,
+      "extraSamples": 1872,
+      "untrimmedLag": 1105,
+      "trimmedSamples": 529200,
+      "trimmedLag": 0
+    },
+    {
+      "id": "v2",
+      "setting": "VBR -V 2",
+      "headerDelay": 576,
+      "headerPadding": 1296,
+      "sourceSamples": 529200,
+      "untrimmedSamples": 531072,
+      "extraSamples": 1872,
+      "untrimmedLag": 1105,
+      "trimmedSamples": 529200,
+      "trimmedLag": 0
+    }
+  ],
+  "generations": [
+    {
+      "kbps": 128,
+      "steps": [
+        {
+          "generation": 1,
+          "lag": 0,
+          "snrDb": 17.25,
+          "gainDb": -0.567,
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 51.5
+        },
+        {
+          "generation": 2,
+          "lag": 0,
+          "snrDb": 16.95,
+          "gainDb": -1.028,
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 50.5
+        },
+        {
+          "generation": 5,
+          "lag": 0,
+          "snrDb": 15.94,
+          "gainDb": -2.439,
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 47.2
+        },
+        {
+          "generation": 10,
+          "lag": 0,
+          "snrDb": 14.99,
+          "gainDb": -4.726,
+          "flagged": true,
+          "analyzerHz": 16750,
+          "dropDb": 44
+        }
+      ],
+      "unalignedSnrDb": -15.48
+    },
+    {
+      "kbps": 192,
+      "steps": [
+        {
+          "generation": 1,
+          "lag": 0,
+          "snrDb": 19.54,
+          "gainDb": -0.346,
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 52.3
+        },
+        {
+          "generation": 2,
+          "lag": 0,
+          "snrDb": 19.16,
+          "gainDb": -0.613,
+          "flagged": true,
+          "analyzerHz": 19000,
+          "dropDb": 51.6
+        },
+        {
+          "generation": 5,
+          "lag": 0,
+          "snrDb": 18.13,
+          "gainDb": -1.424,
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 50.1
+        },
+        {
+          "generation": 10,
+          "lag": 0,
+          "snrDb": 16.98,
+          "gainDb": -2.748,
+          "flagged": true,
+          "analyzerHz": 18750,
+          "dropDb": 47.6
+        }
+      ],
+      "unalignedSnrDb": -15.45
+    },
+    {
+      "kbps": 320,
+      "steps": [
+        {
+          "generation": 1,
+          "lag": 0,
+          "snrDb": 22.46,
+          "gainDb": -0.045,
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 52.1
+        },
+        {
+          "generation": 2,
+          "lag": 0,
+          "snrDb": 22.25,
+          "gainDb": -0.047,
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 52
+        },
+        {
+          "generation": 5,
+          "lag": 0,
+          "snrDb": 21.98,
+          "gainDb": -0.052,
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 52
+        },
+        {
+          "generation": 10,
+          "lag": 0,
+          "snrDb": 21.71,
+          "gainDb": -0.056,
+          "flagged": true,
+          "analyzerHz": 20250,
+          "dropDb": 52
+        }
+      ],
+      "unalignedSnrDb": -15.48
+    }
+  ],
+  "levelChange": [
+    {
+      "kbps": 128,
+      "lameGainDb": -0.447,
+      "ffmpegLibmp3lameGainDb": -0.447,
+      "lameWithInverseScaleDb": 0.002
+    },
+    {
+      "kbps": 192,
+      "lameGainDb": -0.265,
+      "ffmpegLibmp3lameGainDb": -0.265,
+      "lameWithInverseScaleDb": 0.001
+    },
+    {
+      "kbps": 320,
+      "lameGainDb": 0,
+      "ffmpegLibmp3lameGainDb": 0,
+      "lameWithInverseScaleDb": 0
+    }
+  ],
+  "overshoot": [
+    {
+      "id": "open",
+      "sourceLufs": -16.9,
+      "sourceTruePeakDb": -1,
+      "sourcePeakDb": -1.3,
+      "encodes": [
+        {
+          "kbps": 128,
+          "peakDb": -2.12,
+          "sampleRiseDb": -0.82,
+          "truePeakDb": -2,
+          "lufs": -17.5,
+          "samplesOverFullScale": 0
+        },
+        {
+          "kbps": 192,
+          "peakDb": -1.94,
+          "sampleRiseDb": -0.64,
+          "truePeakDb": -1.8,
+          "lufs": -17.3,
+          "samplesOverFullScale": 0
+        },
+        {
+          "kbps": 320,
+          "peakDb": -1.43,
+          "sampleRiseDb": -0.13,
+          "truePeakDb": -1,
+          "lufs": -17,
+          "samplesOverFullScale": 0
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "sourceLufs": -11.2,
+      "sourceTruePeakDb": -1,
+      "sourcePeakDb": -2.4,
+      "encodes": [
+        {
+          "kbps": 128,
+          "peakDb": -1.63,
+          "sampleRiseDb": 0.77,
+          "truePeakDb": -1,
+          "lufs": -11.7,
+          "samplesOverFullScale": 0
+        },
+        {
+          "kbps": 192,
+          "peakDb": -1.74,
+          "sampleRiseDb": 0.66,
+          "truePeakDb": -1.3,
+          "lufs": -11.5,
+          "samplesOverFullScale": 0
+        },
+        {
+          "kbps": 320,
+          "peakDb": -1.54,
+          "sampleRiseDb": 0.86,
+          "truePeakDb": -1.2,
+          "lufs": -11.2,
+          "samplesOverFullScale": 0
+        }
+      ]
+    },
+    {
+      "id": "crushed",
+      "sourceLufs": -8.2,
+      "sourceTruePeakDb": -1,
+      "sourcePeakDb": -5.7,
+      "encodes": [
+        {
+          "kbps": 128,
+          "peakDb": -1.29,
+          "sampleRiseDb": 4.41,
+          "truePeakDb": -1.3,
+          "lufs": -8.7,
+          "samplesOverFullScale": 0
+        },
+        {
+          "kbps": 192,
+          "peakDb": -2.19,
+          "sampleRiseDb": 3.51,
+          "truePeakDb": -1.3,
+          "lufs": -8.5,
+          "samplesOverFullScale": 0
+        },
+        {
+          "kbps": 320,
+          "peakDb": -1.63,
+          "sampleRiseDb": 4.07,
+          "truePeakDb": -0.3,
+          "lufs": -8.2,
+          "samplesOverFullScale": 0
+        }
+      ]
+    }
+  ]
+}

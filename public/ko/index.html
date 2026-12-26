@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <script>
+      // The retired downloader kept a Suno login cookie in localStorage. Remove it for returning visitors.
+      try { ['suno_clerk_cookie', 'suno_session_id'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    </script>
+
+    <title>SunoDown: 브라우저에서 쓰는 무료 오디오 분석·자르기·태그 편집 도구</title>
+    <meta name="description" content="MP3·WAV의 실제 비트레이트와 고음 컷오프를 확인하고, 원하는 구간만 잘라 페이드를 넣고, 여러 파일의 태그와 커버를 한 번에 고치세요. 무료이고 가입이 필요 없으며 파일은 브라우저 밖으로 나가지 않습니다." />
+    <link rel="canonical" href="https://suno-down.com/ko" />
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="google-site-verification" content="-UM2mudcnQNUh4G2kRpyydsiuZT5o5fKdNLtkE2mLSM" />
+    <meta name="google-site-verification" content="Sqvk3iMtjnW9NobW65DPme968QYFzWBYAkX0p2oinUQ" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SunoDown: 브라우저에서 쓰는 무료 오디오 분석·자르기·태그 편집 도구" />
+    <meta property="og:description" content="MP3·WAV의 실제 비트레이트와 고음 컷오프를 확인하고, 원하는 구간만 잘라 페이드를 넣고, 여러 파일의 태그와 커버를 한 번에 고치세요. 무료이고 가입이 필요 없으며 파일은 브라우저 밖으로 나가지 않습니다." />
+    <meta property="og:url" content="https://suno-down.com/ko" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/ko-home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SunoDown: 브라우저에서 쓰는 무료 오디오 분석·자르기·태그 편집 도구" />
+    <meta name="twitter:description" content="MP3·WAV의 실제 비트레이트와 고음 컷오프를 확인하고, 원하는 구간만 잘라 페이드를 넣고, 여러 파일의 태그와 커버를 한 번에 고치세요. 무료이고 가입이 필요 없으며 파일은 브라우저 밖으로 나가지 않습니다." />
+    <meta name="twitter:image" content="https://suno-down.com/og/ko-home.png" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <link rel="stylesheet" href="/home.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SunoDown",
+  "alternateName": [
+    "Suno Down",
+    "suno-down.com"
+  ],
+  "url": "https://suno-down.com/",
+  "inLanguage": [
+    "en",
+    "ko",
+    "ja"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/",
+    "logo": "https://suno-down.com/favicon.svg"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "오디오 도구",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "오디오 분석기",
+      "url": "https://suno-down.com/ko/tools/audio-analyzer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "오디오 자르기",
+      "url": "https://suno-down.com/ko/tools/audio-trimmer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "태그 편집기",
+      "url": "https://suno-down.com/ko/tools/metadata-editor"
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/ko" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/ko/about">소개</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="언어"><a href="/ko" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/" hreflang="en" lang="en" title="English">EN</a><a href="/ja" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="hm">
+      <div class="hm-hero">
+        <h1>오디오 파일 확인, 자르기, 태그 정리를 브라우저에서</h1>
+        <p>MP3와 WAV를 위한 무료 도구 세 가지입니다. 모든 작업은 내 기기의 브라우저가 처리하므로 업로드도, 설치도 필요 없습니다.</p>
+      </div>
+
+      <section id="tools" aria-labelledby="h-tools">
+        <h2 id="h-tools" class="hm-sr">오디오 도구</h2>
+        <div class="hm-cards">
+          <a class="hm-card" href="/ko/tools/audio-analyzer">
+            <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <h3>오디오 분석기</h3>
+            <p>이 파일의 정체를 확인합니다.</p>
+            <ul><li>비트레이트, 샘플레이트, 비트 심도, 정확한 길이</li><li>피크, RMS, 클리핑 샘플 수</li><li>파형, 스펙트럼, 추정 컷오프</li></ul>
+            <span class="hm-go">파일 분석하기</span>
+          </a>
+          <a class="hm-card" href="/ko/tools/audio-trimmer">
+            <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>
+            <h3>오디오 자르기</h3>
+            <p>필요한 구간만 잘라냅니다.</p>
+            <ul><li>파형을 드래그하거나 시간을 직접 입력</li><li>최대 10초 페이드, 앞뒤 무음 자르기</li><li>16비트 WAV 또는 128, 192, 320 kbps MP3로 저장</li></ul>
+            <span class="hm-go">파일 자르기</span>
+          </a>
+          <a class="hm-card" href="/ko/tools/metadata-editor">
+            <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span>
+            <h3>태그 편집기</h3>
+            <p>제목, 커버, 파일명을 정리합니다.</p>
+            <ul><li>여러 MP3와 WAV를 표 하나에서 편집</li><li>번호 매기기와 패턴 이름 변경</li><li>변경 내역을 확인한 뒤 ZIP으로 저장</li></ul>
+            <span class="hm-go">태그 편집하기</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-which">
+        <h2 id="h-which">궁금한 것에 맞는 도구 찾기</h2>
+        <table class="hm-table hm-q">
+          <thead><tr><th scope="col">알고 싶은 것, 하고 싶은 일</th><th scope="col">도구</th><th scope="col">확인하는 방법</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">이 320 kbps MP3, 정말 320일까?</th><td><a href="/ko/tools/audio-analyzer">오디오 분석기</a></td><td>비트레이트는 파일에서 직접 읽습니다. 320 kbps인데 스펙트럼이 20 kHz보다 한참 아래에서 끊기면 더 작은 파일을 다시 인코딩한 것일 수 있습니다.</td></tr>
+              <tr><th scope="row">이 WAV는 MP3에서 변환한 걸까?</th><td><a href="/ko/tools/audio-analyzer">오디오 분석기</a></td><td>고음이 한 지점에서 뚝 끊기면 단서가 됩니다. 원래 고음이 적은 녹음도 비슷하게 보일 수 있어 증거는 아닙니다.</td></tr>
+              <tr><th scope="row">소리가 클리핑됐을까?</th><td><a href="/ko/tools/audio-analyzer">오디오 분석기</a></td><td>디지털 풀스케일에서 0.01 dB 이내인 샘플 수를 셉니다.</td></tr>
+              <tr><th scope="row">앞뒤 무음을 없애고 싶다</th><td><a href="/ko/tools/audio-trimmer">오디오 자르기</a></td><td><b>무음 자르기</b>를 누르면 −50 dBFS보다 큰 첫 소리와 마지막 소리에 맞춰 구간이 잡힙니다.</td></tr>
+              <tr><th scope="row">끝이 자연스럽게 사라지는 짧은 클립이 필요하다</th><td><a href="/ko/tools/audio-trimmer">오디오 자르기</a></td><td>페이드 길이와 곡선을 고르세요. 미리 듣기에도 저장할 파일과 같은 곡선이 적용됩니다.</td></tr>
+              <tr><th scope="row">플레이어에 제목이나 커버가 안 나온다</th><td><a href="/ko/tools/metadata-editor">태그 편집기</a></td><td>비어 있는 항목을 보여주고, 대부분의 플레이어가 읽는 ID3v2.3으로 기록합니다.</td></tr>
+              <tr><th scope="row">앨범 전체에 번호를 붙여 이름을 바꾸고 싶다</th><td><a href="/ko/tools/metadata-editor">태그 편집기</a></td><td><code>{nn} - {title}</code> 같은 패턴으로 목록 전체의 이름을 바꾸고, 겹치는 이름은 표시해 줍니다.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="h-example">
+        <h2 id="h-example">예시: 같은 소리, 네 가지 파일</h2>
+        <p>용량이나 비트레이트만 봐서는 중간에 무엇을 잃었는지 알 수 없습니다. 그래서 ffmpeg 8.1.1로 30초짜리 핑크 노이즈(합성음)를 만들어 인코딩한 뒤, 각 파일을 오디오 분석기로 열어 봤습니다.</p>
+        <div class="hm-scroll" tabindex="0" role="region" aria-labelledby="h-example">
+          <table class="hm-table hm-num">
+            <thead><tr><th scope="col">파일</th><th scope="col">비트레이트</th><th scope="col">크기</th><th scope="col">추정 컷오프</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">원본 WAV</th><td>1411 kbps</td><td>5.0 MB</td><td>없음</td></tr>
+              <tr><th scope="row">320 kbps MP3</th><td>320 kbps</td><td>1.1 MB</td><td>~20.3 kHz</td></tr>
+              <tr><th scope="row">128 kbps MP3</th><td>128 kbps</td><td>470 KB</td><td>~16.8 kHz</td></tr>
+              <tr><th scope="row">128 kbps MP3를 변환한 WAV</th><td>1411 kbps</td><td>5.0 MB</td><td>~16.8 kHz</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>마지막 파일은 비트레이트와 크기가 원본과 같지만, 고음은 변환 전 128 kbps MP3와 같은 지점에서 끊깁니다. WAV로 바꿔도 잃은 고음은 돌아오지 않았습니다. 컷오프는 추정값이며, 실제 음악은 노이즈만큼 깔끔하게 나오지 않습니다.</p>
+        <details><summary>사용한 명령 (2026-12-26 측정)</summary><pre><code>ffmpeg -f lavfi -i "anoisesrc=c=pink:r=44100:d=30:seed=1:a=0.5" -ac 2 -c:a pcm_s16le noise.wav
+ffmpeg -i noise.wav -c:a libmp3lame -b:a 320k noise-320.mp3
+ffmpeg -i noise.wav -c:a libmp3lame -b:a 128k noise-128.mp3
+ffmpeg -i noise-128.mp3 -c:a pcm_s16le from-128.wav</code></pre></details>
+        <p><a href="/ko/guide/mp3-bitrate-test">MP3 비트레이트 실측 보기</a></p>
+      </section>
+
+      <section aria-labelledby="h-limits">
+        <h2 id="h-limits">도구로 할 수 없는 것</h2>
+        <div class="hm-limits">
+          <div><h3>오디오 분석기</h3><ul><li>250 MB를 넘는 파일은 디코딩하지 않고 헤더 정보와 태그만 보여줍니다.</li><li>FLAC, OGG, M4A는 기본 헤더 정보만 읽고 태그는 읽지 않습니다.</li><li>보기 전용이며 파일을 바꾸지 않습니다.</li></ul></div>
+          <div><h3>오디오 자르기</h3><ul><li>MP3로 저장하면 다시 인코딩하므로 음질이 조금 떨어집니다.</li><li>WAV는 24비트 파일을 열어도 항상 16비트로 저장합니다.</li><li>태그와 커버는 새 파일로 옮겨지지 않습니다.</li><li>250 MB를 넘는 파일은 열지 않습니다.</li></ul></div>
+          <div><h3>태그 편집기</h3><ul><li>MP3와 PCM WAV만 지원하며 파일당 300 MB까지입니다.</li><li>WAV에는 널리 지원되는 커버 자리가 없어 커버는 MP3에만 넣을 수 있습니다.</li><li>편집한 사본을 저장합니다. 웹 페이지는 원본을 덮어쓸 수 없습니다.</li></ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-local">
+        <h2 id="h-local">파일이 내 기기에서만 처리되는 방식</h2>
+        <p>파일을 고르면 브라우저가 그 파일을 페이지의 JavaScript에 넘겨줍니다. 페이지는 헤더와 태그를 직접 읽고, 소리는 브라우저에 내장된 오디오 엔진으로 디코딩하며, 새 파일은 메모리에서 만듭니다. 저장할 때는 그 메모리에서 바로 내려받습니다.</p>
+        <p>직접 확인해 볼 수도 있습니다. 도구를 연 다음 인터넷을 끄고 파일을 넣어 보세요. 분석기, 파일 한 개의 태그 저장, WAV 저장은 그대로 동작합니다. MP3 저장과 ZIP 저장에 필요한 구성 요소는 처음 쓸 때 이 사이트에서 불러옵니다.</p>
+        <p>사이트에는 Google 애널리틱스와 Google 광고가 있습니다. 작업을 마치면 사용한 도구와 파일 형식, 태그 편집기의 경우 파일 개수가 기록될 수 있습니다. 파일명, 태그, 오디오는 포함되지 않습니다. 자세한 내용은 <a href="/ko/privacy">개인정보 처리 방침</a>에 있습니다.</p>
+      </section>
+
+      <section aria-labelledby="h-guides">
+        <h2 id="h-guides">가이드</h2>
+        <ul class="hm-guides">
+          <li><a href="/ko/guide/mp3-bitrate-test">MP3 비트레이트 실측</a><span>128, 192, 320 kbps에서 무엇이 달라지는지, 직접 따라 해 볼 수 있는 측정 결과</span></li>
+          <li><a href="/ko/guide/suno-mp3-vs-wav">MP3와 WAV 비교</a><span>각 포맷에 남는 것, 큰 파일이 필요한 경우</span></li>
+          <li><a href="/ko/guide/audio-metadata-guide">오디오 메타데이터 가이드</a><span>태그, 커버, 파일명의 원리와 플레이어마다 다르게 보이는 이유</span></li>
+          <li><a href="/ko/guide/audio-file-troubleshooting">오디오 파일 문제 해결</a><span>재생 시간 오류, 깨진 제목, 재생되지 않는 파일</span></li>
+          <li><a href="/ko/guide/how-to-download-suno-playlist">Suno에서 곡 저장하기</a><span>Suno가 제공하는 다운로드 기능을 쓰는 방법</span></li>
+        </ul>
+      </section>
+
+      <section id="downloader" aria-labelledby="h-downloader">
+        <h2 id="h-downloader">Suno 다운로더는 어떻게 됐나요?</h2>
+        <p>SunoDown은 Suno 플레이리스트 다운로더로 시작했습니다. Suno가 더 이상 외부 도구에 곡을 제공하지 않아 2026년 12월에 다운로더를 종료했습니다. 이제 곡은 Suno의 자체 다운로드 기능으로 저장해야 하며, <a href="/ko/guide/how-to-download-suno-playlist">방법은 가이드에 정리했습니다</a>. 내 기기에 저장한 파일은 이 페이지의 도구에서 다른 오디오 파일과 똑같이 쓸 수 있습니다.</p>
+      </section>
+
+      <section aria-labelledby="h-faq">
+        <h2 id="h-faq">자주 묻는 질문</h2>
+        <dl class="hm-faq">
+          <dt>가입하거나 결제해야 하나요?</dt><dd>아니요. 가입 절차도 유료 버전도 없습니다. 사이트에는 광고가 표시됩니다.</dd>
+          <dt>Suno에서 만든 음악만 쓸 수 있나요?</dt><dd>아니요. 어디서 만든 파일이든 일반 오디오 파일이면 됩니다.</dd>
+          <dt>휴대폰에서도 되나요?</dt><dd>네, 최신 모바일 브라우저에서 쓸 수 있습니다. 파일을 메모리에 올려 처리하므로 오래된 휴대폰에서는 긴 파일이 느릴 수 있습니다.</dd>
+          <dt>SunoDown은 Suno와 관련이 있나요?</dt><dd>아니요. SunoDown은 독립적으로 운영하는 사이트이며 Suno와 제휴 관계가 없습니다.</dd>
+        </dl>
+        <p><a href="/ko/faq">다른 질문과 답변 보기</a></p>
+      </section>
+
+      <p class="hm-updated">업데이트: 2026-12-26</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="오디오 도구"><a href="/ko/tools/audio-analyzer">오디오 분석기</a> · <a href="/ko/tools/metadata-editor">태그 편집기</a> · <a href="/ko/tools/audio-trimmer">오디오 자르기</a></nav>
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/ko">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/ko/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/ko/privacy">개인정보 처리 방침</a> · <a href="/ko/terms">이용약관</a></nav>
+        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>

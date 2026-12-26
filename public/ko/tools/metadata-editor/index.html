@@ -69,8 +69,8 @@
       "url": "https://suno-down.com/ko/tools/metadata-editor",
       "description": "MP3(ID3v2.3)와 WAV(RIFF INFO) 메타데이터를 브라우저에서 일괄 확인·편집하고, 패턴으로 파일명을 바꾸고, 변경 전후를 미리 보는 도구입니다. 파일은 로컬에서만 처리되며 업로드되지 않습니다.",
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Any (web browser)",
-      "browserRequirements": "Requires JavaScript",
+      "operatingSystem": "최신 웹 브라우저가 있는 모든 운영체제",
+      "browserRequirements": "JavaScript 필요",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
       "offers": {
@@ -95,7 +95,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "SunoDown",
-          "item": "https://suno-down.com/"
+          "item": "https://suno-down.com/ko"
         },
         {
           "@type": "ListItem",
@@ -248,8 +248,8 @@
   <body>
     <header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
-        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/about">소개</a></nav>
+        <a href="/ko" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="사이트 메뉴"><a href="/ko/guide">가이드</a><a href="/ko/blog">블로그</a><a href="/ko/faq">FAQ</a><a href="/ko/about">소개</a></nav>
         <div class="sh-right">
           <nav class="sh-lang" aria-label="언어 선택"><a href="/ko/tools/metadata-editor" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/tools/metadata-editor" hreflang="en" lang="en" title="English">EN</a><a href="/ja/tools/metadata-editor" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
@@ -261,7 +261,6 @@
           <a href="/ko/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>분석기</a>
           <a href="/ko/tools/metadata-editor" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>태그 편집기</a>
           <a href="/ko/tools/audio-trimmer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>자르기</a>
-          <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>다운로더</a>
       </nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
@@ -297,19 +296,19 @@
 <tr><td><code>{orig}</code></td><td>확장자를 뺀 원래 이름</td></tr>
 </tbody></table></div>
 <p><code>{nn} - {artist} - {title}</code> → <code>03 - Nova - Night Drive.mp3</code>. 확장자는 유지됩니다.</p>
-<ul><li>파일명에 쓸 수 없는 문자는 <code>_</code>로 바뀌고, Windows 예약 이름에는 접두 문자가 붙습니다.</li><li>이름이 겹치면 <code>(2)</code>, <code>(3)</code>&hellip;이 붙고 표시됩니다.</li><li>알 수 없거나 빈 토큰은 표시되며, 결과가 비면 원래 이름을 씁니다.</li></ul></div></details>
+<ul><li>파일명에 쓸 수 없는 문자는 <code>_</code>로 바뀌고, Windows 예약 이름에는 접두 문자가 붙습니다.</li><li>이름이 겹치면 <code>(2)</code>, <code>(3)</code>&hellip;이 붙고 경고가 표시됩니다.</li><li>알 수 없는 토큰이나 값이 빈 토큰에는 경고가 표시되며, 결과가 비면 원래 이름을 씁니다.</li></ul></div></details>
         <details class="tk-acc"><summary>파일에 하는 일</summary><div><ul>
 <li><strong>MP3:</strong> 오디오 앞에 새 ID3v2.3 태그를 쓰고, 오디오는 바이트 그대로 복사합니다(재인코딩 없음). 기존 ID3v2(2.2~2.4)와 끝의 ID3v1은 교체되며, APE 같은 다른 뒤쪽 데이터는 유지됩니다.</li>
-<li>관리하지 않는 프레임은 유지합니다. 안전하게 변환할 수 없는 프레임(예: <code>TSOP</code>, <code>RVA2</code>, 압축·암호화 프레임)은 제거되며, 저장 전 변경 내역에 표시됩니다.</li>
+<li>이 편집기에서 다루지 않는 프레임은 그대로 둡니다. 안전하게 변환할 수 없는 프레임(예: <code>TSOP</code>, <code>RVA2</code>, 압축·암호화 프레임)은 제거되며, 저장 전 변경 내역에 표시됩니다.</li>
 <li><strong>WAV:</strong> <code>LIST</code>/<code>INFO</code> 청크를 쓰거나 교체하고, 다른 INFO 필드와 청크는 유지하며, 오디오는 건드리지 않습니다. WAV에는 널리 지원되는 커버 위치가 없어 커버는 기록하지 않습니다.</li>
-<li><strong>개인정보:</strong> 파일은 이 페이지의 JavaScript로만 처리되며 업로드되지 않고, 파일명·태그도 전송되지 않습니다. 분석이 켜져 있으면 저장 시 파일 수와 형식만 익명으로 기록됩니다. <a href="/privacy">개인정보처리방침</a> 참고.</li>
+<li><strong>개인정보:</strong> 파일은 이 페이지의 JavaScript로만 처리되며 업로드되지 않고, 파일명·태그도 전송되지 않습니다. Google 애널리틱스가 켜져 있으면 저장할 때 파일 수와 형식만 익명으로 기록됩니다. <a href="/ko/privacy">개인정보 처리 방침</a> 참고.</li>
 <li>결과물은 편집기 파서와 <code>ffprobe</code>로 다시 읽고 디코딩한 오디오를 비교해 확인했습니다. 모든 플레이어를 시험한 것은 아니므로 라이브러리 전체를 고치기 전에 파일 하나로 확인하세요.</li></ul></div></details>
         <details class="tk-acc"><summary>제한 사항</summary><div><ul>
 <li>MP3와 PCM WAV만 지원합니다. FLAC, M4A/AAC, OGG, RF64/BW64 WAV는 거부됩니다.</li>
 <li>MP3 태그는 항상 ID3v2.3입니다. WAV는 앨범 아티스트와 커버가 없습니다.</li>
 <li>커버는 JPEG 또는 PNG만 가능하며 앞표지만 편집하고 다른 그림은 유지합니다.</li>
-<li>파일은 메모리에서 처리하며(파일당 최대 300MB) 큰 배치는 느릴 수 있습니다. ZIP은 압축하지 않고 저장합니다.</li>
-<li>시각이 포함된 ID3 날짜는 날짜로 줄어듭니다. 위 항목 외의 태그는 표시되지 않습니다.</li></ul></div></details>
+<li>파일은 메모리에서 처리하며(파일당 최대 300MB) 파일이 많으면 느릴 수 있습니다. ZIP은 압축하지 않고 저장합니다.</li>
+<li>ID3 날짜에 시각이 함께 있으면 날짜만 남깁니다. 위 항목 외의 태그는 표시되지 않습니다.</li></ul></div></details>
         <h2 class="tk-learn-h" style="margin-top:28px">FAQ</h2>
         <details class="tk-acc"><summary>태그를 편집하면 음질이 바뀌나요?</summary><div><p>아니요. MP3 오디오 프레임과 WAV data 청크는 그대로 복사되며 태그 데이터(와 WAV 크기 필드)만 달라집니다.</p></div></details>
         <details class="tk-acc"><summary>플레이어에 예전 제목이나 커버가 보입니다.</summary><div><p>플레이어는 태그와 커버를 캐시하는 경우가 많습니다. 라이브러리에서 예전 파일을 지우고 편집본을 다시 추가하세요. 원본은 덮어쓰지 않으니 편집본을 재생하는지도 확인하세요.</p></div></details>
@@ -318,16 +317,17 @@
         <details class="tk-acc"><summary>디스크의 파일 이름이 바뀌나요?</summary><div><p>아니요. 웹 페이지는 디스크의 파일을 수정할 수 없습니다. 새 이름은 내려받는 사본에만 적용됩니다.</p></div></details>
         <div class="tk-related">
           <a href="/ko/tools/audio-analyzer">오디오 분석기<span>형식·비트레이트·샘플레이트 확인</span></a>
-          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV<span>어느 형식으로 받을까</span></a>
-          <a href="/">다운로더<span>Suno 플레이리스트 다운로드</span></a>
+          <a href="/ko/guide/suno-mp3-vs-wav">MP3 vs WAV<span>두 형식에서 남는 것과 잃는 것</span></a>
+          <a href="/ko/guide/audio-metadata-guide">오디오 메타데이터 가이드<span>태그·커버·파일명의 원리</span></a>
         </div>
-        <p class="tk-updated">업데이트: 2026-12-07</p>
+        <p class="tk-updated">업데이트: 2026-12-26</p>
       </section>
     </div></main>
 
     <footer class="site-footer">
       <div class="sf-inner">
-        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
+        <nav class="sf-links sf-tools" aria-label="오디오 도구"><a href="/ko/tools/audio-analyzer">오디오 분석기</a> · <a href="/ko/tools/metadata-editor">태그 편집기</a> · <a href="/ko/tools/audio-trimmer">오디오 자르기</a></nav>
+        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/ko">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/ko/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/ko/privacy">개인정보 처리 방침</a> · <a href="/ko/terms">이용약관</a></nav>
         <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
       </div>
     </footer>

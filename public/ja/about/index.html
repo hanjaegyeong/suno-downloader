@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>SunoDownについて — ブラウザで動くオーディオツールと検証済みガイド</title>
+    <meta name="description" content="現在のSunoDownでできること、2026年12月にSunoダウンローダーを終了した理由、ガイドの測定方法、誤りの訂正手順を説明します。" />
+    <link rel="canonical" href="https://suno-down.com/ja/about" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/about" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/about" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/about" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/about" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SunoDownについて — ブラウザで動くオーディオツールと検証済みガイド" />
+    <meta property="og:description" content="現在のSunoDownでできること、2026年12月にSunoダウンローダーを終了した理由、ガイドの測定方法、誤りの訂正手順を説明します。" />
+    <meta property="og:url" content="https://suno-down.com/ja/about" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/ja-about.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunoDownについて — ブラウザで動くオーディオツールと検証済みガイド" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SunoDownについて — ブラウザで動くオーディオツールと検証済みガイド" />
+    <meta name="twitter:description" content="現在のSunoDownでできること、2026年12月にSunoダウンローダーを終了した理由、ガイドの測定方法、誤りの訂正手順を説明します。" />
+    <meta name="twitter:image" content="https://suno-down.com/og/ja-about.png" />
+    <meta name="twitter:image:alt" content="SunoDownについて — ブラウザで動くオーディオツールと検証済みガイド" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "url": "https://suno-down.com/ja/about",
+  "name": "SunoDownについて",
+  "inLanguage": "ja",
+  "description": "現在のSunoDownでできること、2026年12月にSunoダウンローダーを終了した理由、ガイドの測定方法、誤りの訂正手順を説明します。",
+  "datePublished": "2026-05-29",
+  "dateModified": "2026-12-26",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/",
+    "email": "hjg000223@naver.com"
+  }
+}
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text); line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 8px; letter-spacing: -0.01em; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .email-box { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 22px 24px; margin: 18px 0 8px; }
+      .email-box .label { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mute); margin: 0 0 6px; }
+      .email-box a { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 500; color: #fff; text-decoration: none; }
+      .email-box a:hover { color: var(--acc2); }
+
+      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+      .note p { margin: 0; font-size: 14px; }
+      h2 { font-size: 1.2rem; margin: 32px 0 10px; }
+      h1, h2, p, li { overflow-wrap: anywhere; }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイト"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about" aria-current="page">サイトについて</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="言語"><a href="/ko/about" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/about" hreflang="en" lang="en" title="English">EN</a><a href="/ja/about" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>SunoDownについて</h1>
+          <p class="meta">更新日: 2026年12月26日 · suno-down.com</p>
+          <p>SunoDownは、手元のMP3やWAVの中身を調べたり、タグを直したり、必要な部分を切り出したりするための無料サイトです。ブラウザ内で動く3つのツールと、AI音楽のファイルに関するガイドがあります。登録もインストールも必要ありません。</p>
+          <h2>ツール</h2>
+          <ul>
+            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>: 形式、ビットレート、サンプルレート、長さ、タグ、ピーク・RMSレベル、波形、スペクトラムを表示</li>
+            <li><a href="/ja/tools/metadata-editor">タグエディター</a>: MP3・WAVのタイトルやアーティストなどの編集、MP3のカバー画像、ファイル名の一括変更</li>
+            <li><a href="/ja/tools/audio-trimmer">オーディオカット</a>: 区間の切り出し、フェード、無音のカットを行い、WAVまたはMP3で保存</li>
+          </ul>
+          <p>ファイルを読むのはページ内のプログラムだけで、アップロードはしません。利用統計は別に収集しますが、ファイル名・タグ・音声は含みません。詳しくは<a href="/ja/privacy">プライバシーポリシー</a>をご覧ください。</p>
+          <h2>Sunoダウンローダーについて</h2>
+          <p>SunoDownは2026年3月、公開Sunoプレイリストのダウンローダーとして始まりました。Sunoが外部ツールに曲を配信しなくなったため、2026年12月に終了しました。2026年12月26日に確認したところ、3つの公開プレイリストの150曲すべてで、音声ファイルの代わりにブロック用のアドレスが返されました。当サイトはこの制限を回避しません。Sunoの規約も、公式のダウンロード経路以外でコピーを入手することを禁じています。</p>
+          <p>Sunoのログインクッキーを使う機能も廃止し、サーバーは受け付けなくなりました。曲の保存にはSuno公式のダウンロードをお使いください。<a href="/ja/guide/how-to-download-suno-playlist">手順と上限はガイドにまとめています</a>。</p>
+          <h2>ガイドの確認方法</h2>
+          <ul>
+            <li><strong>Sunoに関する事実</strong>は、Sunoのヘルプ、料金ページ、利用規約で確認し、出典と確認日を載せます。確認できないことは書かないか、確認できなかったと明記します。</li>
+            <li><strong>測定</strong>には、Sunoの曲ではなく、純音やノイズなど自作のテスト音源を使います。再現できるように、ソフトのバージョンとコマンドも載せています。例は<a href="/ja/guide/mp3-bitrate-test">MP3ビットレートの実測</a>と<a href="/ja/guide/audio-file-troubleshooting#test-files">壊れたファイルのテスト</a>です。</li>
+            <li><strong>ツールの説明</strong>は、実際のコードとテスト用ファイルで確認しています。</li>
+          </ul>
+          <h2>誤りの訂正</h2>
+          <p>誤りを見つけたら、<a href="/ja/contact">お問い合わせページ</a>からページのURLと、あれば根拠となる資料をお送りください。確認のうえ、ご指摘が正しければ内容を直して日付を更新します。日付を変えるのは内容を変えたときだけです。サイトの大きな変更は下に記録しています。</p>
+          <h2>運営者</h2>
+          <p>個人が一人で、匿名かつ自費で独立して運営しています。ホスティング費用に充てるため、Google AdSenseの広告を表示することがあります。Sunoとの提携はなく、ガイドで扱うサービスを示すためにのみ名称を使っています。</p>
+          <h2>更新履歴</h2>
+          <ul>
+            <li><strong>2026-12-26</strong> — Sunoが外部ツールに曲を配信しなくなったため、ダウンローダーとクッキー機能を終了し、3つのオーディオツールを中心に再構成。FAQ・各種ポリシー・ダウンロードガイドを書き直し、ブログ記事3本とクッキーガイドを削除し、本ページとポリシーを言語ごとのURLに分割</li>
+            <li><strong>2026-12-07</strong> — 概要・FAQ・利用規約・プライバシーポリシー・ガイドの説明を実際の動作（公開プレイリストのみ対応、MP3はログイン不要、WAVはご自身のProセッション、サーバーログの明記）に合わせて訂正し、オーディオツールキットの案内を追加</li>
+            <li><strong>2026-10-08</strong> — お問い合わせページ（日・英・韓）を新設、存在しないURLに正式な404ページを返すよう修正、ホームと利用規約に著作権・利用責任の案内と権利者による報告手続を追加、プライバシーポリシーの広告クッキーに関する記載を更新</li>
+            <li><strong>2026-06-07</strong> — ホーム画面の読み込み中に起きていたレイアウトのずれを解消</li>
+            <li><strong>2026-06-06</strong> — ブログ記事のSunoの料金・利用規約に関する記述を、実際の料金ページ・利用規約と照合して訂正、各記事に解説図を追加</li>
+            <li><strong>2026-05-30</strong> — ブログを開設：Sunoの活用やAI音楽の著作権などを扱う韓国語・英語の記事7本を公開</li>
+            <li><strong>2026-05-29</strong> — このサイト概要ページを公開</li>
+            <li><strong>2026-05-25〜05-26</strong> — ガイド3本（プレイリストのダウンロード方法・MP3とWAVの比較・Proクッキー設定）とFAQを日・英・韓で公開</li>
+            <li><strong>2026-05-18</strong> — プライバシーポリシーと利用規約を公開</li>
+            <li><strong>2026-04-10</strong> — ZIPダウンロードの中断ボタンを追加、WAVダウンロードを高速化、複数ユーザーが同時に接続した際のセッション分離に対応</li>
+            <li><strong>2026-04-05</strong> — サービス名をSunoDownに変更し、suno-down.comドメインへ移行</li>
+            <li><strong>2026年3月</strong> — サービス開始：SunoプレイリストのMP3・WAVダウンロード</li>
+          </ul>
+          <h2>お問い合わせ</h2>
+          <p>メール: <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a>。お知らせいただきたい内容は<a href="/ja/contact">お問い合わせページ</a>にまとめています。</p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
+      </div>
+    </footer>
+  </body>
+</html>

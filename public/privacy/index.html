@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>document.documentElement.classList.add('js')</script>
 
     <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
          consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
@@ -22,32 +21,34 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Privacy Policy | SunoDown</title>
-    <meta name="description" content="SunoDown privacy policy: what we collect, why, how long we keep it, third-party services, cookies and your rights. The Suno Pro cookie stays in your browser and in server memory while connected, never in a database." />
+    <title>Privacy Policy: Local Audio Tools, Analytics &amp; Ads | SunoDown</title>
+    <meta name="description" content="What SunoDown handles: audio files stay in your browser, Google Analytics counts visits, Google may serve ads, and the retired Suno cookie feature is no longer accepted." />
     <link rel="canonical" href="https://suno-down.com/privacy" />
 
-    <!-- No hreflang: this single URL serves ko/en/ja via a client-side toggle,
-         so there are no per-language URLs to declare. Canonical alone is correct. -->
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/privacy" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/privacy" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/privacy" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/privacy" />
 
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="Privacy Policy | SunoDown" />
-    <meta property="og:description" content="SunoDown privacy policy. What we collect, how we use it, retention, third-party services, cookies, and your rights." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy Policy: Local Audio Tools, Analytics &amp; Ads" />
+    <meta property="og:description" content="What SunoDown handles: audio files stay in your browser, Google Analytics counts visits, Google may serve ads, and the retired Suno cookie feature is no longer accepted." />
     <meta property="og:url" content="https://suno-down.com/privacy" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/privacy.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SunoDown Privacy Policy — Cookie and data retention overview" />
+    <meta property="og:image:alt" content="Privacy Policy: Local Audio Tools, Analytics &amp; Ads" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Privacy Policy | SunoDown" />
-    <meta name="twitter:description" content="SunoDown privacy policy — cookies, data retention, third-party services, user rights." />
+    <meta name="twitter:title" content="Privacy Policy: Local Audio Tools, Analytics &amp; Ads" />
+    <meta name="twitter:description" content="What SunoDown handles: audio files stay in your browser, Google Analytics counts visits, Google may serve ads, and the retired Suno cookie feature is no longer accepted." />
     <meta name="twitter:image" content="https://suno-down.com/og/privacy.png" />
-    <meta name="twitter:image:alt" content="SunoDown Privacy Policy — Cookies, data retention, third-party services" />
+    <meta name="twitter:image:alt" content="Privacy Policy: Local Audio Tools, Analytics &amp; Ads" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -59,6 +60,23 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/site-header.css" />
     <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy Policy",
+  "url": "https://suno-down.com/privacy",
+  "inLanguage": "en",
+  "datePublished": "2026-05-18",
+  "dateModified": "2026-12-26",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/"
+  }
+}
+    </script>
 
     <style>
       :root {
@@ -76,8 +94,7 @@
       html, body { background: var(--bg); margin: 0; padding: 0; }
       body {
         font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        color: var(--text);
-        line-height: 1.65;
+        color: var(--text); line-height: 1.65;
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
@@ -86,58 +103,31 @@
 
       h1 {
         font-size: clamp(28px, 4.5vw, 40px);
-        font-weight: 900;
-        line-height: 1.15;
-        letter-spacing: -0.03em;
-        margin: 0 0 8px;
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
         background: linear-gradient(120deg, var(--acc1), var(--acc2));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         background-clip: text;
       }
-      .effective {
-        color: var(--text-mute);
-        font-size: 13px;
-        margin: 0 0 28px;
-      }
-      h2 {
-        font-size: 1.2rem;
-        font-weight: 800;
-        color: #fff;
-        margin: 32px 0 10px;
-        letter-spacing: -0.01em;
-      }
-      p, li {
-        color: var(--text-soft);
-        font-size: 15px;
-      }
-      ul { padding-left: 22px; line-height: 2; }
-      li { margin-bottom: 4px; }
-      code {
-        background: rgba(139, 92, 246, 0.15);
-        color: var(--acc2);
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-family: 'DM Mono', monospace;
-        font-size: 0.9em;
-      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 8px; letter-spacing: -0.01em; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
-      /* No JS: English only. With JS (html.js), the script shows the active language. */
-      .lang-block:not([data-lang="en"]) { display: none; }
-      html.js .lang-block { display: none; }
-      html.js .lang-block.active { display: block; }
+      .email-box { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 22px 24px; margin: 18px 0 8px; }
+      .email-box .label { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mute); margin: 0 0 6px; }
+      .email-box a { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 500; color: #fff; text-decoration: none; }
+      .email-box a:hover { color: var(--acc2); }
 
-      .note {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-left: 3px solid var(--acc3);
-        border-radius: 8px;
-        padding: 14px 18px;
-        margin: 16px 0;
-      }
+      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
       .note p { margin: 0; font-size: 14px; }
+      h2 { font-size: 1.2rem; margin: 32px 0 10px; }
+      h1, h2, p, li { overflow-wrap: anywhere; }
     </style>
   </head>
   <body>
@@ -146,165 +136,56 @@
         <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
         <nav class="sh-nav" aria-label="Site"><a href="/guide">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
         <div class="sh-right">
-          <div class="sh-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button><button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button><button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button></div>
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/privacy" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/privacy" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/privacy" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
         </div>
       </div>
     </header>
 
     <main>
       <div class="wrap">
-
-        <!-- ───────── 한국어 ───────── -->
-        <article class="lang-block" data-lang="ko" lang="ko">
-          <h1>개인정보 처리 방침</h1>
-          <p class="effective">시행일: 2026년 12월 7일 · suno-down.com</p>
-
-          <p>SunoDown(이하 "본 서비스")은 공개된 Suno AI 플레이리스트를 MP3·WAV 파일로 다운로드할 수 있는 무료 웹 도구이며, 브라우저에서 동작하는 오디오 툴킷을 함께 제공합니다. 본 방침은 본 서비스가 어떤 정보를 처리하는지, 그 정보를 어떻게 보호하는지를 설명합니다.</p>
-
-          <h2>1. 수집하는 정보</h2>
-          <ul>
-            <li><strong>Suno Pro 쿠키 (선택, WAV 전용)</strong>: WAV 다운로드를 사용할 때 사용자가 직접 입력한 <code>__client</code> 쿠키 값. 사용자의 브라우저 로컬 스토리지에 저장되고 서버로 전송되며, 서버에서는 Suno 세션 갱신을 위해 메모리에만 보관합니다(서버 코드가 디스크나 데이터베이스에 기록하지 않음). MP3 다운로드에는 쿠키가 필요 없습니다.</li>
-            <li><strong>세션 식별자</strong>: WAV 사용 시 서버가 발급한 세션 ID(브라우저 로컬 스토리지에도 저장). 서버 재시작·세션 만료·명시적 연결 해제 시 서버에서 폐기됩니다.</li>
-            <li><strong>플레이리스트 ID와 요청 대상 URL</strong>: 사용자가 입력한 플레이리스트 ID로 서버가 Suno에 요청하며, 서버는 이를 데이터베이스에 저장하지 않지만 서버 로그에는 요청 대상 URL(플레이리스트·오디오·WAV 변환 주소)이 출력될 수 있습니다.</li>
-            <li><strong>접속·서버 로그</strong>: 호스팅 인프라(Fly.io) 기본 로그 — IP 주소, User-Agent, 요청 경로·시각 — 와 애플리케이션 로그(위의 요청 대상 URL 등). 쿠키 값은 로그에 기록하지 않도록 작성되어 있으며, 보안·디버깅 목적으로 호스팅 정책에 따라 보관됩니다.</li>
-            <li><strong>브라우저 로컬 스토리지</strong>: 언어 설정, 그리고 WAV 연결 시 Suno 쿠키와 세션 ID(다음 방문 시 자동 재접속용). 사용자 브라우저에만 저장됩니다.</li>
-            <li><strong>오디오 툴킷의 로컬 파일</strong>: 오디오 분석기·태그 편집기·오디오 자르기에서 선택한 MP3/WAV 파일은 전부 사용자의 브라우저에서 처리되며 서버로 업로드되지 않습니다. 태그 편집기로 수정한 파일과 오디오 자르기로 잘라 낸 파일도 브라우저에서 만들어져 사용자 기기에 저장됩니다.</li>
-            <li><strong>광고 관련 정보 (Google 수집)</strong>: Google AdSense가 광고 게재를 위해 쿠키·기기 식별자·IP 주소·방문 페이지 URL 등을 수집할 수 있습니다. 이 정보는 Google이 직접 처리하며, 운영자는 개별 사용자를 식별할 수 있는 정보를 Google로부터 제공받지 않습니다. 자세한 내용은 6항을 참고하세요.</li>
-            <li><strong>이용 통계 (Google Analytics)</strong>: 방문 페이지, 유입 경로(검색어·참조 사이트), 기기·브라우저 종류, 대략적인 지역(국가·도시), 방문 횟수와 체류 시간. 쿠키로 브라우저를 구분하지만 이름·이메일 등 개인을 식별하는 정보는 수집하지 않습니다.</li>
-          </ul>
-
-          <h2>2. 정보 사용 목적</h2>
-          <ul>
-            <li>공개 Suno 플레이리스트 메타데이터·오디오 다운로드 요청을 Suno로 중계 (오디오 파일은 서버에 저장하지 않음)</li>
-            <li>WAV 변환 요청 및 변환 완료 폴링 (사용자 본인의 Suno Pro/Premier 세션 사용)</li>
-            <li>오디오·이미지 스트리밍 다운로드 (CDN 호스트 화이트리스트 검증 포함)</li>
-            <li>다국어 UI 설정 유지</li>
-            <li>운영비 충당을 위한 광고 게재 (Google AdSense)</li>
-            <li>어떤 페이지가 도움이 되는지 파악해 서비스와 콘텐츠를 개선하기 위한 이용 통계 분석 (Google Analytics)</li>
-          </ul>
-
-          <h2>3. 정보 보관 및 삭제</h2>
-          <ul>
-            <li><strong>Suno 쿠키</strong>: 서버에서는 메모리에만 보관하며 "연결 해제" 클릭·서버 재시작 시 삭제되고, 세션이 갱신되지 않은 채 약 2시간이 지나면 정리됩니다. 데이터베이스·디스크에는 저장하지 않습니다. 브라우저에 저장된 사본은 "연결 해제" 또는 브라우저 설정에서 삭제할 수 있습니다.</li>
-            <li><strong>접속·서버 로그</strong>: Fly.io 호스팅 인프라의 정책에 따라 보관됩니다.</li>
-            <li><strong>로컬 스토리지</strong>: 사용자 브라우저에 저장되며, 사용자가 브라우저 설정에서 언제든 삭제할 수 있습니다.</li>
-            <li><strong>광고 쿠키</strong>: Google 등 광고 사업자의 정책에 따라 보관되며, 사용자가 브라우저 설정에서 언제든 삭제하거나 차단할 수 있습니다.</li>
-            <li><strong>이용 통계</strong>: Google Analytics에 최대 14개월 보관된 뒤 자동 삭제됩니다. 분석 쿠키(<code>_ga</code>)는 최대 2년간 브라우저에 남으며 언제든 삭제할 수 있습니다.</li>
-          </ul>
-
-          <h2>4. 제3자 제공·이용</h2>
-          <ul>
-            <li><strong>Suno AI (suno.com)</strong>: 공개 플레이리스트 메타데이터와 오디오는 로그인 없이 Suno에서 가져옵니다. WAV를 사용할 때만 사용자가 입력한 쿠키로 사용자 명의의 요청을 Suno에 보냅니다. 본 서비스는 사용자의 Suno 활동 내역을 별도로 저장하지 않지만, 위에서 설명한 서버 로그는 남을 수 있습니다.</li>
-            <li><strong>Cloudflare</strong>: 도메인 등록·일부 트래픽 라우팅을 담당합니다.</li>
-            <li><strong>Google AdSense</strong>: 본 서비스는 운영비 충당을 위해 Google AdSense 광고를 게재합니다. Google은 광고 게재와 성과 측정을 위해 쿠키·기기 식별자·페이지 URL 등을 처리합니다. 광고 쿠키와 맞춤 광고 해제 방법은 6항에서 설명합니다.</li>
-            <li><strong>Google Analytics</strong>: 방문 통계를 집계하기 위해 사용합니다. Google은 분석 쿠키로 방문 정보를 처리하며, 운영자는 개인을 식별할 수 없는 집계 통계만 확인합니다.</li>
-          </ul>
-          <div class="note">
-            <p>운영자는 사용자 정보를 광고주·데이터 브로커·기타 제3자에게 판매하거나 제공하지 않습니다. 다만 4항과 6항에 설명한 대로 Google 등 광고 사업자는 자체 쿠키를 통해 정보를 직접 수집할 수 있습니다.</p>
-          </div>
-
-          <h2>5. 쿠키 및 로컬 스토리지</h2>
-          <ul>
-            <li><code>__client</code> (Suno 쿠키): 사용자가 명시적으로 입력해 WAV 다운로드에 사용. 서버에서는 메모리에만 보관.</li>
-            <li><code>suno_clerk_cookie</code>, <code>suno_session_id</code> (로컬 스토리지): 다음 방문 시 자동 재접속을 위해 사용자 브라우저에만 저장.</li>
-            <li><code>sunodown-lang</code> (로컬 스토리지): 선택한 UI 언어를 기억하기 위해 사용.</li>
-            <li>Google 광고 쿠키 (제3자 쿠키): Google과 파트너가 광고 게재·노출 빈도 제한·성과 측정·맞춤 광고를 위해 설정합니다. 6항을 참고하세요.</li>
-            <li><code>_ga</code>, <code>_ga_*</code> (Google Analytics 분석 쿠키): 재방문 여부와 방문 횟수를 구분하기 위해 사용. EEA·영국·스위스 사용자는 동의한 경우에만 설정됩니다.</li>
-          </ul>
-
-          <h2>6. 광고(Google AdSense)와 광고 쿠키</h2>
-          <p>본 서비스는 운영비 충당을 위해 Google AdSense 광고를 게재하고 있습니다. 광고 게재와 관련하여 다음 사항을 알려 드립니다.</p>
-          <ul>
-            <li>Google을 포함한 제3자 광고 사업자는 쿠키를 사용하여 사용자가 본 웹사이트 또는 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재합니다.</li>
-            <li>Google은 광고 쿠키를 사용하여, 사용자가 본 사이트 및/또는 인터넷상의 다른 사이트를 방문한 기록을 바탕으로 Google과 파트너가 사용자에게 광고를 게재할 수 있도록 합니다.</li>
-            <li>사용자는 <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google 내 광고 센터</a> 또는 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤 광고를 해제할 수 있습니다.</li>
-            <li>일부 제3자 광고 사업자의 맞춤 광고용 쿠키 사용은 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>에서 거부할 수 있습니다(EU 사용자는 <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">www.youronlinechoices.eu</a>).</li>
-            <li>Google이 이러한 정보를 사용하는 방식은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 서비스를 사용하는 사이트 또는 앱에서 Google이 정보를 사용하는 방법</a>과 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google의 광고 쿠키 사용 방식</a>에서 확인할 수 있습니다.</li>
-            <li>유럽경제지역(EEA)·영국·스위스 사용자의 경우, 관련 법령이 요구하는 때에는 Google 인증 동의 관리 플랫폼(CMP)을 통해 광고 쿠키 및 Google Analytics 분석 쿠키 사용에 대한 동의를 요청하며, 동의 전에는 분석 쿠키를 설정하지 않습니다.</li>
-            <li>맞춤 광고를 해제해도 광고는 계속 표시될 수 있으며, 이때는 보고 있는 페이지의 내용 등 일반적인 정보를 바탕으로 한 광고가 표시됩니다.</li>
-          </ul>
-
-          <h2>7. 사용자 권리</h2>
-          <ul>
-            <li>헤더 Pro 배지 → "연결 해제"로 서버 메모리의 Suno 쿠키를 즉시 삭제</li>
-            <li>브라우저 사이트 데이터 삭제로 로컬 스토리지를 초기화</li>
-            <li>6항의 Google 광고 설정 또는 aboutads.info·youronlinechoices.eu에서 맞춤 광고 해제</li>
-            <li><a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google 애널리틱스 차단 브라우저 부가기능</a>을 설치하거나 브라우저에서 쿠키를 차단해 이용 통계 수집을 거부</li>
-            <li>본 서비스 사용 자체를 언제든 중단</li>
-          </ul>
-
-          <h2>8. 어린이 개인정보</h2>
-          <p>본 서비스는 만 13세(또는 해당 국가의 디지털 동의 연령) 미만의 어린이를 대상으로 하지 않으며, 어린이로부터 의도적으로 정보를 수집하지 않습니다.</p>
-
-          <h2>9. 정책 변경</h2>
-          <p>본 방침이 변경될 경우 본 페이지 상단의 시행일을 갱신하여 공지합니다. 중요한 변경은 메인 페이지 또는 적절한 위치에 공지할 수 있습니다.</p>
-          <p>개정 이력: 2026-05-18 최초 시행 · 2026-10-08 광고(Google AdSense)·광고 쿠키 고지 갱신 · 2026-10-25 이용 통계(Google Analytics) 고지 추가 · 2026-12-07 실제 데이터 흐름에 맞춰 쿠키 저장 위치·서버 로그·오디오 툴킷(로컬 처리) 고지 수정</p>
-
-          <h2>10. 문의</h2>
-          <p>본 방침이나 개인정보 처리에 관한 문의는 다음으로 연락해 주세요: <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a></p>
-
-          <h2>11. 면책</h2>
-          <p>SunoDown은 Suno AI와 무관한 독립 서비스입니다. 다운로드한 음악의 저작권은 각 제작자에게 있으며, 사용자는 개인적 용도로만 사용해야 합니다.</p>
-        </article>
-
-        <!-- ───────── English ───────── -->
-        <article class="lang-block" data-lang="en" lang="en">
+        <article>
           <h1>Privacy Policy</h1>
-          <p class="effective">Effective: December 7, 2026 · suno-down.com</p>
-
-          <p>SunoDown ("the Service") is a free web tool that lets you download public Suno AI playlists as MP3 or WAV files, and also offers an audio toolkit that runs in your browser. This policy explains what information the Service handles and how it is protected.</p>
-
-          <h2>1. Information We Handle</h2>
+          <p class="meta">Effective: December 26, 2026 · suno-down.com</p>
+          <p>SunoDown ("the Service") is a free website with three audio tools that run in your browser, plus guides and a blog. This policy describes what information is handled when you use it.</p>
+          <h2>1. Information we handle</h2>
           <ul>
-            <li><strong>Suno Pro cookie (optional, WAV only)</strong>: The <code>__client</code> cookie value you paste in to enable WAV downloads. It is saved in your browser&rsquo;s localStorage and sent to our server, which keeps it in memory only to refresh a Suno session (our code does not write it to disk or a database). MP3 downloads need no cookie.</li>
-            <li><strong>Session identifier</strong>: A session ID issued by the server when you use WAV (also kept in your browser&rsquo;s localStorage). Discarded on the server on restart, session expiry, or explicit disconnect.</li>
-            <li><strong>Playlist ID and request target URLs</strong>: The playlist ID you enter is used by our server to query Suno. We do not store it in a database, but server logs may print the target URLs (playlist, audio, and WAV-conversion addresses).</li>
-            <li><strong>Access &amp; server logs</strong>: Default hosting-infrastructure (Fly.io) logs — IP address, User-Agent, request path and timestamp — plus application logs (such as the target URLs above). The code is written not to log cookie values. Logs are kept for security and debugging according to the hosting provider&rsquo;s policy.</li>
-            <li><strong>Browser localStorage</strong>: Language preference and, when you connect WAV, your Suno cookie and session ID (used to reconnect on your next visit). Stored only in your browser.</li>
-            <li><strong>Local files in the Audio Toolkit</strong>: MP3/WAV files you select in the Audio Analyzer, Tag Editor, or Audio Trimmer are processed entirely in your browser and are never uploaded to our server. Files you edit in the Tag Editor or cut in the Audio Trimmer are also built in your browser and saved to your device.</li>
-            <li><strong>Advertising data (collected by Google)</strong>: Google AdSense may collect cookies, device identifiers, IP address, and the URL of the page you visit in order to serve ads. Google processes this information directly; the operator does not receive information from Google that identifies individual users. See Section 6 for details.</li>
-            <li><strong>Usage statistics (Google Analytics)</strong>: Pages visited, how you arrived (search terms, referring sites), device and browser type, approximate location (country/city), number of visits, and time on site. A cookie distinguishes browsers, but no name, email, or other directly identifying information is collected.</li>
+            <li><strong>Your audio files</strong>: files you open in the Audio Analyzer, Tag Editor or Audio Trimmer are read and processed by your own browser. They are not uploaded to our server or anyone else. New files are also created in your browser and saved to your device.</li>
+            <li><strong>Usage statistics (Google Analytics 4)</strong>: pages visited, how you arrived, device and browser type, approximate location, number of visits and time on site. When you use a tool, an event records that it was used, with technical values such as the format or number of files. File names, tags and audio are not sent.</li>
+            <li><strong>Advertising data (Google AdSense)</strong>: pages that load the AdSense code let Google collect cookies, device identifiers, your IP address and the page address in order to serve and measure ads. The code is on the home, tool, guide, blog post, FAQ and About pages. It is not on the blog index, Contact, Privacy, Terms or 404 pages. We do not receive information from Google that identifies individual visitors.</li>
+            <li><strong>Connection data</strong>: our host, Fly.io, receives your IP address, browser identification and the requested address in order to deliver the site. Our own code does not write a log of page visits; it only prints technical error and start-up messages.</li>
+            <li><strong>Email</strong>: if you write to us, we receive your address and whatever you include.</li>
           </ul>
-
-          <h2>2. How We Use Information</h2>
+          <h2>2. Why we use it</h2>
           <ul>
-            <li>To relay public playlist metadata and audio download requests to Suno (audio files are not stored on our server)</li>
-            <li>To trigger WAV conversion and poll for completion (using your own Suno Pro/Premier session)</li>
-            <li>To stream audio and image files through a host whitelist that blocks SSRF</li>
-            <li>To remember your selected UI language</li>
-            <li>To display ads that help cover running costs (Google AdSense)</li>
-            <li>To analyze usage statistics so we can see which pages help and improve the Service and its content (Google Analytics)</li>
+            <li>To deliver the site and find technical faults</li>
+            <li>To see which pages and tools are useful (Google Analytics)</li>
+            <li>To cover running costs with advertising (Google AdSense)</li>
+            <li>To answer your email</li>
           </ul>
-
-          <h2>3. Retention &amp; Deletion</h2>
+          <h2>3. How long it is kept</h2>
           <ul>
-            <li><strong>Suno cookie</strong>: On the server, in memory only. Deleted when you click "Disconnect" or when the server restarts, and cleaned up after about 2 hours without a refresh. Not stored in a database or on disk. The copy in your browser can be removed with "Disconnect" or via browser settings.</li>
-            <li><strong>Access &amp; server logs</strong>: Kept according to the Fly.io hosting policy.</li>
-            <li><strong>localStorage</strong>: Stays in your browser until you clear it via browser settings.</li>
-            <li><strong>Advertising cookies</strong>: Retained according to the policies of Google and other ad vendors. You can delete or block them at any time in your browser settings.</li>
-            <li><strong>Usage statistics</strong>: Kept in Google Analytics for up to 14 months, then deleted automatically. The analytics cookie (<code>_ga</code>) stays in your browser for up to 2 years and can be deleted at any time.</li>
+            <li><strong>Audio files</strong>: we never have them. They are gone from memory when you close or reload the tab.</li>
+            <li><strong>Usage statistics</strong>: up to 14 months in Google Analytics. The <code>_ga</code> cookie can stay in your browser for up to 2 years.</li>
+            <li><strong>Advertising cookies</strong>: according to the policies of Google and other ad vendors.</li>
+            <li><strong>Connection data at the host</strong>: according to Fly.io&rsquo;s own policy.</li>
+            <li><strong>Email</strong>: kept in the mailbox as needed to handle your request. You can ask us to delete it.</li>
           </ul>
-
-          <h2>4. Third-Party Services</h2>
+          <h2>4. Third-party services</h2>
           <ul>
-            <li><strong>Suno AI (suno.com)</strong>: Public playlist metadata and audio are fetched from Suno without logging in. Only when you use WAV do we send requests to Suno on your behalf with the cookie you provided. We do not separately store a history of your Suno activity, but the server logs described above may exist.</li>
-            <li><strong>Cloudflare</strong>: Used for domain registration and some traffic routing.</li>
-            <li><strong>Google AdSense</strong>: The Service displays Google AdSense ads to help cover its running costs. Google processes cookies, device identifiers, and page URLs to serve and measure ads. Section 6 explains advertising cookies and how to opt out of personalized ads.</li>
-            <li><strong>Google Analytics</strong>: Used to compile visit statistics. Google processes visit information through analytics cookies; the operator sees only aggregated statistics that do not identify individuals.</li>
+            <li><strong>Fly.io</strong>: hosts the site. <a href="https://fly.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Fly.io privacy policy</a></li>
+            <li><strong>Google Analytics 4</strong> and <strong>Google AdSense</strong>: statistics and advertising, as described in sections 1 and 6. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a></li>
+            <li><strong>Google Fonts</strong>: fonts load from Google&rsquo;s servers, so your browser sends Google your IP address and browser information when it requests them.</li>
+            <li><strong>Cloudflare</strong>: the registrar of our domain name.</li>
           </ul>
-          <div class="note">
-            <p>The operator does not sell or share your information with advertisers, data brokers, or other third parties. However, as described in Sections 4 and 6, ad vendors such as Google may collect information directly through their own cookies.</p>
-          </div>
-
-          <h2>5. Cookies &amp; Local Storage</h2>
+          <div class="note"><p>We do not sell your information. Google may collect data directly through its own code and cookies, as described above.</p></div>
+          <h2>5. The retired Suno cookie feature, cookies and local storage</h2>
           <ul>
-            <li><code>__client</code> (Suno cookie): Provided explicitly by you for WAV downloads. Kept only in memory on the server.</li>
-            <li><code>suno_clerk_cookie</code>, <code>suno_session_id</code> (localStorage): Stored in your browser only, used to auto-reconnect on your next visit.</li>
-            <li><code>sunodown-lang</code> (localStorage): Remembers your UI language.</li>
-            <li>Google advertising cookies (third-party cookies): Set by Google and its partners for ad delivery, frequency capping, measurement, and personalized advertising. See Section 6.</li>
-            <li><code>_ga</code>, <code>_ga_*</code> (Google Analytics cookies): Used to tell new visits from returning ones and count visits. For users in the EEA, the UK, and Switzerland, they are set only after you consent.</li>
+            <li>Until December 2026 the site had a downloader that could use a Suno login cookie (<code>__client</code>) for WAV files. <strong>That feature is gone and our server no longer accepts Suno cookies.</strong> The value was held in server memory, never in a database, and was cleared when the server restarted without the feature.</li>
+            <li>If you used it, a copy may still be in your browser&rsquo;s local storage. <strong>Opening the <a href="/">home page</a> deletes it</strong> (<code>suno_clerk_cookie</code> and <code>suno_session_id</code>). Clearing this site&rsquo;s data in your browser does the same.</li>
+            <li><code>sunodown-lang</code> (local storage): a language choice saved by earlier versions of the site. It contains only a language code.</li>
+            <li><code>_ga</code>, <code>_ga_*</code>: Google Analytics cookies that tell new visits from returning ones.</li>
+            <li>Google advertising cookies: set by Google and its partners. See section 6.</li>
           </ul>
-
           <h2>6. Advertising (Google AdSense) &amp; Ad Cookies</h2>
           <p>The Service displays Google AdSense ads to help cover its running costs. In connection with these ads:</p>
           <ul>
@@ -313,190 +194,33 @@
             <li>You may opt out of personalized advertising in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a> or <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
             <li>You can opt out of some third-party vendors&rsquo; use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a> (users in the EU: <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">www.youronlinechoices.eu</a>).</li>
             <li>To learn how Google uses this information, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses cookies in advertising</a>.</li>
-            <li>For users in the European Economic Area (EEA), the UK, and Switzerland, consent for advertising cookies and Google Analytics cookies is requested through a Google-certified consent management platform (CMP) where required by law; analytics cookies are not set before you consent.</li>
+            <li>In the EEA, the UK and Switzerland, analytics and advertising storage is set to &ldquo;denied&rdquo; by default. It changes only if you agree in Google&rsquo;s consent message. In other regions statistics cookies are set by default.</li>
             <li>If you opt out of personalized ads, you may still see ads; they will be based on general information such as the content of the page you are viewing.</li>
           </ul>
-
-          <h2>7. Your Rights</h2>
+          <h2>7. Your choices</h2>
           <ul>
-            <li>Click the Pro badge in the header and choose "Disconnect" to immediately delete your Suno cookie from server memory.</li>
-            <li>Clear your browser&rsquo;s site data to reset localStorage.</li>
-            <li>Opt out of personalized ads via Google&rsquo;s ad settings or aboutads.info / youronlinechoices.eu, as described in Section 6.</li>
-            <li>Opt out of usage statistics by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a> or blocking cookies in your browser.</li>
-            <li>Stop using the Service at any time.</li>
+            <li>Turn off personalized ads through the links in section 6.</li>
+            <li>Refuse statistics with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out add-on</a> or by blocking cookies.</li>
+            <li>Clear this site&rsquo;s cookies and local storage in your browser settings.</li>
+            <li>Email us to ask about, correct or delete messages you sent.</li>
           </ul>
-
           <h2>8. Children</h2>
           <p>The Service is not directed to children under 13 (or the digital consent age applicable in your country) and we do not knowingly collect information from them.</p>
-
           <h2>9. Changes</h2>
           <p>When this policy changes, the effective date at the top of this page will be updated. Material changes may be announced on the home page or another suitable location.</p>
-          <p>Revision history: 2026-05-18 initial version · 2026-10-08 advertising (Google AdSense) and ad-cookie disclosure updated · 2026-10-25 usage statistics (Google Analytics) disclosure added · 2026-12-07 aligned with the actual data flow: where the cookie is stored, server logs, and local-only Audio Toolkit processing</p>
-
+          <p>Revision history: 2026-05-18 initial version · 2026-10-08 advertising (Google AdSense) and ad-cookie disclosure updated · 2026-10-25 usage statistics (Google Analytics) disclosure added · 2026-12-07 aligned with the actual data flow: where the cookie is stored, server logs, and local-only Audio Toolkit processing · 2026-12-26 downloader and Suno cookie feature removed; local processing, Google Fonts and hosting data described</p>
           <h2>10. Contact</h2>
           <p>Questions about this policy or how data is handled? Reach us at <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a>.</p>
-
-          <h2>11. Disclaimer</h2>
-          <p>SunoDown is an independent service, not affiliated with Suno AI. Music copyrights belong to their respective creators; use the Service for personal purposes only.</p>
         </article>
-
-        <!-- ───────── 日本語 ───────── -->
-        <article class="lang-block" data-lang="ja" lang="ja">
-          <h1>プライバシーポリシー</h1>
-          <p class="effective">施行日: 2026年12月7日 · suno-down.com</p>
-
-          <p>SunoDown（以下「本サービス」）は、公開されているSuno AIプレイリストをMP3・WAVで無料ダウンロードできるWebツールであり、ブラウザ内で動作するオーディオツールキットも提供しています。本ポリシーは、本サービスがどのような情報を扱い、どのように保護しているかを説明します。</p>
-
-          <h2>1. 取り扱う情報</h2>
-          <ul>
-            <li><strong>Suno Pro クッキー（任意・WAV専用）</strong>: WAVダウンロードのために利用者が貼り付けた <code>__client</code> クッキーの値。利用者のブラウザのlocalStorageに保存されてサーバーへ送信され、サーバーではSunoセッションの更新のためメモリ上にのみ保持します（当方のコードがディスクやデータベースに書き込むことはありません）。MP3のダウンロードにクッキーは不要です。</li>
-            <li><strong>セッション識別子</strong>: WAV利用時にサーバーが発行するセッションID（ブラウザのlocalStorageにも保存）。サーバー再起動・セッション期限切れ・明示的な接続解除時にサーバー側で破棄されます。</li>
-            <li><strong>プレイリストIDとリクエスト先URL</strong>: 利用者が入力したプレイリストIDを使ってサーバーがSunoに問い合わせます。データベースには保存しませんが、サーバーログにはリクエスト先URL（プレイリスト・音源・WAV変換のアドレス）が出力されることがあります。</li>
-            <li><strong>アクセス・サーバーログ</strong>: ホスティング基盤（Fly.io）の標準ログ — IPアドレス、User-Agent、リクエストパス・時刻 — と、アプリケーションログ（上記のリクエスト先URLなど）。クッキーの値はログに出力しない実装ですが、ログはセキュリティ・デバッグ目的でホスティング事業者のポリシーに従って保持されます。</li>
-            <li><strong>ブラウザのlocalStorage</strong>: 言語設定、およびWAV接続時のSunoクッキーとセッションID（次回訪問時の自動再接続用）。利用者のブラウザにのみ保存されます。</li>
-            <li><strong>オーディオツールキットのローカルファイル</strong>: オーディオアナライザー・タグエディター・オーディオカットで選択したMP3/WAVファイルは、すべて利用者のブラウザ内で処理され、サーバーにアップロードされることはありません。タグエディターで編集したファイルやオーディオカットで切り出したファイルも、ブラウザ内で作成されて利用者の端末に保存されます。</li>
-            <li><strong>広告関連情報（Googleが収集）</strong>: Google AdSenseが広告配信のため、クッキー・端末識別子・IPアドレス・閲覧ページのURLなどを収集する場合があります。これらの情報はGoogleが直接処理し、運営者が個々の利用者を特定できる情報をGoogleから受け取ることはありません。詳細は第6項をご覧ください。</li>
-            <li><strong>利用統計（Google Analytics）</strong>: 閲覧ページ、流入経路（検索語・参照元サイト）、端末・ブラウザの種類、おおよその地域（国・都市）、訪問回数と滞在時間。クッキーでブラウザを区別しますが、氏名・メールアドレスなど個人を特定する情報は収集しません。</li>
-          </ul>
-
-          <h2>2. 利用目的</h2>
-          <ul>
-            <li>公開Sunoプレイリストのメタデータ・音源ダウンロードリクエストをSunoへ中継（音源ファイルはサーバーに保存しません）</li>
-            <li>WAV変換リクエスト・完了ポーリング（利用者ご自身のSuno Pro/Premierセッションを使用）</li>
-            <li>ホスト許可リストによるSSRF防止付きの音源・画像ストリーミング</li>
-            <li>選択した表示言語の保持</li>
-            <li>運営費をまかなうための広告掲載（Google AdSense）</li>
-            <li>役立っているページを把握し、サービスとコンテンツを改善するための利用統計の分析（Google Analytics）</li>
-          </ul>
-
-          <h2>3. 保持・削除</h2>
-          <ul>
-            <li><strong>Sunoクッキー</strong>: サーバーではメモリにのみ保管し、「接続解除」クリックまたはサーバー再起動で削除され、更新されないまま約2時間が経過すると破棄されます。データベースやディスクには保存しません。ブラウザに保存されたコピーは「接続解除」またはブラウザ設定から削除できます。</li>
-            <li><strong>アクセス・サーバーログ</strong>: Fly.ioのホスティングポリシーに従って保持されます。</li>
-            <li><strong>localStorage</strong>: 利用者のブラウザに保存され、ブラウザ設定からいつでも削除できます。</li>
-            <li><strong>広告クッキー</strong>: Googleなど広告事業者のポリシーに従って保持されます。利用者はブラウザ設定からいつでも削除・ブロックできます。</li>
-            <li><strong>利用統計</strong>: Google Analyticsで最大14か月保持された後、自動削除されます。分析クッキー（<code>_ga</code>）は最大2年間ブラウザに残り、いつでも削除できます。</li>
-          </ul>
-
-          <h2>4. 第三者サービス</h2>
-          <ul>
-            <li><strong>Suno AI (suno.com)</strong>: 公開プレイリストのメタデータと音源は、ログインなしでSunoから取得します。WAVを利用する場合にのみ、利用者が提供したクッキーで利用者の代わりにSunoへリクエストを送ります。Suno上の活動履歴を別途保存することはありませんが、上記のサーバーログが残ることがあります。</li>
-            <li><strong>Cloudflare</strong>: ドメイン登録および一部トラフィックのルーティングを行います。</li>
-            <li><strong>Google AdSense</strong>: 本サービスは運営費をまかなうためGoogle AdSense広告を掲載しています。Googleは広告の配信と効果測定のため、クッキー・端末識別子・ページURLなどを処理します。広告クッキーとパーソナライズ広告の無効化方法は第6項で説明します。</li>
-            <li><strong>Google Analytics</strong>: 訪問統計の集計に使用します。Googleは分析クッキーを通じて訪問情報を処理し、運営者は個人を特定できない集計統計のみを確認します。</li>
-          </ul>
-          <div class="note">
-            <p>運営者は利用者情報を広告主・データブローカー・その他の第三者に販売・提供することはありません。ただし第4項・第6項で説明するとおり、Googleなどの広告事業者は自社のクッキーを通じて情報を直接収集する場合があります。</p>
-          </div>
-
-          <h2>5. クッキーおよびローカルストレージ</h2>
-          <ul>
-            <li><code>__client</code>（Sunoクッキー）: WAVダウンロードのため利用者が明示的に入力。サーバーではメモリにのみ保管。</li>
-            <li><code>suno_clerk_cookie</code>, <code>suno_session_id</code>（localStorage）: 次回訪問時の自動再接続のため、利用者のブラウザにのみ保存。</li>
-            <li><code>sunodown-lang</code>（localStorage）: 表示言語の記憶用。</li>
-            <li>Google広告クッキー（第三者クッキー）: Googleおよびパートナーが、広告配信・表示頻度の制御・効果測定・パーソナライズ広告のために設定します。第6項をご覧ください。</li>
-            <li><code>_ga</code>, <code>_ga_*</code>（Google Analytics分析クッキー）: 新規訪問と再訪問の区別・訪問回数の計測に使用。EEA・英国・スイスの利用者には、同意した場合のみ設定されます。</li>
-          </ul>
-
-          <h2>6. 広告（Google AdSense）と広告クッキー</h2>
-          <p>本サービスは運営費をまかなうため、Google AdSense広告を掲載しています。広告の掲載に関して、次の事項をお知らせします。</p>
-          <ul>
-            <li>Googleなどの第三者配信事業者は、クッキーを使用して、利用者が本ウェブサイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。</li>
-            <li>Googleが広告クッキーを使用することにより、利用者が本サイトや他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告を表示できます。</li>
-            <li>利用者は<a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Googleマイ アド センター</a>または<a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google広告設定</a>で、パーソナライズ広告を無効にできます。</li>
-            <li>一部の第三者配信事業者によるパーソナライズ広告用クッキーの使用は、<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>で無効にできます（EUの利用者は<a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">www.youronlinechoices.eu</a>）。</li>
-            <li>Googleによるこれらの情報の使用方法は、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>および<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Googleによる広告でのCookieの使用</a>でご確認いただけます。</li>
-            <li>欧州経済領域（EEA）・英国・スイスの利用者については、法令で必要とされる場合、Google認定の同意管理プラットフォーム（CMP）を通じて広告クッキーおよびGoogle Analytics分析クッキーの使用への同意をお願いし、同意前には分析クッキーを設定しません。</li>
-            <li>パーソナライズ広告を無効にしても広告は引き続き表示される場合があり、その際は閲覧中のページの内容など一般的な情報に基づく広告が表示されます。</li>
-          </ul>
-
-          <h2>7. 利用者の権利</h2>
-          <ul>
-            <li>ヘッダーのProバッジ →「接続解除」で、サーバーメモリのSunoクッキーを即削除</li>
-            <li>ブラウザのサイトデータ削除でlocalStorageをリセット</li>
-            <li>第6項のGoogle広告設定またはaboutads.info・youronlinechoices.euでパーソナライズ広告を無効化</li>
-            <li><a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>の導入、またはブラウザでのクッキーブロックにより利用統計の収集を拒否</li>
-            <li>本サービスの利用をいつでも停止可能</li>
-          </ul>
-
-          <h2>8. 子どもの個人情報</h2>
-          <p>本サービスは13歳未満（または各国のデジタル同意年齢未満）の子どもを対象としておらず、意図的に情報を収集しません。</p>
-
-          <h2>9. ポリシーの変更</h2>
-          <p>本ポリシーが変更される場合、本ページ上部の施行日を更新して告知します。重要な変更はメインページなど適切な場所に告知することがあります。</p>
-          <p>改定履歴: 2026-05-18 初版施行 · 2026-10-08 広告（Google AdSense）・広告クッキーに関する記載を更新 · 2026-10-25 利用統計（Google Analytics）に関する記載を追加 · 2026-12-07 実際のデータの流れに合わせて、クッキーの保存場所・サーバーログ・オーディオツールキット（ローカル処理）の記載を修正</p>
-
-          <h2>10. お問い合わせ</h2>
-          <p>本ポリシーや個人情報の取り扱いに関するお問い合わせは <a href="mailto:hjg000223@naver.com">hjg000223@naver.com</a> までご連絡ください。</p>
-
-          <h2>11. 免責事項</h2>
-          <p>SunoDownはSuno AIとは無関係の独立サービスです。ダウンロードした音楽の著作権は各制作者に帰属し、利用者は個人使用のみを目的としてください。</p>
-        </article>
-
       </div>
     </main>
 
     <footer class="site-footer">
-      <div class="sf-inner lang-block" data-lang="ko" lang="ko">
-        <nav class="sf-links" aria-label="푸터 메뉴"><a href="/">홈</a> · <a href="/ko/guide">가이드</a> · <a href="/ko/blog">블로그</a> · <a href="/ko/faq">FAQ</a> · <a href="/about">소개</a> · <a href="/ko/contact">문의</a> · <a href="/privacy">개인정보 처리 방침</a> · <a href="/terms">이용약관</a></nav>
-        <p class="sf-note">SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.</p>
-      </div>
-      <div class="sf-inner lang-block" data-lang="en" lang="en">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="Audio tools"><a href="/tools/audio-analyzer">Audio Analyzer</a> · <a href="/tools/metadata-editor">Tag Editor</a> · <a href="/tools/audio-trimmer">Audio Trimmer</a></nav>
         <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
         <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>
-      <div class="sf-inner lang-block" data-lang="ja" lang="ja">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
-        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
-      </div>
     </footer>
-
-    <script>
-      (function () {
-        var STORAGE_KEY = 'sunodown-lang';
-        var TITLE = {
-          ko: '개인정보 처리 방침 | SunoDown',
-          en: 'Privacy Policy | SunoDown',
-          ja: 'プライバシーポリシー | SunoDown',
-        };
-
-        var DESC = {"en": "SunoDown privacy policy: what we collect, why, how long we keep it, third-party services, cookies and your rights. The Suno Pro cookie stays in your browser and in server memory while connected, never in a database.", "ko": "SunoDown(suno-down.com) 개인정보 처리 방침. 수집 항목·사용 목적·보관 기간·제3자 제공·쿠키·사용자 권리·문의처. Suno Pro 쿠키는 브라우저와 연결 중 서버 메모리에만 보관되며 DB에 기록되지 않습니다.", "ja": "SunoDown のプライバシーポリシー。収集する情報、利用目的、保存期間、第三者サービス、Cookie、利用者の権利。Suno Pro の Cookie はブラウザと接続中のサーバーメモリにのみ保持され、データベースには保存されません。"};
-        var descEl = document.querySelector('meta[name="description"]');
-
-        function detect() {
-          try {
-            var saved = localStorage.getItem(STORAGE_KEY);
-            if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved;
-          } catch (e) {}
-          var b = (navigator.language || 'en').slice(0, 2);
-          return b === 'ko' || b === 'ja' ? b : 'en';
-        }
-
-        function apply(code) {
-          var blocks = document.querySelectorAll('.lang-block');
-          for (var i = 0; i < blocks.length; i++) {
-            blocks[i].classList.toggle('active', blocks[i].dataset.lang === code);
-          }
-          document.documentElement.lang = code;
-          document.title = TITLE[code];
-          if (descEl) descEl.setAttribute('content', DESC[code]);
-          for (var k = 0; k < langBtns.length; k++) {
-            langBtns[k].setAttribute('aria-pressed', langBtns[k].dataset.lang === code ? 'true' : 'false');
-          }
-        }
-
-        var langBtns = document.querySelectorAll('.sh-lang button[data-lang]');
-        var initial = detect();
-        apply(initial);
-
-        for (var b = 0; b < langBtns.length; b++) {
-          langBtns[b].addEventListener('click', function () {
-            var code = this.dataset.lang;
-            try { localStorage.setItem(STORAGE_KEY, code); } catch (err) {}
-            apply(code);
-          });
-        }
-      })();
-    </script>
   </body>
 </html>

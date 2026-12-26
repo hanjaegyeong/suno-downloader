@@ -21,8 +21,8 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Sunoダウンロード・音声ファイルのトラブルシューティング — プレイリスト・ZIP・WAV・タグ | SunoDownガイド</title>
-    <meta name="description" content="Sunoのダウンロードで困ったときに: プレイリストが読み込めない、ZIPに曲が足りない、WAV変換が遅い、Proセッション切れ、ZIPが開けない、再生時間のずれ、文字化け、WAVのジャケットなし。" />
+    <title>音声ファイルが再生できない・途中で切れるとき — MP3とWAVの対処 | SunoDown</title>
+    <meta name="description" content="0バイトのファイル、途中で切れるMP3・WAV、再生時間のずれ、文字化け、カバーが出ない原因を調べます。わざと壊したファイルのテスト結果も掲載。" />
     <link rel="canonical" href="https://suno-down.com/ja/guide/audio-file-troubleshooting" />
 
     <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-file-troubleshooting" />
@@ -31,24 +31,24 @@
     <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/audio-file-troubleshooting" />
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Sunoダウンロード・音声ファイルのトラブルシューティング" />
-    <meta property="og:description" content="プレイリスト読み込み、ZIP、WAV、Proセッション、音声ファイルの問題を、症状・原因・対処の順にまとめました。" />
+    <meta property="og:title" content="音声ファイルが再生できない・途中で切れるとき — MP3とWAVの対処" />
+    <meta property="og:description" content="0バイトのファイル、途中で切れるMP3・WAV、再生時間のずれ、文字化け、カバーが出ない原因を調べます。わざと壊したファイルのテスト結果も掲載。" />
     <meta property="og:url" content="https://suno-down.com/ja/guide/audio-file-troubleshooting" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/ja-guide-audio-file-troubleshooting.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sunoダウンロード・音声ファイルのトラブルシューティング — 症状、原因、対処" />
+    <meta property="og:image:alt" content="音声ファイルが再生できない・途中で切れるとき — MP3とWAVの対処" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sunoダウンロード・音声ファイルのトラブルシューティング" />
-    <meta name="twitter:description" content="読み込み失敗、ZIPエラー、WAVの遅延、Proセッション切れ、再生時間のずれ、文字化け — 症状・原因・対処。" />
+    <meta name="twitter:title" content="音声ファイルが再生できない・途中で切れるとき — MP3とWAVの対処" />
+    <meta name="twitter:description" content="0バイトのファイル、途中で切れるMP3・WAV、再生時間のずれ、文字化け、カバーが出ない原因を調べます。わざと壊したファイルのテスト結果も掲載。" />
     <meta name="twitter:image" content="https://suno-down.com/og/ja-guide-audio-file-troubleshooting.png" />
-    <meta name="twitter:image:alt" content="Sunoダウンロード・音声ファイルのトラブルシューティング — 症状、原因、対処" />
+    <meta name="twitter:image:alt" content="音声ファイルが再生できない・途中で切れるとき — MP3とWAVの対処" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -62,134 +62,100 @@
     <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Sunoダウンロード・音声ファイルのトラブルシューティング",
-      "description": "Sunoプレイリストの読み込みエラー、ZIPで欠けた曲、WAV変換の遅延、Proセッション切れ、ZIPのサイズとメモリの限界、MP3の再生時間のずれ、文字化け、WAVのジャケットなし、クリッピング、ロッシー元ファイルの疑問を、症状・原因・対処の順に整理。",
-      "inLanguage": "ja",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
-      "author": {
-        "@type": "Organization",
-        "name": "SunoDown",
-        "url": "https://suno-down.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "SunoDown",
-        "url": "https://suno-down.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://suno-down.com/favicon.svg"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://suno-down.com/ja/guide/audio-file-troubleshooting"
-      },
-      "image": "https://suno-down.com/og/ja-guide-audio-file-troubleshooting.png",
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "Suno AI"
-        },
-        {
-          "@type": "Thing",
-          "name": "トラブルシューティング"
-        },
-        {
-          "@type": "Thing",
-          "name": "MP3"
-        },
-        {
-          "@type": "Thing",
-          "name": "WAV"
-        },
-        {
-          "@type": "Thing",
-          "name": "ID3タグ"
-        }
-      ]
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "音声ファイルのトラブル対処：MP3とWAV",
+  "description": "0バイトのファイル、途中で切れるMP3・WAV、再生時間のずれ、文字化け、カバーが出ない原因を調べます。わざと壊したファイルのテスト結果も掲載。",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://suno-down.com/favicon.svg"
     }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://suno-down.com/ja/guide/audio-file-troubleshooting"
+  },
+  "image": "https://suno-down.com/og/ja-guide-audio-file-troubleshooting.png"
+}
     </script>
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "SunoDownがリンクを無効と言うのはなぜですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "貼り付けた文字列からUUID形式のID（8-4-4-4-12桁の16進数）を探し、見つからなければSunoに問い合わせる前に止まります。ブラウザのアドレスバーからプレイリストのURL全体、またはIDだけをコピーしてください。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "1曲だけ、または非公開プレイリストはダウンロードできますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "そのままではできません。SunoDownはリンクでアクセスできる公開プレイリストを読み込み、Proクッキーが使われるのはWAV変換だけです。1曲ならプレイリストに追加してそのリンクを使い、非公開プレイリストは先にSunoで公開範囲を変更してください。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ZIPから一部の曲が欠けるのはなぜですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "曲ごとに個別に取得するため、失敗した曲はスキップしてカウントされ、残りでZIPが作られます。そのため番号に欠けが出ることがあります。欠けた曲は個別に取得してください。ホーム画面の曲一覧には全曲が番号付きで表示されるので、どの曲が欠けているか確認できます。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "WAVはなぜこんなに時間がかかるのですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "WAVはSuno側の変換ジョブで作られ、SunoDownは準備できるまで確認を続け、Sunoがリクエストを制限した場合は最大30秒まで間隔を延ばします。MP3は直接取得するため速くなります。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "スマホでZIPが終わりません。どうすればよいですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ZIPはブラウザのメモリ内で作られるため、大きなプレイリスト（特にWAV）はスマホが許容する量を超えることがあります。MP3を選ぶ、1曲ずつ取得する、パソコンを使う、のいずれかにしてください。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "MP3は再生できるのに長さが違います。ファイルは壊れていますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "必ずしもそうではありません。Xing/Info/VBRIヘッダーのないMP3は、プレーヤーがファイルサイズから長さを推定しますが、可変ビットレートでは不正確になります。オーディオ分析でファイルを確認し、必要なら再エンコードなしでリマックスしてください。"
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "途中で切れた曲は直せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "残っている部分は再生したり切り出したりできますが、欠けた部分はファイルに入っていません。もう一度保存してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "最後まで再生できるのに、MP3の長さが違うのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "長さのヘッダーがなく、プレーヤーが推定している可能性があります。ffmpegでリマックスすると、音質を変えずに新しいヘッダーを書き込めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "壊れた曲をSunoから保存し直すと、ダウンロード枠は減りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "減りません。Sunoは、失敗や中断したダウンロードは数えず、同じ曲を保存し直しても枠は減らないと案内しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "調べるファイルはアップロードされますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。オーディオ分析はブラウザ内でファイルを読み込みます。"
+      }
     }
+  ]
+}
     </script>
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "SunoDown",
-          "item": "https://suno-down.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "ガイド",
-          "item": "https://suno-down.com/ja/guide/audio-file-troubleshooting"
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/ja"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ガイド",
+      "item": "https://suno-down.com/ja/guide"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "音声ファイルのトラブル対処：MP3とWAV",
+      "item": "https://suno-down.com/ja/guide/audio-file-troubleshooting"
     }
+  ]
+}
     </script>
 
     <style>
@@ -226,12 +192,19 @@
       }
       .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
       .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
-      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 12px; letter-spacing: -0.01em; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
       h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
       p, li { color: var(--text-soft); font-size: 15px; }
       ul, ol { padding-left: 22px; line-height: 1.9; }
       li { margin-bottom: 6px; }
-      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
@@ -246,9 +219,19 @@
       .verdict p { margin: 8px 0; }
 
       .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
-      table.compare { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14px; background: var(--bg-card); }
-      table.compare th, table.compare td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-      table.compare th { background: rgba(139, 92, 246, 0.08); color: #fff; font-weight: 700; font-size: 13px; position: sticky; top: 0; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
       table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
       table.compare tr:last-child td { border-bottom: 0; }
       table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
@@ -257,7 +240,10 @@
 
       .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
       @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-      .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
       .card.mp3 { border-left: 3px solid var(--acc2); }
       .card.wav { border-left: 3px solid var(--acc1); }
       .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
@@ -267,28 +253,48 @@
       .card ul { padding-left: 18px; margin: 8px 0 0; }
       .card li { font-size: 14px; }
 
-      .flow { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 10px; padding: 18px 22px; margin: 18px 0 24px; }
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
       .flow ol { margin: 6px 0 0; padding-left: 22px; }
       .flow li { margin-bottom: 8px; }
 
-      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc2); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
       .note p { margin: 0; font-size: 14px; }
 
-      .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
-      .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+      dl.faq + h2 { margin-top: 44px; }
+      pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; color: var(--acc2); font: 13px/1.6 'DM Mono', monospace; }
+      h1, h2, h3, p, li, dd, dt { overflow-wrap: anywhere; }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
     <header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
-        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイト"><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
         <div class="sh-right">
-          <nav class="sh-lang" aria-label="言語選択"><a href="/ko/guide/audio-file-troubleshooting" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/audio-file-troubleshooting" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-file-troubleshooting" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
+          <nav class="sh-lang" aria-label="言語"><a href="/ko/guide/audio-file-troubleshooting" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/audio-file-troubleshooting" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-file-troubleshooting" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
         </div>
       </div>
     </header>
@@ -296,183 +302,88 @@
     <main>
       <div class="wrap">
         <article>
-          <h1>Sunoダウンロード・音声ファイルのトラブルシューティング</h1>
-          <p class="lede">問題の多くは3つに分かれます。プレイリストが読み込めない、ダウンロードやZIPが途中で失敗する、受け取ったファイルがプレーヤーで妙な動きをする、のいずれかです。以下の各項目は、症状、考えられる原因、対処の順で書いています。原因は推測ではなく、SunoDownが実際に動く仕組みに基づいています。可能性にすぎない原因は、その旨を明記しました。</p>
-          <p class="meta">更新日: 2026-12-07 · 所要時間 約10分 · 対象: SunoDownのダウンロード動作とよくある音声ファイルの問題。このガイドのために個別の測定は行っておらず、数値はアプリの設定や計算によるもので、Suno側の挙動は可能性としてのみ説明します。</p>
-
-
-          <div class="verdict">
-            <h2>症状から探す</h2>
-            <ul>
-              <li><strong>読み込み:</strong> <a href="#invalid-link">「有効なURLまたはID」のメッセージ</a> &middot; <a href="#single-song">プレイリストではなく曲のリンク</a> &middot; <a href="#private">非公開プレイリスト</a> &middot; <a href="#rate-limit">サーバーエラー HTTP 429 / 5xx</a></li>
-              <li><strong>ダウンロード:</strong> <a href="#zip-partial">ZIPに曲が足りない</a> &middot; <a href="#wav-slow">WAVが遅い・タイムアウト</a> &middot; <a href="#session">Proセッション切れ</a> &middot; <a href="#zip-open">ZIPが開かない・大きすぎる・スマホが落ちる</a> &middot; <a href="#short-file">曲より短いファイル</a></li>
-              <li><strong>ファイル:</strong> <a href="#wrong-duration">再生時間のずれ</a> &middot; <a href="#garbled">タグの文字化け</a> &middot; <a href="#wav-cover">WAVにジャケットがない</a> &middot; <a href="#clipping">クリッピングと音量</a> &middot; <a href="#wav-same">WAVがMP3と変わらない</a></li>
-            </ul>
-            <p>以下で使う<a href="/ja/tools/audio-analyzer">オーディオ分析</a>と<a href="/ja/tools/metadata-editor">タグエディター</a>はブラウザ内で動作し、ファイルはアップロードされません。</p>
+          <h1>音声ファイルのトラブル対処：MP3とWAV</h1>
+          <p class="lede">まず、ファイルが壊れているのか、途中までしかないのか、情報の表示だけがおかしいのかを見分けます。前の2つは保存し直しが必要です。最後の1つは、たいてい自分で直せます。</p>
+          <p class="meta">更新日: 2026-12-26 · Sunoの曲ではなく自作の音を使い、2026-12-26にテストしました</p>
+          <div class="verdict"><h2>最初に確認すること</h2>
+          <ol><li>ファイルサイズを見ます。<a href="#zero">0バイトまたは数KB</a>なら、曲は入っていません。</li><li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>で開きます。「未知の形式」と出たら<a href="#format">形式の違い</a>をご覧ください。</li><li>「技術詳細をすべて表示」を開き、<strong>再生時間</strong>と<strong>デコード後の長さ</strong>を比べます。違っていれば<a href="#short">途中で切れるファイル</a>か<a href="#wrong-duration">再生時間のずれ</a>へ進みます。</li><li>どちらも元の曲と同じ長さなら、音声はおそらく完全です。<a href="#garbled">タイトル</a>、<a href="#wav-cover">カバー</a>、<a href="#clipping">音</a>を確認してください。</li></ol>
           </div>
-
-          <h2>第1部 &mdash; プレイリストが読み込めない</h2>
-
-          <h3 id="invalid-link">「有効なSunoプレイリストURLまたはIDを入力してください」</h3>
-          <p><strong>考えられる原因:</strong> SunoDownは、貼り付けた文字列のどこかにUUID（8-4-4-4-12桁の16進数のID）があるかを探します。見つからなければ、Sunoに問い合わせる前に止まります。よくあるのは、IDを含まない短縮リンクやアプリの共有リンク、リンクの代わりにタイトルをコピーした場合、貼り付けが途中で切れた場合です。</p>
-          <ol>
-            <li>ブラウザでプレイリストを開き、アドレスバーのURLをコピーします。<code>fe85c062-&hellip;</code>のようなIDが含まれているはずです。</li>
-            <li><a href="/">ホーム画面</a>の入力欄に、URL全体かIDだけを貼り付けます。</li>
-            <li>スマホアプリの共有メニューから得たリンクなら、一度ブラウザで開き、開いたあとのURLをコピーしてください。</li>
-          </ol>
-
-          <h3 id="single-song">曲のリンクを入れたら失敗する、または何も表示されない</h3>
-          <p><strong>考えられる原因:</strong> SunoDownがダウンロードするのは<em>プレイリスト</em>です。曲ページのリンクにもUUIDが含まれるため形式チェックは通りますが、そのIDをプレイリストとして問い合わせてもSunoが認識できず、通常は「サーバーエラー HTTP 4xx」や「プレイリストにトラックが見つかりませんでした」として表れます。単独の曲のリンクは対応する入力ではありません。</p>
-          <ol>
-            <li>Suno上でその曲をプレイリストに追加し（1曲だけの新しいプレイリストでも構いません）、そのプレイリストのリンクを使ってください。</li>
-            <li>コピーしたリンクに<code>/song/</code>ではなく<code>/playlist/</code>が含まれているか確認してください。</li>
-          </ol>
-
-          <h3 id="private">自分のプレイリストなのに読み込めない</h3>
-          <p><strong>考えられる原因:</strong> SunoDownはSunoへのログインなしでプレイリストを取得するため、リンクを知っていれば誰にでもSunoが表示するプレイリストしか読み込めません。非公開プレイリストには対応していません。SunoDownに接続するProクッキーはWAV変換にだけ使われ、プレイリストの読み取りには使われません。</p>
-          <ol>
-            <li>シークレット（プライベート）ウィンドウで同じリンクを開いてみてください。そこでもSunoが表示しないなら、SunoDownでも読み込めません。</li>
-            <li>Sunoでプレイリストの公開範囲を、リンクを知る人なら誰でも見られる設定に変えてから、もう一度読み込んでください。（オプション名はSuno側で変わることがあるため、プレイリストの共有・公開設定を探してください。）</li>
-            <li>プレイリストが空でないこと、曲が削除されていないことを確認してください。</li>
-          </ol>
-
-          <h3 id="rate-limit">「読み込み失敗: サーバーエラー HTTP 429」（または5xx）</h3>
-          <p><strong>考えられる原因:</strong> 数字はSuno（またはSunoDown自身のサーバー）が返した応答のステータスコードで、そのまま表示されます。429はリクエストが多すぎること、502はSunoDownのサーバーがSunoへのリクエストを完了できなかったこと、403/404は多くの場合リンクが読み取れないこと（上の項目を参照）を意味します。プレイリストは1ページ20曲ずつ取得し、すべてのページが成功して初めて一覧が表示されるため、1ページでも失敗すると一部だけではなく一覧全体が表示されません。</p>
-          <ol>
-            <li>数分待ってからもう一度読み込んでください。連打は避けてください。押すたびにすべてのページを再リクエストします。</li>
-            <li>ほかのSunoDownのタブや、同じプレイリストにアクセスしている別のツールを閉じてください。</li>
-            <li>5xxが長く続く場合は、Suno側または当サイト側の問題かもしれません。時間をおいて再試行し、<a href="/ja/faq">FAQ</a>やお問い合わせページもご確認ください。</li>
-          </ol>
-
-          <h2>第2部 &mdash; ダウンロードとZIP</h2>
-
-          <h3 id="zip-partial">ZIPに入っていない曲がある</h3>
-          <p><strong>考えられる原因:</strong> ZIPの処理では曲ごとに個別に取得します（MP3は同時に最大5曲、WAVは最大8曲）。失敗した曲はカウントされてスキップされ、残りでZIPが作られます。最後のメッセージは「N曲成功、M曲失敗」のような形です。番号はプレイリスト内の位置に従うため、失敗した曲は欠番になります（<code>07 - …</code>がない）。1曲だけ失敗する理由として考えられるのは、Sunoのファイルサーバーがその曲にエラーを返した（たとえば音声がまだ利用できない）、ネットワークの中断、リクエストの制限です。すべての曲が失敗した場合は「ダウンロードされたトラックがないためZIPを作成できません」と表示されます。</p>
-          <ol>
-            <li>欠けている番号を確認します。ホーム画面の曲一覧には全曲が番号付きで表示され、失敗した曲には印が付きます。</li>
-            <li>各行の個別ダウンロードボタンで欠けた曲を取得してください。曲ごとのエラーメッセージも表示されます。</li>
-            <li>多くの曲が同時に失敗した場合は、数分待ってからやり直してください。同時リクエストの多い大きな処理ほど制限に当たりやすくなります。</li>
-            <li>特定の1曲だけがいつも失敗するなら、Sunoでその曲が再生できるか確認してください。</li>
-          </ol>
-
-          <h3 id="wav-slow">WAVが遅い、または変換タイムアウトと表示される</h3>
-          <p><strong>考えられる原因:</strong> WAVは用意済みのファイルではありません。SunoDownがSunoに変換を依頼し、Sunoがファイルを提供するまで数秒おきに確認します（単独の曲では4秒、ZIPの中では2秒間隔から開始）。Sunoが「リクエスト過多」（429）と返すと、待ち時間を最大30秒まで倍々に延ばします。確認が15回連続で失敗するとタイムアウトのメッセージで止まります。メッセージには60秒と書かれていますが、コードが数えるのは経過時間ではなく失敗した確認の回数なので、実際にメッセージが出るまでの時間は一定ではありません。Sunoが単に「まだ準備中」と答えている場合は失敗に数えられないため、変換が遅いと待ち続けることがあります。</p>
-          <ol>
-            <li>その曲だけをもう一度試してください。再試行すると新しい変換リクエストが始まります。</li>
-            <li>大きなプレイリストは、一度にではなく小分けにして、または1曲ずつWAVで取得してください。</li>
-            <li>「WAVにはSuno Proプランが必要です」と出る場合は、アカウントにPro/Premierがありません。次の項目をご覧ください。</li>
-            <li>曲が長い、あるいはSunoが混んでいるときは、キャンセルする前にもう少し待ってください。ZIPの処理は進捗バーのキャンセルリンクで止められます。</li>
-          </ol>
-
-          <h3 id="session">「Sunoクッキーが期限切れです」または「先にProクッキーを接続してください」</h3>
-          <p><strong>考えられる原因:</strong> WAVにはPro/Premierのセッションが必要です。SunoDownは短命のトークンを自動更新してセッションを維持しますが、渡された<code>__client</code>クッキーに依存しています。そのブラウザでSunoからログアウトした、Sunoがセッションを終了した、クッキーを正しくコピーできていなかった、といった場合は、Sunoが401を返し、SunoDownは再接続ダイアログを開きます。403（「WAVにはSuno Proプランが必要です」）は、クッキーのアカウントがWAVを許可するプランではないことを意味します。</p>
-          <ol>
-            <li><a href="/ja/guide/suno-pro-cookie-setup">Proクッキー設定ガイド</a>に従って新しい<code>__client</code>の値をコピーし、ダイアログに貼り付けてください。</li>
-            <li>単独の曲は、再接続すると自動でダウンロードを再試行します。ZIPは、クッキーが切れた時点で処理が止まるので、再接続してからZIPをやり直してください。</li>
-            <li>Suno側で、そのアカウントのプランにWAVが含まれているか確認してください。</li>
-            <li>Sunoのアカウントを切り替えた場合は、SunoDownで先に接続を解除し、新しいクッキーで接続し直してください。</li>
-          </ol>
-
-          <h3 id="zip-open">ZIPが開かない、大きすぎる、スマホが落ちる</h3>
-          <p><strong>考えられる原因:</strong> ZIPはお使いのブラウザの中で作られます。完了した曲はすべてblobとしてメモリに保持され、そのあとアーカイブが生成されるため、メモリ使用量のピークは、おおよそ全曲のサイズに完成したZIPのサイズを足した程度です。コードは圧縮を有効にしておらず、音声はもともとほとんど圧縮できないため、ZIPのサイズはファイルの合計とほぼ同じです。<a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAVガイド</a>の計算では、3分の曲20曲は44.1kHz/16bitのWAVで約635MB、128〜320kbpsのMP3で約58〜144MBなので、WAVのZIPはスマホのブラウザが扱える量を超えることがあります。メモリが足りなくなると、タブが再読み込みされたり、ダウンロードが始まらなかったりして、ファイルは作られません。</p>
-          <ol>
-            <li>スマホではMP3を選ぶか、WAVは1曲ずつ取得してください。</li>
-            <li>パソコンでは、負荷の高いタブを閉じるか、プレイリストを複数に分けて取得してください。</li>
-            <li>ZIPファイルはあるのに展開できない場合は、ダウンロードが完了していない可能性が高いです。削除してやり直してください。別の展開ソフト（7-Zip、Keka、OS標準機能）も試してください。</li>
-            <li>展開後に日本語や韓国語などのファイル名が文字化けして見える場合は、古い展開ソフトが名前をレガシーのコードページで解釈していることが原因です。新しいソフトなら通常は正しく表示されます。</li>
-          </ol>
-
-          <h3 id="short-file">ダウンロードしたファイルが曲より短い、途中で切れる</h3>
-          <p><strong>可能性:</strong> 音声は、1ファイルあたり10分の制限付きでSunoDownのサーバーを経由してストリーミングされます。転送が始まったあとに接続が切れると、応答がすでに始まっているため、エラーなしで短いファイルを受け取ることがありえます。これは可能性であり、当サイトで測定した事実ではありません。</p>
-          <ol>
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>で表示されるファイルの再生時間を、ホーム画面の曲一覧に表示されるその曲の長さ（またはSuno上の長さ）と比較してください。</li>
-            <li>明らかに違う場合は、その曲だけをもう一度ダウンロードしてください。</li>
-          </ol>
-
-          <h2>第3部 &mdash; 再生はできるが、何かおかしい</h2>
-
-          <h3 id="wrong-duration">プレーヤーの再生時間が違う、シークがおかしい</h3>
-          <p><strong>考えられる原因:</strong> MP3には再生時間のフィールドがありません。プレーヤーは、フレーム数を保持するXing/Info（またはVBRI）ヘッダーを読むか、ファイルサイズと最初のフレームのビットレートから推測します。固定ビットレート（CBR）なら推測は合いますが、ヘッダーのない可変ビットレート（VBR）のファイルでは大きくずれることがあり、大きな埋め込みジャケットなどの余分なデータもずれの原因になります。ヘッダーの欠落や破損がよくある説明というだけで、SunoのMP3にヘッダーがないと主張するものではありません。</p>
-          <ol>
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>でファイルを開き、Xing/Info/VBRIヘッダーがあるか、再生時間が推定値として表示されていないか、警告がないかを確認してください。</li>
-            <li>ホーム画面の曲一覧に表示されるその曲の長さ（またはSuno上の長さ）と比べてください。</li>
-            <li>再エンコードせずにヘッダーを作り直すには、<code>ffmpeg -i in.mp3 -c copy out.mp3</code>のようなリマックスで、通常は新しいヘッダーが書き込まれます（結果は分析ツールで再確認してください）。元のファイルは残しておきましょう。</li>
-            <li>ファイル自体が不完全なら、もう一度ダウンロードしてください。</li>
-          </ol>
-
+          <h2>ファイルが開けない、途中までしかない</h2>
+          <h3 id="zero">サイズが0バイト、または数KBしかない</h3>
+          <p>音声が保存されていません。ごく小さいファイルは、エラーメッセージに音声ファイルの名前が付いただけのこともあります。修復はできないため、削除して<a href="/ja/guide/how-to-download-suno-playlist">Sunoからもう一度保存</a>してください。同じ曲ならダウンロード枠は減りません。SunoDownの以前のダウンローダーで保存した0バイトのファイルも同じです。</p>
+          <h3 id="format">拡張子と中身の形式が違う</h3>
+          <p>名前を変えても形式は変わりません。オーディオ分析は拡張子ではなく中身を見て判定するので、<code>.mp3</code>という名前のM4AはM4Aと表示されます。実際の形式に合わせて拡張子を直すか、音声ソフトで変換してください。</p>
+          <h3 id="short">曲が途中で終わる</h3>
+          <p>ダウンロードやコピーが途中で止まった可能性があります。WAVやMP3がヘッダーの記録より短い場合、オーディオ分析に警告が出ます。<strong>長さのヘッダーがないMP3には警告が出ない</strong>ため、Sunoに表示される長さと比べてください。短ければ保存し直します。欠けた部分は復元できません。</p>
+          <h3 id="zip">ZIPを展開できない、ファイル名が文字化けする</h3>
+          <p>展開できない場合は、ZIPが途中までしか保存されていない可能性があります。端末の空き容量を確認し、もう一度保存してください。名前だけが文字化けして曲は再生できるなら、古い展開ソフトが文字コードを誤って解釈しているのかもしれません。OS標準の機能か、最新版の7-ZipやKekaをお試しください。</p>
+          <h2>再生はできるが、何かおかしい</h2>
+          <h3 id="wrong-duration">再生時間の表示が違う</h3>
+          <p>MP3の長さは、Xing・Info・VBRIという任意のヘッダーに記録されます。ヘッダーがないと、プレーヤーはファイルサイズとビットレートから推定するため、可変ビットレートのファイルでは大きくずれることがあります。オーディオ分析は、ヘッダーがなければ音声フレームを直接数えます。それでも「推定」と出たら、<strong>デコード後の長さ</strong>を信頼してください。</p>
+          <p>再エンコードせずにヘッダーだけを作り直せます。</p>
+          <pre>ffmpeg -i in.mp3 -c copy -id3v2_version 3 out.mp3</pre><p>テストでは、<code>ffprobe</code>で91.5秒と表示されていた長さが60.03秒に直りました。ffmpegは標準でID3v2.4のタグを書きますが、最後のオプションを付けると、より広く対応しているv2.3になります。結果を確認するまで元のファイルは残してください。</p>
           <h3 id="garbled">タイトルが文字化けする</h3>
-          <p><strong>考えられる原因:</strong> タグがある文字コードで保存されているのに、プレーヤーが別の文字コードで読んでいる場合です。ID3v1には文字コードの宣言がなく、ISO-8859-1と宣言されたID3v2.3のテキストは日本語や韓国語を正しく保持できず、古いプレーヤーはID3v2.4やUTF-8を誤読することがあります。形式については<a href="/ja/guide/audio-metadata-guide">メタデータガイド</a>をご覧ください。</p>
+          <p>タグを保存したときと読むときで、文字コードが食い違っています。テストでは、韓国語のタイトル（밤의 노래）を古い韓国語の文字コードで保存し、文字コードの指定だけをLatin-1にしたところ、<code>¹ãÀÇ ³ë·¡</code>になりました。</p>
+          <ol><li>オーディオ分析でも化けているなら、タグ自体が間違っています。<a href="/ja/tools/metadata-editor">タグエディター</a>で入力し直してください。日本語などはID3v2.3タグにUTF-16で保存され、古いID3v1タグは削除されます。テスト用ファイルもこの方法でタイトルが正しく読めるようになり、デコードした音声は元と完全に同じでした。</li><li>オーディオ分析で正しく見えるなら、プレーヤー側の問題です。ライブラリを更新するか、別のプレーヤーをお試しください。</li><li>化けているのがファイル名だけなら、名前を変更してください。タグとは別のものです。</li></ol>
+          <h3 id="wav-cover">WAVにカバー画像がない</h3>
+          <p><strong>考えられる原因:</strong> WAVには画像を入れる標準の場所がありません。詳しくは<a href="/ja/guide/audio-metadata-guide#wav-tags">メタデータガイド</a>をご覧ください。</p>
           <ol>
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>で、ファイルにID3v1、ID3v2.3、ID3v2.4のどれがあるか、そこでタイトルが正しく表示されるかを確認します。</li>
-            <li>ファイルの中身の文字がすでに間違っているなら、<a href="/ja/tools/metadata-editor">タグエディター</a>でタグを入力し直し、ID3v2.3＋UTF-16（すべてのプレーヤーが対応しているならv2.4/UTF-8）で保存してください。</li>
-            <li>タグは正しいのに特定の機器でだけ化けるなら、その機器の制約です。その機器向けにはID3v2.3/UTF-16を使い、ID3v1を代わりに読んでいるならID3v1は削除してください。</li>
-            <li>ダウンロード後の<em>ファイル名</em>が化けている場合は、上のZIPの項目をご覧ください。SunoDownが名前の中で置き換えるのは<code>/ \ ? % * : | " &lt; &gt;</code>だけで、ほかの文字はそのまま残します。</li>
-          </ol>
-
-          <h3 id="wav-cover">WAVにジャケットがない</h3>
-          <p><strong>考えられる原因:</strong> WAVには画像を入れる標準の場所がありません。詳しくは<a href="/ja/guide/audio-metadata-guide#wav-tags">メタデータガイド</a>をご覧ください。SunoDownはどちらの形式にもジャケットを埋め込みません。</p>
-          <ol>
-            <li>ジャケットはWAVファイルの横に別の画像として置くか、普段の再生にはタグ付きのMP3を使ってください。</li>
+            <li>カバー画像はWAVファイルの横に別の画像として置くか、普段の再生にはタグ付きのMP3を使ってください。</li>
             <li>失われたと決めつける前に、<a href="/ja/tools/audio-analyzer">オーディオ分析</a>でファイルに埋め込み画像がそもそもあるかを確認してください。</li>
           </ol>
 
           <h3 id="clipping">クリッピングしていますか？音量は？</h3>
           <p><a href="/ja/tools/audio-analyzer">オーディオ分析</a>は、ファイルをローカルでデコードして、ピークレベル、RMSレベル、フルスケール付近（&minus;0.01 dBFS以上）のサンプル数を表示します。LUFSでの統合ラウドネスは表示しないため、プラットフォームの基準値との比較はできません。</p>
           <ol>
-            <li>ピークが0 dBFSに近く、フルスケールのサンプル数が0でなければ、クリッピングの可能性があります。波形の上部が平らになっていないか見てください。ロッシーエンコードは波形を変えるため、MP3をデコードするとフルスケールをわずかに超えることもあります。</li>
+            <li>ピークが0 dBFSに近く、フルスケールのサンプル数が0でなければ、クリッピングの可能性があります。波形の上部が平らになっていないか見てください。非可逆エンコードは波形を変えるため、MP3をデコードするとフルスケールをわずかに超えることもあります。</li>
             <li>DAWでさらに加工する前に、トラックのゲインを下げて余裕（ヘッドルーム）を作ってから、処理とリミッターをかけてください。</li>
-            <li>多くの配信・動画プラットフォームはラウドネスの正規化を行うため、単に音量が大きいトラックが、そこで良く聴こえるとは限りません。ここから固定の数値を持ち込まず、各プラットフォームの最新の案内を確認してください。</li>
+            <li>多くの配信・動画プラットフォームはラウドネスの正規化を行うため、単に音量が大きいトラックが、そこで良く聴こえるとは限りません。この記事に決まった数値を求めるのではなく、各プラットフォームの最新の案内を確認してください。</li>
             <li>2つのバージョンを比較するときは、先にレベルを合わせてください。音が大きいファイルは品質に関係なく良く聴こえがちです。</li>
           </ol>
 
           <h3 id="wav-same">WAVがMP3と変わらないように聴こえる</h3>
-          <p><strong>考えられる原因:</strong> (1) WAVは入力されたものしか保持できません。音声がそれ以前のどこかでロッシーコーデックを通っていたなら、WAVはその劣化をより大きな入れ物に収めているだけです。特定のSunoファイルに当てはまるかは、仮定ではなく確認すべきことです。SunoDownは変換を行わないので、受け取るのはSunoが提供したそのままです。(2) お使いの再生環境が違いを聴き取れる状態にないのかもしれません。(3) レベルの差やプレーヤーの違いが、差を隠したり、ないはずの差を生んだりします。</p>
+          <p><strong>考えられる原因:</strong> (1) WAVは入力されたものしか保持できません。音声がそれ以前のどこかで非可逆コーデックを通っていたなら、WAVはその劣化をより大きな入れ物に収めているだけです。特定のSunoファイルに当てはまるかは、仮定ではなく確認すべきことです。(2) お使いの再生環境が違いを聴き取れる状態にないのかもしれません。(3) レベルの差やプレーヤーの違いが、差を隠したり、ないはずの差を生んだりします。</p>
           <ol>
-            <li>WAVを<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れてください。スペクトルで、サンプルレートの半分よりかなり低い位置に、はっきりした平らな上限があれば、ファイルの履歴のどこかでロッシー圧縮されたことを示唆します。表示されるカットオフはヒューリスティックな推定値です。</li>
-            <li>同じ曲をMP3でもダウンロードし、それぞれのファイルを1つずつ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>で開いてください。再生時間が一致するか、サイズの関係はどうか、WAVのスペクトルにMP3のカットオフより上の成分があるかを確認します。</li>
+            <li>WAVを<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れてください。スペクトラムで、サンプルレートの半分よりかなり低い位置に、はっきりした平らな上限があれば、ファイルの履歴のどこかで非可逆圧縮されたことを示唆します。表示されるカットオフはヒューリスティックな推定値です。</li>
+            <li>同じ曲をMP3でも保存し、それぞれのファイルを1つずつ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>で開いてください。再生時間が一致するか、サイズの関係はどうか、WAVのスペクトラムにMP3のカットオフより上の成分があるかを確認します。</li>
             <li>レベルを合わせ、良いヘッドホンかモニターで、同じプレーヤーで切り替えながら聴いてください。</li>
-            <li>スペクトルが同じなら、WAVは聴感上の追加の音質というより、編集の余裕の面で役立ちます。<a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAVガイド</a>もご覧ください。</li>
+            <li>スペクトラムが同じなら、WAVは聴感上の追加の音質というより、編集の余裕の面で役立ちます。<a href="/ja/guide/suno-mp3-vs-wav">MP3 vs WAVガイド</a>もご覧ください。</li>
           </ol>
-
-
+          <h2 id="test-files">わざと壊したファイルのテスト結果</h2>
+          <p>60秒のテスト音（純音に、後半だけノイズを加えたもの）を作り、さまざまな形で保存して、Chrome上のオーディオ分析で開きました。</p>
+          <div class="compare-wrap"><table class="compare" style="min-width:680px"><thead><tr><th>テストファイル（元は60秒）</th><th>再生時間</th><th>デコード後の長さ</th><th>オーディオ分析の表示</th></tr></thead><tbody><tr><td>正常なVBR MP3</td><td>60.00秒</td><td>60.00秒</td><td>警告なし</td></tr><tr><td>長さのヘッダーがないVBR MP3</td><td>60.03秒</td><td>60.03秒</td><td>警告なし。76 kbps VBRと表示</td></tr><tr><td>上のファイルをリマックスしたもの</td><td>60.03秒</td><td>60.02秒</td><td>警告なし</td></tr><tr><td>VBR MP3の前半</td><td>60.00秒</td><td>38.38秒</td><td>「ファイルがヘッダーの記録より短くなっています」</td></tr><tr><td>WAVの前半</td><td>30.00秒</td><td>30.00秒</td><td>「dataチャンクがファイルの末尾を超えています」</td></tr><tr><td>0バイトの.mp3</td><td>&mdash;</td><td>&mdash;</td><td>未知の形式、デコード失敗</td></tr><tr><td>.mp3として保存されたウェブページ</td><td>&mdash;</td><td>&mdash;</td><td>未知の形式、デコード失敗</td></tr><tr><td>名前だけ.mp3のM4A</td><td>60.00秒</td><td>60.00秒</td><td>M4Aと判定</td></tr></tbody></table></div>
+          <p>2行目を見ると、プレーヤーの時間表示が違うだけでは破損とは言えないことが分かります。60秒の完全なファイルに対し、macOSの<code>afinfo</code>は71.1秒、<code>ffprobe</code>は91.5秒と表示しました。ヘッダーがないと、どちらも長さを推定するためです。最初にテストしたときは当サイトのオーディオ分析のずれが最も大きく、23.7秒、192 kbps CBRと表示していました。そこで全フレームを数えるように修正し、表には修正後の結果を載せています。</p>
+          <p>ffmpeg 8.1.1で作成しました。</p>
+<pre>ffmpeg -f lavfi -i "sine=440:d=60:r=44100" -f lavfi -i "anoisesrc=c=pink:d=60:r=44100:a=0.5:seed=1" \
+  -filter_complex "[1]volume='if(lt(t,30),0,1)':eval=frame[n];[0][n]amix=2:normalize=0,volume=0.7,aformat=channel_layouts=stereo[o]" \
+  -map "[o]" -c:a pcm_s16le src.wav
+ffmpeg -i src.wav -c:a libmp3lame -q:a 2 vbr_ok.mp3
+ffmpeg -i src.wav -c:a libmp3lame -q:a 2 -write_xing 0 vbr_nohdr.mp3
+ffmpeg -i vbr_nohdr.mp3 -c copy vbr_remux.mp3
+head -c 284493 vbr_ok.mp3 &gt; vbr_half.mp3
+head -c 5292039 src.wav &gt; wav_half.wav</pre>
           <div class="cta">
-            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">今すぐダウンロード</p>
-            <a href="/" class="cta-btn">SunoDownを開く →</a>
+            <p>ファイルの形式、長さ、警告を確認できます</p>
+            <a href="/ja/tools/audio-analyzer" class="cta-btn">オーディオ分析を開く</a>
           </div>
-
           <h2>よくある質問</h2>
           <dl class="faq">
-            <dt>SunoDownがリンクを無効と言うのはなぜですか？</dt>
-            <dd>貼り付けた文字列からUUID形式のID（8-4-4-4-12桁の16進数）を探し、見つからなければSunoに問い合わせる前に止まります。ブラウザのアドレスバーからプレイリストのURL全体、またはIDだけをコピーしてください。</dd>
-
-            <dt>1曲だけ、または非公開プレイリストはダウンロードできますか？</dt>
-            <dd>そのままではできません。SunoDownはリンクでアクセスできる公開プレイリストを読み込み、Proクッキーが使われるのはWAV変換だけです。1曲ならプレイリストに追加してそのリンクを使い、非公開プレイリストは先にSunoで公開範囲を変更してください。</dd>
-
-            <dt>ZIPから一部の曲が欠けるのはなぜですか？</dt>
-            <dd>曲ごとに個別に取得するため、失敗した曲はスキップしてカウントされ、残りでZIPが作られます。そのため番号に欠けが出ることがあります。欠けた曲は個別に取得してください。ホーム画面の曲一覧には全曲が番号付きで表示されるので、どの曲が欠けているか確認できます。</dd>
-
-            <dt>WAVはなぜこんなに時間がかかるのですか？</dt>
-            <dd>WAVはSuno側の変換ジョブで作られ、SunoDownは準備できるまで確認を続け、Sunoがリクエストを制限した場合は最大30秒まで間隔を延ばします。MP3は直接取得するため速くなります。</dd>
-
-            <dt>スマホでZIPが終わりません。どうすればよいですか？</dt>
-            <dd>ZIPはブラウザのメモリ内で作られるため、大きなプレイリスト（特にWAV）はスマホが許容する量を超えることがあります。MP3を選ぶ、1曲ずつ取得する、パソコンを使う、のいずれかにしてください。</dd>
-
-            <dt>MP3は再生できるのに長さが違います。ファイルは壊れていますか？</dt>
-            <dd>必ずしもそうではありません。Xing/Info/VBRIヘッダーのないMP3は、プレーヤーがファイルサイズから長さを推定しますが、可変ビットレートでは不正確になります。オーディオ分析でファイルを確認し、必要なら再エンコードなしでリマックスしてください。</dd>
+            <dt>途中で切れた曲は直せますか？</dt>
+            <dd>残っている部分は再生したり切り出したりできますが、欠けた部分はファイルに入っていません。もう一度保存してください。</dd>
+            <dt>最後まで再生できるのに、MP3の長さが違うのはなぜですか？</dt>
+            <dd>長さのヘッダーがなく、プレーヤーが推定している可能性があります。ffmpegでリマックスすると、音質を変えずに新しいヘッダーを書き込めます。</dd>
+            <dt>壊れた曲をSunoから保存し直すと、ダウンロード枠は減りますか？</dt>
+            <dd>減りません。Sunoは、失敗や中断したダウンロードは数えず、同じ曲を保存し直しても枠は減らないと案内しています。</dd>
+            <dt>調べるファイルはアップロードされますか？</dt>
+            <dd>いいえ。オーディオ分析はブラウザ内でファイルを読み込みます。</dd>
           </dl>
-
-          <h2>関連リンク</h2>
+          <p>再ダウンロードと失敗したダウンロードに関するSunoの案内: <a href="https://help.suno.com/en/articles/13926209" target="_blank" rel="noopener noreferrer">help.suno.com</a> (2026-12-26)</p>
+          <h2>関連ページ</h2>
           <ul>
-            <li><a href="/ja/guide/audio-metadata-guide">Suno音源のメタデータ — タグ・カバーアート・ファイル名</a></li>
-            <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoプレイリストのダウンロード方法（5ステップガイド）</a></li>
-            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — どちらの形式でダウンロードするか</a></li>
-            <li><a href="/ja/guide/suno-pro-cookie-setup">Suno Pro クッキー設定 — ロスレスWAVダウンロードを有効化</a></li>
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析 — ブラウザで形式・再生時間・タグ・ピーク・スペクトルを確認</a></li>
-            <li><a href="/ja/tools/metadata-editor">タグエディター — ブラウザでタグ・カバーアート・ファイル名を整理</a></li>
-            <li><a href="/ja/faq">FAQ</a></li>
-            <li><a href="/">SunoDown</a></li>
-            <li><a href="/guide/audio-file-troubleshooting" hreflang="en">English version</a> · <a href="/ko/guide/audio-file-troubleshooting" hreflang="ko">한국어 버전</a></li>
-            <li><a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></li>
+            <li><a href="/ja/guide/audio-metadata-guide">音声メタデータのガイド</a></li>
+            <li><a href="/ja/guide/mp3-bitrate-test">MP3ビットレートの実測</a></li>
+            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3とWAVの比較</a></li>
+            <li><a href="/ja/tools/audio-trimmer">オーディオカット</a></li>
           </ul>
         </article>
       </div>
@@ -480,7 +391,8 @@
 
     <footer class="site-footer">
       <div class="sf-inner">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
         <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>

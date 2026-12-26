@@ -21,8 +21,8 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Suno Audio File Metadata: Tags, Cover Art &amp; File Naming | SunoDown</title>
-    <meta name="description" content="What tags a Suno MP3/WAV can carry: ID3v1 vs ID3v2.3 vs v2.4, WAV LIST/INFO, why WAV cover art is unreliable, a file-naming scheme, how SunoDown names files, and a pre-upload checklist." />
+    <title>Audio Metadata Guide: MP3 and WAV Tags, Cover Art, File Names | SunoDown</title>
+    <meta name="description" content="How ID3v1, ID3v2.3, ID3v2.4 and WAV INFO tags differ, why WAV cover art is unreliable, how to batch-tag and rename files, and what to check before uploading." />
     <link rel="canonical" href="https://suno-down.com/guide/audio-metadata-guide" />
 
     <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-metadata-guide" />
@@ -31,24 +31,24 @@
     <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/audio-metadata-guide" />
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Suno Audio File Metadata: Tags, Cover Art &amp; File Naming" />
-    <meta property="og:description" content="ID3 versions, WAV LIST/INFO, cover art, file naming and a checklist before uploading Suno tracks to distributors or YouTube." />
+    <meta property="og:title" content="Audio Metadata Guide: MP3 and WAV Tags, Cover Art, File Names" />
+    <meta property="og:description" content="How ID3v1, ID3v2.3, ID3v2.4 and WAV INFO tags differ, why WAV cover art is unreliable, how to batch-tag and rename files, and what to check before uploading." />
     <meta property="og:url" content="https://suno-down.com/guide/audio-metadata-guide" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/guide-audio-metadata-guide.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Suno audio file metadata — tags, cover art and file naming" />
+    <meta property="og:image:alt" content="Audio Metadata Guide: MP3 and WAV Tags, Cover Art, File Names" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
     <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Suno Audio File Metadata: Tags, Cover Art &amp; File Naming" />
-    <meta name="twitter:description" content="ID3v2.3 vs v2.4, WAV INFO chunks, cover art limits, naming scheme and a pre-upload checklist for Suno files." />
+    <meta name="twitter:title" content="Audio Metadata Guide: MP3 and WAV Tags, Cover Art, File Names" />
+    <meta name="twitter:description" content="How ID3v1, ID3v2.3, ID3v2.4 and WAV INFO tags differ, why WAV cover art is unreliable, how to batch-tag and rename files, and what to check before uploading." />
     <meta name="twitter:image" content="https://suno-down.com/og/guide-audio-metadata-guide.png" />
-    <meta name="twitter:image:alt" content="Suno audio file metadata — tags, cover art and file naming" />
+    <meta name="twitter:image:alt" content="Audio Metadata Guide: MP3 and WAV Tags, Cover Art, File Names" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -62,122 +62,108 @@
     <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Suno Audio File Metadata: Tags, Cover Art & File Naming",
-      "description": "How tags are stored in MP3 (ID3v1/v2.3/v2.4) and WAV (RIFF LIST/INFO) files, how to inspect them, how SunoDown names downloaded files, a library naming scheme, and a checklist before uploading to distributors or YouTube.",
-      "inLanguage": "en",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
-      "author": {
-        "@type": "Organization",
-        "name": "SunoDown",
-        "url": "https://suno-down.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "SunoDown",
-        "url": "https://suno-down.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://suno-down.com/favicon.svg"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://suno-down.com/guide/audio-metadata-guide"
-      },
-      "image": "https://suno-down.com/og/guide-audio-metadata-guide.png",
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "ID3 tags"
-        },
-        {
-          "@type": "Thing",
-          "name": "WAV RIFF LIST INFO chunk"
-        },
-        {
-          "@type": "Thing",
-          "name": "Audio file metadata"
-        },
-        {
-          "@type": "Thing",
-          "name": "Suno AI"
-        }
-      ]
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Audio Metadata Guide: Tags, Cover Art and File Names",
+  "description": "How ID3v1, ID3v2.3, ID3v2.4 and WAV INFO tags differ, why WAV cover art is unreliable, how to batch-tag and rename files, and what to check before uploading.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://suno-down.com/favicon.svg"
     }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://suno-down.com/guide/audio-metadata-guide"
+  },
+  "image": "https://suno-down.com/og/guide-audio-metadata-guide.png"
+}
     </script>
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do Suno downloads contain tags and cover art?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends on the file Suno serves and that can change, so we do not state it as fact. SunoDown does not add or edit tags. Drop one MP3 and one WAV from your playlist into the Audio Analyzer to see exactly which ID3 frames, embedded picture and WAV INFO fields are present."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ID3v2.3 or ID3v2.4 — which should I use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "If you do not control the player, ID3v2.3 with UTF-16 text is the conservative choice because almost every player reads it. ID3v2.4 is the newer standard and works in modern software, but some older players and tools mis-read or ignore it. If tags show up in one app and not another, check the version first."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why does my WAV show no cover art?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "WAV has no standard place for images. The RIFF INFO list holds only text, and workarounds such as an embedded ID3 chunk are not read everywhere. Keep the cover as a separate image file or use an MP3 copy for everyday playback."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does SunoDown name the files in the ZIP?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Each file is named NN - Title.ext, where NN is the track position zero-padded to two digits and the characters / \\ ? % * : | \"  in the title are replaced with underscores. The archive itself is called suno-playlist.zip. A track that failed leaves a gap in the numbering."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do distributors read the tags inside my files?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Usually they collect title, artist and release details through their own upload form, so embedded tags matter mostly for players and your library. Requirements differ by service, so confirm in the distributor’s current upload guidelines."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "Do Suno downloads contain tags and cover art?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the file, and Suno can change it, so we do not state it as fact. Open one MP3 and one WAV in the Audio Analyzer to see which tags and pictures they contain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ID3v2.3 or ID3v2.4 — which should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you do not control the player, ID3v2.3 with UTF-16 text is the conservative choice because almost every player reads it. ID3v2.4 is the newer standard and works in modern software, but some older players and tools mis-read or ignore it. If tags show up in one app and not another, check the version first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my WAV show no cover art?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV has no standard place for images. The RIFF INFO list holds only text, and workarounds such as an embedded ID3 chunk are not read everywhere. Keep the cover as a separate image file or use an MP3 copy for everyday playback."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does editing tags change the sound?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in our Tag Editor. It copies the audio data unchanged and rewrites only the tag data and the size fields around it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do distributors read the tags inside my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually they collect title, artist and release details through their own upload form, so embedded tags matter mostly for players and your library. Requirements differ by service, so confirm in the distributor’s current upload guidelines."
+      }
     }
+  ]
+}
     </script>
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "SunoDown",
-          "item": "https://suno-down.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guide",
-          "item": "https://suno-down.com/guide/audio-metadata-guide"
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://suno-down.com/guide"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Audio Metadata Guide: Tags, Cover Art and File Names",
+      "item": "https://suno-down.com/guide/audio-metadata-guide"
     }
+  ]
+}
     </script>
 
     <style>
@@ -304,6 +290,9 @@
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+      dl.faq + h2 { margin-top: 44px; }
+      pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; color: var(--acc2); font: 13px/1.6 'DM Mono', monospace; }
+      h1, h2, h3, p, li, dd, dt { overflow-wrap: anywhere; }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
@@ -321,26 +310,17 @@
     <main>
       <div class="wrap">
         <article>
-          <h1>Suno Audio File Metadata: Tags, Cover Art &amp; File Naming</h1>
-          <p class="lede">Downloading a track is only half the job. Whether your player shows a title, whether a cover appears, and whether 40 files sort in the right order all depend on metadata and file names. This guide explains how tags are stored in MP3 and WAV files, how to inspect what your own Suno downloads actually contain, and how to name and tag a library you can live with.</p>
-          <p class="meta">Updated: 2026-12-07 · Reading time ~9 min · Scope: tag formats (ID3, RIFF INFO), file naming, and how SunoDown names files. Anything about what Suno itself embeds is deliberately not stated as fact &mdash; inspect your files instead.</p>
-
-
+          <h1>Audio Metadata Guide: Tags, Cover Art and File Names</h1>
+          <p class="lede">Whether a player shows the title and cover, and whether 40 files sort in the right order, depends on tags and file names. This guide explains how MP3 and WAV files store them, how to see what is in your own files, and how to fix a whole folder.</p>
+          <p class="meta">Updated: 2026-12-26 · Covers ID3, WAV INFO and file naming. Statements about our tools were checked against their code.</p>
           <div class="verdict">
             <h2>Short version</h2>
-            <p><strong>Inspect before you assume.</strong> Open one MP3 and one WAV from your playlist in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. It reads the ID3v2 and ID3v1 tags, an embedded picture, the Xing/Info/VBRI header and the WAV LIST/INFO chunk, locally in your browser, so you see what is really in the file rather than what a guide says should be.</p>
+            <p><strong>Inspect before you assume.</strong> Open one MP3 and one WAV you downloaded in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. It reads the ID3v2 and ID3v1 tags, an embedded picture, the Xing/Info/VBRI header and the WAV LIST/INFO chunk, locally in your browser, so you see what is really in the file rather than what a guide says should be.</p>
             <p><strong>For MP3, write ID3v2.3 with UTF-16 text</strong> if you need maximum compatibility; use v2.4 only if you know every player in your chain supports it. <strong>For WAV, do not count on cover art</strong> &mdash; keep it as a separate image or keep a tagged MP3 alongside. <strong>Name files <code>NN - Title.ext</code></strong> and avoid the characters Windows forbids.</p>
           </div>
-
-          <h2>What SunoDown does and does not do to your files</h2>
-          <p>SunoDown fetches the file Suno serves and passes it to your browser. In the code there is no tagging, transcoding or cover-embedding step: the audio bytes you receive are the ones Suno served. That means the tags in your download are whatever Suno put there, and SunoDown cannot add or fix them. The cover image you see in the track list is loaded for display only (via an image proxy) and is not written into the audio file.</p>
-          <p>Because Suno decides what its files contain and may change it, this guide does not claim which fields are present. Check yours:</p>
-          <ol>
-            <li>Open the <a href="/tools/audio-analyzer">Audio Analyzer</a> and drop in a downloaded MP3. Look for the ID3v2 version (2.3 or 2.4), the list of frames (for example title, artist, a picture), and whether an ID3v1 block exists at the end of the file.</li>
-            <li>Drop in a WAV. Look for a LIST/INFO chunk and which fields it holds. If there is none, the WAV carries no title/artist at all and players will fall back to the file name.</li>
-            <li>Note the results for one MP3 and one WAV. Everything below tells you what to do with each case.</li>
-          </ol>
-
+          <h2>See what is in your files</h2>
+          <p>We do not claim which tags Suno puts in its files, because that can change. Check yours:</p>
+          <ol><li>Drop an MP3 into the <a href="/tools/audio-analyzer">Audio Analyzer</a>. Look at the ID3v2 version, the list of tags, and whether there is an ID3v1 block.</li><li>Drop in a WAV. Look for INFO fields. If there are none, players usually show the file name.</li><li>Compare the two, then use the sections below to decide what to add.</li></ol>
           <h2>MP3 tags: ID3v1, ID3v2.3 and ID3v2.4</h2>
           <p>MP3 itself has no metadata field. Tags are separate blocks attached to the file, and there are two unrelated families.</p>
           <div class="compare-wrap">
@@ -420,34 +400,14 @@
             <li><strong>Optional suffix for versions:</strong> <code>01 - Title (v2).wav</code> or <code>01 - Title [master].wav</code> if you keep several takes.</li>
           </ul>
 
-          <h2>How SunoDown names files</h2>
-          <p>From the code in the page that builds downloads:</p>
-          <div class="compare-wrap">
-            <table class="compare" style="min-width:600px">
-              <thead><tr><th>Case</th><th>Name</th></tr></thead>
-              <tbody>
-                <tr><td>Whole-playlist ZIP</td><td><code>suno-playlist.zip</code> containing <code>NN - Title.mp3</code> or <code>NN - Title.wav</code>. <code>NN</code> is the track&rsquo;s position in the playlist, zero-padded to two digits (<code>01</code>, <code>02</code> &hellip; and <code>100</code> from the 100th track).</td></tr>
-                <tr><td>Single track button</td><td><code>Title.mp3</code> or <code>Title.wav</code> (no number)</td></tr>
-                <tr><td>Characters replaced</td><td><code>/ \ ? % * : | " &lt; &gt;</code> each become an underscore (<code>_</code>). Nothing else is removed, so non-Latin titles are kept as they are.</td></tr>
-                <tr><td>Track that failed in a ZIP</td><td>Skipped; the other numbers stay unchanged, so you may see a gap (for example no <code>07 - &hellip;</code>)</td></tr>
-              </tbody>
-            </table>
+          <h2>How the Tag Editor names files</h2>
+          <div class="compare-wrap"><table class="compare"><thead><tr><th>Token or case</th><th>Result</th></tr></thead><tbody><tr><td><code>{nn}</code></td><td>Position in the list, padded to two digits: 01, 02 … 99, 100</td></tr><tr><td><code>{title}</code> <code>{artist}</code> <code>{album}</code> <code>{year}</code></td><td>The value in that column</td></tr><tr><td><code>{orig}</code></td><td>The original name without its extension</td></tr><tr><td><code>\ / : * ? " &lt; &gt; |</code></td><td>Each becomes an underscore. Korean, Japanese and accented letters stay.</td></tr><tr><td>Two files with the same name</td><td>The second gets (2), the third (3)</td></tr><tr><td>Very long names</td><td>Cut to 180 characters</td></tr></tbody></table></div>
+          <p>For more than 99 tracks, a plain text sort can put <code>100 - …</code> before <code>11 - …</code>. Most file managers sort numbers correctly. If yours does not, use a separate folder for each album.</p>
+          <h2>Tag and rename a whole folder</h2>
+          <ol><li>Copy the files to a working folder and leave the originals alone.</li><li>Open them in the <a href="/tools/metadata-editor">Tag Editor</a> in album order.</li><li>Apply the artist, album and year to all files. Then check each title and track number.</li><li>For MP3, add a JPEG or PNG front cover. The editor does not write covers to WAV.</li><li>Set the name pattern to <code>{nn} - {title}</code>, review the changes and save the ZIP of copies.</li><li>Open one result in the <a href="/tools/audio-analyzer">Audio Analyzer</a> and confirm that the title is right and the duration is unchanged.</li></ol>
+          <p>The editor always writes ID3v2.3 for MP3 and removes an old ID3v1 block. Text outside ASCII is stored as UTF-16 in MP3 and UTF-8 in WAV, which some programs misread. The audio data is copied without re-encoding.</p>
+          <div class="note"><p>Suno&rsquo;s Terms prohibit removing or changing a watermark or metadata that Suno adds in order to hide where a file came from (<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno Terms, Permitted Commercial Use</a>, checked 2026-12-26). Fixing a title is a different matter, but keep the original file.</p>
           </div>
-          <p>Remember that numbers above 99 gain a third digit, so in a very large playlist a plain string sort can place <code>100 - …</code> between <code>10 - …</code> and <code>11 - …</code>. Natural-sort file managers handle it; otherwise rename with three digits.</p>
-
-          <p>The <code>NN</code> in a ZIP file name is the same number the track list on the <a href="/">home page</a> shows next to each track, so that list, in playlist order, is a handy reference for numbering and spelling when you rename and tag.</p>
-
-          <h2>Batch tagging and renaming with the Tag Editor</h2>
-          <p>The <a href="/tools/metadata-editor">Tag Editor</a> is the companion tool for this step: load several files, fill in shared fields such as artist, album and year once, set per-track title and number, and rename files to the pattern above. Its page lists exactly which formats and fields it writes, so check there before relying on a specific field (for example cover art in WAV, see above). A reasonable workflow:</p>
-          <ol>
-            <li>Download the playlist from the home page (ZIP or individually).</li>
-            <li>Unzip into one folder per playlist.</li>
-            <li>Open the files in the <a href="/tools/metadata-editor">Tag Editor</a>. Set artist, album and year for all files, then check each title and track number against the playlist&rsquo;s track list.</li>
-            <li>For MP3, choose ID3v2.3 with UTF-16 unless you have a reason not to. Add a square cover if you have one.</li>
-            <li>Apply the <code>NN - Title</code> naming and save the new copies. Keep the originals until you have verified the results.</li>
-            <li>Re-open one saved file in the <a href="/tools/audio-analyzer">Audio Analyzer</a> to confirm the tags and that the duration did not change.</li>
-          </ol>
-
           <h2>Checklist before uploading to a distributor or YouTube</h2>
           <p>Requirements differ between services and change over time, so use this as a prompt to check the current rules, not as a statement of them.</p>
           <div class="flow">
@@ -457,7 +417,7 @@
               <li><strong>Check peaks:</strong> the analyzer reports peak level and the number of samples at or near full scale. A non-zero count means possible clipping.</li>
               <li><strong>Check the title and artist you will type</strong> match across the form, the file name and the tag; stray characters such as an underscore from the sanitizer are easy to miss.</li>
               <li><strong>Prepare the artwork</strong> separately to the service&rsquo;s stated size and format; many ask for a large square image, so check the exact numbers rather than reusing the small embedded one.</li>
-              <li><strong>Check your rights.</strong> Whether you may release or monetize a track depends on the terms of the Suno plan it was created under and on each platform&rsquo;s policy on AI-generated music. Read both before uploading.</li>
+              <li><strong>Check your rights.</strong> For a Suno song, commercial use needs both a paid plan when you made it and a permitted download through Suno. Each platform&rsquo;s policy on AI-generated music applies as well. Read both before uploading.</li>
               <li><strong>Keep the original download</strong> untouched in an archive folder, and upload a copy.</li>
             </ol>
           </div>
@@ -471,39 +431,28 @@
 
 
           <div class="cta">
-            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">Ready to download your playlist?</p>
-            <a href="/" class="cta-btn">Open SunoDown →</a>
+            <p>Fix titles, covers and file names in your browser</p>
+            <a href="/tools/metadata-editor" class="cta-btn">Open the Tag Editor</a>
           </div>
-
           <h2>Frequently asked questions</h2>
           <dl class="faq">
             <dt>Do Suno downloads contain tags and cover art?</dt>
-            <dd>It depends on the file Suno serves and that can change, so we do not state it as fact. SunoDown does not add or edit tags. Drop one MP3 and one WAV from your playlist into the <a href="/tools/audio-analyzer">Audio Analyzer</a> to see exactly which ID3 frames, embedded picture and WAV INFO fields are present.</dd>
-
+            <dd>It depends on the file, and Suno can change it, so we do not state it as fact. Open one MP3 and one WAV in the Audio Analyzer to see which tags and pictures they contain.</dd>
             <dt>ID3v2.3 or ID3v2.4 — which should I use?</dt>
             <dd>If you do not control the player, ID3v2.3 with UTF-16 text is the conservative choice because almost every player reads it. ID3v2.4 is the newer standard and works in modern software, but some older players and tools mis-read or ignore it. If tags show up in one app and not another, check the version first.</dd>
-
             <dt>Why does my WAV show no cover art?</dt>
             <dd>WAV has no standard place for images. The RIFF INFO list holds only text, and workarounds such as an embedded ID3 chunk are not read everywhere. Keep the cover as a separate image file or use an MP3 copy for everyday playback.</dd>
-
-            <dt>How does SunoDown name the files in the ZIP?</dt>
-            <dd>Each file is named NN - Title.ext, where NN is the track position zero-padded to two digits and the characters / \ ? % * : | " < > in the title are replaced with underscores. The archive itself is called suno-playlist.zip. A track that failed leaves a gap in the numbering.</dd>
-
+            <dt>Does editing tags change the sound?</dt>
+            <dd>Not in our Tag Editor. It copies the audio data unchanged and rewrites only the tag data and the size fields around it.</dd>
             <dt>Do distributors read the tags inside my files?</dt>
             <dd>Usually they collect title, artist and release details through their own upload form, so embedded tags matter mostly for players and your library. Requirements differ by service, so confirm in the distributor&rsquo;s current upload guidelines.</dd>
           </dl>
-
           <h2>Related</h2>
           <ul>
-            <li><a href="/guide/audio-file-troubleshooting">Suno download &amp; audio file troubleshooting &mdash; wrong duration, garbled tags, missing cover</a></li>
-            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV &mdash; which format to download</a></li>
-            <li><a href="/guide/how-to-download-suno-playlist">How to download a Suno playlist (5-step guide)</a></li>
-            <li><a href="/tools/audio-analyzer">Audio Analyzer &mdash; inspect tags, format, bitrate and peaks in your browser</a></li>
-            <li><a href="/tools/metadata-editor">Tag Editor &mdash; batch tag and rename files</a></li>
-            <li><a href="/faq">FAQ</a></li>
-            <li><a href="/">SunoDown</a></li>
-            <li><a href="/ko/guide/audio-metadata-guide" hreflang="ko">한국어 버전 보기</a> · <a href="/ja/guide/audio-metadata-guide" hreflang="ja">日本語版を見る</a></li>
-            <li><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of service</a></li>
+            <li><a href="/guide/audio-file-troubleshooting">Audio file troubleshooting</a></li>
+            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV</a></li>
+            <li><a href="/guide/how-to-download-suno-playlist">How to download songs from Suno</a></li>
+            <li><a href="/tools/audio-analyzer">Audio Analyzer</a></li>
           </ul>
         </article>
       </div>
@@ -511,6 +460,7 @@
 
     <footer class="site-footer">
       <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="Audio tools"><a href="/tools/audio-analyzer">Audio Analyzer</a> · <a href="/tools/metadata-editor">Tag Editor</a> · <a href="/tools/audio-trimmer">Audio Trimmer</a></nav>
         <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
         <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>

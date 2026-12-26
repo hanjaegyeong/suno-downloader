@@ -21,8 +21,8 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
 
-    <title>Suno音源のメタデータガイド — タグ・カバーアート・ファイル名の整え方 | SunoDownガイド</title>
-    <meta name="description" content="Suno MP3/WAVに入りうるタグ: ID3v1・v2.3・v2.4の違い、WAVのLIST/INFO、WAVのカバーアートが不安定な理由、ファイル命名ルール、SunoDownのファイル名の付け方、アップロード前チェックリスト。" />
+    <title>音声メタデータのガイド — MP3・WAVのタグ、カバー、ファイル名 | SunoDown</title>
+    <meta name="description" content="ID3v1・v2.3・v2.4とWAV INFOタグの違い、WAVのカバーが表示されにくい理由、タグとファイル名の一括整理、アップロード前の確認項目を説明します。" />
     <link rel="canonical" href="https://suno-down.com/ja/guide/audio-metadata-guide" />
 
     <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/audio-metadata-guide" />
@@ -31,24 +31,24 @@
     <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/audio-metadata-guide" />
 
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Suno音源のメタデータガイド — タグ・カバーアート・ファイル名" />
-    <meta property="og:description" content="ID3バージョン、WAVのLIST/INFO、カバーアート、ファイル命名、配信サービスやYouTubeへ上げる前のチェックリスト。" />
+    <meta property="og:title" content="音声メタデータのガイド — MP3・WAVのタグ、カバー、ファイル名" />
+    <meta property="og:description" content="ID3v1・v2.3・v2.4とWAV INFOタグの違い、WAVのカバーが表示されにくい理由、タグとファイル名の一括整理、アップロード前の確認項目を説明します。" />
     <meta property="og:url" content="https://suno-down.com/ja/guide/audio-metadata-guide" />
     <meta property="og:site_name" content="SunoDown" />
     <meta property="og:image" content="https://suno-down.com/og/ja-guide-audio-metadata-guide.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Suno音源のメタデータ — タグ・カバーアート・ファイル名" />
+    <meta property="og:image:alt" content="音声メタデータのガイド — MP3・WAVのタグ、カバー、ファイル名" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ko_KR" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Suno音源のメタデータガイド — タグ・カバーアート・ファイル名" />
-    <meta name="twitter:description" content="ID3v2.3とv2.4、WAVのINFOチャンク、カバーアートの限界、命名ルールとアップロード前チェックリスト。" />
+    <meta name="twitter:title" content="音声メタデータのガイド — MP3・WAVのタグ、カバー、ファイル名" />
+    <meta name="twitter:description" content="ID3v1・v2.3・v2.4とWAV INFOタグの違い、WAVのカバーが表示されにくい理由、タグとファイル名の一括整理、アップロード前の確認項目を説明します。" />
     <meta name="twitter:image" content="https://suno-down.com/og/ja-guide-audio-metadata-guide.png" />
-    <meta name="twitter:image:alt" content="Suno音源のメタデータ — タグ・カバーアート・ファイル名" />
+    <meta name="twitter:image:alt" content="音声メタデータのガイド — MP3・WAVのタグ、カバー、ファイル名" />
 
     <meta name="theme-color" content="#0a0a12" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -62,122 +62,108 @@
     <link rel="stylesheet" href="/site-footer.css" />
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Suno音源のメタデータガイド — タグ・カバーアート・ファイル名の整え方",
-      "description": "MP3（ID3v1/v2.3/v2.4）とWAV（RIFF LIST/INFO）でタグが保存される仕組み、自分のファイルでの確認方法、SunoDownのファイル名ルール、ライブラリ向けの命名規則、配信サービス・YouTubeへのアップロード前チェックリスト。",
-      "inLanguage": "ja",
-      "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
-      "author": {
-        "@type": "Organization",
-        "name": "SunoDown",
-        "url": "https://suno-down.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "SunoDown",
-        "url": "https://suno-down.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://suno-down.com/favicon.svg"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://suno-down.com/ja/guide/audio-metadata-guide"
-      },
-      "image": "https://suno-down.com/og/ja-guide-audio-metadata-guide.png",
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "ID3タグ"
-        },
-        {
-          "@type": "Thing",
-          "name": "WAV RIFF LIST INFOチャンク"
-        },
-        {
-          "@type": "Thing",
-          "name": "音声ファイルのメタデータ"
-        },
-        {
-          "@type": "Thing",
-          "name": "Suno AI"
-        }
-      ]
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "音声メタデータのガイド：タグ、カバー画像、ファイル名",
+  "description": "ID3v1・v2.3・v2.4とWAV INFOタグの違い、WAVのカバーが表示されにくい理由、タグとファイル名の一括整理、アップロード前の確認項目を説明します。",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://suno-down.com/favicon.svg"
     }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://suno-down.com/ja/guide/audio-metadata-guide"
+  },
+  "image": "https://suno-down.com/og/ja-guide-audio-metadata-guide.png"
+}
     </script>
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Sunoからダウンロードしたファイルにタグやカバーアートは入っていますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sunoが配信するファイルによって異なり、変わることもあるため断定しません。SunoDownはタグの追加・編集を行いません。プレイリストのMP3とWAVを1曲ずつオーディオ分析に入れると、どのID3フレーム、埋め込み画像、WAVのINFOフィールドがあるかを正確に確認できます。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ID3v2.3とID3v2.4はどちらを使うべきですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "再生環境を管理できないなら、UTF-16のテキストを使ったID3v2.3が堅実な選択です。ほぼすべてのプレーヤーが読めるためです。ID3v2.4は新しい規格で最新のソフトでは問題なく動きますが、古いプレーヤーやツールでは誤読・無視されることがあります。あるアプリでしかタグが見えない場合は、まずバージョンを確認してください。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "WAVにカバーアートが表示されないのはなぜですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "WAVには画像を入れる標準の場所がありません。RIFF INFOリストはテキストだけを保持し、WAV内にID3チャンクを入れる回避策もどこでも読まれるわけではありません。ジャケットは別の画像ファイルにするか、普段の再生用にMP3のコピーを使ってください。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "SunoDownはZIP内のファイル名をどう付けますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "各ファイルは「NN - タイトル.拡張子」の形式です。NNは2桁にゼロ埋めした曲順で、タイトル中の / \\ ? % * : | \"  はアンダースコアに置き換わります。アーカイブ名はsuno-playlist.zipです。失敗した曲があると番号が欠けます。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "配信サービスはファイル内のタグを読みますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "通常、タイトル・アーティスト・リリース情報は独自のアップロードフォームで受け付けるため、埋め込みタグは主にプレーヤーと自分のライブラリのためのものです。要件はサービスごとに異なるので、配信サービスの最新のアップロードガイドラインで確認してください。"
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "Sunoからダウンロードしたファイルにタグやカバーアートは入っていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ファイルによって異なり、Sunoが変更することもあるため断定しません。MP3とWAVを1つずつオーディオ分析に入れると、どのタグや画像が入っているかを確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ID3v2.3とID3v2.4はどちらを使うべきですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "再生環境を管理できないなら、UTF-16のテキストを使ったID3v2.3が堅実な選択です。ほぼすべてのプレーヤーが読めるためです。ID3v2.4は新しい規格で最新のソフトでは問題なく動きますが、古いプレーヤーやツールでは誤読・無視されることがあります。あるアプリでしかタグが見えない場合は、まずバージョンを確認してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WAVにカバーアートが表示されないのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAVには画像を入れる標準の場所がありません。RIFF INFOリストはテキストだけを保持し、WAV内にID3チャンクを入れる回避策もどこでも読まれるわけではありません。カバー画像は別の画像ファイルにするか、普段の再生用にMP3のコピーを使ってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "タグを編集すると音は変わりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本サイトのタグエディターでは変わりません。音声データはそのままコピーし、タグと、それに伴うサイズの値だけを書き直します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "配信サービスはファイル内のタグを読みますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "通常、タイトル・アーティスト・リリース情報は独自のアップロードフォームで受け付けるため、埋め込みタグは主にプレーヤーと自分のライブラリのためのものです。要件はサービスごとに異なるので、配信サービスの最新のアップロードガイドラインで確認してください。"
+      }
     }
+  ]
+}
     </script>
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "SunoDown",
-          "item": "https://suno-down.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "ガイド",
-          "item": "https://suno-down.com/ja/guide/audio-metadata-guide"
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SunoDown",
+      "item": "https://suno-down.com/ja"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ガイド",
+      "item": "https://suno-down.com/ja/guide"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "音声メタデータのガイド：タグ、カバー画像、ファイル名",
+      "item": "https://suno-down.com/ja/guide/audio-metadata-guide"
     }
+  ]
+}
     </script>
 
     <style>
@@ -214,12 +200,19 @@
       }
       .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
       .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
-      h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 40px 0 12px; letter-spacing: -0.01em; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
       h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
       p, li { color: var(--text-soft); font-size: 15px; }
       ul, ol { padding-left: 22px; line-height: 1.9; }
       li { margin-bottom: 6px; }
-      code { background: rgba(139, 92, 246, 0.15); color: var(--acc2); padding: 2px 6px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.9em; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
       a { color: var(--acc2); }
       a:hover { color: var(--acc1); }
 
@@ -234,9 +227,19 @@
       .verdict p { margin: 8px 0; }
 
       .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
-      table.compare { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14px; background: var(--bg-card); }
-      table.compare th, table.compare td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-      table.compare th { background: rgba(139, 92, 246, 0.08); color: #fff; font-weight: 700; font-size: 13px; position: sticky; top: 0; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
       table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
       table.compare tr:last-child td { border-bottom: 0; }
       table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
@@ -245,7 +248,10 @@
 
       .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
       @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-      .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
       .card.mp3 { border-left: 3px solid var(--acc2); }
       .card.wav { border-left: 3px solid var(--acc1); }
       .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
@@ -255,28 +261,48 @@
       .card ul { padding-left: 18px; margin: 8px 0 0; }
       .card li { font-size: 14px; }
 
-      .flow { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc3); border-radius: 10px; padding: 18px 22px; margin: 18px 0 24px; }
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
       .flow ol { margin: 6px 0 0; padding-left: 22px; }
       .flow li { margin-bottom: 8px; }
 
-      .note { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--acc2); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
       .note p { margin: 0; font-size: 14px; }
 
-      .cta { background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10)); border: 1px solid var(--acc3); border-radius: 14px; padding: 24px; margin: 32px 0; text-align: center; }
-      .cta-btn { display: inline-block; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #08080f; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; margin-top: 6px; }
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
 
       .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
       .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+      dl.faq + h2 { margin-top: 44px; }
+      pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; color: var(--acc2); font: 13px/1.6 'DM Mono', monospace; }
+      h1, h2, h3, p, li, dd, dt { overflow-wrap: anywhere; }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
   </head>
   <body>
     <header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
-        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/about">サイトについて</a></nav>
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイト"><a href="/ja/guide" aria-current="true">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
         <div class="sh-right">
-          <nav class="sh-lang" aria-label="言語選択"><a href="/ko/guide/audio-metadata-guide" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/audio-metadata-guide" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-metadata-guide" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
+          <nav class="sh-lang" aria-label="言語"><a href="/ko/guide/audio-metadata-guide" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/audio-metadata-guide" hreflang="en" lang="en" title="English">EN</a><a href="/ja/guide/audio-metadata-guide" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
         </div>
       </div>
     </header>
@@ -284,26 +310,17 @@
     <main>
       <div class="wrap">
         <article>
-          <h1>Suno音源のメタデータガイド — タグ・カバーアート・ファイル名の整え方</h1>
-          <p class="lede">曲をダウンロードしただけでは、作業は半分です。プレーヤーにタイトルが出るか、ジャケットが表示されるか、40ファイルが正しい順に並ぶかは、メタデータとファイル名で決まります。このガイドでは、MP3とWAVにタグが保存される仕組み、手元のSunoファイルに実際に何が入っているかの確かめ方、長く使えるライブラリの命名・タグ付けの方針をまとめます。</p>
-          <p class="meta">更新日: 2026-12-07 · 所要時間 約9分 · 対象: タグ形式（ID3、RIFF INFO）、ファイル名、SunoDownのファイル名の付け方。Suno自身がファイルに何を埋め込むかは断定せず、確認方法を案内します。</p>
-
-
+          <h1>音声メタデータのガイド：タグ、カバー画像、ファイル名</h1>
+          <p class="lede">プレーヤーにタイトルやカバーが出るか、40個のファイルが正しい順に並ぶかは、タグとファイル名で決まります。MP3とWAVがタグを保存する仕組み、手元のファイルの調べ方、フォルダごと整理する手順を説明します。</p>
+          <p class="meta">更新日: 2026-12-26 · ID3、WAV INFO、ファイル名を扱います。ツールの説明は実際のコードで確認しました。</p>
           <div class="verdict">
             <h2>要点</h2>
-            <p><strong>決めつけず、まず中身を見てください。</strong>プレイリストのMP3とWAVを1曲ずつ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れると、ID3v2・ID3v1タグ、埋め込み画像、Xing/Info/VBRIヘッダー、WAVのLIST/INFOチャンクがブラウザ内でそのまま表示されます。ガイドの推測ではなく、実際のファイルの内容を確認できます。</p>
+            <p><strong>決めつけず、まず中身を見てください。</strong>保存したMP3とWAVを1曲ずつ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れると、ID3v2・ID3v1タグ、埋め込み画像、Xing/Info/VBRIヘッダー、WAVのLIST/INFOチャンクがブラウザ内でそのまま表示されます。ガイドの推測ではなく、実際のファイルの内容を確認できます。</p>
             <p><strong>MP3は互換性を最優先するならID3v2.3＋UTF-16</strong>で書き、v2.4は再生環境がすべて対応している場合だけにしましょう。<strong>WAVのカバーアートはあてにしないでください。</strong>画像は別ファイルにするか、タグ付きMP3を併せて保管するのが安全です。ファイル名は<strong><code>NN - タイトル.拡張子</code></strong>の形にし、Windowsで使えない文字は避けます。</p>
           </div>
-
-          <h2>SunoDownがファイルに行うこと、行わないこと</h2>
-          <p>SunoDownは、Sunoが提供するファイルを取得してブラウザに渡します。コード上、タグの書き込み・変換・ジャケット埋め込みの工程はなく、受け取る音声データはSunoが配信したものと同一です。つまりダウンロードしたファイルのタグはSunoが入れたものがすべてで、SunoDownが追加や修正をすることはできません。曲一覧に表示されるジャケット画像は表示専用に読み込まれるもので（画像プロキシ経由）、音声ファイルには書き込まれません。</p>
-          <p>Sunoがファイルに何を入れるかはSuno側が決め、変わることもあります。そのため、このガイドはどのフィールドがあるとは断定しません。ご自身のファイルで確認してください。</p>
-          <ol>
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a>を開き、ダウンロードしたMP3をドロップします。ID3v2のバージョン（2.3か2.4）、フレーム一覧（タイトル・アーティスト・画像など）、ファイル末尾にID3v1ブロックがあるかを見ます。</li>
-            <li>WAVも入れます。LIST/INFOチャンクの有無と、どのフィールドがあるかを確認します。なければそのWAVにはタイトルやアーティストの情報がまったくなく、プレーヤーはファイル名を代わりに表示します。</li>
-            <li>MP3とWAVを1曲ずつ、結果をメモしておきましょう。以降の内容は、それぞれのケースで何をすればよいかを説明します。</li>
-          </ol>
-
+          <h2>ファイルに何が入っているか調べる</h2>
+          <p>Sunoがどのタグを入れるかは変わることがあるため、断定しません。ご自身のファイルで確かめてください。</p>
+          <ol><li>MP3を<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れ、ID3v2のバージョン、タグの一覧、ID3v1ブロックの有無を見ます。</li><li>WAVを入れ、INFOの項目を見ます。何もなければ、プレーヤーは通常ファイル名を表示します。</li><li>両方を比べ、以下の説明を参考に何を追加するか決めます。</li></ol>
           <h2>MP3のタグ: ID3v1、ID3v2.3、ID3v2.4</h2>
           <p>MP3そのものにはメタデータ用の領域がありません。タグはファイルに付加される別ブロックで、互いに無関係な2系統があります。</p>
           <div class="compare-wrap">
@@ -325,7 +342,7 @@
             <li><strong>日本語・韓国語などの非ラテン文字のタイトル</strong>が安定して表示されるのは、UTF-16（v2.3）またはUTF-8/UTF-16（v2.4）を宣言したID3v2タグだけです。ISO-8859-1やID3v1に入っていると文字化けの典型的な原因になります。<a href="/ja/guide/audio-file-troubleshooting">トラブルシューティングガイド</a>もご覧ください。</li>
             <li><strong>v2.3かv2.4か:</strong> v2.4の方が新しい規格ですが、20年来ほぼすべてのプレーヤーが読んできたのはv2.3です。再生環境が分からないなら、UTF-16のv2.3が堅実な選択です。あるアプリでタグが見えるのに別のアプリで見えない場合は、まずバージョンの違いを疑ってください。</li>
             <li><strong>タグの重複:</strong> 1つのファイルにID3v1とID3v2が異なる内容で入っていることがあります。ソフトはどちらか一方しか読まないので、内容をそろえるかID3v1を削除しましょう。</li>
-            <li><strong>タグのサイズとジャケット:</strong> 埋め込み画像はタグの中に保存されます。曲ごとに数MBの画像を入れるとライブラリが膨らみます。プレーヤー用なら500〜1,000px程度の正方形JPEGで十分です。</li>
+            <li><strong>タグのサイズとカバー画像:</strong> 埋め込み画像はタグの中に保存されます。曲ごとに数MBの画像を入れるとライブラリが膨らみます。プレーヤー用なら500〜1,000px程度の正方形JPEGで十分です。</li>
           </ul>
 
           <h2 id="wav-tags">WAVのタグ: RIFF LIST/INFOと、カバーアートが弱い理由</h2>
@@ -345,7 +362,7 @@
               </tbody>
             </table>
           </div>
-          <p>INFOリストには画像用のフィールドがそもそもありません。WAVの中にID3v2タグ（<code>id3 </code>チャンク）を入れて回避するソフトや、Broadcast Wave（<code>bext</code>）やiXMLチャンクを使うプロ向けツールもありますが、どれも万能に読まれるわけではありません。ある方法でジャケットを埋めたWAVが、あるプレーヤーでは表示され、別のプレーヤーでは表示されないことがあり、INFOのテキストさえ無視するプレーヤーもあります。そのため次をおすすめします。</p>
+          <p>INFOリストには画像用のフィールドがそもそもありません。WAVの中にID3v2タグ（<code>id3 </code>チャンク）を入れて回避するソフトや、Broadcast Wave（<code>bext</code>）やiXMLチャンクを使うプロ向けツールもありますが、どのソフトでも読めるわけではありません。ある方法でカバー画像を埋め込んだWAVが、あるプレーヤーでは表示され、別のプレーヤーでは表示されないことがあり、INFOのテキストさえ無視するプレーヤーもあります。そのため次をおすすめします。</p>
           <ul>
             <li>WAV内のカバーアートに頼らないでください。ファイルの横に<code>cover.jpg</code>を置くか、普段の再生用にタグ付きMP3のコピーを用意します。</li>
             <li>DAWや配信サービスがタイトルを必要とする場合も、通常はWAVの中身ではなくファイル名や各サービスの入力フォームから取得します（下記参照）。</li>
@@ -383,34 +400,14 @@
             <li><strong>バージョンを分けたい場合</strong>は<code>01 - タイトル (v2).wav</code>や<code>01 - タイトル [master].wav</code>のように接尾辞を付けます。</li>
           </ul>
 
-          <h2>SunoDownのファイル名の付け方</h2>
-          <p>ダウンロードを組み立てる画面側のコードに基づきます。</p>
-          <div class="compare-wrap">
-            <table class="compare" style="min-width:600px">
-              <thead><tr><th>ケース</th><th>名前</th></tr></thead>
-              <tbody>
-                <tr><td>プレイリスト全体のZIP</td><td><code>suno-playlist.zip</code>の中に<code>NN - タイトル.mp3</code>または<code>NN - タイトル.wav</code>。<code>NN</code>はプレイリスト内の順番で、2桁にゼロ埋めされます（<code>01</code>、<code>02</code>…、100曲目からは<code>100</code>）。</td></tr>
-                <tr><td>1曲ずつのボタン</td><td><code>タイトル.mp3</code>または<code>タイトル.wav</code>（番号なし）</td></tr>
-                <tr><td>置き換えられる文字</td><td><code>/ \ ? % * : | " &lt; &gt;</code>はそれぞれアンダースコア（<code>_</code>）に置き換わります。それ以外は削除されないので、日本語のタイトルはそのまま残ります。</td></tr>
-                <tr><td>ZIPで失敗した曲</td><td>スキップされます。ほかの番号は変わらないため、欠番が生じることがあります（例: <code>07 - …</code>がない）</td></tr>
-              </tbody>
-            </table>
+          <h2>タグエディターのファイル名ルール</h2>
+          <div class="compare-wrap"><table class="compare"><thead><tr><th>記号・状況</th><th>結果</th></tr></thead><tbody><tr><td><code>{nn}</code></td><td>リスト内の順番を2桁で表示: 01、02 … 99、100</td></tr><tr><td><code>{title}</code> <code>{artist}</code> <code>{album}</code> <code>{year}</code></td><td>それぞれの欄に入力した値</td></tr><tr><td><code>{orig}</code></td><td>拡張子を除いた元の名前</td></tr><tr><td><code>\ / : * ? " &lt; &gt; |</code></td><td>それぞれアンダースコアに変わります。日本語や韓国語はそのまま残ります。</td></tr><tr><td>同じ名前が複数あるとき</td><td>2つ目以降に (2)、(3) が付きます</td></tr><tr><td>とても長い名前</td><td>180文字で切り詰めます</td></tr></tbody></table></div>
+          <p>99曲を超えると、単純な文字順では<code>100 - …</code>が<code>11 - …</code>より前に来ることがあります。多くのファイル管理ソフトは数字の順に並べます。そうでない場合は、アルバムごとにフォルダを分けてください。</p>
+          <h2>フォルダごとタグと名前を整える</h2>
+          <ol><li>ファイルを作業用フォルダにコピーし、元のファイルには手を付けません。</li><li>アルバムの順に<a href="/ja/tools/metadata-editor">タグエディター</a>へ入れます。</li><li>アーティスト、アルバム、年を全ファイルに適用し、曲ごとのタイトルとトラック番号を確認します。</li><li>MP3なら、JPEGかPNGの表紙カバーを追加します。WAVにはカバーを書き込みません。</li><li>名前のパターンを<code>{nn} - {title}</code>にし、変更内容を確認してからコピーをZIPで保存します。</li><li>できたファイルを1つ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>で開き、タイトルが正しいこと、長さが変わっていないことを確認します。</li></ol>
+          <p>エディターはMP3のタグを必ずID3v2.3で書き、古いID3v1ブロックは削除します。日本語などASCII以外の文字は、MP3ではUTF-16、WAVではUTF-8で保存します。WAVのUTF-8を正しく読めないソフトもあります。音声データは再エンコードせず、そのままコピーします。</p>
+          <div class="note"><p>Sunoの利用規約は、ファイルの出所を隠す目的で、Sunoが付けた透かしやメタデータを削除・改変することを禁じています（<a href="https://suno.com/terms" target="_blank" rel="noopener noreferrer">Suno利用規約 Permitted Commercial Use</a>、2026-12-26確認）。タイトルの修正とは別の話ですが、元のファイルは必ず残しておきましょう。</p>
           </div>
-          <p>99を超えると番号が3桁になるため、とても大きなプレイリストでは単純な文字列ソートで<code>100 - …</code>が<code>10 - …</code>と<code>11 - …</code>の間に入ることがあります。自然順ソートに対応したファイルマネージャーなら問題なく、そうでなければ3桁にリネームしてください。</p>
-
-          <p>ZIPのファイル名の<code>NN</code>は、<a href="/">ホーム画面</a>の曲一覧で各曲の横に表示される番号と同じです。プレイリスト順に並んだこの一覧は、リネームやタグ付けの際に番号と表記を照合する基準として便利です。</p>
-
-          <h2>タグエディターで一括タグ付け・リネーム</h2>
-          <p><a href="/ja/tools/metadata-editor">タグエディター</a>は、この工程のためのツールです。複数のファイルを読み込み、アーティスト・アルバム・年などの共通項目を一度に入力し、曲ごとのタイトルと番号を設定して、上記のルールでファイル名を変更します。対応する形式やフィールドはツールのページに記載されているので、特定の項目（たとえばWAVのカバーアート）に頼る前に確認してください。おすすめの流れは次のとおりです。</p>
-          <ol>
-            <li>ホーム画面でプレイリストをダウンロードします（ZIPまたは個別）。</li>
-            <li>プレイリストごとに1フォルダへ展開します。</li>
-            <li><a href="/ja/tools/metadata-editor">タグエディター</a>でファイルを開き、アーティスト・アルバム・年を一括入力してから、曲ごとのタイトルとトラック番号をプレイリストの曲一覧と照合します。</li>
-            <li>MP3は特別な理由がなければID3v2.3＋UTF-16を選び、正方形のジャケットがあれば追加します。</li>
-            <li><code>NN - タイトル</code>の命名を適用し、新しいコピーとして保存します。結果を確認するまで元のファイルは残しておきましょう。</li>
-            <li>保存したファイルを1つ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れ直し、タグが正しいこと、再生時間が変わっていないことを確認します。</li>
-          </ol>
-
           <h2>配信サービス・YouTubeにアップロードする前のチェックリスト</h2>
           <p>要件はサービスごとに異なり、随時変わります。以下は規定を断定するものではなく、最新の規定を確認するためのリマインダーです。</p>
           <div class="flow">
@@ -420,7 +417,7 @@
               <li><strong>ピークを確認します。</strong>分析ツールはピークレベルとフルスケール付近のサンプル数を表示します。0でなければクリッピングの可能性があります。</li>
               <li><strong>フォームに入力するタイトルとアーティスト</strong>が、ファイル名やタグと一致しているか確認します。ファイル名の置き換えで生じたアンダースコアなどは見落としがちです。</li>
               <li><strong>アートワークは別に用意します。</strong>サービスが指定するサイズと形式に合わせてください。大きな正方形の画像を求めるところが多いので、埋め込まれた小さな画像を流用せず、正確な数値を確認します。</li>
-              <li><strong>権利を確認します。</strong>曲をリリースしたり収益化したりできるかは、その曲を作ったSunoのプランの規約と、各プラットフォームのAI生成音楽に関する方針によって決まります。アップロード前に両方を読んでください。</li>
+              <li><strong>権利を確認します。</strong>Sunoの曲を商用利用するには、有料プランの契約中に作った曲であることと、Sunoで許可された方法でダウンロードすることの両方が必要です。各プラットフォームのAI生成音楽に関する方針も適用されます。アップロード前に両方を読んでください。</li>
               <li><strong>ダウンロードした元のファイルは手を付けず</strong>保管用フォルダに置き、コピーをアップロードします。</li>
             </ol>
           </div>
@@ -434,39 +431,28 @@
 
 
           <div class="cta">
-            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">今すぐダウンロード</p>
-            <a href="/" class="cta-btn">SunoDownを開く →</a>
+            <p>タイトル、カバー、ファイル名をブラウザで直せます</p>
+            <a href="/ja/tools/metadata-editor" class="cta-btn">タグエディターを開く</a>
           </div>
-
           <h2>よくある質問</h2>
           <dl class="faq">
             <dt>Sunoからダウンロードしたファイルにタグやカバーアートは入っていますか？</dt>
-            <dd>Sunoが配信するファイルによって異なり、変わることもあるため断定しません。SunoDownはタグの追加・編集を行いません。プレイリストのMP3とWAVを1曲ずつ<a href="/ja/tools/audio-analyzer">オーディオ分析</a>に入れると、どのID3フレーム、埋め込み画像、WAVのINFOフィールドがあるかを正確に確認できます。</dd>
-
+            <dd>ファイルによって異なり、Sunoが変更することもあるため断定しません。MP3とWAVを1つずつオーディオ分析に入れると、どのタグや画像が入っているかを確認できます。</dd>
             <dt>ID3v2.3とID3v2.4はどちらを使うべきですか？</dt>
             <dd>再生環境を管理できないなら、UTF-16のテキストを使ったID3v2.3が堅実な選択です。ほぼすべてのプレーヤーが読めるためです。ID3v2.4は新しい規格で最新のソフトでは問題なく動きますが、古いプレーヤーやツールでは誤読・無視されることがあります。あるアプリでしかタグが見えない場合は、まずバージョンを確認してください。</dd>
-
             <dt>WAVにカバーアートが表示されないのはなぜですか？</dt>
-            <dd>WAVには画像を入れる標準の場所がありません。RIFF INFOリストはテキストだけを保持し、WAV内にID3チャンクを入れる回避策もどこでも読まれるわけではありません。ジャケットは別の画像ファイルにするか、普段の再生用にMP3のコピーを使ってください。</dd>
-
-            <dt>SunoDownはZIP内のファイル名をどう付けますか？</dt>
-            <dd>各ファイルは「NN - タイトル.拡張子」の形式です。NNは2桁にゼロ埋めした曲順で、タイトル中の / \ ? % * : | " < > はアンダースコアに置き換わります。アーカイブ名はsuno-playlist.zipです。失敗した曲があると番号が欠けます。</dd>
-
+            <dd>WAVには画像を入れる標準の場所がありません。RIFF INFOリストはテキストだけを保持し、WAV内にID3チャンクを入れる回避策もどこでも読まれるわけではありません。カバー画像は別の画像ファイルにするか、普段の再生用にMP3のコピーを使ってください。</dd>
+            <dt>タグを編集すると音は変わりますか？</dt>
+            <dd>本サイトのタグエディターでは変わりません。音声データはそのままコピーし、タグと、それに伴うサイズの値だけを書き直します。</dd>
             <dt>配信サービスはファイル内のタグを読みますか？</dt>
             <dd>通常、タイトル・アーティスト・リリース情報は独自のアップロードフォームで受け付けるため、埋め込みタグは主にプレーヤーと自分のライブラリのためのものです。要件はサービスごとに異なるので、配信サービスの最新のアップロードガイドラインで確認してください。</dd>
           </dl>
-
-          <h2>関連リンク</h2>
+          <h2>関連ページ</h2>
           <ul>
-            <li><a href="/ja/guide/audio-file-troubleshooting">Suno ダウンロード・音声ファイルのトラブルシューティング — 再生時間のずれ、文字化け、ジャケットなし</a></li>
-            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3 vs WAV — どちらの形式でダウンロードするか</a></li>
-            <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoプレイリストのダウンロード方法（5ステップガイド）</a></li>
-            <li><a href="/ja/tools/audio-analyzer">オーディオ分析 — ブラウザでタグ・形式・ビットレート・ピークを確認</a></li>
-            <li><a href="/ja/tools/metadata-editor">タグエディター — 一括タグ付け・リネーム</a></li>
-            <li><a href="/ja/faq">FAQ</a></li>
-            <li><a href="/">SunoDown</a></li>
-            <li><a href="/guide/audio-metadata-guide" hreflang="en">English version</a> · <a href="/ko/guide/audio-metadata-guide" hreflang="ko">한국어 버전</a></li>
-            <li><a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></li>
+            <li><a href="/ja/guide/audio-file-troubleshooting">音声ファイルのトラブル対処</a></li>
+            <li><a href="/ja/guide/suno-mp3-vs-wav">Suno MP3とWAVの比較</a></li>
+            <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoの曲をダウンロードする方法</a></li>
+            <li><a href="/ja/tools/audio-analyzer">オーディオ分析</a></li>
           </ul>
         </article>
       </div>
@@ -474,7 +460,8 @@
 
     <footer class="site-footer">
       <div class="sf-inner">
-        <nav class="sf-links" aria-label="フッターメニュー"><a href="/">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/privacy">プライバシーポリシー</a> · <a href="/terms">利用規約</a></nav>
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
         <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
       </div>
     </footer>

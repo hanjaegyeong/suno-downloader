@@ -3,26 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently -k -n \"server,vite\" -c \"cyan,magenta\" \"node server.js\" \"vite\"",
-    "server": "node server.js",
+    "dev": "npm run build:blog && node --watch server.js",
     "build:blog": "node scripts/build-blog.mjs",
     "build:sitemap": "node scripts/build-sitemap.mjs",
     "build:og": "node scripts/og/build-og.mjs",
-    "build": "npm run build:blog && npm run build:sitemap && npm run build:og && vite build",
-    "start": "NODE_ENV=production node server.js",
-    "preview": "vite preview"
+    "build:dist": "node scripts/build-dist.mjs",
+    "build": "npm run build:blog && npm run build:sitemap && npm run build:og && npm run build:dist",
+    "start": "NODE_ENV=production node server.js"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "jszip": "^3.10.1"
+    "express": "^4.18.2"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "@vitejs/plugin-react": "^4.2.1",
-    "concurrently": "^8.2.2",
-    "marked": "^18.0.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "vite": "^5.0.8"
+    "marked": "^18.0.4"
   }
 }

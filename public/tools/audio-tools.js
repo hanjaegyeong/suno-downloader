@@ -378,15 +378,30 @@
       }
     }
     if (!out && ascii(b, pos + 36, 4) === 'VBRI') {
-      out = { kind: 'VBRI', vbr: true, bytes: u32be(b, pos + 10), frames: u32be(b, pos + 14) };
+      out = { kind: 'VBRI', vbr: true, bytes: u32be(b, pos + 46), frames: u32be(b, pos + 50) };
     }
     return out;
+  }
+
+  // Counts every frame from the first one. Returns null when the chain breaks early, because
+  // the count would then cover only part of the file and the size-based estimate is the better guess.
+  function walkFrames(b, first) {
+    var pos = 0, frames = 0, varies = false, h;
+    while (pos + 4 <= b.length && (h = parseMpegHeader(b, pos)) && h.frameLength > 0 &&
+           h.version === first.version && h.layer === first.layer && h.sampleRate === first.sampleRate) {
+      if (h.bitrate !== first.bitrate) varies = true;
+      frames++;
+      pos += h.frameLength;
+    }
+    pos = Math.min(pos, b.length);
+    if (!frames || pos < b.length * 0.99) return null;
+    return { frames: frames, bytes: pos, duration: frames * first.samplesPerFrame / first.sampleRate, varies: varies };
   }
 
   function parseMp3(read, size) {
     return read(0, 10).then(function (head) {
       var out = { container: 'MP3', id3v2: null, id3v1: null, mpeg: null, warnings: [] };
-      var audioStart = 0;
+      var audioStart = 0, apeBytes = 0;
       var p = Promise.resolve();
       if (head.length >= 10 && ascii(head, 0, 3) === 'ID3') {
         var total = 10 + syncsafe(head, 6);
@@ -397,16 +412,19 @@
         });
       }
       return p.then(function () {
-        return read(Math.max(0, size - 128), 128);
+        return read(Math.max(0, size - 160), 160);
       }).then(function (tail) {
-        out.id3v1 = parseId3v1(tail);
+        out.id3v1 = parseId3v1(tail.subarray(Math.max(0, tail.length - 128)));
+        // APEv2 footer (32 bytes): size excludes the optional 32-byte header flagged in bit 31.
+        var a = tail.length - (out.id3v1 ? 128 : 0) - 32;
+        if (a >= 0 && ascii(tail, a, 8) === 'APETAGEX') apeBytes = u32le(tail, a + 12) + (tail[a + 23] & 0x80 ? 32 : 0);
         return read(audioStart, 65536 + 4096);
       }).then(function (area) {
         var f = findFrame(area);
         if (!f) { out.warnings.push('No valid MPEG frame found after tags'); return out; }
         var h = f.h, firstFrame = audioStart + f.pos;
         var vbr = parseVbrHeader(area, f.pos, h);
-        var audioEnd = size - (out.id3v1 ? 128 : 0);
+        var audioEnd = size - (out.id3v1 ? 128 : 0) - apeBytes;
         var audioBytes = Math.max(0, audioEnd - firstFrame);
         var m = {
           version: h.version, layer: h.layer, bitrateKbps: h.bitrate, sampleRate: h.sampleRate,
@@ -432,6 +450,21 @@
           out.duration = audioBytes * 8 / (h.bitrate * 1000);
           out.durationEstimated = true;
           m.averageBitrateKbps = h.bitrate;
+          if (audioBytes <= MAX_DECODE_BYTES) {
+            // No length header: the first frame says nothing about the rest, so count them all.
+            return read(firstFrame, audioBytes).then(function (buf) {
+              var w = walkFrames(buf, h);
+              if (w) {
+                m.frames = w.frames;
+                m.averageBitrateKbps = w.bytes * 8 / w.duration / 1000;
+                if (w.varies) { m.mode = 'VBR'; m.bitrateKbps = null; }
+                out.duration = w.duration;
+                out.durationEstimated = false;
+              } else m.modeUnknown = true; // damaged, joined or padded: one frame does not prove CBR
+              out.mpeg = m;
+              return out;
+            });
+          }
         }
         out.mpeg = m;
         return out;
@@ -703,6 +736,9 @@
       if (m.channels == null) m.channels = d.channels;
       if (m.duration == null) m.duration = d.duration;
     }
+    if (m.durationEstimated && d) { // the decoded length beats a guess from the file size
+      m.duration = d.duration; m.durationEstimated = false; m.bitrateKbps = null;
+    }
     if (m.bitrateKbps == null && m.duration > 0) { m.bitrateKbps = res.size * 8 / m.duration / 1000; m.bitrateKind = 'average'; }
     return m;
   }
@@ -881,9 +917,9 @@
       s_remove_aria: 'ファイルを削除',
       s_fmt_lossless: '可逆',
       s_fmt_lossy: '非可逆',
-      analyzing: '解析中…', remove: '削除', copy: 'レポートをコピー', copied: 'コピーしました', json: 'JSON',
+      analyzing: '分析中…', remove: '削除', copy: 'レポートをコピー', copied: 'コピーしました', json: 'JSON',
       na: '取得不可', yes: 'はい', no: 'いいえ', estimated: '推定',
-      sec_file: 'ファイル', sec_format: 'フォーマット詳細', sec_tags: 'タグ', sec_decoded: 'デコード解析結果',
+      sec_file: 'ファイル', sec_format: 'フォーマット詳細', sec_tags: 'タグ', sec_decoded: 'デコード後の分析結果',
       sec_waveform: '波形', sec_spectrum: 'スペクトラム',
       l_name: '名前', l_size: 'サイズ', l_container: '検出したコンテナ',
       l_wavfmt: 'エンコード', l_channels: 'チャンネル', l_rate: 'サンプルレート', l_bits: 'ビット深度', l_byterate: 'バイトレート',
@@ -925,6 +961,45 @@
   // ---------------------------------------------------------------------------
 
   var lang = 'en';
+  // Parser warnings are written in English; these are the ko/ja versions shown in the UI.
+  var WARN = {
+    ko: {
+      'fmt chunk too short': 'fmt 청크가 너무 짧습니다',
+      'data size not declared (streamed file); using remaining file size': 'data 크기가 적혀 있지 않아(스트리밍 저장 파일) 남은 파일 크기로 계산했습니다',
+      'data chunk extends past end of file (truncated?)': 'data 청크가 파일 끝을 넘어갑니다(중간에 잘렸을 수 있음)',
+      'fmt chunk not found': 'fmt 청크를 찾지 못했습니다',
+      'data chunk not found': 'data 청크를 찾지 못했습니다',
+      'data size is not a multiple of block align': 'data 크기가 블록 정렬 단위로 나누어떨어지지 않습니다',
+      'Unsupported ID3v2 version': '지원하지 않는 ID3v2 버전입니다',
+      'ID3v2 tag extends past end of file (truncated?)': 'ID3v2 태그가 파일 끝을 넘어갑니다(중간에 잘렸을 수 있음)',
+      'No valid MPEG frame found after tags': '태그 뒤에서 올바른 MPEG 프레임을 찾지 못했습니다',
+      'File is shorter than its header declares (truncated?)': '파일이 헤더에 적힌 것보다 짧습니다(중간에 잘렸을 수 있음)',
+      'STREAMINFO block not found': 'STREAMINFO 블록을 찾지 못했습니다'
+    },
+    ja: {
+      'fmt chunk too short': 'fmtチャンクが短すぎます',
+      'data size not declared (streamed file); using remaining file size': 'dataのサイズが記録されていないため（ストリーミング保存のファイル）、残りのファイルサイズで計算しました',
+      'data chunk extends past end of file (truncated?)': 'dataチャンクがファイルの末尾を超えています（途中で切れている可能性）',
+      'fmt chunk not found': 'fmtチャンクが見つかりません',
+      'data chunk not found': 'dataチャンクが見つかりません',
+      'data size is not a multiple of block align': 'dataのサイズがブロックアラインの倍数ではありません',
+      'Unsupported ID3v2 version': '対応していないID3v2バージョンです',
+      'ID3v2 tag extends past end of file (truncated?)': 'ID3v2タグがファイルの末尾を超えています（途中で切れている可能性）',
+      'No valid MPEG frame found after tags': 'タグの後に有効なMPEGフレームが見つかりません',
+      'File is shorter than its header declares (truncated?)': 'ファイルがヘッダーの記録より短くなっています（途中で切れている可能性）',
+      'STREAMINFO block not found': 'STREAMINFOブロックが見つかりません'
+    }
+  };
+  function warnText(w) {
+    var dict = WARN[lang] || {}, m;
+    if (dict[w]) return dict[w];
+    if ((m = /^Frame (\S+) extends past tag/.exec(w))) {
+      if (lang === 'ko') return m[1] + ' 프레임이 태그 끝을 넘어갑니다(중간에 잘렸을 수 있음)';
+      if (lang === 'ja') return m[1] + 'フレームがタグの末尾を超えています（途中で切れている可能性）';
+    }
+    return w;
+  }
+
   function t(key, vars) {
     var s = (S[lang] && S[lang][key] != null) ? S[lang][key] : (S.en[key] != null ? S.en[key] : key);
     if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
@@ -970,7 +1045,7 @@
       if (p.data) fmt.push([t('l_datasize'), t('v_bytes', { n: p.data.size.toLocaleString('en-US') })]);
       fmt.push([t('l_duration'), fmtDur(p.duration)]);
       fmt.push([t('l_chunks'), p.chunks.map(function (c) { return c.id.trim(); }).join(', ')]);
-      p.warnings.forEach(function (w) { fmt.push([t('sec_note'), t('m_warn', { w: w })]); });
+      p.warnings.forEach(function (w) { fmt.push([t('sec_note'), t('m_warn', { w: warnText(w) })]); });
       Object.keys(p.infoNamed || {}).forEach(function (k) { tags.push([k + ' (' + p.infoNamed[k].name + ')', p.infoNamed[k].value || t('na')]); });
     } else if (p && p.container === 'MP3') {
       var m = p.mpeg;
@@ -979,7 +1054,7 @@
         fmt.push([t('l_bitrate'), m.mode === 'VBR' ? (m.averageBitrateKbps ? '~' + m.averageBitrateKbps.toFixed(0) + ' kbps (avg)' : t('na')) : m.bitrateKbps + ' kbps']);
         fmt.push([t('l_rate'), fmtHz(m.sampleRate)]);
         fmt.push([t('l_chmode'), t('v_' + m.channelMode)]);
-        fmt.push([t('l_mode'), m.mode === 'VBR' ? t('v_vbr') : t('v_cbr')]);
+        fmt.push([t('l_mode'), m.modeUnknown ? t('na') : m.mode === 'VBR' ? t('v_vbr') : t('v_cbr')]);
         if (m.vbrHeader) fmt.push([t('l_vbrhdr'), m.vbrHeader]);
         if (m.frames) fmt.push([t('l_frames'), m.frames.toLocaleString('en-US')]);
         fmt.push([t('l_encoder'), m.encoder || t('na')]);
@@ -987,11 +1062,11 @@
         if (m.delaySamples != null) fmt.push([t('l_delay'), m.delaySamples + ' / ' + m.paddingSamples + ' samples']);
       } else fmt.push([t('l_mpeg'), t('na')]);
       fmt.push([t('l_duration'), p.duration == null ? t('na') : fmtDur(p.duration) + (p.durationEstimated ? ' [' + t('estimated') + ']' : '')]);
-      p.warnings.forEach(function (w) { fmt.push([t('sec_note'), t('m_warn', { w: w })]); });
+      p.warnings.forEach(function (w) { fmt.push([t('sec_note'), t('m_warn', { w: warnText(w) })]); });
       fmt.push([t('l_id3v2'), p.id3v2 ? 'v' + p.id3v2.version + ', ' + t('v_bytes', { n: p.id3v2.size.toLocaleString('en-US') }) : t('v_absent')]);
       fmt.push([t('l_id3v1'), p.id3v1 ? t('v_present') : t('v_absent')]);
       if (p.id3v2) {
-        p.id3v2.warnings.forEach(function (w) { fmt.push([t('sec_note'), t('m_warn', { w: w })]); });
+        p.id3v2.warnings.forEach(function (w) { fmt.push([t('sec_note'), t('m_warn', { w: warnText(w) })]); });
         p.id3v2.frames.forEach(function (fr) { if (fr.id !== 'APIC') tags.push([fr.id, fr.value]); });
       }
       if (p.id3v1) ['title', 'artist', 'album', 'year', 'comment'].forEach(function (k) { if (p.id3v1[k]) tags.push(['ID3v1 ' + k, p.id3v1[k]]); });
@@ -1106,7 +1181,8 @@
       if (ticks[i] >= fmax) continue;
       var x = xOfHz(ticks[i], w, fmax);
       g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, h); g.stroke();
-      g.fillText(ticks[i] >= 1000 ? (ticks[i] / 1000) + 'k' : String(ticks[i]), x + 3, h - 4);
+      var lb = ticks[i] >= 1000 ? (ticks[i] / 1000) + 'k' : String(ticks[i]);
+      g.fillText(lb, Math.min(x + 3, w - g.measureText(lb).width - 2), h - 4);
     }
   }
   function drawSpectrumLine(g, w, h, spec, fmax, color, cutHz) {
@@ -1197,7 +1273,7 @@
     // Bitrate
     sub = '';
     if (m.bitrateKbps != null) {
-      sub = p.container === 'MP3' && p.mpeg ? t(p.mpeg.mode === 'VBR' ? 's_vbr' : 's_cbr') : m.bitrateKind === 'pcm' ? t('s_pcm') : t('s_avg');
+      sub = p.container === 'MP3' && p.mpeg && !p.mpeg.modeUnknown ? t(p.mpeg.mode === 'VBR' ? 's_vbr' : 's_cbr') : m.bitrateKind === 'pcm' ? t('s_pcm') : t('s_avg');
     }
     tiles.push(stat(t('s_bitrate'), m.bitrateKbps != null ? Math.round(m.bitrateKbps) + ' kbps' : '—', sub));
     // Sample rate

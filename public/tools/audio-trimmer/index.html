@@ -74,7 +74,7 @@
   "browserRequirements": "Requires JavaScript and the Web Audio API",
   "isAccessibleForFree": true,
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-26",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -106,7 +106,7 @@
       "name": "Should I export WAV or MP3?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WAV keeps the decoded audio exactly but is large, about 10 MB per minute for 44.1 kHz stereo. MP3 is much smaller, but re-encoding loses a little quality. If you plan to edit the clip again, use WAV."
+        "text": "WAV avoids another lossy encode, but it is saved as 16-bit, so a 24-bit source loses bit depth. It is large, about 10 MB per minute for 44.1 kHz stereo. MP3 is much smaller, but re-encoding loses a little quality. If you plan to edit the clip again, use WAV."
       }
     },
     {
@@ -309,7 +309,7 @@
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a><a href="/tools/audio-trimmer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Trimmer</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a><a href="/tools/audio-trimmer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Trimmer</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
         <div class="tk-hero-text"><h1>Audio Trimmer</h1><p class="tk-sub">Cut a clip, fade it in and out, and save it as WAV or MP3.</p></div>
@@ -343,17 +343,18 @@
 </ul></div></details>
     <h2 class="tk-learn-h">FAQ</h2>
         <details class="tk-acc"><summary>Is my audio uploaded anywhere?</summary><div><p>No. The file is decoded, cut and encoded in your browser. Nothing is sent to SunoDown or anyone else.</p></div></details>
-    <details class="tk-acc"><summary>Should I export WAV or MP3?</summary><div><p>WAV keeps the decoded audio exactly but is large, about 10 MB per minute for 44.1 kHz stereo. MP3 is much smaller, but re-encoding loses a little quality. If you plan to edit the clip again, use WAV.</p></div></details>
+    <details class="tk-acc"><summary>Should I export WAV or MP3?</summary><div><p>WAV avoids another lossy encode, but it is saved as 16-bit, so a 24-bit source loses bit depth. It is large, about 10 MB per minute for 44.1 kHz stereo. MP3 is much smaller, but re-encoding loses a little quality. If you plan to edit the clip again, use WAV.</p></div></details>
     <details class="tk-acc"><summary>Does trimming an MP3 lower its quality?</summary><div><p>Exporting to MP3 re-encodes it, so yes, slightly. Exporting to WAV avoids a second lossy step, but it cannot bring back what the original MP3 already lost.</p></div></details>
     <details class="tk-acc"><summary>Why are the tags and cover art gone?</summary><div><p>The trimmer writes a new file that contains audio only. Use the Tag Editor to add the title, artist and cover art back.</p></div></details>
     <details class="tk-acc"><summary>Does it work on a phone?</summary><div><p>Yes, in a current mobile browser. Drag the handles with your finger or type exact start and end times. Long files take more memory and may be slow on older phones.</p></div></details>
-    <div class="tk-related"><a href="/tools/metadata-editor">Tag Editor<span>Add tags and cover art after trimming</span></a><a href="/tools/audio-analyzer">Audio Analyzer<span>Check bitrate, sample rate and loudness</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a></div>
-        <p class="tk-updated">Updated: 2026-12-07</p>
+    <div class="tk-related"><a href="/tools/metadata-editor">Tag Editor<span>Add tags and cover art after trimming</span></a><a href="/tools/audio-analyzer">Audio Analyzer<span>Check bitrate, sample rate and peak level</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>What each format keeps and loses</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-26</p>
       </section>
     </div></main>
 
     <footer class="site-footer">
       <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="Audio tools"><a href="/tools/audio-analyzer">Audio Analyzer</a> · <a href="/tools/metadata-editor">Tag Editor</a> · <a href="/tools/audio-trimmer">Audio Trimmer</a></nav>
         <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
         <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>

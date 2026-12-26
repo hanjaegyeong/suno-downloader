@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <title>MP3 Bitrate Test: Cutoff, Fake WAVs and Re-encoding, Measured | SunoDown</title>
+    <meta name="description" content="LAME MP3s measured from 96 to 320 kbps: where the highs stop, whether a fake WAV can be spotted, what 10 re-encodes do, and how peaks move. Includes our analyzer's mistakes." />
+    <link rel="canonical" href="https://suno-down.com/guide/mp3-bitrate-test" />
+
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/guide/mp3-bitrate-test" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko/guide/mp3-bitrate-test" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja/guide/mp3-bitrate-test" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/guide/mp3-bitrate-test" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="MP3 Bitrate Test: Cutoff, Fake WAVs and Re-encoding, Measured" />
+    <meta property="og:description" content="LAME MP3s measured from 96 to 320 kbps: where the highs stop, whether a fake WAV can be spotted, what 10 re-encodes do, and how peaks move. Includes our analyzer's mistakes." />
+    <meta property="og:url" content="https://suno-down.com/guide/mp3-bitrate-test" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/guide-mp3-bitrate-test.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MP3 Bitrate Test: Cutoff, Fake WAVs and Re-encoding, Measured" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MP3 Bitrate Test: Cutoff, Fake WAVs and Re-encoding, Measured" />
+    <meta name="twitter:description" content="LAME MP3s measured from 96 to 320 kbps: where the highs stop, whether a fake WAV can be spotted, what 10 re-encodes do, and how peaks move. Includes our analyzer's mistakes." />
+    <meta name="twitter:image" content="https://suno-down.com/og/guide-mp3-bitrate-test.png" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "MP3 Bitrate Test: What We Measured from 96 to 320 kbps",
+      "description": "LAME MP3s measured from 96 to 320 kbps: where the highs stop, whether a fake WAV can be spotted, what 10 re-encodes do, and how peaks move. Includes our analyzer's mistakes.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SunoDown",
+        "url": "https://suno-down.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://suno-down.com/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://suno-down.com/guide/mp3-bitrate-test"
+      },
+      "image": "https://suno-down.com/og/guide-mp3-bitrate-test.png"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SunoDown",
+          "item": "https://suno-down.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://suno-down.com/guide"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MP3 Bitrate Test: What We Measured from 96 to 320 kbps",
+          "item": "https://suno-down.com/guide/mp3-bitrate-test"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #08080f;
+        --bg-card: #111119;
+        --border: #242430;
+        --text: #ededf5;
+        --text-soft: #c0c0d0;
+        --text-mute: #6b6b80;
+        --acc1: #c084fc;
+        --acc2: #22d3ee;
+        --acc3: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      html, body { background: var(--bg); margin: 0; padding: 0; }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+      main { padding: 48px 0 80px; }
+
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lede { color: var(--text-soft); font-size: 17px; margin: 0 0 12px; }
+      .meta { color: var(--text-mute); font-size: 13px; margin: 0 0 32px; }
+      h2 {
+        font-size: 1.3rem; font-weight: 800; color: #fff;
+        margin: 40px 0 12px; letter-spacing: -0.01em;
+      }
+      h3 { font-size: 1.05rem; font-weight: 700; color: var(--acc1); margin: 24px 0 8px; }
+      p, li { color: var(--text-soft); font-size: 15px; }
+      ul, ol { padding-left: 22px; line-height: 1.9; }
+      li { margin-bottom: 6px; }
+      code {
+        background: rgba(139, 92, 246, 0.15); color: var(--acc2);
+        padding: 2px 6px; border-radius: 4px;
+        font-family: 'DM Mono', monospace; font-size: 0.9em;
+      }
+      a { color: var(--acc2); }
+      a:hover { color: var(--acc1); }
+
+      .verdict {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.10), rgba(34, 211, 238, 0.08));
+        border: 1px solid var(--acc3);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 20px 0 32px;
+      }
+      .verdict h2 { margin-top: 0; font-size: 1.05rem; color: var(--acc1); letter-spacing: 0; }
+      .verdict p { margin: 8px 0; }
+
+      .compare-wrap { margin: 18px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+      table.compare {
+        width: 100%; border-collapse: collapse; min-width: 600px;
+        font-size: 14px; background: var(--bg-card);
+      }
+      table.compare th, table.compare td {
+        padding: 12px 14px; text-align: left; vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+      table.compare th {
+        background: rgba(139, 92, 246, 0.08); color: #fff;
+        font-weight: 700; font-size: 13px;
+        position: sticky; top: 0;
+      }
+      table.compare th:first-child { width: 28%; color: var(--text-mute); background: transparent; }
+      table.compare tr:last-child td { border-bottom: 0; }
+      table.compare td:first-child { color: var(--text-mute); font-weight: 600; }
+      .fmt-mp3 { color: var(--acc2); font-weight: 700; }
+      .fmt-wav { color: var(--acc1); font-weight: 700; }
+
+      .cards { display: grid; gap: 14px; margin: 18px 0 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .card.mp3 { border-left: 3px solid var(--acc2); }
+      .card.wav { border-left: 3px solid var(--acc1); }
+      .card h3 { margin-top: 4px; color: #fff; font-size: 1.1rem; }
+      .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
+      .card.mp3 .tag { background: rgba(34, 211, 238, 0.15); color: var(--acc2); }
+      .card.wav .tag { background: rgba(192, 132, 252, 0.15); color: var(--acc1); }
+      .card ul { padding-left: 18px; margin: 8px 0 0; }
+      .card li { font-size: 14px; }
+
+      .flow {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc3); border-radius: 10px;
+        padding: 18px 22px; margin: 18px 0 24px;
+      }
+      .flow ol { margin: 6px 0 0; padding-left: 22px; }
+      .flow li { margin-bottom: 8px; }
+
+      .note {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-left: 3px solid var(--acc2); border-radius: 8px;
+        padding: 14px 18px; margin: 20px 0;
+      }
+      .note p { margin: 0; font-size: 14px; }
+
+      .cta {
+        background: linear-gradient(120deg, rgba(192, 132, 252, 0.12), rgba(34, 211, 238, 0.10));
+        border: 1px solid var(--acc3); border-radius: 14px;
+        padding: 24px; margin: 32px 0; text-align: center;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--acc1), var(--acc2));
+        color: #08080f; font-weight: 800; text-decoration: none;
+        padding: 12px 22px; border-radius: 99px; margin-top: 6px;
+      }
+
+      .faq dt { font-weight: 700; color: #fff; margin-top: 16px; }
+      .faq dd { margin: 4px 0 0 0; padding-left: 0; color: var(--text-soft); }
+
+      .figure { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 18px 0 24px; }
+      .figure svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+      .figure figcaption { color: var(--text-soft); font-size: 13px; margin-top: 10px; }
+      .figure text { font-family: 'Outfit', sans-serif; font-size: 12px; fill: #c0c0d0; }
+      .figure .axis { font-size: 11px; fill: #9a9ab0; }
+      .figure .val { fill: #ededf5; font-weight: 600; }
+      table.compare.data { min-width: 0; }
+      table.compare.data th, table.compare.data td { padding: 10px 12px; }
+      table.compare.data td { color: var(--text-soft); }
+      table.compare.data th:first-child { width: auto; color: var(--text); font-weight: 600; min-width: 84px; }
+      table.compare.data tr:last-child th { border-bottom: 0; }
+      table.compare caption { text-align: left; color: var(--text-soft); font-size: 13px; padding: 12px 14px; }
+      pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+      pre code { background: none; padding: 0; color: var(--text); font-size: 13px; }
+      code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="Site"><a href="/guide" aria-current="true">Guides</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="Language"><a href="/ko/guide/mp3-bitrate-test" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/guide/mp3-bitrate-test" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/guide/mp3-bitrate-test" hreflang="ja" lang="ja" title="日本語">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>MP3 Bitrate Test: What We Measured from 96 to 320 kbps</h1>
+<p class="lede">With LAME's default settings, the highs stopped at 16.6 kHz at 128 kbps and 20.2 kHz at 320 kbps. That ceiling survives conversion back to WAV, so it can expose a fake WAV. It is a clue, not proof: our own analyzer also flagged 4 of 9 files that had never been compressed.</p>
+          <p class="meta">Measured and published: 2026-12-26 · Test audio is synthetic, not from Suno · <a href="/guide/mp3-bitrate-test/results.json">Raw results (JSON)</a></p>
+
+          <div class="verdict">
+            <h2>Findings</h2>
+            <ul>
+              <li><strong>Ordinary fake WAVs are easy to spot.</strong> All 14 WAV files made from LAME MP3s kept the MP3's ceiling.</li>
+              <li><strong>Harder ones slip through.</strong> We chose 4 lossy files to defeat a cutoff check. The analyzer missed every one.</li>
+              <li><strong>The first encode does most of the damage.</strong> At 128 kbps the signal-to-error ratio was 17.3 dB after one encode and 15.0 dB after ten.</li>
+              <li><strong>Low bitrates also got quieter.</strong> LAME lowered the level by 0.45 dB per pass at 128 kbps and not at all at 320.</li>
+              <li><strong>A −1 dBTP ceiling left enough room, but only just.</strong> No MP3 went above 0 dBTP, but the loudest master rose from −1.0 to −0.3 dBTP at 320 kbps.</li>
+            </ul>
+          </div>
+
+          <h2>Where the highs stop at each bitrate</h2>
+          <p>Encoders drop the highest frequencies to spend their bits lower down. We encoded full-range noise so that any gap in the highs had to come from the encoder.</p>
+          <figure class="figure">
+            <svg viewBox="0 0 360 226" role="img" aria-labelledby="c1t c1d">
+              <title id="c1t">High-frequency cutoff by MP3 setting</title>
+              <desc id="c1d">96 kbps CBR: 15.1 kHz, 128 kbps CBR: 16.6 kHz, 160 kbps CBR: 17.4 kHz, 192 kbps CBR: 18.7 kHz, 256 kbps CBR: 19.5 kHz, 320 kbps CBR: 20.2 kHz, VBR -V 2: 18.7 kHz</desc>
+              <line x1="92.0" x2="92.0" y1="8" y2="194" stroke="#242430"/><text class="axis" x="92.0" y="210" text-anchor="middle">14</text>
+              <line x1="154.1" x2="154.1" y1="8" y2="194" stroke="#242430"/><text class="axis" x="154.1" y="210" text-anchor="middle">16</text>
+              <line x1="216.2" x2="216.2" y1="8" y2="194" stroke="#242430"/><text class="axis" x="216.2" y="210" text-anchor="middle">18</text>
+              <line x1="278.3" x2="278.3" y1="8" y2="194" stroke="#242430"/><text class="axis" x="278.3" y="210" text-anchor="middle">20</text>
+              <line x1="340.4" x2="340.4" y1="8" y2="194" stroke="#242430"/><text class="axis" x="340.4" y="210" text-anchor="middle">22 kHz</text>
+              <text x="86" y="28" text-anchor="end">96 kbps</text><line x1="92.0" x2="126.2" y1="24" y2="24" stroke="#8b5cf6" stroke-width="2"/><circle cx="126.2" cy="24" r="5" fill="#22d3ee"/><text class="val" x="136.2" y="28">15.1</text>
+              <text x="86" y="54" text-anchor="end">128 kbps</text><line x1="92.0" x2="172.7" y1="50" y2="50" stroke="#8b5cf6" stroke-width="2"/><circle cx="172.7" cy="50" r="5" fill="#22d3ee"/><text class="val" x="182.7" y="54">16.6</text>
+              <text x="86" y="80" text-anchor="end">160 kbps</text><line x1="92.0" x2="197.6" y1="76" y2="76" stroke="#8b5cf6" stroke-width="2"/><circle cx="197.6" cy="76" r="5" fill="#22d3ee"/><text class="val" x="207.6" y="80">17.4</text>
+              <text x="86" y="106" text-anchor="end">192 kbps</text><line x1="92.0" x2="238.0" y1="102" y2="102" stroke="#8b5cf6" stroke-width="2"/><circle cx="238.0" cy="102" r="5" fill="#22d3ee"/><text class="val" x="248.0" y="106">18.7</text>
+              <text x="86" y="132" text-anchor="end">256 kbps</text><line x1="92.0" x2="262.8" y1="128" y2="128" stroke="#8b5cf6" stroke-width="2"/><circle cx="262.8" cy="128" r="5" fill="#22d3ee"/><text class="val" x="272.8" y="132">19.5</text>
+              <text x="86" y="158" text-anchor="end">320 kbps</text><line x1="92.0" x2="284.5" y1="154" y2="154" stroke="#8b5cf6" stroke-width="2"/><circle cx="284.5" cy="154" r="5" fill="#22d3ee"/><text class="val" x="294.5" y="158">20.2</text>
+              <text x="86" y="184" text-anchor="end">VBR -V 2</text><line x1="92.0" x2="238.0" y1="180" y2="180" stroke="#8b5cf6" stroke-width="2"/><circle cx="238.0" cy="180" r="5" fill="#22d3ee"/><text class="val" x="248.0" y="184">18.7</text>
+            </svg>
+            <figcaption>Highest frequency still within 20 dB of the source, full-range noise. The axis starts at 14 kHz.</figcaption>
+          </figure>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="Cutoff on full-range noise. “Reference” compares the MP3 with its source; “analyzer” sees only the MP3.">
+            <table class="compare data">
+              <caption>Cutoff on full-range noise. “Reference” compares the MP3 with its source; “analyzer” sees only the MP3.</caption>
+              <thead><tr><th scope="col">Setting</th><th scope="col">Reference</th><th scope="col">Analyzer</th><th scope="col">File size, 12 s</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">96 kbps CBR</th><td>15.1 kHz</td><td>15.25 kHz</td><td>145 kB</td></tr>
+                <tr><th scope="row">128 kbps CBR</th><td>16.6 kHz</td><td>16.75 kHz</td><td>193 kB</td></tr>
+                <tr><th scope="row">160 kbps CBR</th><td>17.4 kHz</td><td>17.5 kHz</td><td>241 kB</td></tr>
+                <tr><th scope="row">192 kbps CBR</th><td>18.7 kHz</td><td>19.0 kHz</td><td>290 kB</td></tr>
+                <tr><th scope="row">256 kbps CBR</th><td>19.5 kHz</td><td>19.5 kHz</td><td>386 kB</td></tr>
+                <tr><th scope="row">320 kbps CBR</th><td>20.2 kHz</td><td>20.25 kHz</td><td>483 kB</td></tr>
+                <tr><th scope="row">VBR -V 2</th><td>18.7 kHz</td><td>19.0 kHz</td><td>271 kB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>At 96 kbps LAME also lowered the sample rate from 44.1 to 32 kHz by itself. The VBR file averaged 181 kbps on noise and 170 kbps on the song, yet its ceiling matched 192 kbps CBR. The cutoff therefore tells you which preset may have been used, not the exact bitrate.</p>
+
+          <h2>Can you tell a fake WAV?</h2>
+          <p>We decoded all 14 MP3s (seven settings, noise and song) to 16-bit WAV. The 128 kbps file grew from 193 kB to 2,117 kB and its format read as ordinary uncompressed audio, but the ceiling stayed at 16.75 kHz. The analyzer flagged all 14.</p>
+          <h3>Where the analyzer was wrong: clean files flagged</h3>
+          <p>None of these files ever went through a lossy codec. A synth with no high harmonics, or a mix with a steep low-pass, looks just like an MP3 to a cutoff check.</p>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="Uncompressed files">
+            <table class="compare data">
+              <caption>Uncompressed files</caption>
+              <thead><tr><th scope="col">File</th><th scope="col">Analyzer result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Full-range noise</th><td>None</td></tr>
+                <tr><th scope="row">Synthetic song with hi-hats</th><td>None</td></tr>
+                <tr><th scope="row">Noise with a gentle roll-off from 4 kHz</th><td>None</td></tr>
+                <tr><th scope="row">Synth pad, highest harmonic about 19.8 kHz</th><td>Cutoff at 20.0 kHz</td></tr>
+                <tr><th scope="row">Synth pad, no harmonics above 10 kHz</th><td>Cutoff at 10.25 kHz</td></tr>
+                <tr><th scope="row">Song with a steep 16 kHz low-pass</th><td>Cutoff at 16.25 kHz</td></tr>
+                <tr><th scope="row">Song resampled 44.1 → 32 → 44.1 kHz</th><td>None</td></tr>
+                <tr><th scope="row">Dark mix, gentle roll-off from 1.5 kHz</th><td>None</td></tr>
+                <tr><th scope="row">Song with a steep 20 kHz low-pass</th><td>Cutoff at 20.25 kHz</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Where the analyzer was wrong: lossy files missed</h3>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="Lossy files decoded to WAV">
+            <table class="compare data">
+              <caption>Lossy files decoded to WAV</caption>
+              <thead><tr><th scope="col">Source and encoder</th><th scope="col">Analyzer result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Synthetic song with hi-hats: 320 kbps CBR, lowpass disabled</th><td>None</td></tr>
+                <tr><th scope="row">Synthetic song with hi-hats: AAC 256 kbps</th><td>None</td></tr>
+                <tr><th scope="row">Dark mix, gentle roll-off from 1.5 kHz: 128 kbps CBR</th><td>None</td></tr>
+                <tr><th scope="row">Dark mix, gentle roll-off from 1.5 kHz: 320 kbps CBR</th><td>None</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A dark mix has little up there to cut, AAC at 256 kbps kept the highs, and one switch turns LAME’s low-pass off. “No cutoff” does not mean lossless.</p>
+
+          <h2>What repeated encoding does</h2>
+          <p>We encoded the synthetic song, decoded it to 16-bit WAV, and fed that into the next encode. Each result was lined up with the original and level-matched before we measured the difference.</p>
+          <figure class="figure">
+            <svg viewBox="0 0 360 212" role="img" aria-labelledby="c2t c2d">
+              <title id="c2t">Signal-to-error ratio after repeated encoding</title>
+              <desc id="c2d">128 kbps: 1× 17.3 dB, 2× 16.9 dB, 5× 15.9 dB, 10× 15.0 dB; 192 kbps: 1× 19.5 dB, 2× 19.2 dB, 5× 18.1 dB, 10× 17.0 dB; 320 kbps: 1× 22.5 dB, 2× 22.3 dB, 5× 22.0 dB, 10× 21.7 dB</desc>
+              <line x1="40" x2="290" y1="166" y2="166" stroke="#242430"/><text class="axis" x="34" y="170" text-anchor="end">14</text>
+              <line x1="40" x2="290" y1="136" y2="136" stroke="#242430"/><text class="axis" x="34" y="140" text-anchor="end">16</text>
+              <line x1="40" x2="290" y1="106" y2="106" stroke="#242430"/><text class="axis" x="34" y="110" text-anchor="end">18</text>
+              <line x1="40" x2="290" y1="76" y2="76" stroke="#242430"/><text class="axis" x="34" y="80" text-anchor="end">20</text>
+              <line x1="40" x2="290" y1="46" y2="46" stroke="#242430"/><text class="axis" x="34" y="50" text-anchor="end">22</text>
+              <line x1="40" x2="290" y1="16" y2="16" stroke="#242430"/><text class="axis" x="34" y="20" text-anchor="end">24</text>
+              <text class="axis" x="40.0" y="184" text-anchor="middle">1</text>
+              <text class="axis" x="67.8" y="184" text-anchor="middle">2</text>
+              <text class="axis" x="151.1" y="184" text-anchor="middle">5</text>
+              <text class="axis" x="290.0" y="184" text-anchor="middle">10</text>
+              <text class="axis" x="165" y="204" text-anchor="middle">Number of MP3 encodes (vertical axis: dB, starts at 14)</text>
+              <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="40.0,117.3 67.8,121.8 151.1,136.9 290.0,151.2"/><circle cx="40.0" cy="117.3" r="4" fill="#f59e0b"/><circle cx="67.8" cy="121.8" r="4" fill="#f59e0b"/><circle cx="151.1" cy="136.9" r="4" fill="#f59e0b"/><circle cx="290.0" cy="151.2" r="4" fill="#f59e0b"/><text class="val" x="298" y="155.2">128 kbps</text>
+              <polyline fill="none" stroke="#22d3ee" stroke-width="2" points="40.0,82.9 67.8,88.6 151.1,104.1 290.0,121.3"/><circle cx="40.0" cy="82.9" r="4" fill="#22d3ee"/><circle cx="67.8" cy="88.6" r="4" fill="#22d3ee"/><circle cx="151.1" cy="104.1" r="4" fill="#22d3ee"/><circle cx="290.0" cy="121.3" r="4" fill="#22d3ee"/><text class="val" x="298" y="125.3">192 kbps</text>
+              <polyline fill="none" stroke="#c084fc" stroke-width="2" points="40.0,39.1 67.8,42.3 151.1,46.3 290.0,50.3"/><circle cx="40.0" cy="39.1" r="4" fill="#c084fc"/><circle cx="67.8" cy="42.3" r="4" fill="#c084fc"/><circle cx="151.1" cy="46.3" r="4" fill="#c084fc"/><circle cx="290.0" cy="50.3" r="4" fill="#c084fc"/><text class="val" x="298" y="54.3">320 kbps</text>
+            </svg>
+            <figcaption>Higher is closer to the original. Points are measurements after 1, 2, 5 and 10 encodes; the lines only join them.</figcaption>
+          </figure>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="Signal-to-error ratio, with the level change in brackets">
+            <table class="compare data">
+              <caption>Signal-to-error ratio, with the level change in brackets</caption>
+              <thead><tr><th scope="col">Encodes</th><th scope="col">128 kbps</th><th scope="col">192 kbps</th><th scope="col">320 kbps</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>17.3 dB (−0.57)</td><td>19.5 dB (−0.35)</td><td>22.5 dB (−0.04)</td></tr>
+                <tr><th scope="row">2</th><td>16.9 dB (−1.03)</td><td>19.2 dB (−0.61)</td><td>22.3 dB (−0.05)</td></tr>
+                <tr><th scope="row">5</th><td>15.9 dB (−2.44)</td><td>18.1 dB (−1.42)</td><td>22.0 dB (−0.05)</td></tr>
+                <tr><th scope="row">10</th><td>15.0 dB (−4.73)</td><td>17.0 dB (−2.75)</td><td>21.7 dB (−0.06)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Going from one encode to ten cost 2.3 dB at 128 kbps and 0.8 dB at 320. The level drop is a separate effect. LAME turns the input down at some bitrates, and FFmpeg's libmp3lame did the same. After ten passes at 128 kbps the song was 4.7 dB quieter. Raising the input by the same amount with <code>--scale</code> removed the change.</p>
+          <p>These figures describe waveform error, not how bad it sounds. MP3 hides its errors where hearing is weakest, and we ran no listening test.</p>
+
+          <h2>The silence added at the start</h2>
+          <p>MP3 works in fixed blocks, so the encoder adds samples at both ends. In all 6 files encoded at 44.1 kHz, the header declared 576 samples of delay and 1,296 of padding. When we told FFmpeg to ignore that header, the music started 1,105 samples late (25.1 ms) and the file was 1,872 samples longer. With the header respected, start and length matched the source exactly.</p>
+          <p>This matters for loops, for stems that must line up, and for any quality comparison. Without alignment, a single 320 kbps encode scored −15.5 dB instead of 22.5.</p>
+
+          <h2>What happens to peaks</h2>
+          <p>We made three masters of the same song, each set to a true peak of −1 dBTP, and encoded them. The sample peak rose by up to 4.4 dB, yet the true peak stayed below 0 dBTP every time. Sample peak misses what happens between samples, so read true peak (dBTP) when you set a limiter.</p>
+          <div class="compare-wrap" tabindex="0" role="region" aria-label="True peak after encoding; every source was at −1.0 dBTP">
+            <table class="compare data">
+              <caption>True peak after encoding; every source was at −1.0 dBTP</caption>
+              <thead><tr><th scope="col">Master</th><th scope="col">Loudness</th><th scope="col">128 kbps</th><th scope="col">192 kbps</th><th scope="col">320 kbps</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Open</th><td>−16.9 LUFS</td><td>−2.0 dBTP</td><td>−1.8 dBTP</td><td>−1.0 dBTP</td></tr>
+                <tr><th scope="row">Dense</th><td>−11.2 LUFS</td><td>−1.0 dBTP</td><td>−1.3 dBTP</td><td>−1.2 dBTP</td></tr>
+                <tr><th scope="row">Crushed</th><td>−8.2 LUFS</td><td>−1.3 dBTP</td><td>−1.3 dBTP</td><td>−0.3 dBTP</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Part of the headroom at 128 and 192 kbps comes from the level drop described above. The most compressed master came closest to 0 at 320 kbps, where LAME does not turn anything down.</p>
+
+          <h2>How we tested</h2>
+          <p>Tools: LAME 3.100, FFmpeg 8.1.1, Node.js 24.14.0 on an Apple M1 Mac. The sources are 12-second, 44.1 kHz, 16-bit stereo files generated from a fixed random seed, so a rerun gives the same audio.</p>
+          <pre tabindex="0"><code># encode
+lame --cbr -b 128 in.wav out.mp3      # 96, 160, 192, 256, 320
+lame -V 2 in.wav out.mp3
+
+# back to WAV
+ffmpeg -i out.mp3 -c:a pcm_s16le back.wav
+
+# decode without trimming delay and padding
+ffmpeg -flags2 +skip_manual -i out.mp3 -f f32le raw.pcm
+
+# loudness and true peak
+ffmpeg -i out.mp3 -af ebur128=peak=true -f null -
+
+# harder cases
+lame --cbr -b 320 --lowpass -1 in.wav out.mp3
+ffmpeg -i in.wav -c:a aac -b:a 256k out.m4a</code></pre>
+          <p><strong>Checking the method first.</strong> We ran noise filtered at known points (12, 14, 16, 18 and 20 kHz) through both cutoff measurements. The reference read 0.1 kHz high and the analyzer 0.25 kHz high, every time. For the error measurement we added a known −40 dB error and a known shift of 0, 1 and 1,105 samples. It found each shift exactly and returned 39.9 dB.</p>
+          <p>The verdicts come from the same code that runs on our Audio Analyzer page. Here FFmpeg decoded the files; on the page your browser does.</p>
+
+          <h2>Limits</h2>
+          <ul>
+            <li>Two synthetic signals and a few variations are not a music library. Error and peak figures will differ for real songs.</li>
+            <li>Only LAME was tested for MP3. Other encoders place the low-pass elsewhere, so do not read a bitrate off our table for a file from an unknown source.</li>
+            <li>We did not test files from Suno, so nothing here says how Suno encodes its MP3s.</li>
+          </ul>
+
+          <h2 id="repeat">Repeat it with your own file</h2>
+          <ol>
+            <li>Open a WAV you trust, such as your own DAW export, in the <a href="/tools/audio-analyzer">Audio Analyzer</a>. Note “Est. cutoff”.</li>
+            <li>Encode it at 128 kbps with the command above, or with any MP3 export, and convert that MP3 back to WAV.</li>
+            <li>Open the new WAV. If the first file showed no cutoff and this one does, you have seen the trace a fake WAV leaves.</li>
+            <li>For a file you are unsure about, compare it with another version of the same song. A cutoff on its own cannot settle it.</li>
+          </ol>
+
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV: which one to download</a></li>
+            <li><a href="/tools/audio-analyzer">Audio Analyzer</a></li>
+            <li><a href="/guide/audio-file-troubleshooting">Audio file troubleshooting</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="Audio tools"><a href="/tools/audio-analyzer">Audio Analyzer</a> · <a href="/tools/metadata-editor">Tag Editor</a> · <a href="/tools/audio-trimmer">Audio Trimmer</a></nav>
+        <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+        <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
+      </div>
+    </footer>
+  </body>
+</html>

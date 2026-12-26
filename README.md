@@ -1,46 +1,22 @@
 # SunoDown
 
-Suno AI 플레이리스트 전곡을 MP3/WAV로 무료 다운로드할 수 있는 웹앱입니다.
+MP3·WAV 파일을 브라우저 안에서 분석하고, 자르고, 태그를 편집하는 무료 도구 사이트입니다. 파일은 서버로 업로드되지 않습니다.
 
-## Live
+**https://suno-down.com** (English / 한국어 / 日本語)
 
-**https://suno-down.com**
+- 오디오 분석기: 비트레이트, 샘플레이트, 레벨, 파형, 스펙트럼, 추정 컷오프
+- 오디오 자르기: 구간 선택, 페이드, 무음 자르기, WAV/MP3 저장
+- 태그 편집기: 여러 파일의 태그·커버·파일명 일괄 편집
 
-## Features
-
-- Suno 플레이리스트 URL 붙여넣기만으로 전곡 다운로드
-- MP3 / WAV 포맷 지원
-- 개별 다운로드 & ZIP 일괄 다운로드
-- 회원가입 불필요
-- 한국어 / English / 日本語 지원 (브라우저 언어 자동 감지, 수동 변경 가능)
-
-## Tech Stack
-
-- **Frontend:** React 18 + Vite 5
-- **Backend:** Express (Node.js)
-- **Deploy:** Fly.io (Tokyo region)
+Suno 플레이리스트 다운로더는 Suno가 외부 도구에 곡을 제공하지 않게 되어 2026년 12월에 종료했습니다.
 
 ## Development
 
 ```bash
-# 의존성 설치
 npm install
-
-# 개발 서버 (Express 3000 + Vite 5173)
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # dist/ 생성
+npm run start    # 프로덕션 모드로 dist/ 서빙
 ```
 
-## Deploy
-
-`master` 브랜치에 push하면 GitHub Actions로 Fly.io에 자동 배포됩니다.
-
-수동 배포:
-```bash
-fly deploy
-```
-
-## How to Use
-
-1. [suno.com](https://suno.com)에서 플레이리스트 URL 복사
-2. SunoDown에 붙여넣기
-3. MP3 또는 WAV로 다운로드
+`master`에 push하면 GitHub Actions가 Fly.io에 배포합니다. 구조와 규칙은 [CLAUDE.md](CLAUDE.md)를 참고하세요.

@@ -1,81 +1,85 @@
-## First: two separate rule sets
+**You can use a Suno song in a monetized video if you made it on a paid plan and downloaded it through Suno within your allowance. A free-plan song is for personal, non-commercial use.** If the music is the main focus of the video, YouTube also wants you to disclose that it was made with AI. Owning the rights under Suno's terms is still not the same as holding a copyright.
 
-Putting a Suno track on YouTube means following two independent rule sets: what Suno's Terms let you do, and YouTube's AI-disclosure and monetization policies. The Terms and copyright picture is in the [AI music copyright guide](/blog/ai-music-copyright-guide); this post covers the YouTube side. Below, facts confirmed from official documents are kept apart from the author's operating suggestions.
+This guide follows the order of an upload. Sources were checked on December 26, 2026. It is general information, not legal advice.
 
-## What the official documents say
+## 1. Check what Suno lets you do with the song
 
-**Suno Terms** ([Suno Terms of Service](https://suno.com/terms), checked December 2026)
+Suno's [terms](https://suno.com/terms) (effective September 3, 2026) separate the plans clearly:
 
-- Free / Basic: Output is limited to personal, non-commercial purposes. A channel earning ad revenue will likely count as commercial use
-- Pro / Premier: under the Terms, Suno's rights in the Output are assigned to you and commercial use is allowed. As worded, only Output you obtained as a permitted Download within your tier's allotment may be used commercially
-- The Terms say a third-party platform's own rules can restrict uses further
+| | Free (Basic) | Paid plan |
+|---|---|---|
+| Allowed use | Lawful, personal, non-commercial | Commercial use, with a permitted download |
+| Rights in the song | Not assigned to you | Suno assigns you its rights in the Output |
+| After you cancel | n/a | Rights in permitted downloads continue |
 
-**YouTube AI disclosure** ([Help: disclosing generative AI content](https://support.google.com/youtube/answer/14328491))
+"Permitted download" is the part people miss. The terms allow commercial use only of songs you downloaded through an approved channel, within your monthly number. Recording the playback or using a third-party downloader does not meet that condition. [What Suno Pro includes](/blog/suno-pro-value-analysis) explains how downloads are counted.
 
-- Realistic-looking AI-generated or altered content must be disclosed by answering "Yes" under "AI use" at upload
-- The examples include "music that's the main focus of the video"
-- The same page says disclosure alone does not limit audience or affect monetization eligibility
-- Non-realistic content, minor aesthetic edits, and production help such as scripts, titles, and thumbnails are listed as exempt. The page says the lists are not exhaustive
+Three other points in the same terms:
 
-**YouTube monetization policies** ([Help: YouTube Partner Program policies](https://support.google.com/youtube/answer/1311392))
+- **Remixes** are not covered by the commercial-use permission. Treat a remix of another user's song as personal use.
+- **Watermarks and metadata** that Suno adds must not be removed or hidden.
+- The **platform's own rules** apply on top of Suno's.
 
-- On July 15, 2025 the "repetitious content" policy was renamed "inauthentic content." Repetitive or mass-produced content is not eligible for monetization
-- Examples include template-made videos and AI content on generic templates without the creator's own perspective
-- Channels that reuse existing material without significant commentary, change, or added value are also ineligible; songs altered only in pitch or speed are an example. Reviewers assess the whole channel, and a violation can remove monetization from all of it
+Is a video with ads "commercial"? The terms text we checked does not discuss ad revenue specifically. A channel that earns money is hard to call non-commercial, so our advice is not to use free-plan songs there.
 
-We could not verify Content ID claim and dispute specifics (timelines, match lengths) for this post. Check YouTube Studio's copyright guidance and Help directly.
+## 2. Disclose AI music when it is the point of the video
 
-## The author's operating suggestions (interpretation, not guaranteed fact)
+YouTube's [disclosure page](https://support.google.com/youtube/answer/14328491) lists creating music that is "the main focus of the video" among the things to disclose. For a song upload, a lyric video or a music channel, answer Yes to the AI question during upload.
 
-### Risk by track source
+For quiet background music under your own footage, that example does not clearly apply. Disclosing anyway costs little: the same page says disclosure alone does not limit the audience or the video's eligibility to earn money. Repeatedly failing to disclose can lead to a label added by YouTube, removal of content or suspension from the Partner Program.
 
-- **Lower**: a Pro/Premier track obtained as a permitted Download, with lyrics you wrote and your own post-processing, used as BGM in your own video
-- **Medium**: Pro tracks, but on an AI-music-only channel with many similar tracks. The inauthentic-content policy may look at the channel as a whole
-- **Higher**: Free/Basic tracks on a monetized channel
-- **Avoid**: presenting the work as hand-composed or hiding AI use
+## 3. Make sure the channel can be monetized
 
-### BGM vs. main audio
+Rights to a song do not make a channel eligible. YouTube's [monetization policies](https://support.google.com/youtube/answer/1311392) exclude content that looks templated or mass-produced. Examples there include image slideshows with little or no narrative or commentary, and AI content built from generic templates.
 
-If the music is the point of the video (music video, lyric video, music channel), it likely falls under what YouTube asks you to disclose, so answer "Yes". Incidental background music behind narration or a lecture is unclear in the policy's lists; disclose conservatively if unsure. The help page says disclosure does not hurt monetization eligibility.
+| Higher risk | What changes the picture |
+|---|---|
+| Fifty tracks, one still image, near-identical titles | Fewer uploads, each with its own visuals and a reason to exist |
+| Hour-long loop with no context | Your edit, notes on how it was made, or a story |
+| Same video template with a new song | Material that differs from video to video |
 
-### AI-music-only channels
+The right-hand column is our reading of the policy, not a list YouTube has approved.
 
-These are general principles drawn from reading the policies above, not measured results.
+## 4. Understand Content ID before a claim arrives
 
-- Bulk-uploading near-identical tracks from the same prompt can look repetitive or mass-produced. Make genre, mood, and structure genuinely different, and give each video its own visuals
-- Avoid borrowing real artists' names in titles or descriptions
-- Start with a small batch, watch the reaction, then increase pace
-- Log generation date, plan, and lyric method per track
+[Content ID](https://support.google.com/youtube/answer/2797370) compares every upload with files supplied by rights holders. A match can block the video, send its ad revenue to the claimant, or simply track its views. Making a song with AI does not exempt it from a match.
 
-### Description credit example
+**Registering your own Suno song is a different question.** YouTube requires [exclusive rights](https://support.google.com/youtube/answer/1311402) to anything used as a Content ID reference. Suno does not promise that copyright exists in the Output. If a distributor offers to add your track to Content ID, ask whether AI-generated music qualifies before you tick the box. A wrong registration can put claims on other people's videos.
 
-```
-[Music credit]
-- Created with Suno AI (Pro plan)
-- Generation date: YYYY-MM-DD
-- Lyrics: [written by me / Suno auto-generated / collaboration]
-- Post-processing: [DAW name]
-```
+If you receive a claim, open it in YouTube Studio and listen to the matched section. Then collect the records from step 6 before you dispute it.
 
-Rather than "I composed this," state your actual contribution, e.g. "Generated with Suno AI, lyrics written by me." Crediting in the description is the author's recommended habit, not a requirement.
+## 5. Know what you can claim to own
 
-### When you get a yellow icon or a claim
+Suno's own [help page](https://help.suno.com/en/articles/2746945) warns that owning a song and having copyright protection are different things. The US Copyright Office reached these conclusions in its [January 2025 report](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf):
 
-The cause differs per video. Read the reason shown on the video's status page in YouTube Studio first, and tell apart advertiser-unfriendly lyrics, copyright claims, and missing disclosure. Avoid re-uploading the same video repeatedly, and use the official review and dispute procedures Studio provides.
+- Purely AI-generated material is not protected.
+- With current technology, prompts alone do not give enough control.
+- Human work that can be perceived in the result **is** protected, such as your lyrics. So are creative selection, arrangement and modification.
+- Each case is judged on its facts.
 
-## Pre-upload checklist
+In practice, your own lyrics are your strongest claim, followed by real editing and arrangement. Other countries decide for themselves. Korea's copyright commission, for example, has published its own [registration guide for AI-assisted works](https://www.copyright.or.kr/gov/nuri/view.do?brdctsno=54253).
 
-1. If the track was made on Free/Basic, do not use it in monetized videos
-2. On Pro/Premier, confirm it was a permitted Download under the Terms
-3. Are the lyrics advertiser-friendly?
-4. Check loudness and sound quality. You can inspect file condition with the [audio analyzer](/tools/audio-analyzer); post-processing is in the [DAW post-processing checklist](/blog/daw-post-processing)
-5. Did you decide whether the "AI use" disclosure applies, and set it?
-6. Does the description state AI use plus lyric and post-processing method?
-7. Is this a repeat of a similar track already uploaded?
-8. After upload, do you check Studio status (copyright, monetization) and keep per-track records?
+This affects distribution too. Suno notes that some distributors exclude songs that are not eligible for copyright protection. Read your distributor's AI policy before paying for a release.
 
-**Example (illustrative scenario)**: Channel operator B makes lo-fi videos from 10 Pro tracks. Each track has a different mood and structure, and each video uses distinct visuals. B logs track list, plan, and lyric method in a spreadsheet, discloses "AI use" on music-centric videos, and checks Studio status for the first few days. This does not guarantee monetization, but it reduces the risk factors named in the official policies above: repetition or mass production, commercial-use conditions, and missing disclosure.
+## 6. Keep a record for every song
 
-## Limits and how to verify
+Spend two minutes on this while the details are fresh:
 
-YouTube policies and Suno's Terms both change often. Re-check the official pages linked above before uploading. The original text outranks this summary, and this is not legal advice. [SunoDown](/) can help collect your tracks, but if you plan commercial use, check the Terms' permitted-Download condition first. For plan comparison, see the [Suno Pro value analysis](/blog/suno-pro-value-analysis).
+- Song link, creation date and the plan you were on
+- Download date and the original file, unedited
+- Who wrote the lyrics, with dated drafts
+- What you changed afterwards, such as the project file
+- A PDF or screenshot of the Suno terms as they stood that day
+- A receipt for that month's subscription
+
+You can put the title, artist and a short comment inside the audio file with the [Tag Editor](/tools/metadata-editor). Leave anything Suno put there in place.
+
+## Before you press Publish
+
+1. The song was made on a paid plan and downloaded through Suno.
+2. It is not a remix of someone else's song, and it does not copy a melody or a singer you recognise.
+3. The AI question is answered Yes if the music is the main focus.
+4. The video offers something beyond a template.
+5. Your records are saved next to the project.
+
+A credit such as "Music made with Suno" is optional as far as we can tell. We found no attribution rule in the terms. It is still an honest line to add, and it answers a question viewers often ask.

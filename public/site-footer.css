@@ -4,6 +4,7 @@
    Selectors are prefixed with .site-footer so page-level rules
    (a, a:hover, p, nav, …) can never restyle it.
    Markup: <footer class="site-footer"><div class="sf-inner">
+             <nav class="sf-links sf-tools">…tool links joined by " · "…</nav>
              <nav class="sf-links">…links joined by " · "…</nav>
              <p class="sf-note">…disclaimer…</p></div></footer>
 ═══════════════════════════════════════════════ */
@@ -32,6 +33,14 @@
 .site-footer .sf-links {
   margin: 0;
 }
+
+.site-footer .sf-tools {
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+.site-footer .sf-tools a { color: #b4b4c8; }
+.site-footer .sf-tools a:hover,
+.site-footer .sf-tools a:focus-visible { color: #22d3ee; }
 
 .site-footer a {
   display: inline-block;

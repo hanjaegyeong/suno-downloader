@@ -15,35 +15,16 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // The match can't cross another "<!--", so an unterminated TODO can't swallow content.
 const TODO_COMMENT_RE = /<!--\s*TODO(?:(?!<!--)[\s\S])*?-->/gi;
 
-// Non-blog internalLinks targets, keyed by the English path. Blog targets use the
-// target post's title instead. `localized` pages have a /ko/ twin; the rest are
-// single-URL pages that serve every language.
+// Non-blog internalLinks targets, keyed by the English path. Every one has a /ko/ twin.
+// Blog targets use the target post's title instead.
 const PAGE_LINKS = {
-  '/': {
-    localized: false,
-    en: 'SunoDown — free Suno playlist downloader (MP3/WAV)',
-    ko: 'SunoDown — Suno 플레이리스트 무료 다운로더 (MP3/WAV)',
-  },
-  '/faq': {
-    localized: true,
-    en: 'SunoDown FAQ',
-    ko: 'SunoDown 자주 묻는 질문 (FAQ)',
-  },
-  '/guide/how-to-download-suno-playlist': {
-    localized: true,
-    en: 'How to Download a Suno AI Playlist (Free MP3 & WAV)',
-    ko: 'Suno 플레이리스트 다운로드 방법 (MP3·WAV 무료)',
-  },
-  '/guide/suno-mp3-vs-wav': {
-    localized: true,
-    en: 'Suno MP3 vs WAV: Which Format to Download & How to Get WAV',
-    ko: 'Suno MP3 vs WAV — 어느 형식으로 다운로드해야 할까?',
-  },
-  '/guide/suno-pro-cookie-setup': {
-    localized: true,
-    en: 'Suno Pro Cookie Setup — Unlock Lossless WAV Downloads',
-    ko: 'Suno Pro 쿠키 설정 — 무손실 WAV 다운로드 켜기',
-  },
+  '/faq': { en: 'SunoDown FAQ', ko: 'SunoDown 자주 묻는 질문 (FAQ)' },
+  '/tools/audio-analyzer': { en: 'Audio Analyzer: format, bitrate, peak and cutoff', ko: '오디오 분석기: 포맷·비트레이트·피크·고역 컷오프' },
+  '/tools/metadata-editor': { en: 'Tag Editor: title, artist and cover art', ko: '태그 편집기: 제목·아티스트·커버 이미지' },
+  '/tools/audio-trimmer': { en: 'Audio Trimmer: cut and fade', ko: '오디오 자르기: 구간 자르기·페이드' },
+  '/guide/how-to-download-suno-playlist': { en: "How to download songs with Suno's own features", ko: 'Suno 자체 기능으로 곡 다운로드하는 방법' },
+  '/guide/suno-mp3-vs-wav': { en: 'Suno MP3 vs WAV: which one to download', ko: 'Suno MP3 vs WAV: 무엇을 받아야 할까' },
+  '/guide/mp3-bitrate-test': { en: 'MP3 bitrate test: cutoff, re-encoding and peaks, measured', ko: 'MP3 비트레이트 실측: 고역 컷오프·재인코딩·피크' },
 };
 
 // Wide tables scroll inside their own box instead of widening the page on mobile.
@@ -210,7 +191,7 @@ function buildBreadcrumbJson(opts) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'SunoDown', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'SunoDown', item: opts.homeUrl },
       { '@type': 'ListItem', position: 2, name: opts.blogLabel, item: `${SITE_URL}${opts.blogUrl}` },
       { '@type': 'ListItem', position: 3, name: opts.title, item: opts.canonicalUrl },
     ],
@@ -239,9 +220,35 @@ function resolveInternalLink(href, lang, postsBySlug, filePath) {
     throw new Error(`internalLinks target "${href}" in ${filePath} has no label — add it to PAGE_LINKS`);
   }
   return {
-    url: lang === 'ko' && page.localized ? `/ko${enPath}` : enPath,
+    url: lang === 'ko' ? `/ko${enPath}` : enPath,
     title: page[lang],
   };
+}
+
+// One closing link per post, only where a tool follows from the topic.
+const ANALYZER_CTA = {
+  path: '/tools/audio-analyzer',
+  en: ['Check the format, bitrate and peak of a file you have. It stays in your browser.', 'Open the Audio Analyzer →'],
+  ko: ['가지고 있는 파일의 포맷·비트레이트·피크를 브라우저에서 확인하세요. 파일은 업로드되지 않습니다.', '오디오 분석기 열기 →'],
+};
+const POST_CTA = {
+  'daw-post-processing': ANALYZER_CTA,
+  'suno-pro-value-analysis': ANALYZER_CTA,
+  'youtube-content-with-ai-music': {
+    path: '/tools/metadata-editor',
+    en: ['Add the title, artist and a comment to your file. It stays in your browser.', 'Open the Tag Editor →'],
+    ko: ['파일에 제목·아티스트·메모를 넣어 두세요. 파일은 업로드되지 않습니다.', '태그 편집기 열기 →'],
+  },
+};
+
+function buildCtaHtml(slug, lang) {
+  const cta = POST_CTA[slug];
+  if (!cta) return '';
+  const [text, button] = cta[lang === 'ko' ? 'ko' : 'en'];
+  return `<div class="cta">
+            <p style="margin:0 0 4px;font-size:14px;color:var(--text-soft)">${text}</p>
+            <a href="${lang === 'ko' ? '/ko' : ''}${cta.path}" class="cta-btn">${button}</a>
+          </div>`;
 }
 
 function buildInternalLinksHtml(links, lang) {
@@ -274,7 +281,7 @@ function buildLangSwitchHtml(lang, enUrl, koUrl) {
 // blogCurrent: "page" on the blog index itself, "true" on articles inside the blog.
 function buildSiteNavHtml(lang, blogCurrent) {
   const items = lang === 'ko'
-    ? [['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개']]
+    ? [['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/ko/about', '소개']]
     : [['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About']];
   const BLOG_INDEX = 1;
   const links = items
@@ -287,7 +294,7 @@ function buildSiteHeaderHtml(lang, blogCurrent, enUrl, koUrl) {
   const langLabel = lang === 'ko' ? '언어 선택' : 'Language';
   return `<header class="site-header">
       <div class="sh-inner">
-        <a href="/" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <a href="${lang === 'ko' ? '/ko' : '/'}" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
         ${buildSiteNavHtml(lang, blogCurrent)}
         <div class="sh-right">
           <nav class="sh-lang" aria-label="${langLabel}">${buildLangSwitchHtml(lang, enUrl, koUrl)}</nav>
@@ -300,13 +307,16 @@ function buildSiteHeaderHtml(lang, blogCurrent, enUrl, koUrl) {
 function buildSiteFooterHtml(lang) {
   const isKo = lang === 'ko';
   const items = isKo
-    ? [['/', '홈'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/about', '소개'], ['/ko/contact', '문의'], ['/privacy', '개인정보 처리 방침'], ['/terms', '이용약관']]
+    ? [['/ko', '홈'], ['/ko/guide', '가이드'], ['/ko/blog', '블로그'], ['/ko/faq', 'FAQ'], ['/ko/about', '소개'], ['/ko/contact', '문의'], ['/ko/privacy', '개인정보 처리 방침'], ['/ko/terms', '이용약관']]
     : [['/', 'Home'], ['/guide', 'Guides'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']];
-  const links = items.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ');
+  const tools = isKo
+    ? [['/ko/tools/audio-analyzer', '오디오 분석기'], ['/ko/tools/metadata-editor', '태그 편집기'], ['/ko/tools/audio-trimmer', '오디오 자르기']]
+    : [['/tools/audio-analyzer', 'Audio Analyzer'], ['/tools/metadata-editor', 'Tag Editor'], ['/tools/audio-trimmer', 'Audio Trimmer']];
+  const join = list => list.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ');
   const note = isKo
     ? 'SunoDown은 Suno와 제휴하지 않은 독립 서비스입니다.'
     : 'SunoDown is an independent service, not affiliated with Suno.';
-  return `<footer class="site-footer"><div class="sf-inner"><nav class="sf-links" aria-label="${isKo ? '푸터 메뉴' : 'Footer'}">${links}</nav><p class="sf-note">${note}</p></div></footer>`;
+  return `<footer class="site-footer"><div class="sf-inner"><nav class="sf-links sf-tools" aria-label="${isKo ? '오디오 도구' : 'Audio tools'}">${join(tools)}</nav><nav class="sf-links" aria-label="${isKo ? '푸터 메뉴' : 'Footer'}">${join(items)}</nav><p class="sf-note">${note}</p></div></footer>`;
 }
 
 function buildMetaLineHtml(fm, lang, wordCount) {
@@ -314,7 +324,7 @@ function buildMetaLineHtml(fm, lang, wordCount) {
   const time = date => `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>`;
   const parts = [
     isKo
-      ? '글: <a href="/about" rel="author">SunoDown 운영자</a>'
+      ? '글: <a href="/ko/about" rel="author">SunoDown 운영자</a>'
       : 'By <a href="/about" rel="author">the SunoDown maintainer</a>',
     isKo ? `게시일: ${time(fm.publishedAt)}` : `Published: ${time(fm.publishedAt)}`,
   ];
@@ -366,12 +376,14 @@ async function generateArticle(template, fm, bodyHtml, lang, enUrl, koUrl, wordC
       title: rawTitle,
       blogLabel: isKo ? '블로그' : 'Blog',
       blogUrl: isKo ? '/ko/blog' : '/blog',
+      homeUrl: isKo ? `${SITE_URL}/ko` : `${SITE_URL}/`,
       canonicalUrl,
     }),
 
     SITE_HEADER_HTML: buildSiteHeaderHtml(lang, 'true', enUrl, koUrl),
 
     BREADCRUMB_LABEL: isKo ? '이동 경로' : 'Breadcrumb',
+    HOME_URL: isKo ? '/ko' : '/',
     BREADCRUMB_HOME: isKo ? '홈' : 'Home',
     BLOG_URL: isKo ? '/ko/blog' : '/blog',
     BLOG_LABEL: isKo ? '블로그' : 'Blog',
@@ -379,8 +391,7 @@ async function generateArticle(template, fm, bodyHtml, lang, enUrl, koUrl, wordC
     BODY: bodyHtml,
     META_LINE: buildMetaLineHtml(fm, lang, wordCount),
 
-    CTA_TEXT: isKo ? '지금 바로 사용해보세요' : 'Ready to try it?',
-    CTA_BTN: isKo ? 'SunoDown 열기 →' : 'Open SunoDown →',
+    CTA_HTML: buildCtaHtml(fm.slug, lang),
 
     INTERNAL_LINKS_HTML: buildInternalLinksHtml(internalLinks, lang),
 
@@ -395,11 +406,11 @@ async function generateArticle(template, fm, bodyHtml, lang, enUrl, koUrl, wordC
 function buildIndexPage(articles, lang) {
   const isKo = lang === 'ko';
   const pageTitle = isKo
-    ? 'Suno AI 음악 블로그 — 프롬프트·장르·저작권 가이드 | SunoDown'
-    : 'Suno AI Music Blog: Prompt Tips, Genres & Copyright | SunoDown';
+    ? '블로그: Suno 요금제·업로드 권리·가사·후처리 | SunoDown'
+    : 'Blog: Suno Plans, Upload Rights, Lyrics and Mastering | SunoDown';
   const pageDesc = isKo
-    ? 'Suno AI 음악 제작 팁과 가이드 — 프롬프트 작성, 장르 카탈로그, 저작권, Suno vs Udio, DAW 후처리까지. AI 음악을 200% 활용하세요.'
-    : 'Suno AI music tips and guides — prompt writing, genre catalog, copyright, Suno vs Udio, and DAW post-processing. Get more from your AI music.';
+    ? 'Suno 요금제별 다운로드 횟수, 유튜브 업로드 전 권리 확인, 가사 작성, DAW 후처리를 다루는 글 모음입니다. 출처와 확인 날짜를 함께 적습니다.'
+    : 'Articles on what each Suno plan lets you download, rights checks before a YouTube upload, writing lyrics, and finishing a track in a DAW, with sources and check dates.';
   const canonicalUrl = isKo ? `${SITE_URL}/ko/blog` : `${SITE_URL}/blog`;
   const hreflangEn = `${SITE_URL}/blog`;
   const hreflangKo = `${SITE_URL}/ko/blog`;
@@ -426,8 +437,8 @@ function buildIndexPage(articles, lang) {
 
   const heading = isKo ? '블로그' : 'Blog';
   const subheading = isKo
-    ? 'Suno AI 음악 제작 가이드, 장르 분석, 저작권 이슈까지.'
-    : 'Guides, genre deep-dives, and practical tips for Suno AI music creators.';
+    ? '곡을 만들기 전후에 부딪히는 판단을 다룹니다. 어떤 요금제가 맞는지, 유튜브에 올려도 되는지, 가사를 어떻게 다듬을지, 마스터 피크를 어디에 둘지. 요금과 약관은 공식 페이지에서 확인한 날짜를 적고, 경험칙은 경험칙이라고 표시합니다. 파일 포맷과 태그 문제는 <a href="/ko/guide">가이드</a>에 있습니다.'
+    : 'These posts are about decisions around a song: which plan fits, whether you may upload it, how to fix a lyric line, where to set the master ceiling. Prices and terms carry the date they were checked on the official page, and rules of thumb are labelled as such. File format and tagging problems are covered in the <a href="/guide">guides</a>.';
 
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
@@ -504,8 +515,6 @@ function buildIndexPage(articles, lang) {
     <link rel="stylesheet" href="/site-header.css" />
     <link rel="stylesheet" href="/site-footer.css" />
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
-
     <script type="application/ld+json">
     ${structuredData}
     </script>
@@ -550,6 +559,7 @@ function buildIndexPage(articles, lang) {
         font-size: 17px;
         margin: 0 0 40px;
       }
+      .page-sub a { color: var(--acc2); }
 
       .card-grid {
         display: grid;
@@ -667,13 +677,6 @@ async function main() {
     const slug = fm.slug;
     const koWordCount = countWords(koBody);
     const enWordCount = countWords(enBody);
-
-    if (koWordCount < 1500 || koWordCount > 3000) {
-      console.warn(`[build-blog] WARN: "${slug}" KO word count ${koWordCount} is outside 1500–3000 range`);
-    }
-    if (enWordCount < 1500 || enWordCount > 3000) {
-      console.warn(`[build-blog] WARN: "${slug}" EN word count ${enWordCount} is outside 1500–3000 range`);
-    }
 
     const koBodyHtml = marked.parse(koBody);
     const enBodyHtml = marked.parse(enBody);

@@ -299,6 +299,7 @@
       drop_again: 'Open another file',
       decoding: 'Decoding {name}…',
       err_decode: 'This file could not be decoded. Your browser may not support the format, or the file may be damaged. MP3 and WAV work in every browser.',
+      err_file: '{name}: {msg}',
       err_large: 'This file is over 250 MB. Files that large are not opened, to keep your browser from running out of memory.',
       err_noaudio: 'This browser does not support the Web Audio API, so the trimmer cannot run here.',
       err_short: 'This file is too short to trim.',
@@ -557,17 +558,29 @@
       });
     }
 
+    // Closes the current file before another one is read, so a file that fails to open
+    // never leaves the previous one on screen next to its error message.
+    function unloadFile() {
+      pause();
+      st.buf = null; st.chans = null; st.len = 0; st.name = ''; st.container = '';
+      peaks = null; cache = null;
+      editor.hidden = true;
+      drop.classList.remove('is-compact');
+      dropTitle.textContent = t('drop_title');
+    }
+
     function loadFile(file) {
       if (!file || st.busy) return;
       if (!AC && !offlineCtor()) { say(t('err_noaudio'), 'error'); return; }
-      if (file.size > MAX_FILE_BYTES) { say(t('err_large'), 'error'); return; }
-      pause();
+      unloadFile();
       var token = ++loadToken;
+      function fail(key) { say(t('err_file', { name: file.name, msg: t(key) }), 'error'); }
+      if (file.size > MAX_FILE_BYTES) { fail('err_large'); return; }
       say(t('decoding', { name: file.name }));
       readFile(file).then(decodeAudio).then(function (res) {
         if (token !== loadToken) return;
         var b = res.buffer;
-        if (!b || b.length < 2) { say(t('err_short'), 'error'); return; }
+        if (!b || b.length < 2) { fail('err_short'); return; }
         st.buf = b; st.rate = b.sampleRate; st.len = b.length; st.chans = [];
         for (var c = 0; c < b.numberOfChannels; c++) st.chans.push(b.getChannelData(c));
         st.name = file.name; st.container = res.container;
@@ -589,7 +602,8 @@
         update(false);
       }).catch(function () {
         if (token !== loadToken) return;
-        say(t('err_decode'), 'error');
+        unloadFile();
+        fail('err_decode');
       });
     }
 

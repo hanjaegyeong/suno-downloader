@@ -172,8 +172,8 @@
   .me-head { display: none; }
   .me-grid { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "cov title title act" "cov artist artist act" "ord ord meta meta"; gap: 2px 10px; padding: 10px 10px 8px; }
   .me-rowi { min-height: 0; }
-  .me-meta { grid-area: meta; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-  .me-meta .me-c-trk { width: 70px; }
+  .me-meta { grid-area: meta; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .me-meta .me-c-trk { width: 56px; }
   .me-cov { align-self: start; margin-top: 3px; }
   .me-act { flex-direction: column; justify-content: center; gap: 0; }
   .me-ord { padding-top: 2px; }
@@ -181,9 +181,8 @@
   .me-mv { flex-direction: row; }
   .me-mv button { width: 26px; height: 22px; }
   .me-bar { flex-direction: column-reverse; align-items: stretch; gap: 8px; position: static; margin: 0; padding: 0 0 10px; }
-  .me-bar-l { min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 2px; }
-  .me-bar-l::-webkit-scrollbar { display: none; }
-  .me-bar-l > * { flex: none; }
+  .me-bar-l { min-width: 0; max-width: 100%; gap: 8px; }
+  .me-bar-l > * { flex: 1 1 auto; }
   .me-bar-r { margin-left: 0; width: 100%; }
   .me-bar-r #me-n { margin-right: auto; }
   #me-zip { flex: 1; max-width: 190px; }

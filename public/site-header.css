@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════
    SunoDown — shared site header (single source of truth)
-   Linked from every page (React home + static pages) right after the
+   Linked from every page right after the
    Google Fonts stylesheet. Selectors are prefixed with .site-header so
    page-level rules (a, a:hover, button, …) can never change its geometry.
 ═══════════════════════════════════════════════ */

@@ -120,7 +120,7 @@
       "name": "Why is the MP3 duration marked as estimated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Without a Xing, Info or VBRI header the frame count is unknown, so the length is computed from file size and the first frame bitrate. That is exact for CBR and approximate for VBR."
+        "text": "The file has no Xing, Info or VBRI header, and its frames could not be counted from start to end, for example because of damage or extra data. The length is then estimated from the file size and the first frame's bitrate."
       }
     }
   ]
@@ -299,10 +299,10 @@
     </header>
 
     <main class="tk"><div class="tk-wrap">
-      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a><a href="/tools/audio-trimmer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>Trimmer</a><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Downloader</a></nav>
+      <nav class="tk-switcher" aria-label="Tools"><a href="/tools/audio-analyzer" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Analyzer</a><a href="/tools/metadata-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Tag Editor</a><a href="/tools/audio-trimmer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>Trimmer</a></nav>
       <header class="tk-hero">
         <div class="tk-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <div class="tk-hero-text"><h1>Audio Analyzer</h1><p class="tk-sub">Bitrate, sample rate, tags, loudness and spectrum of any audio file.</p></div>
+        <div class="tk-hero-text"><h1>Audio Analyzer</h1><p class="tk-sub">Bitrate, sample rate, tags, peak and RMS levels, and spectrum of MP3 and WAV files.</p></div>
         <ul class="tk-chips"><li>Free</li><li>No upload</li><li>No sign-up</li></ul>
       </header>
       <section class="tk-panel" aria-label="Audio Analyzer">
@@ -315,7 +315,7 @@
         <details class="tk-acc"><summary>What the numbers mean</summary><div><ul>
 <li><b>Bitrate:</b> CBR MP3 is constant; for VBR the average comes from the Xing/VBRI header. WAV is fixed at rate × channels × bit depth.</li>
 <li><b>Bit depth:</b> 16-bit gives about 96 dB of range, 24-bit about 144 dB. MP3 has no fixed bit depth.</li>
-<li><b>Duration:</b> exact for WAV and for MP3 with a Xing/Info header; otherwise estimated from file size, exact only for CBR.</li>
+<li><b>Duration:</b> read from the header for WAV and most MP3 files. For an MP3 without a length header, every frame is counted; if that fails, the length is marked as estimated.</li>
 <li><b>Peak / RMS:</b> in dBFS (0 = digital full scale). Peak is the largest sample, RMS the average level. Clipped samples are those within 0.01 dB of full scale.</li>
 <li><b>Cutoff:</b> a heuristic that looks for a sharp drop in the average spectrum above 8 kHz. It is an estimate, not proof of how the file was made.</li>
 </ul></div></details>
@@ -326,21 +326,22 @@
 </ul></div></details>
     <details class="tk-acc"><summary>Limits</summary><div><ul>
 <li>Files over about 250 MB are not decoded; header data and tags are still shown.</li>
-<li>Decoding depends on your browser's codecs. FLAC, OGG and M4A show basic header info only.</li>
+<li>Decoding depends on your browser's codecs. For FLAC, OGG and M4A only basic header data is read, not tags; levels and charts appear if your browser can decode the file.</li>
 <li>This is a viewer: tags are shown, never changed.</li>
 </ul></div></details>
     <h2 class="tk-learn-h">FAQ</h2>
         <details class="tk-acc"><summary>Is my audio uploaded anywhere?</summary><div><p>No. Your browser reads and decodes the file and draws the charts locally. Nothing is sent to SunoDown or anyone else.</p></div></details>
     <details class="tk-acc"><summary>Can it tell if a WAV was made from an MP3?</summary><div><p>It gives a clue. A sharp cutoff in the high frequencies suggests a lossy encoder was involved at some point. Some recordings simply have little high-frequency content, so it cannot prove anything.</p></div></details>
     <details class="tk-acc"><summary>Why do some values say &quot;Not available&quot;?</summary><div><p>Only values stored in the file or measurable from the decoded audio are shown. Nothing is guessed.</p></div></details>
-    <details class="tk-acc"><summary>Why is the MP3 duration marked as estimated?</summary><div><p>Without a Xing, Info or VBRI header the frame count is unknown, so the length is computed from file size and the first frame bitrate. That is exact for CBR and approximate for VBR.</p></div></details>
-    <div class="tk-related"><a href="/tools/metadata-editor">Tag Editor<span>Edit tags, cover art and file names</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>Which format to download</span></a><a href="/guide/audio-file-troubleshooting">Troubleshooting<span>Wrong duration, garbled tags and more</span></a></div>
-        <p class="tk-updated">Updated: 2026-12-07</p>
+    <details class="tk-acc"><summary>Why is the MP3 duration marked as estimated?</summary><div><p>The file has no Xing, Info or VBRI header, and its frames could not be counted from start to end, for example because of damage or extra data. The length is then estimated from the file size and the first frame&#39;s bitrate.</p></div></details>
+    <div class="tk-related"><a href="/tools/metadata-editor">Tag Editor<span>Edit tags, cover art and file names</span></a><a href="/guide/suno-mp3-vs-wav">Suno MP3 vs WAV<span>What each format keeps and loses</span></a><a href="/guide/audio-file-troubleshooting">Troubleshooting<span>Wrong duration, garbled tags and more</span></a></div>
+        <p class="tk-updated">Updated: 2026-12-26</p>
       </section>
     </div></main>
 
     <footer class="site-footer">
       <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="Audio tools"><a href="/tools/audio-analyzer">Audio Analyzer</a> · <a href="/tools/metadata-editor">Tag Editor</a> · <a href="/tools/audio-trimmer">Audio Trimmer</a></nav>
         <nav class="sf-links" aria-label="Footer"><a href="/">Home</a> · <a href="/guide">Guides</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
         <p class="sf-note">SunoDown is an independent service, not affiliated with Suno.</p>
       </div>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4. Consent defaults to denied in the EEA/UK/CH until Google's
+         consent message (AdSense Privacy & messaging) grants it; elsewhere it measures as usual. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-DJ7782TP38');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ7782TP38"></script>
+
+    <script>
+      // The retired downloader kept a Suno login cookie in localStorage. Remove it for returning visitors.
+      try { ['suno_clerk_cookie', 'suno_session_id'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    </script>
+
+    <title>SunoDown: ブラウザで使える無料のオーディオ分析・カット・タグ編集ツール</title>
+    <meta name="description" content="MP3やWAVの実際のビットレートと高域のカットオフを確認、必要な部分だけを切り出してフェードを追加、複数ファイルのタグとカバーをまとめて編集。無料・登録不要で、ファイルはブラウザの外に出ません。" />
+    <link rel="canonical" href="https://suno-down.com/ja" />
+    <link rel="alternate" hreflang="en" href="https://suno-down.com/" />
+    <link rel="alternate" hreflang="ko" href="https://suno-down.com/ko" />
+    <link rel="alternate" hreflang="ja" href="https://suno-down.com/ja" />
+    <link rel="alternate" hreflang="x-default" href="https://suno-down.com/" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="google-site-verification" content="-UM2mudcnQNUh4G2kRpyydsiuZT5o5fKdNLtkE2mLSM" />
+    <meta name="google-site-verification" content="Sqvk3iMtjnW9NobW65DPme968QYFzWBYAkX0p2oinUQ" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SunoDown: ブラウザで使える無料のオーディオ分析・カット・タグ編集ツール" />
+    <meta property="og:description" content="MP3やWAVの実際のビットレートと高域のカットオフを確認、必要な部分だけを切り出してフェードを追加、複数ファイルのタグとカバーをまとめて編集。無料・登録不要で、ファイルはブラウザの外に出ません。" />
+    <meta property="og:url" content="https://suno-down.com/ja" />
+    <meta property="og:site_name" content="SunoDown" />
+    <meta property="og:image" content="https://suno-down.com/og/ja-home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SunoDown: ブラウザで使える無料のオーディオ分析・カット・タグ編集ツール" />
+    <meta name="twitter:description" content="MP3やWAVの実際のビットレートと高域のカットオフを確認、必要な部分だけを切り出してフェードを追加、複数ファイルのタグとカバーをまとめて編集。無料・登録不要で、ファイルはブラウザの外に出ません。" />
+    <meta name="twitter:image" content="https://suno-down.com/og/ja-home.png" />
+
+    <meta name="theme-color" content="#0a0a12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <link rel="stylesheet" href="/home.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SunoDown",
+  "alternateName": [
+    "Suno Down",
+    "suno-down.com"
+  ],
+  "url": "https://suno-down.com/",
+  "inLanguage": [
+    "en",
+    "ko",
+    "ja"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SunoDown",
+    "url": "https://suno-down.com/",
+    "logo": "https://suno-down.com/favicon.svg"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "オーディオツール",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "オーディオ分析",
+      "url": "https://suno-down.com/ja/tools/audio-analyzer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "オーディオカット",
+      "url": "https://suno-down.com/ja/tools/audio-trimmer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "タグエディター",
+      "url": "https://suno-down.com/ja/tools/metadata-editor"
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7817461938422229" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a href="/ja" class="sh-logo">SunoDown<span class="sh-dot">.</span><span class="sh-pill">FREE</span></a>
+        <nav class="sh-nav" aria-label="サイトメニュー"><a href="/ja/guide">ガイド</a><a href="/blog">ブログ</a><a href="/ja/faq">FAQ</a><a href="/ja/about">サイトについて</a></nav>
+        <div class="sh-right">
+          <nav class="sh-lang" aria-label="言語"><a href="/ko" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/" hreflang="en" lang="en" title="English">EN</a><a href="/ja" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="hm">
+      <div class="hm-hero">
+        <h1>音声ファイルの確認・カット・タグ編集をブラウザで</h1>
+        <p>MP3とWAVのための無料ツールが3つ。処理はすべてお使いの端末のブラウザで行うので、アップロードもインストールも不要です。</p>
+      </div>
+
+      <section id="tools" aria-labelledby="h-tools">
+        <h2 id="h-tools" class="hm-sr">オーディオツール</h2>
+        <div class="hm-cards">
+          <a class="hm-card" href="/ja/tools/audio-analyzer">
+            <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <h3>オーディオ分析</h3>
+            <p>ファイルの中身を確かめる。</p>
+            <ul><li>ビットレート、サンプルレート、ビット深度、正確な長さ</li><li>ピーク、RMS、クリップしたサンプル数</li><li>波形、スペクトラム、推定カットオフ</li></ul>
+            <span class="hm-go">ファイルを分析する</span>
+          </a>
+          <a class="hm-card" href="/ja/tools/audio-trimmer">
+            <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>
+            <h3>オーディオカット</h3>
+            <p>必要な部分だけを切り出す。</p>
+            <ul><li>波形をドラッグ、または時間を直接入力</li><li>最長10秒のフェード、前後の無音カット</li><li>16ビットWAVか128・192・320 kbpsのMP3で保存</li></ul>
+            <span class="hm-go">ファイルをカットする</span>
+          </a>
+          <a class="hm-card" href="/ja/tools/metadata-editor">
+            <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span>
+            <h3>タグエディター</h3>
+            <p>曲名、カバー、ファイル名を整える。</p>
+            <ul><li>複数のMP3・WAVを1つの表で編集</li><li>連番とパターンによる名前変更</li><li>変更内容を確認してからZIPで保存</li></ul>
+            <span class="hm-go">タグを編集する</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-which">
+        <h2 id="h-which">知りたいことからツールを選ぶ</h2>
+        <table class="hm-table hm-q">
+          <thead><tr><th scope="col">知りたいこと・やりたいこと</th><th scope="col">ツール</th><th scope="col">わかること</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">この320 kbpsのMP3は本当に320？</th><td><a href="/ja/tools/audio-analyzer">オーディオ分析</a></td><td>ビットレートはファイルから直接読み取ります。320 kbpsなのにスペクトラムが20 kHzよりかなり下で途切れていれば、小さいファイルを再エンコードしたものかもしれません。</td></tr>
+              <tr><th scope="row">このWAVはMP3から変換したもの？</th><td><a href="/ja/tools/audio-analyzer">オーディオ分析</a></td><td>高域が急に途切れていれば手がかりになります。もともと高域が少ない録音も似た形になるため、証拠にはなりません。</td></tr>
+              <tr><th scope="row">音がクリップしていないか</th><td><a href="/ja/tools/audio-analyzer">オーディオ分析</a></td><td>デジタルフルスケールから0.01 dB以内のサンプル数を数えます。</td></tr>
+              <tr><th scope="row">前後の無音を取り除きたい</th><td><a href="/ja/tools/audio-trimmer">オーディオカット</a></td><td><b>「無音をカット」</b>を押すと、−50 dBFSを超える最初と最後の音に選択範囲が合います。</td></tr>
+              <tr><th scope="row">最後が自然に消える短いクリップを作りたい</th><td><a href="/ja/tools/audio-trimmer">オーディオカット</a></td><td>フェードの長さとカーブを選びます。プレビューにも保存するファイルと同じカーブが使われます。</td></tr>
+              <tr><th scope="row">プレーヤーに曲名やカバーが表示されない</th><td><a href="/ja/tools/metadata-editor">タグエディター</a></td><td>空の項目がひと目でわかり、多くのプレーヤーが読めるID3v2.3で書き込みます。</td></tr>
+              <tr><th scope="row">アルバム全体に番号を付けて名前を変えたい</th><td><a href="/ja/tools/metadata-editor">タグエディター</a></td><td><code>{nn} - {title}</code> のようなパターンで一覧全体の名前を変更でき、重複した名前には印が付きます。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="h-example">
+        <h2 id="h-example">実例：同じ音、4つのファイル</h2>
+        <p>ファイルサイズやビットレートだけでは、途中で何が失われたかはわかりません。そこでffmpeg 8.1.1で30秒のピンクノイズ（合成音）を作ってエンコードし、それぞれをオーディオ分析で開きました。</p>
+        <div class="hm-scroll" tabindex="0" role="region" aria-labelledby="h-example">
+          <table class="hm-table hm-num">
+            <thead><tr><th scope="col">ファイル</th><th scope="col">ビットレート</th><th scope="col">サイズ</th><th scope="col">推定カットオフ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">元のWAV</th><td>1411 kbps</td><td>5.0 MB</td><td>検出なし</td></tr>
+              <tr><th scope="row">320 kbps MP3</th><td>320 kbps</td><td>1.1 MB</td><td>~20.3 kHz</td></tr>
+              <tr><th scope="row">128 kbps MP3</th><td>128 kbps</td><td>470 KB</td><td>~16.8 kHz</td></tr>
+              <tr><th scope="row">128 kbps MP3から変換したWAV</th><td>1411 kbps</td><td>5.0 MB</td><td>~16.8 kHz</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>最後のファイルはビットレートもサイズも元のWAVと同じですが、高域は変換前の128 kbps MP3と同じところで途切れています。WAVに戻しても、失われた高域は戻りませんでした。カットオフは推定値で、実際の音楽ではノイズほどはっきりした結果になりません。</p>
+        <details><summary>使用したコマンド（2026-12-26測定）</summary><pre><code>ffmpeg -f lavfi -i "anoisesrc=c=pink:r=44100:d=30:seed=1:a=0.5" -ac 2 -c:a pcm_s16le noise.wav
+ffmpeg -i noise.wav -c:a libmp3lame -b:a 320k noise-320.mp3
+ffmpeg -i noise.wav -c:a libmp3lame -b:a 128k noise-128.mp3
+ffmpeg -i noise-128.mp3 -c:a pcm_s16le from-128.wav</code></pre></details>
+        <p><a href="/ja/guide/mp3-bitrate-test">MP3ビットレート実測を読む</a></p>
+      </section>
+
+      <section aria-labelledby="h-limits">
+        <h2 id="h-limits">ツールでできないこと</h2>
+        <div class="hm-limits">
+          <div><h3>オーディオ分析</h3><ul><li>250 MBを超えるファイルはデコードせず、ヘッダー情報とタグだけを表示します。</li><li>FLAC・OGG・M4Aは基本的なヘッダー情報のみで、タグは読み取りません。</li><li>表示専用で、ファイルは変更しません。</li></ul></div>
+          <div><h3>オーディオカット</h3><ul><li>MP3で保存すると再エンコードになるため、音質が少し下がります。</li><li>WAVは24ビットのファイルを開いた場合も、常に16ビットで保存します。</li><li>タグとカバー画像は新しいファイルに引き継がれません。</li><li>250 MBを超えるファイルは開きません。</li></ul></div>
+          <div><h3>タグエディター</h3><ul><li>対応形式はMP3とPCM WAVのみ、1ファイル300 MBまでです。</li><li>WAVには広く対応したカバーの保存場所がないため、カバーはMP3のみです。</li><li>保存されるのは編集済みのコピーです。Webページは元のファイルを上書きできません。</li></ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-local">
+        <h2 id="h-local">ファイルが端末内だけで処理される仕組み</h2>
+        <p>ファイルを選ぶと、ブラウザがそれをページのJavaScriptに渡します。ページはヘッダーとタグを直接読み取り、音声はブラウザ内蔵のオーディオエンジンでデコードし、新しいファイルはメモリ上で作ります。保存は、そのメモリからの通常のダウンロードです。</p>
+        <p>ご自分でも確かめられます。ツールを開いてからネット接続を切り、ファイルを追加してみてください。分析、1ファイルのタグ保存、WAVでの保存はそのまま動きます。MP3での保存とZIPでの保存に必要な部品は、初回の使用時にこのサイトから読み込みます。</p>
+        <p>このサイトではGoogleアナリティクスとGoogle広告を使っています。作業が終わると、使ったツールとファイル形式、タグエディターではファイル数が記録されることがあります。ファイル名、タグ、音声は含まれません。詳しくは<a href="/ja/privacy">プライバシーポリシー</a>をご覧ください。</p>
+      </section>
+
+      <section aria-labelledby="h-guides">
+        <h2 id="h-guides">ガイド</h2>
+        <ul class="hm-guides">
+          <li><a href="/ja/guide/mp3-bitrate-test">MP3ビットレート実測</a><span>128・192・320 kbpsで何が変わるか、自分でも試せる測定結果</span></li>
+          <li><a href="/ja/guide/suno-mp3-vs-wav">MP3とWAVの違い</a><span>それぞれに残るものと、大きいファイルが必要な場面</span></li>
+          <li><a href="/ja/guide/audio-metadata-guide">オーディオメタデータガイド</a><span>タグ・カバー・ファイル名の仕組みと、プレーヤーで表示が違う理由</span></li>
+          <li><a href="/ja/guide/audio-file-troubleshooting">トラブルシューティング</a><span>再生時間のずれ、曲名の文字化け、再生できないファイル</span></li>
+          <li><a href="/ja/guide/how-to-download-suno-playlist">Sunoから曲を保存する</a><span>Suno公式のダウンロード機能の使い方</span></li>
+        </ul>
+      </section>
+
+      <section id="downloader" aria-labelledby="h-downloader">
+        <h2 id="h-downloader">Sunoダウンローダーはどうなった？</h2>
+        <p>SunoDownはSunoプレイリストのダウンローダーとして始まりました。Sunoが外部ツールへの楽曲提供をやめたため、2026年12月にダウンローダーを終了しました。曲の保存にはSuno自身のダウンロード機能をお使いください。<a href="/ja/guide/how-to-download-suno-playlist">手順はガイドで説明しています</a>。端末に保存したファイルは、ほかの音声ファイルと同じようにこのページのツールで使えます。</p>
+      </section>
+
+      <section aria-labelledby="h-faq">
+        <h2 id="h-faq">よくある質問</h2>
+        <dl class="hm-faq">
+          <dt>登録や支払いは必要ですか？</dt><dd>いいえ。登録も有料版もありません。サイトには広告が表示されます。</dd>
+          <dt>Sunoで作った音楽しか使えませんか？</dt><dd>いいえ。どこで作られたものでも、一般的な音声ファイルなら使えます。</dd>
+          <dt>スマートフォンでも使えますか？</dt><dd>はい、最新のモバイルブラウザで使えます。ファイルをメモリ上で処理するため、古い端末では長いファイルが遅くなることがあります。</dd>
+          <dt>SunoDownはSunoと関係がありますか？</dt><dd>いいえ。SunoDownは独立したサイトで、Sunoとの提携関係はありません。</dd>
+        </dl>
+        <p><a href="/ja/faq">そのほかの質問と回答</a></p>
+      </section>
+
+      <p class="hm-updated">更新: 2026-12-26</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="sf-inner">
+        <nav class="sf-links sf-tools" aria-label="オーディオツール"><a href="/ja/tools/audio-analyzer">オーディオ分析</a> · <a href="/ja/tools/metadata-editor">タグエディター</a> · <a href="/ja/tools/audio-trimmer">オーディオカット</a></nav>
+        <nav class="sf-links" aria-label="フッターメニュー"><a href="/ja">ホーム</a> · <a href="/ja/guide">ガイド</a> · <a href="/blog">ブログ</a> · <a href="/ja/faq">FAQ</a> · <a href="/ja/about">サイトについて</a> · <a href="/ja/contact">お問い合わせ</a> · <a href="/ja/privacy">プライバシーポリシー</a> · <a href="/ja/terms">利用規約</a></nav>
+        <p class="sf-note">SunoDownはSunoと提携していない独立したサービスです。</p>
+      </div>
+    </footer>
+  </body>
+</html>

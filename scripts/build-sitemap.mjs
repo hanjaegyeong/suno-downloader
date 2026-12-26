@@ -3,7 +3,7 @@
  * build-sitemap.mjs
  *
  * Generates public/sitemap.xml from:
- *   1. Hardcoded static page entries + guide entries discovered from public/guide/
+ *   1. Static page and tool lists below + guide entries discovered from public/guide/
  *   2. Dynamic blog entries (posts + /blog, /ko/blog index) read from content/blog/*.ko.md frontmatter
  *
  * Usage:
@@ -28,23 +28,14 @@ const OUT_FILE = join(ROOT, 'public', 'sitemap.xml');
 // lastmod per guide slug — the date its content last changed substantively.
 // Dates are explicit on purpose: Docker builds have no .git, so they can't be
 // derived at build time. A guide without an entry here fails the build.
+// Key order is the sitemap order.
 const GUIDE_LASTMOD = {
-  'how-to-download-suno-playlist': '2026-12-07',
-  'suno-mp3-vs-wav':               '2026-12-07',
-  'suno-pro-cookie-setup':         '2026-12-07',
-  'audio-metadata-guide':          '2026-12-07',
-  'audio-file-troubleshooting':    '2026-12-07',
+  'how-to-download-suno-playlist': '2026-12-26',
+  'mp3-bitrate-test':              '2026-12-26',
+  'suno-mp3-vs-wav':               '2026-12-26',
+  'audio-metadata-guide':          '2026-12-26',
+  'audio-file-troubleshooting':    '2026-12-26',
 };
-
-// Explicit ordering: slugs listed here come first (in this order).
-// Discovered slugs not in this list are appended sorted alphabetically.
-const GUIDE_ORDER = [
-  'how-to-download-suno-playlist',
-  'suno-mp3-vs-wav',
-  'suno-pro-cookie-setup',
-  'audio-metadata-guide',
-  'audio-file-troubleshooting',
-];
 
 const GUIDE_DIR = join(ROOT, 'public', 'guide');
 
@@ -54,15 +45,13 @@ async function discoverGuideEntries() {
   let dirs;
   try {
     const entries = await readdir(GUIDE_DIR, { withFileTypes: true });
-    dirs = entries.filter(e => e.isDirectory()).map(e => e.name);
+    dirs = entries.filter(e => e.isDirectory() && existsSync(join(GUIDE_DIR, e.name, 'index.html'))).map(e => e.name);
   } catch {
     return [];
   }
 
-  // Sort: known order first, then remaining alphabetically
-  const known = GUIDE_ORDER.filter(s => dirs.includes(s));
-  const unknown = dirs.filter(s => !GUIDE_ORDER.includes(s)).sort();
-  const slugs = [...known, ...unknown];
+  const order = Object.keys(GUIDE_LASTMOD);
+  const slugs = [...order.filter(s => dirs.includes(s)), ...dirs.filter(s => !order.includes(s)).sort()];
 
   const result = [];
   for (const slug of slugs) {
@@ -94,7 +83,7 @@ async function discoverGuideEntries() {
 // /tools 301-redirects to the home toolkit section /#tools)
 // ---------------------------------------------------------------------------
 
-const TOOLS_LASTMOD = '2026-12-07';
+const TOOLS_LASTMOD = '2026-12-26';
 const TOOL_PATHS = ['/audio-analyzer', '/metadata-editor', '/audio-trimmer'];
 
 function toolEntries() {
@@ -120,161 +109,32 @@ function toolEntries() {
 }
 
 // ---------------------------------------------------------------------------
-// Static page entries — home, faq, about, privacy, terms (no guides here)
+// Static pages, each with its own en/ko/ja URL
 // ---------------------------------------------------------------------------
 
-const STATIC_ENTRIES = [
-  // Home — single URL serving all 3 languages via client-side toggle. No hreflang
-  // alternates: there are no separate /ko/ or /ja/ home URLs to point at.
-  {
-    loc: `${BASE}/`,
-    lastmod: '2026-12-07',
-    changefreq: 'weekly',
-    priority: '1.0',
-    alternates: [],
-  },
-
-  // FAQ (3 separate URL entries)
-  {
-    loc: `${BASE}/faq`,
-    lastmod: '2026-12-07',
-    changefreq: 'monthly',
-    priority: '0.8',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/faq` },
-      { hreflang: 'ko', href: `${BASE}/ko/faq` },
-      { hreflang: 'ja', href: `${BASE}/ja/faq` },
-      { hreflang: 'x-default', href: `${BASE}/faq` },
-    ],
-  },
-  {
-    loc: `${BASE}/ko/faq`,
-    lastmod: '2026-12-07',
-    changefreq: 'monthly',
-    priority: '0.8',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/faq` },
-      { hreflang: 'ko', href: `${BASE}/ko/faq` },
-      { hreflang: 'ja', href: `${BASE}/ja/faq` },
-      { hreflang: 'x-default', href: `${BASE}/faq` },
-    ],
-  },
-  {
-    loc: `${BASE}/ja/faq`,
-    lastmod: '2026-12-07',
-    changefreq: 'monthly',
-    priority: '0.8',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/faq` },
-      { hreflang: 'ko', href: `${BASE}/ko/faq` },
-      { hreflang: 'ja', href: `${BASE}/ja/faq` },
-      { hreflang: 'x-default', href: `${BASE}/faq` },
-    ],
-  },
-
-  // Contact (3 separate per-language URLs — same pattern as FAQ)
-  {
-    loc: `${BASE}/contact`,
-    lastmod: '2026-12-07',
-    changefreq: 'yearly',
-    priority: '0.5',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/contact` },
-      { hreflang: 'ko', href: `${BASE}/ko/contact` },
-      { hreflang: 'ja', href: `${BASE}/ja/contact` },
-      { hreflang: 'x-default', href: `${BASE}/contact` },
-    ],
-  },
-  {
-    loc: `${BASE}/ko/contact`,
-    lastmod: '2026-12-07',
-    changefreq: 'yearly',
-    priority: '0.5',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/contact` },
-      { hreflang: 'ko', href: `${BASE}/ko/contact` },
-      { hreflang: 'ja', href: `${BASE}/ja/contact` },
-      { hreflang: 'x-default', href: `${BASE}/contact` },
-    ],
-  },
-  {
-    loc: `${BASE}/ja/contact`,
-    lastmod: '2026-12-07',
-    changefreq: 'yearly',
-    priority: '0.5',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/contact` },
-      { hreflang: 'ko', href: `${BASE}/ko/contact` },
-      { hreflang: 'ja', href: `${BASE}/ja/contact` },
-      { hreflang: 'x-default', href: `${BASE}/contact` },
-    ],
-  },
-
-  // Guides hub / knowledge base (3 per-language URLs)
-  {
-    loc: `${BASE}/guide`,
-    lastmod: '2026-12-07',
-    changefreq: 'weekly',
-    priority: '0.8',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/guide` },
-      { hreflang: 'ko', href: `${BASE}/ko/guide` },
-      { hreflang: 'ja', href: `${BASE}/ja/guide` },
-      { hreflang: 'x-default', href: `${BASE}/guide` },
-    ],
-  },
-  {
-    loc: `${BASE}/ko/guide`,
-    lastmod: '2026-12-07',
-    changefreq: 'weekly',
-    priority: '0.8',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/guide` },
-      { hreflang: 'ko', href: `${BASE}/ko/guide` },
-      { hreflang: 'ja', href: `${BASE}/ja/guide` },
-      { hreflang: 'x-default', href: `${BASE}/guide` },
-    ],
-  },
-  {
-    loc: `${BASE}/ja/guide`,
-    lastmod: '2026-12-07',
-    changefreq: 'weekly',
-    priority: '0.8',
-    alternates: [
-      { hreflang: 'en', href: `${BASE}/guide` },
-      { hreflang: 'ko', href: `${BASE}/ko/guide` },
-      { hreflang: 'ja', href: `${BASE}/ja/guide` },
-      { hreflang: 'x-default', href: `${BASE}/guide` },
-    ],
-  },
-
-  // About — single URL serving all 3 languages via client-side toggle. No hreflang.
-  {
-    loc: `${BASE}/about`,
-    lastmod: '2026-12-07',
-    changefreq: 'monthly',
-    priority: '0.5',
-    alternates: [],
-  },
-
-  // Privacy — single URL serving all 3 languages via client-side toggle. No hreflang.
-  {
-    loc: `${BASE}/privacy`,
-    lastmod: '2026-12-07',
-    changefreq: 'yearly',
-    priority: '0.3',
-    alternates: [],
-  },
-
-  // Terms — single URL serving all 3 languages via client-side toggle. No hreflang.
-  {
-    loc: `${BASE}/terms`,
-    lastmod: '2026-12-07',
-    changefreq: 'yearly',
-    priority: '0.3',
-    alternates: [],
-  },
+const STATIC_PAGES = [
+  // path, lastmod, changefreq, priority
+  ['',         '2026-12-26', 'weekly',  '1.0'], // home: /, /ko, /ja
+  ['/faq',     '2026-12-26', 'monthly', '0.8'],
+  ['/contact', '2026-12-26', 'yearly',  '0.5'],
+  ['/guide',   '2026-12-26', 'weekly',  '0.8'],
+  ['/about',   '2026-12-26', 'monthly', '0.5'],
+  ['/privacy', '2026-12-26', 'yearly',  '0.3'],
+  ['/terms',   '2026-12-26', 'yearly',  '0.3'],
 ];
+
+const STATIC_ENTRIES = STATIC_PAGES.flatMap(([path, lastmod, changefreq, priority]) => {
+  const en = `${BASE}${path || '/'}`;
+  const ko = `${BASE}/ko${path}`;
+  const ja = `${BASE}/ja${path}`;
+  const alternates = [
+    { hreflang: 'en', href: en },
+    { hreflang: 'ko', href: ko },
+    { hreflang: 'ja', href: ja },
+    { hreflang: 'x-default', href: en },
+  ];
+  return [en, ko, ja].map(loc => ({ loc, lastmod, changefreq, priority, alternates }));
+});
 
 // ---------------------------------------------------------------------------
 // Frontmatter parser (no external deps — simple regex split on ---)
@@ -387,16 +247,10 @@ function renderEntry(entry) {
     `    <changefreq>${entry.changefreq}</changefreq>`,
     `    <priority>${entry.priority}</priority>`,
   ];
-  // Single-URL pages (home, about, privacy, terms) serve all languages from one
-  // URL via a client-side toggle, so they carry NO hreflang alternates — claiming
-  // per-language URLs that don't exist is invalid hreflang. Only genuinely
-  // per-language URL sets (faq, contact, guides, blog) emit xhtml:link blocks.
-  if (Array.isArray(entry.alternates) && entry.alternates.length > 0) {
-    for (const a of entry.alternates) {
-      lines.push(
-        `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
-      );
-    }
+  for (const a of entry.alternates) {
+    lines.push(
+      `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
+    );
   }
   lines.push('  </url>');
   return lines.join('\n');
@@ -422,7 +276,7 @@ async function main() {
   const guideEntries = await discoverGuideEntries();
   const blogEntries = await discoverBlogEntries();
   const tools = toolEntries();
-  const allEntries = [...STATIC_ENTRIES.slice(0, 1), ...tools, ...guideEntries, ...STATIC_ENTRIES.slice(1), ...blogEntries];
+  const allEntries = [...STATIC_ENTRIES.slice(0, 3), ...tools, ...guideEntries, ...STATIC_ENTRIES.slice(3), ...blogEntries];
   const xml = renderSitemap(allEntries);
 
   await writeFile(OUT_FILE, xml, 'utf8');
